@@ -82,3 +82,12 @@ generated decks; syncing them is a Software job.
 * Software's new audit checks (text outside its box; labels touching) are merged; the two findings they raised
   (respiration plate 2, stress-biofilms plate 2) are fixed.
 * Evolution plate 10 r/m values are banded; exact values need Vos & Didelot 2009, Table 1.
+
+## Runpod toolkit update (3 December, from the "AI tool development" session)
+
+For the next artwork job only; ask the owner before spending and never leave pods running. The toolkit is
+toolkit-2026-12-03.tar.gz in the Drive folder "Runpod ComfyUI toolkit" (README "New on 2026-12-03"; podA/AGENTS.md
+§5b, §5d). New, optional, all via Pod A: anatomy check (anatomy.py; FAIL-ANAT in loop/vet), in-place repair of
+hands/feet/faces, one image-size setting (or "exact_size": true), drafts mode, and clip chaining (scene.py chain mode,
+2–4 clips best), which would allow longer clips. Note: the owner rejected earlier clips for inaccuracy (flagella must
+rotate), so any video still needs a scientist check of the motion.
