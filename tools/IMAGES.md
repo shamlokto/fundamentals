@@ -59,4 +59,4 @@ motion must be mechanically right: flagellar bundles rotate as rigid helices (th
 DNA stays right-handed, and nothing changes shape or appears from nowhere. A clip that shows the wrong
 mechanism is worse than none.
 
-Runpod (how to start, use and terminate a generation pod, REST v2 API): see `tools/RUNPOD.md`.
+Runpod: retired 6 December 2026 (the owner stopped using it). Do not start pods; `tools/RUNPOD.md` is kept for history only.
