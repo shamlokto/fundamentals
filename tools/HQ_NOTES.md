@@ -83,7 +83,13 @@ generated decks; syncing them is a Software job.
   (respiration plate 2, stress-biofilms plate 2) are fixed.
 * Evolution plate 10 r/m values are banded; exact values need Vos & Didelot 2009, Table 1.
 
-## Runpod toolkit update (3 December, from the "AI tool development" session)
+## RUNPOD RETIRED (6 December)
+
+The owner has stopped using Runpod: the Qwen/Wan image and video models lack safeguards. Do not start any pods
+or jobs. Future artwork uses mainstream, legitimate tools only, with the owner's approval. The Runpod notes below
+and in tools/RUNPOD.md are kept for history only.
+
+## Runpod toolkit update (3 December; retired 6 December)
 
 For the next artwork job only; ask the owner before spending and never leave pods running. The toolkit is
 toolkit-2026-12-03.tar.gz in the Drive folder "Runpod ComfyUI toolkit" (README "New on 2026-12-03"; podA/AGENTS.md

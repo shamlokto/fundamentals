@@ -1,3 +1,5 @@
+> **Retired 6 December 2026.** The owner has stopped using Runpod. Do not start pods or jobs; this file is kept for history only.
+
 # Generating pictures on Runpod
 
 How Artwork runs image generation on the owner's Runpod account. Every Claude session working on this
