@@ -89,6 +89,12 @@ The owner has stopped using Runpod: the Qwen/Wan image and video models lack saf
 or jobs. Future artwork uses mainstream, legitimate tools only, with the owner's approval. The Runpod notes below
 and in tools/RUNPOD.md are kept for history only.
 
+Update 7 December: a replacement, "Pod B Studio", is being built. It uses official Qwen-Image and Wan 2.2 only,
+pinned by SHA-256, screens every output with a fail-closed safety classifier, keeps outputs in RAM only, logs
+everything, caps the budget and auto-stops; Pod A is retired. It is NOT live: start nothing until the owner says it
+is ready. Old scripts calling rest.runpod.io/v1 no longer work (v1 retired 16 November). Voices stay on hosted
+xAI/Gemini.
+
 ## Runpod toolkit update (3 December; retired 6 December)
 
 For the next artwork job only; ask the owner before spending and never leave pods running. The toolkit is
