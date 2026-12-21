@@ -721,7 +721,7 @@ function scC5(n){
 function scC6(n){
   const A=n?axes(54,40,280,160,{xr:[0,1],yr:[0,1],xt:[[0,'slow'],[1,'fast']],yt:[[0,'none'],[1,'high']],xlab:'growth rate on glucose',ylab:'acetate excreted'})
     :axes(70,40,300,180,{xr:[0,1],yr:[0,1],xt:[[0,'slow'],[1,'fast']],yt:[[0,'none'],[1,'high']],xlab:'growth rate on glucose',ylab:'acetate excreted'});
-  let s=A.s+G('a-fade',.3,curve(A,x=>x<.55?0:(x-.55)/.45*.9,{col:'#A4473A',n:200})+ln(FX(A.px(.55)),A.y,FX(A.px(.55)),A.y+A.h,'#6A5B47',1,'4 3')+T(FX(A.px(.55)-4),A.y+12,'threshold','note end f11 halo'));
+  let s=A.s+G('a-fade',.3,curve(A,x=>x<.55?0:(x-.55)/.45*.9,{col:BLUE,n:200})+ln(FX(A.px(.55)),A.y,FX(A.px(.55)),A.y+A.h,'#6A5B47',1,'4 3')+T(FX(A.px(.55)-4),A.y+12,'threshold','note end f11 halo'));
   const b=n?bullets(24,A.y+A.h+60,[['Overflow','Fast-growing E. coli excretes acetate even with plenty of oxygen; yeast makes ethanol (the Crabtree effect); cancer cells lactate (the Warburg effect).'],['Why waste carbon?','Fermentation makes ATP with less protein per unit flux than respiration, so when the proteome is the limit it is the cheaper route.']],44,{d0:1,gap:20})
     :bullets(410,52,[['Overflow','Fast-growing E. coli excretes acetate even with plenty of oxygen; yeast makes ethanol (the Crabtree effect); tumour cells make lactate (the Warburg effect).'],['Why waste carbon?','Per unit of enzyme, fermentation makes ATP faster than respiration. When protein, not carbon, limits growth, cells switch part of the flux to the cheaper route (Basan, Hwa and colleagues, 2015).'],['In practice','Acetate inhibits growth and recombinant protein yield, so fed-batch cultures limit the sugar supply.']],28,{d0:1,gap:20});
   return {vb:n?slim(b.y-4):wide(Math.max(b.y-4,A.y+A.h+50)),s:s+b.s};

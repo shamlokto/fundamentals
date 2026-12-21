@@ -693,11 +693,11 @@ function scE9(n){
 }
 
 function scE10(n){
-  const sp=[['Mycobacterium tuberculosis',0.02,'essentially clonal',CORE,'≈ 0'],['Staphylococcus aureus',0.1,'',CORE,'< 1'],
-   ['Escherichia coli',0.7,'',CORE,'~ 1'],['Neisseria meningitidis',7.1,'naturally competent',CORE,'~ 10'],
-   ['Helicobacter pylori',13.6,'naturally competent',CORE,'~ 10–20'],['Streptococcus pneumoniae',23.1,'naturally competent',CORE,'~ 20']];
-  const TL=n?['Recombination relative to mutation','(r/m, approximate; varies by method)']:['Recombination relative to mutation (r/m), approximate MLST estimates','after Vos & Didelot 2009; estimates vary several-fold between methods'], t0=(TL.length-1)*18;
-  let s=G('a-fade',0,TL.map((l,i)=>T(n?16:24,28+i*18,l,'cname start '+(n?'f13':'f14'))).join(''));
+  const sp=[['Mycobacterium tuberculosis',0.02,'essentially clonal',CORE,'≈ 0'],['Staphylococcus aureus',0.1,'',CORE,'0.1'],
+   ['Escherichia coli',0.7,'',CORE,'0.7'],['Neisseria meningitidis',7.1,'naturally competent',CORE,'7.1'],
+   ['Helicobacter pylori',13.6,'naturally competent',CORE,'13.6'],['Streptococcus pneumoniae',23.1,'naturally competent',CORE,'23.1']];
+  const TL=n?['Recombination relative to mutation (r/m)','MLST; Vos & Didelot 2009, Table 1','E. coli: ET-1 group; M. tuberculosis: other studies']:['Recombination relative to mutation (r/m), from MLST data','Vos & Didelot 2009, Table 1 (E. coli: ET-1 group); M. tuberculosis from other studies','other methods and datasets give values several-fold different'], t0=(TL.length-1)*18;
+  let s=G('a-fade',0,TL.map((l,i)=>T(n?16:24,28+i*18,l,i?'note start '+(n?'f11':'f12'):'cname start '+(n?'f13':'f14'))).join(''));
   const bw=n?150:280, bx=n?170:300;
   s+=G('a-fade',.3,barRow(n?16:24,62+t0,bw,sp.map(x=>[x[0],x[1],x[3],x[4]]),25,{bx:bx-(n?16:24),rh:n?34:30,fs:n?'f11':'f12'}));
   let y=62+t0+sp.length*(n?34:30)+(n?16:18);
