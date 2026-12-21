@@ -109,3 +109,10 @@ Owner approved $5 for Fundamentals art through the "AI tools development 2.0" se
 owner-approved). Two covers were made for about $0.15: Th subsets (one naive cell made neutral grey by HQ, five
 subsets) and Molecular Cloning (insert spans the gap; right-handed per Scientist B). Candidates are on branch
 art/fundamentals-covers. Scientist B passed both; published. About $4.85 of that budget is unused.
+
+## Round-3 science fixes (21 December)
+- 1472db8 applies all of Scientist B's round-3 list. fdf87d8 sets evolution r/m from Vos & Didelot 2009 Table 1 (resolved).
+- Merged and awaiting vet: Software d86c71c (phone dots, hand-built decks) and Scientist A feadcc4 (17-char wrap).
+- The batch 7685e86..1472db8 went to Scientist B for vetting; publish to main on PASS.
+- Kept: Dehalogenimonas "described 2023" (IJSEM May 2023); thaumarchaeal 3HP/4HB cost stays "fewer" (6 ATP unverified).
+- Open, optional: "~" renders like a macron in the italic plate font; consider "≈" in plate strings.
