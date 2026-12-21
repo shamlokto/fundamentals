@@ -50,7 +50,7 @@ Gmail (thread with support@anthropic.com, 16 November).
 
 Primers 1–8 are live and passed; Scientist B read all eight together for consistency (passed), Scientist A
 polished layout on all eight, and Artwork added card and cover pictures for primers 3, 4, 5, 6 and 8 (7 keeps its
-emblem by design). Optional nits left: the Th-subsets cover shows four daughter cells for five subsets.
+emblem by design). (The Th-subsets cover was replaced on 21 December.)
 (The germinal-centre label nit was fixed in the polish hour.)
 
 ## Polish hour (22 November, 05:50–06:50 UTC)
@@ -77,7 +77,6 @@ generated decks; syncing them is a Software job.
 ## Open small items
 
 
-* Molecular-cloning cover: insert sits on the scissor blade (optional redo).
 * `tools/base_helpers.js` prediction-table wrap width could be narrowed for all decks.
 * Software's new audit checks (text outside its box; labels touching) are merged; the two findings they raised
   (respiration plate 2, stress-biofilms plate 2) are fixed.
@@ -103,3 +102,10 @@ toolkit-2026-12-03.tar.gz in the Drive folder "Runpod ComfyUI toolkit" (README "
 hands/feet/faces, one image-size setting (or "exact_size": true), drafts mode, and clip chaining (scene.py chain mode,
 2–4 clips best), which would allow longer clips. Note: the owner rejected earlier clips for inaccuracy (flagella must
 rotate), so any video still needs a scientist check of the motion.
+
+## Covers via Pod B Studio (21 December)
+
+Owner approved $5 for Fundamentals art through the "AI tools development 2.0" session (Pod B Studio, live and
+owner-approved). Two covers were made for about $0.15: Th subsets (one naive cell made neutral grey by HQ, five
+subsets) and Molecular Cloning (insert spans the gap; right-handed per Scientist B). Candidates are on branch
+art/fundamentals-covers. Scientist B passed both; published. About $4.85 of that budget is unused.
