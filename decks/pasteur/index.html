@@ -478,12 +478,12 @@ function scP2(n){
 function scP3(n){
   const C=[['Filter the air','Street air is drawn through a plug of gun-cotton, which traps the dust.'],
    ['Look at the dust','The plug dissolves in alcohol–ether. Under the microscope the sediment holds bodies like the spores and cells seen in spoiled broths.'],
-   ['Sow the dust','A dusty plug dropped into sterile broth makes it cloudy. A plug heated first, to kill what it carries, does not.']];
+   ['Sow the dust','A dusty plug dropped into sterile broth makes it cloudy. A plug of asbestos fibre, heated red-hot first to kill what it carries, does not.']];
   const draw=(i,cx,cy)=>{
     if(i===0)return `<rect x="${cx-56}" y="${cy-8}" width="112" height="16" rx="7" fill="${GLASSF}" fill-opacity=".6" stroke="${GLASSE}" stroke-width="1.5"/><rect x="${cx-14}" y="${cy-7}" width="28" height="14" fill="#F4F0E6" stroke="${INK}" stroke-width=".6"/>`
       +[[-10,-3],[-4,2],[3,-2],[8,3],[-1,-4]].map(p=>`<circle cx="${cx+p[0]}" cy="${cy+p[1]}" r="1.4" fill="${DUST}"/>`).join('')+arw(cx-82,cy,cx-60,cy)+T(cx-72,cy-14,'air','note mid f11')+arw(cx+60,cy,cx+82,cy)+T(cx+72,cy-14,'to pump','note mid f11');
     if(i===1)return `<circle cx="${cx}" cy="${cy}" r="40" fill="#F4EFE2" stroke="${INK}" stroke-width="1.6"/>`+microbes(cx,cy,30,30,10,11)+[[-14,10],[12,-16],[18,14]].map(p=>`<ellipse cx="${cx+p[0]}" cy="${cy+p[1]}" rx="4.5" ry="3.2" fill="#C9B27A" stroke="${INK}" stroke-width=".6"/>`).join('');
-    return flask(cx-38,cy+44,'sealed',{turbid:1,r:24,seed:9})+flask(cx+38,cy+44,'sealed',{r:24})+T(cx-38,cy+62,'dusty plug','note mid f11')+T(cx+38,cy+62,'heated plug','note mid f11');};
+    return flask(cx-38,cy+44,'sealed',{turbid:1,r:24,seed:9})+flask(cx+38,cy+44,'sealed',{r:24})+T(cx-38,cy+62,'dusty plug','note mid f11')+T(cx+38,cy+62,'heated asbestos','note mid f11');};
   let s='',y;
   if(!n){const cx=[110,320,530];C.forEach((c,i)=>{s+=G('a-fade',(i*.8).toFixed(1),badge(cx[i]-80,34,i+1)+T(cx[i]-66,38,c[0],'cname start f14')+draw(i,cx[i],108)+wrap(c[1],30).map((l,j)=>T(cx[i],196+j*16,l,'note mid f12')).join(''));});y=300;}
   else{y=24;C.forEach((c,i)=>{s+=G('a-fade',(i*.8).toFixed(1),badge(24,y-4,i+1)+T(40,y,c[0],'cname start f14')+wrap(c[1],52).map((l,j)=>T(16,y+20+j*15,l,'note start f12')).join('')+draw(i,180,y+(i===2?96:96)));y+=i===2?214:170;});}
@@ -496,7 +496,7 @@ function scP4(n){
   let s=G('a-fade',0,flask(fx,by,'swan',{r}));
   const t=by-2*r+4;
   s+=G('a-fade',.6,arw(fx+100,t-84,fx+84,t-58,{blue:1})+Tc(fx+96,t-90,'air enters freely','#2F5276',11,'mono end','600'));
-  s+=G('a-fade',1.1,arw(fx+70,t+30,fx+60,t-6,{red:1})+Tc(fx+56,t+44,'dust settles here','#A4473A',11,'mono start','600'));
+  s+=G('a-fade',1.1,arw(fx+70,t+30,fx+60,t-6)+Tc(fx+56,t+44,'dust settles here',BROWN,11,'mono start','600'));
   s+=G('a-fade',1.5,Tc(fx,by+20,'broth stays clear','#3A2E22',12,'mono mid','600'));
   const items=[['Fill and bend','Broth goes into a flask whose neck is drawn out in a flame and bent into a long S.'],
    ['Boil','Steam sterilises the broth and the neck. Water condenses in the bend.'],
@@ -544,8 +544,8 @@ function scP7(n){
     +[0,1,2,3,4].map(i=>tube(ox+40+i*36,oy+104,{h:46,w:14})).join(''));
   const tx=n?20:330, ty=n?oy+150:40;
   s+=G('a-fade',.8,T(tx,ty-12,'Fractional sterilisation','cname start f14')
-    +`<path d="M${tx} ${ty+90} H${tx+270}" stroke="${AXC}" stroke-width="1.2"/>`+[0,1,2].map(i=>`<path d="M${tx+10+i*86} ${ty+88} v-62 h22 v62" stroke="${LESU}" stroke-width="2" fill="none"/>`+T(tx+21+i*86,ty+18,'boil','note mid f11')
-      +(i<2?T(tx+75+i*86,ty+80,'wait','note mid f11'):'')).join('')+(n?T(tx+135,ty+108,'spores germinate between heatings,','note mid f11')+T(tx+135,ty+122,'and the next boil kills them','note mid f11'):T(tx+135,ty+108,'spores germinate between heatings, and the next boil kills them','note mid f11')));
+    +`<path d="M${tx} ${ty+90} H${tx+270}" stroke="${AXC}" stroke-width="1.2"/>`+[0,1,2].map(i=>`<path d="M${tx+10+i*86} ${ty+88} v-62 h22 v62" stroke="${BROWN}" stroke-width="2" fill="none"/>`+T(tx+21+i*86,ty+18,'heat','note mid f11')
+      +(i<2?T(tx+75+i*86,ty+80,'wait','note mid f11'):'')).join('')+(n?T(tx+135,ty+108,'spores germinate between heatings,','note mid f11')+T(tx+135,ty+122,'and the next heating kills them','note mid f11'):T(tx+135,ty+108,'spores germinate between heatings, and the next boil kills them','note mid f11')));
   const y=(n?ty+144:180);
   const b=bullets(n?24:30,y,[['The hay problem','Pouchet’s hay infusions, Pasteur’s own milk flasks and Bastian’s urine grew after boiling. John Tyndall found in 1876–77 that hay infusions resisted boiling far better than others.'],
    ['Spores','Ferdinand Cohn showed in 1876 that the hay bacillus, Bacillus subtilis, forms heat-resistant endospores. Robert Koch described the same in anthrax that year.'],
@@ -580,7 +580,7 @@ function scP9(n){
   const r=rnd(5);
   for(let i=0;i<22;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*(R-8),x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d,edge=d>R-26,an=FX(r()*180);
     s+=G('a-fade',(.3+i*.03).toFixed(2),rod(x,y,16,4,an,edge?'#B8B0A2':'#8C6D46')+(edge?'':`<path d="M${FX(x-12)} ${FX(y+5)} q4 -3 8 0" stroke="#6A5B47" stroke-width=".8" fill="none" transform="rotate(${an} ${FX(x)} ${FX(y)})"/>`));}
-  s+=G('a-fade',1,Tc(cx+R-6,cy+R+18,'edge: air seeps in, rods stop','#6A5B47',11,'mono end','600')+`<rect x="${cx-74}" y="${cy-8}" width="148" height="19" rx="3" fill="#F4EFE2" opacity=".9"/>`+Tc(cx,cy+6,'centre: still swimming','#3A2E22',11,'mono mid','600'));
+  s+=G('a-fade',1,Tc(cx+R-6,cy+R+18,'edge: air seeps in, rods stop','#6A5B47',11,'mono end','600')+`<rect x="${cx-74}" y="${cy-22}" width="148" height="19" rx="3" fill="#F4EFE2" opacity=".9"/>`+Tc(cx,cy-8,'centre: still swimming','#3A2E22',11,'mono mid','600'));
   const b=n?bullets(24,cy+R+50,[['Life without air','In butyric fermentation (1861) Pasteur saw the rod-shaped organisms swim in the middle of a drop but stop at the edges, where air reaches them. Air was poison to them: he called them anaerobes.'],
      ['The Pasteur effect','Yeast uses far more sugar per gram of new cells without oxygen than with it, because fermentation yields much less energy than respiration.']],44,{d0:1.4,gap:26})
     :bullets(300,52,[['Life without air','In butyric fermentation (1861) Pasteur saw the rod-shaped organisms swim in the middle of a drop but stop at the edges, where air reaches them. Air was poison to them: he called them anaerobes.'],
@@ -606,7 +606,7 @@ function scP11(n){
   const x0=n?20:40, w=n?320:560;
   s+=G('a-fade',0,`<path d="M${x0} 50 H${x0+w}" stroke="${AXC}" stroke-width="1.4"/>`+steps.map((st,i)=>{const x=x0+i*w/3;return `<circle cx="${x}" cy="50" r="5" fill="#2F5276"/>`+Tc(x,38,st[0],'#2F5276',11,'mono '+(i===0?'start':i===3?'end':'mid'),'600')+wrap(st[1],n?10:20).map((l,j)=>T(x,70+j*14,l,'note '+(i===0?'start':i===3?'end':'mid')+' f11')).join('');}).join(''));
   const gy=n?150:130, gw=n?150:220, gx=[n?20:60,n?190:360];
-  const grid=(x,dead)=>{let g='';for(let i=0;i<25;i++){const c=i%5,r=Math.floor(i/5);g+=sheep(x+12+c*(gw-24)/4,gy+20+r*24,dead&&i<23);}return g;};
+  const grid=(x,dead)=>{let g='';for(let i=0;i<25;i++){const c=i%5,r=Math.floor(i/5);g+=sheep(x+12+c*(gw-24)/4,gy+20+r*24,dead);}return g;};
   s+=G('a-fade',1,T(gx[0],gy,'vaccinated (about 25)','cname start f13')+grid(gx[0],false));
   s+=G('a-fade',1.6,T(gx[1],gy,'not vaccinated (about 25)','cname start f13')+grid(gx[1],true));
   s+=G('a-fade',2.2,T(gx[0],gy+148,'all well','lab start f13')+T(gx[1],gy+148,'dead or dying','lab start f13'));
@@ -618,7 +618,7 @@ const NAR='Narrator';
 const S=[
  {p:1,title:'Louis Pasteur',draw:scP1,text:"Pasteur was a chemist who came to microbes through fermentation. His experiments on spontaneous generation, between 1859 and 1864, are still the clearest example in biology of designing an experiment so that only one explanation can survive."},
  {p:1,title:'Before Pasteur',draw:scP2,text:"The question was old. Redi showed that maggots come from flies' eggs. For microbes it was harder. Needham's broths spoiled after brief boiling; Spallanzani's, boiled longer and sealed, did not. But each side could explain away the other's result: perhaps sealing or heating had destroyed something that life needed."},
- {p:1,title:'Catching the dust',draw:scP3,text:"Pasteur first asked what the air carries. He drew air through a gun-cotton filter, dissolved the cotton, and found under the microscope bodies like those in spoiled broths. Then the decisive control: the dusty cotton spoiled sterile broth, while cotton that had been heated first did not."},
+ {p:1,title:'Catching the dust',draw:scP3,text:"Pasteur first asked what the air carries. He drew air through a gun-cotton filter, dissolved the cotton, and found under the microscope bodies like those in spoiled broths. Then the decisive control: the dusty cotton spoiled sterile broth, while a plug of asbestos fibre that had been heated red-hot first did not."},
  {p:1,title:'The swan-neck flask',draw:scP4,text:"The swan-neck flask removed the objection that air had been excluded or altered. The broth was boiled and then left open to the air, but the long curved neck trapped dust in its moist bend. The broth stayed clear for months, even though air could move in and out freely."},
  {p:1,title:'What would each idea predict?',chips:'flask',draw:scP5,text:"Each version of the experiment is a test of three explanations. Pick a test to see what each explanation predicts and what was observed. Only one explanation survives all five; the table at the bottom keeps the score."},
  {p:1,title:'Air differs from place to place',draw:scP6,text:"Pasteur also opened sealed flasks of boiled broth briefly at different places. Near his family home at Arbois, 8 of 20 spoiled; in the Jura, 5; high on the Montanvert above the Mer de Glace, 1. If air itself generated life, they would all have spoiled equally. Dust, which varies from place to place, explained the pattern."},

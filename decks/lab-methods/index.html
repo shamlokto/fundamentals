@@ -743,7 +743,7 @@ function scL5(n){
 function scL6(n){
   const A=n?axes(54,40,280,140,{xr:[0,40],yr:[0,1],xt:[[0,'0'],[10,'10'],[20,'20'],[30,'30'],[40,'40']],yt:[],xlab:'cycle',ylab:'fluorescence'})
     :axes(60,40,280,160,{xr:[0,40],yr:[0,1],xt:[[0,'0'],[10,'10'],[20,'20'],[30,'30'],[40,'40']],yt:[],xlab:'cycle',ylab:'fluorescence'});
-  const mids=[20.7,24,27.3], cols=['#2F5276','#4F7A3F','#A4473A'], thr=.12;
+  const mids=[20.7,24,27.3], cols=['#2F5276','#4F7A3F','#C99A2E'], thr=.12;
   const sig=m=>x=>.95/(1+Math.exp(-(x-m)/1.4));
   let s=A.s+G('a-fade',.2,ln(A.x,FX(A.py(thr)),A.x+A.w,FX(A.py(thr)),'#6A5B47',1,'4 3')+T(A.x+A.w-2,FX(A.py(thr)-5),'threshold','note end f10 halo'));
   mids.forEach((m,i)=>{const ct=m-1.4*Math.log(.95/thr-1);s+=G('a-fade',(.4+i*.2).toFixed(1),curve(A,sig(m),{col:cols[i],n:160})+`<circle cx="${FX(A.px(ct))}" cy="${FX(A.py(thr))}" r="3" fill="${cols[i]}"/>`);});
@@ -752,7 +752,7 @@ function scL6(n){
     :axes(410,40,190,160,{xr:[2,7],yr:[14,32],xt:[[2,'10²'],[4,'10⁴'],[6,'10⁶']],yt:[[15,'15'],[25,'25']],xlab:'starting copies (log)',ylab:'Ct'});
   const ct=x=>18+3.32*(6-x);
   s+=G('a-fade',1.2,B.s+curve(B,ct,{col:'#6A5B47',w:1.4,from:2,to:7})+[2,3,4,5,6,7].map(x=>`<circle cx="${FX(B.px(x))}" cy="${FX(B.py(ct(x)))}" r="3.2" fill="#2F5276"/>`).join('')+T(FX(B.px(5.6)),FX(B.py(29)),'slope −3.32','note mid f11 halo')+T(FX(B.px(5.6)),FX(B.py(26.5)),'= 100% efficient','note mid f11 halo'));
-  const b=bullets(n?24:30,B.y+B.h+62,[['Cycle threshold','Ct is the cycle at which fluorescence crosses a threshold set in the exponential phase. Ten times more template crosses about 3.3 cycles earlier.'],['Efficiency and standard curves','A dilution series plotted as Ct against log copies gives a line; efficiency = 10^(−1/slope) − 1. A slope of −3.32 means perfect doubling; 90–110% is usually accepted.'],['ΔΔCt','Livak and Schmittgen (2001): normalise the target to a reference gene (ΔCt), compare with a control condition (ΔΔCt); fold change ≈ 2^−ΔΔCt, valid only when efficiencies are near 100%.'],['Chemistry','SYBR Green binds any double-stranded DNA, so a melt curve checks for a single product; TaqMan probes add sequence specificity. RT-qPCR measures RNA after reverse transcription.']],n?44:88,{d0:1.4,gap:18});
+  const b=bullets(n?24:30,B.y+B.h+62,[['Cycle threshold','Ct is the cycle at which fluorescence crosses a threshold set in the exponential phase. Ten times more template crosses about 3.3 cycles earlier.'],['Efficiency and standard curves','A dilution series plotted as Ct against log copies gives a line; efficiency = 10 to the power (−1/slope), minus 1. A slope of −3.32 means perfect doubling; 90–110% is usually accepted.'],['ΔΔCt','Livak and Schmittgen (2001): normalise the target to a reference gene (ΔCt), compare with a control condition (ΔΔCt); fold change ≈ 2 to the power −ΔΔCt, valid only when efficiencies are near 100%.'],['Chemistry','SYBR Green binds any double-stranded DNA, so a melt curve checks for a single product; TaqMan probes add sequence specificity. RT-qPCR measures RNA after reverse transcription.']],n?44:88,{d0:1.4,gap:18});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 function scL7(n){
@@ -769,11 +769,11 @@ function scL8(n){
     [[-36,-8,'#E7A99B'],[-8,6,'#7FD08A'],[20,-6,'#7FD08A'],[40,8,'#E7A99B']].forEach(([dx,dy,c])=>{s+=`<rect x="${cx+dx-12}" y="${cy+dy-6}" width="24" height="12" rx="6" fill="${c}" opacity=".85"/>`;});return s;};
   const flowc=(cx,cy)=>{let s=`<rect x="${cx-8}" y="${cy-26}" width="16" height="52" fill="#DCE6E8" stroke="${GLASSE}"/>`;
     [-18,-4,10].forEach(d=>{s+=`<rect x="${cx-3}" y="${cy+d-4}" width="6" height="9" rx="3" fill="#4F7A3F"/>`;});
-    return s+`<line x1="${cx-60}" y1="${cy-4}" x2="${cx-10}" y2="${cy-4}" stroke="#A4473A" stroke-width="2"/>`+`<line x1="${cx+10}" y1="${cy-4}" x2="${cx+50}" y2="${cy-16}" stroke="#7FD08A" stroke-width="1.4" stroke-dasharray="3 2"/><line x1="${cx+10}" y1="${cy-4}" x2="${cx+54}" y2="${cy-2}" stroke="#7FD08A" stroke-width="1.4" stroke-dasharray="3 2"/>`;};
-  const split=(cx,cy)=>{let s='';const C=['#2F5276','#4F7A3F','#A4473A','#C99A2E'];
+    return s+`<line x1="${cx-60}" y1="${cy-4}" x2="${cx-10}" y2="${cy-4}" stroke="#2F5276" stroke-width="2"/>`+`<line x1="${cx+10}" y1="${cy-4}" x2="${cx+50}" y2="${cy-16}" stroke="#7FD08A" stroke-width="1.4" stroke-dasharray="3 2"/><line x1="${cx+10}" y1="${cy-4}" x2="${cx+54}" y2="${cy-2}" stroke="#7FD08A" stroke-width="1.4" stroke-dasharray="3 2"/>`;};
+  const split=(cx,cy)=>{let s='';const C=['#2F5276','#4F7A3F','#8A6FA8','#C99A2E'];
     for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x=cx-48+c*32, y=cy-18+r*14;s+=`<rect x="${x}" y="${y}" width="28" height="10" rx="2" fill="#EFE6D2" stroke="${INK}" stroke-width=".5"/><rect x="${x+2}" y="${y+2}" width="7" height="6" fill="${C[r]}"/><rect x="${x+10}" y="${y+2}" width="7" height="6" fill="${C[c]}"/><rect x="${x+18}" y="${y+2}" width="7" height="6" fill="${C[(r+c)%4]}"/>`;}
     return s;};
-  const items=[['Microfluidics and the mother machine','Cells grow in channels a few micrometres wide, fed by flowing medium. In the mother machine (Wang, Jun and colleagues, 2010) the cell at the closed end of each dead-end channel can be followed for hundreds of generations.',mm],
+  const items=[['Microfluidics and the mother machine','Cells grow in channels about one cell wide, fed by medium flowing past their open ends. In the mother machine (Wang, Jun and colleagues, 2010) the cell at the closed end of each dead-end channel can be followed for hundreds of generations.',mm],
     ['FISH','Fluorescently labelled oligonucleotides bind ribosomal RNA, so cells of a chosen taxon light up in a mixed sample. Single-molecule FISH counts individual mRNAs in each cell.',fish],
     ['Flow cytometry','Cells stream one by one through a laser, thousands per second; scatter and fluorescence are recorded for each. Fluorescence-activated cell sorting (FACS) isolates chosen cells.',flowc],
     ['Single-cell RNA-seq in bacteria','Hard, because a cell holds only a few thousand mRNAs at most, without poly(A) tails. Split-pool barcoding methods (PETRI-seq, microSPLiT, 2020–21) label each cell’s RNA in fixed cells.',split]];
@@ -785,8 +785,8 @@ function scL9(n){
   const A=n?axes(54,40,280,140,{xr:[0,90],yr:[0,90],xt:[[0,'0'],[30,'30'],[60,'60'],[90,'90 min']],yt:[],xlab:'time after promoter turns on',ylab:'signal'})
     :axes(70,40,280,160,{xr:[0,90],yr:[0,90],xt:[[0,'0'],[30,'30'],[60,'60'],[90,'90 min']],yt:[],xlab:'time after promoter turns on',ylab:'signal'});
   const mat=tau=>t=>t-tau*(1-Math.exp(-t/tau));
-  let s=A.s+G('a-fade',.3,curve(A,t=>t,{col:'#6A5B47',w:1.4,dash:'4 3'})+curve(A,mat(8),{col:'#4F7A3F'})+curve(A,mat(40),{col:'#A4473A'}));
-  s+=G('a-fade',.8,[['protein made','#6A5B47','4 3',88],['fast-maturing','#4F7A3F','',76],['slow-maturing','#A4473A','',64]].map(([t,c,d,v])=>`<path d="M${FX(A.px(3))} ${FX(A.py(v)-4)} h22" stroke="${c}" stroke-width="2"${d?` stroke-dasharray="${d}"`:''}/>`+T(FX(A.px(3)+28),FX(A.py(v)),t,'note start f11')).join(''));
+  let s=A.s+G('a-fade',.3,curve(A,t=>t,{col:'#6A5B47',w:1.4,dash:'4 3'})+curve(A,mat(8),{col:'#4F7A3F'})+curve(A,mat(40),{col:'#C99A2E'}));
+  s+=G('a-fade',.8,[['protein made','#6A5B47','4 3',88],['fast-maturing','#4F7A3F','',76],['slow-maturing','#C99A2E','',64]].map(([t,c,d,v])=>`<path d="M${FX(A.px(3))} ${FX(A.py(v)-4)} h22" stroke="${c}" stroke-width="2"${d?` stroke-dasharray="${d}"`:''}/>`+T(FX(A.px(3)+28),FX(A.py(v)),t,'note start f11')).join(''));
   const right=[['lacZ','β-galactosidase is assayed in lysates with ONPG, which turns yellow (Miller units, 1972), or on plates with X-gal, which turns colonies blue.'],['Luciferase (lux)','The luxCDABE operon, from Photorhabdus or Vibrio, makes both enzyme and substrate, so cells glow with no additions. Light needs O₂ and reducing power, so it also reports metabolic activity.']];
   const low=[['GFP','From the jellyfish Aequorea victoria; Chalfie used it as a reporter in 1994. The chromophore forms by itself but needs O₂ and time: fast variants such as superfolder GFP mature in minutes, some red proteins take an hour or more.'],['Tuning the reporter','GFP is very stable, so it reports accumulated, not current, expression; degradation tags (ssrA variants) make short-lived versions. Under anoxia, flavin-binding or FAST tags replace GFP.']];
   let b;

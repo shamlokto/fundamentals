@@ -508,7 +508,7 @@ function scW6(n){
   LAYERS.forEach((L,i)=>{const hh=(h-12)*bands[i];const ly=yy+hh/2+4;s+=G('a-fade',(.2+i*.1).toFixed(1),ln(x+w+2,FX(ly-4),x+w+16,FX(ly-4))+T(x+w+20,FX(ly),L[0],(v.on[i]?'lab':'note')+' start '+(n?'f11':'f13')));yy+=hh;});
   const gx=n?x+w+6:x+w+260;
   if(!n)s+=G('a-fade',1,`<path d="M${gx} ${y+10} V${y+h-10}" stroke="#3E7FA8" stroke-width="8" opacity=".2"/>`+arw(gx-14,y+20,gx-14,y+h*.45,{blue:1})+T(gx-20,y+16,'O₂','mono end f12')
-    +arw(gx+14,y+h-20,gx+14,y+h*.45,{red:1})+T(gx+20,y+h-10,'H₂S','mono start f12'));
+    +arw(gx+14,y+h-20,gx+14,y+h*.45,{col:'#C17A2C'})+T(gx+20,y+h-10,'H₂S','mono start f12'));
   const p=para(n?16:24,y+h+30,v.t,n?50:92,'note start f13',17,1.2);
   const q=para(n?16:24,p.y+14,'Described by Winogradsky in the 1880s, the column is a whole ecosystem built from two opposing gradients: oxygen from the top, sulfide from the bottom.',n?50:92,'lab start f13',17,1.6);
   return {vb:n?slim(q.y+6):wide(q.y+8),s:s+p.s+q.s};

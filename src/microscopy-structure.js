@@ -107,7 +107,7 @@ function scM7(n){
   const bh=16,gap=n?14:12, H=items.length*(bh+gap);
   let s='';
   const R=[[.2,n?'EM':'~0.2 nm: cryo-EM, X-ray',0],[20,n?'super-res':'~20 nm: super-resolution',1],[200,n?'light':'~200 nm: light',0],[1e5,n?'eye':'0.1 mm: eye',1]];
-  R.forEach(([v,l,row],i)=>{const X=FX(px(v));s+=G('a-fade',(.8+i*.15).toFixed(2),ln(X,y0-8,X,y0+H,'#A4473A',1.2,'4 3')+T(X,y0-14-row*14,l,`note ${i===3?'end':'mid'} f11 halo`));});
+  R.forEach(([v,l,row],i)=>{const X=FX(px(v));s+=G('a-fade',(.8+i*.15).toFixed(2),ln(X,y0-8,X,y0+H,'#6A5B47',1.2,'4 3')+T(X,y0-14-row*14,l,`note ${i===3?'end':'mid'} f11 halo`));});
   items.forEach((it,i)=>{const y=y0+i*(bh+gap), w=Math.max(2,px(it[1])-x0);
     s+=G('a-fade',(i*.12).toFixed(2),T(x0-8,y+bh-4,it[0],'lab end '+(n?'f11':'f12'))+box(x0,y,FX(w),bh,it[2],2)+((n&&i>=4)||i===5?T(FX(x0+w-6),y+bh-4,it[3],'mono end f10'):T(FX(x0+w+6),y+bh-4,it[3],'mono start f10 halo')));});
   const ay=y0+H+4;
@@ -117,7 +117,7 @@ function scM7(n){
   return {vb:n?slim(p.y+6):wide(p.y+8),s:top.s+s+p.s};
 }
 function scM8(n){
-  const rows=[['X-ray crystallography','ordered crystals of the molecule','~1–3 Å','about four in five PDB entries; enzymes with bound ligands, drug design'],['NMR','concentrated, isotope-labelled protein in solution, usually under ~40 kDa','ensemble of models','dynamics, flexible regions, small domains'],['Cryo-EM (single particle)','purified complexes in ice, easiest above ~100 kDa','~2–4 Å','large assemblies, membrane proteins, several states'],['Cryo-ET with averaging','cells or lamellae','~10 Å; at best ~3–4 Å','complexes in their native setting']];
+  const rows=[['X-ray crystallography','ordered crystals of the molecule','~1–3 Å','about four in five entries in the PDB archive; enzymes with bound ligands, drug design'],['NMR','concentrated, isotope-labelled protein in solution, usually under ~40 kDa','ensemble of models','dynamics, flexible regions, small domains'],['Cryo-EM (single particle)','purified complexes in ice, easiest above ~100 kDa','~2–4 Å','large assemblies, membrane proteins, several states'],['Cryo-ET with averaging','cells or lamellae','~10 Å; at best ~3–4 Å','complexes in their native setting']];
   const t=n?wtable(n,['Method','Typical','Sample; best for'],rows.map(r=>[r[0],r[2],r[1]+'; '+r[3]]),[[10,12],[104,9],[176,26]],{y0:30,R:354})
     :wtable(n,['Method','Sample','Typical','Best for'],rows,[[24,16],[160,30],[370,14],[470,22]],{y0:30,R:620});
   const ax=n?30:60, aw=n?300:520, ay=t.y+72, px=v=>ax+aw*Math.log10(v)/Math.log10(20);
@@ -148,7 +148,7 @@ const S=[
  {p:1,title:'The diffraction limit',draw:scM2,text:"Light bends around small objects, so a lens images a point as a blur. Ernst Abbe showed that two points closer than about half the wavelength divided by the numerical aperture cannot be separated. For visible light that is about 200 nanometres, a fifth of a typical bacterium."},
  {p:2,title:'Light microscopy methods',chips:'msc',draw:scM3,text:"Most bacteria are colourless and nearly transparent, so light microscopes differ mainly in how they create contrast. Pick a method to compare its resolution, what it shows, whether cells can stay alive, and its limitations."},
  {p:2,title:'Super-resolution',draw:scM4,text:"Super-resolution methods get round the diffraction limit by controlling which molecules fluoresce, rather than by better lenses. STED shrinks the emitting spot, SIM extracts finer detail from patterned light, and PALM and STORM localise single molecules one at a time."},
- {p:3,title:'Electron microscopy',draw:scM5,text:"Fast electrons have a wavelength about a hundred thousand times shorter than visible light, so electron microscopes can approach atomic detail. Transmission EM looks through thin sections or stained particles, scanning EM looks at surfaces, and cryo-EM images frozen, unstained samples."},
+ {p:3,title:'Electron microscopy',draw:scM5,text:"Fast electrons have a wavelength more than a hundred thousand times shorter than visible light, so electron microscopes can approach atomic detail. Transmission EM looks through thin sections or stained particles, scanning EM looks at surfaces, and cryo-EM images frozen, unstained samples."},
  {p:3,title:'Cryo-EM and tomography',draw:scM6,text:"Cryo-EM freezes samples so fast that water becomes glass, preserving their native state. Single-particle analysis averages many copies of a purified complex into a near-atomic map; cryo-electron tomography reconstructs whole cells, after ion-beam milling has thinned them."},
  {p:3,title:'From atoms to cells',draw:scM7,text:"Biological objects span about five orders of magnitude, from atoms to cells. The dashed lines show roughly what each class of method can resolve: the eye stops at a tenth of a millimetre, light at a fifth of a micrometre, and electrons and X-rays reach atoms."},
  {p:4,title:'Atomic structures',draw:scM8,text:"Three methods give most atomic structures. X-ray crystallography needs crystals, NMR works in solution for smaller proteins, and cryo-EM needs neither but works best for large complexes. The resolution number tells you which features in a map you can trust."},

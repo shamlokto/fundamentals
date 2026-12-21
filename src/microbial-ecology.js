@@ -1,7 +1,7 @@
 /*META
 {"title":"Microbial Ecology","eyebrow":"Ecology and environmental microbiology · an animated primer","h1":"Who lives where, why, and with whom","parts":["Assembly and diversity","Interactions","Microbiomes"],"foot":"Diversity values are computed for the toy communities shown; abundances and rates are rounded literature estimates that vary widely between sites and studies.","description":"Community assembly by selection, drift, dispersal and diversification; alpha and beta diversity metrics; rarefaction and its pitfalls; syntrophy, cross-feeding, competition, predation and phage ecology; host-associated and environmental microbiomes; and why microbiome correlations are hard to read as causes."}
 META*/
-const SPC=['#4F7A3F','#2F5276','#C17A2C','#7D4A98','#A4473A','#2E7D78'];
+const SPC=['#4F7A3F','#2F5276','#C17A2C','#7D4A98','#B8706A','#2E7D78'];
 function dotCloud(cx,cy,r,counts,seed){const rng=rnd(seed),pts=[];let k=0;const N=counts.reduce((a,b)=>a+b,0);
   while(pts.length<N&&k<4000){k++;const a=rng()*Math.PI*2,d=Math.sqrt(rng())*(r-6),x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d;if(pts.every(p=>Math.hypot(p[0]-x,p[1]-y)>7.4))pts.push([x,y]);}
   let s='',i=0;counts.forEach((c,j)=>{for(let q=0;q<c&&i<pts.length;q++,i++)s+=`<circle cx="${FX(pts[i][0])}" cy="${FX(pts[i][1])}" r="3.2" fill="${SPC[j]}" stroke="${INK}" stroke-width=".4"/>`;});
@@ -79,7 +79,7 @@ function scE4(n){
   const c1=x=>300*(1-Math.exp(-x/5000)), c2=x=>200*(1-Math.exp(-x/1600));
   let s=A.s+G('a-fade',.3,curve(A,c1,{col:'#2F5276',to:18000})+curve(A,c2,{col:'#C17A2C',to:6000})
     +`<circle cx="${FX(A.px(18000))}" cy="${FX(A.py(c1(18000)))}" r="4" fill="#2F5276"/><circle cx="${FX(A.px(6000))}" cy="${FX(A.py(c2(6000)))}" r="4" fill="#C17A2C"/>`);
-  s+=G('a-fade',.6,ln(FX(A.px(5000)),A.y+6,FX(A.px(5000)),A.y+A.h,'#A4473A',1.2,'4 3')+T(FX(A.px(5000)+5),A.y+14,'rarefy to 5000','note start f11 halo')
+  s+=G('a-fade',.6,ln(FX(A.px(5000)),A.y+6,FX(A.px(5000)),A.y+A.h,'#6A5B47',1.2,'4 3')+T(FX(A.px(5000)+5),A.y+14,'rarefy to 5000','note start f11 halo')
     +T(FX(A.px(17500)),FX(A.py(c1(18000))+20),'sample 1 (deep)','note end f11 halo')+T(FX(A.px(6400)),FX(A.py(c2(6000))+24),'sample 2 (shallow)','note start f11 halo'));
   const items=[['Why rarefy','Samples are sequenced to very different depths, and deeper samples find more taxa. Rarefaction subsamples every sample to the same number of reads before comparing diversity.'],['The pitfalls','It throws away data and adds random noise. McMurdie and Holmes (2014) showed that rarefying counts before testing which taxa differ loses power and inflates false positives, and recommended statistical models of the counts instead.'],['Still useful','Rarefaction curves show whether sampling is near saturation, and subsampling remains a common, defensible way to compare alpha and beta diversity when depths differ.']];
   const b=n?bullets(24,A.y+A.h+64,items,44,{d0:.9,gap:20}):bullets(410,52,items,28,{d0:.9,gap:22});
@@ -94,7 +94,7 @@ function scE5(n){
   let s=G('a-fade',0,flow(N,E))+G('a-fade',.4,n?T(250,138,'keeps H₂ low','note start f11 halo'):T(330,138,'keeps H₂ very low','note end f11 halo'));
   const rows=[['Syntrophy (+/+)','partners together do what neither can alone; thermodynamically coupled'],['Cross-feeding (+/0 or +/+)','one excretes what another uses: in the gut, acetate from bifidobacteria feeds butyrate producers'],['Competition (−/−)','for the same nutrients (exploitative), or by attacking rivals with bacteriocins, antibiotics and type VI secretion (interference)'],['Predation, parasitism (+/−)','protists, Bdellovibrio and phages kill bacteria (next plates)']];
   const t=wtable(n,['Interaction','What happens'],rows,n?[[10,16],[130,30]]:[[24,26],[230,58]],{y0:n?370:240,d0:.8,R:n?354:620});
-  const p=para(n?16:24,t.y+12,'Oxidising butyrate to acetate and H₂ yields no energy at standard conditions. It becomes favourable only when methanogens keep hydrogen below about 10 Pa, so the two organisms share a thin energy margin and must live close together.',n?50:92,'note start f13',17,1.2);
+  const p=para(n?16:24,t.y+12,'Oxidising butyrate to acetate and H₂ is endergonic under standard conditions (ΔG°′ ≈ +48 kJ per butyrate). It becomes favourable only when methanogens keep hydrogen below about 10 Pa, so the two organisms share a thin energy margin and must live close together.',n?50:92,'note start f13',17,1.2);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 function scE6(n){
