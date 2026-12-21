@@ -545,7 +545,7 @@ function scP7(n){
   const tx=n?20:330, ty=n?oy+150:40;
   s+=G('a-fade',.8,T(tx,ty-12,'Fractional sterilisation','cname start f14')
     +`<path d="M${tx} ${ty+90} H${tx+270}" stroke="${AXC}" stroke-width="1.2"/>`+[0,1,2].map(i=>`<path d="M${tx+10+i*86} ${ty+88} v-62 h22 v62" stroke="${BROWN}" stroke-width="2" fill="none"/>`+T(tx+21+i*86,ty+18,'heat','note mid f11')
-      +(i<2?T(tx+75+i*86,ty+80,'wait','note mid f11'):'')).join('')+(n?T(tx+135,ty+108,'spores germinate between heatings,','note mid f11')+T(tx+135,ty+122,'and the next heating kills them','note mid f11'):T(tx+135,ty+108,'spores germinate between heatings, and the next boil kills them','note mid f11')));
+      +(i<2?T(tx+75+i*86,ty+80,'wait','note mid f11'):'')).join('')+(n?T(tx+135,ty+108,'spores germinate between heatings,','note mid f11')+T(tx+135,ty+122,'and the next heating kills them','note mid f11'):T(tx+135,ty+108,'spores germinate between heatings, and the next heating kills them','note mid f11')));
   const y=(n?ty+144:180);
   const b=bullets(n?24:30,y,[['The hay problem','Pouchet’s hay infusions, Pasteur’s own milk flasks and Bastian’s urine grew after boiling. John Tyndall found in 1876–77 that hay infusions resisted boiling far better than others.'],
    ['Spores','Ferdinand Cohn showed in 1876 that the hay bacillus, Bacillus subtilis, forms heat-resistant endospores. Robert Koch described the same in anthrax that year.'],
