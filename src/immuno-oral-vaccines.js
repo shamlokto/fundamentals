@@ -22,7 +22,7 @@ function scOd(n){
   const B=n?[[236,125],[236,210],[236,292],[236,312]]:[[216,96],[500,24],[404,206],[494,206]];
   s+=G('a-fade',.8,B.map((b,i)=>badge(b[0],b[1],i+1)).join('')
     +['digestion','uptake','tolerance','adjuvant'].map((t,i)=>T(B[i][0]+14,B[i][1]+4,t,'note start f13')).join(''));
-  const p=para(n?16:24,n?446:246,'Live vaccines make this journey by themselves. A purified protein needs help at every numbered step, which the next plate explains.',n?50:92,'note start f13',17,1.2);
+  const p=para(n?16:24,n?446:246,'Live vaccines manage most of this journey by themselves, though many need a buffer or coated capsule to survive the stomach. A purified protein needs help at every numbered step, which the next plate explains.',n?50:92,'note start f13',17,1.2);
   return {vb:n?slim(p.y+6):wide(p.y+6),s:s+p.s};
 }
 function scO3(n){

@@ -699,7 +699,7 @@ function scFd(n){
   P.forEach(([x,y],i)=>{const cx=x+W/2,cells=[0,1,2,3].map(k=>box(FX(x+8+k*(W-16)/4),y+H-30,FX((W-16)/4-3),30,CAT[0],4)).join('');
     let g=badge(x+10,y+2,i+1)+T(x+26,y+7,heads[i],'lab start f14')+cells;
     if(i===0)g+=rodCell2(cx,y+64,44,11,{fill:CAT[1]})+dimF(cx-38,y+64)+dimF(cx+38,y+64)+dimF(cx,y+91);
-    if(i===1)g+=rodCell2(cx-35,y+50,34,9,{fill:CAT[1]})+rodCell2(cx+35,y+50,34,9,{fill:CAT[2]})+rodCell2(cx,y+92,34,9,{fill:CAT[3]})+dimF(cx,y+50)+dimF(cx-20,y+72,50)+dimF(cx+20,y+72,-50);
+    if(i===1)g+=rodCell2(cx-35,y+50,34,9,{fill:CAT[1]})+rodCell2(cx+35,y+50,34,9,{fill:CAT[1]})+rodCell2(cx,y+92,34,9,{fill:CAT[1]})+dimF(cx,y+50)+dimF(cx-20,y+72,50)+dimF(cx+20,y+72,-50);
     if(i===2)g+=[0,1,2,3].map(k=>rodCell2(cx,y+36+k*21,40,7,{fill:CAT[1]})).join('')+[0,1,2].map(k=>dimF(cx+(k%2?-10:10),y+46.5+k*21,90)).join('');
     s+=G('a-fade',(.2+i*.4).toFixed(1),g+wrap(caps[i],n?46:27).map((l,j)=>T(x+4,y+H+18+j*16,l,'note start f12')).join(''));});
   return {vb:n?slim(P[2][1]+H+58):wide(24+H+88),s};

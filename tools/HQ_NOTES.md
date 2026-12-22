@@ -38,15 +38,15 @@ committed or published).
 | 6 | The germinal centre | immuno-germinal-centre | live, passed |
 | 7 | Class switching and effector functions | immuno-class-switching | live, passed |
 | 8 | Memory and vaccines | immuno-memory-vaccines | live, passed |
-| 9 | How IgA is made | immuno-iga-production | passed; new plates being re-vetted |
-| 10 | What IgA does | immuno-iga-function | passed; new plates being re-vetted |
-| 11 | Antibodies to carbohydrates | immuno-carbohydrate-antibodies | passed; new plates being re-vetted |
-| 12 | Gut immunity | immuno-gut-immunity | passed; new plates being re-vetted |
-| 13 | Oral vaccines | immuno-oral-vaccines | passed; new plates being re-vetted |
-| 14 | The paradigms | immuno-paradigms | passed; new plates being re-vetted |
+| 9 | How IgA is made | immuno-iga-production | live, passed |
+| 10 | What IgA does | immuno-iga-function | live, passed |
+| 11 | Antibodies to carbohydrates | immuno-carbohydrate-antibodies | live, passed |
+| 12 | Gut immunity | immuno-gut-immunity | live, passed |
+| 13 | Oral vaccines | immuno-oral-vaccines | live, passed |
+| 14 | The paradigms | immuno-paradigms | live, passed |
 
 Primers 9–14 were drafted by HQ on 22 December on the owner's instruction (textbook level only; stop if a
-safety check stops a step). No stop occurred. Hub entries are on the branch; publish to main when B passes the new plates (e1a97e1). Pass 2 (research depth) is not started:
+safety check stops a step). No stop occurred. Published 22 December after two rounds of vetting by B. Pass 2 (research depth) is not started:
 the owner asked to stay at textbook level.
 
 
