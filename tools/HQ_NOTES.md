@@ -38,7 +38,16 @@ committed or published).
 | 6 | The germinal centre | immuno-germinal-centre | live, passed |
 | 7 | Class switching and effector functions | immuno-class-switching | live, passed |
 | 8 | Memory and vaccines | immuno-memory-vaccines | live, passed |
-| 9–14 | IgA, IgA function, carbohydrate antibodies, gut, oral vaccines, paradigms | — | not written: primer 9 (and earlier the paradigms primer) was stopped by a safety check; on hold pending Anthropic support |
+| 9 | How IgA is made | immuno-iga-production | drafted, with B for vetting |
+| 10 | What IgA does | immuno-iga-function | drafted, with B for vetting |
+| 11 | Antibodies to carbohydrates | immuno-carbohydrate-antibodies | drafted, with B for vetting |
+| 12 | Gut immunity | immuno-gut-immunity | drafted, with B for vetting |
+| 13 | Oral vaccines | immuno-oral-vaccines | drafted, with B for vetting |
+| 14 | The paradigms | immuno-paradigms | drafted, with B for vetting |
+
+Primers 9–14 were drafted by HQ on 22 December on the owner's instruction (textbook level only; stop if a
+safety check stops a step). No stop occurred. Not in the hub until B passes them. Pass 2 (research depth) is not started:
+the owner asked to stay at textbook level.
 
 
 Safety: the earlier scientist sessions and one HQ attempt (a paradigms primer and a fungi/protists brief)
