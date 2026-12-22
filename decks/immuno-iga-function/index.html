@@ -694,7 +694,7 @@ function scF1(n){return introPlate(n,{q:'The gut holds trillions of bacteria. Ho
 function scF2(n){const c=JOB[jobSel];return explorer(n,{h:c.k,sub:'a job of secretory IgA',rows:c.rows,note:'These jobs overlap: the same antibody can block attachment and hold bacteria together.'},{y:32});}
 function scF3(n){
   const t=wtable(n,['','Secretory IgA','IgG'],[['Main place','mucus and secretions','blood and tissues'],['Complement','does not start the classical pathway','human IgG1 and IgG3 start it well'],['Phagocytes','few of them in the lumen','strong uptake through Fcγ receptors'],['Usual result','microbes kept out, little inflammation','microbes destroyed, often with inflammation']],n?[[12,13],[116,18],[238,17]]:[[24,20],[180,32],[410,32]],{y0:30,R:n?354:620});
-  const p=para(n?16:24,t.y+14,'IgA is not always quiet. Neutrophils carry an IgA receptor (FcαRI, CD89) in people, and IgA in the tissues can trigger them. Mice have no equivalent of this receptor.',n?50:92,'note start f13',17,.8);
+  const p=para(n?16:24,t.y+14,'IgA is not always quiet. Neutrophils carry an IgA receptor (FcαRI, CD89) in people, and IgA in the tissues can trigger them. Mice lack this receptor.',n?50:92,'note start f13',17,.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 function scF4(n){
@@ -710,7 +710,7 @@ function scF5(n){
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 function scF6(n){
-  const c=cards(n,[['How common','Selective IgA deficiency is the commonest inherited antibody deficiency: roughly 1 in 500 to 1 in 700 people of European ancestry, and much rarer in some East Asian populations.'],['Often silent','Most people with it are well. IgM is carried across the epithelium by the same receptor and probably compensates in part.'],['When it matters','Some have more airway and gut infections, including Giardia, and allergy and autoimmune disease such as coeliac disease are more common.'],['A clinical point','Coeliac disease is usually screened for with an IgA antibody test, so total IgA is checked too; the test can miss the disease in people who lack IgA.']],{y:24});
+  const c=cards(n,[['How common','Selective IgA deficiency is the commonest primary antibody deficiency: roughly 1 in 500 to 1 in 700 people of European ancestry, and much rarer in some East Asian populations.'],['Often silent','Most people with it are well. IgM is carried across the epithelium by the same receptor and probably compensates in part.'],['When it matters','Some have more airway and gut infections, including Giardia, and allergy and autoimmune disease such as coeliac disease are more common.'],['A clinical point','Coeliac disease is usually screened for with an IgA antibody test, so total IgA is checked too; the test can miss the disease in people who lack IgA.']],{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
 function scF7(n){

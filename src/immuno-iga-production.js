@@ -3,7 +3,7 @@
 META*/
 const ROUTE=[
  {k:'With T-cell help',rows:[['Where','germinal centres of Peyer’s patches and mesenteric lymph nodes'],['Signals','CD40L from helper T cells, with TGF-β'],['Antibody','mutated, often of high affinity'],['Typical targets','protein antigens, including toxins and microbes at the epithelium']]},
- {k:'Without T-cell help',rows:[['Where','isolated lymphoid follicles and, probably, the lamina propria'],['Signals','BAFF and APRIL from dendritic and epithelial cells, with TGF-β'],['Antibody','few mutations, usually of lower affinity'],['Typical targets','repeated surface structures shared by many gut bacteria']]}];
+ {k:'Without T-cell help',rows:[['Where','isolated lymphoid follicles and, possibly, the lamina propria'],['Signals','BAFF and APRIL from dendritic and epithelial cells, with TGF-β'],['Antibody','few mutations, usually of lower affinity'],['Typical targets','repeated surface structures shared by many gut bacteria']]}];
 let routeSel=0;
 function scA1(n){return introPlate(n,{q:'The gut, airways and glands are the body’s largest exposed surfaces. How does antibody get to the outside of them?',
   belief:'B cells in gut lymphoid tissue switch to IgA, travel through the blood and settle beneath the epithelium as plasma cells. They secrete IgA in pairs, and epithelial cells carry the pairs across into the mucus. The body makes more IgA each day than all other antibody classes together.',
@@ -11,7 +11,7 @@ function scA1(n){return introPlate(n,{q:'The gut, airways and glands are the bod
   art:(cx,cy)=>[-1,1].map(d=>`<path d="M${cx+d*16} ${cy} H${cx+d*50} M${cx+d*50} ${cy} l${d*26} -24 M${cx+d*50} ${cy} l${d*26} 24" stroke="${BLUE}" stroke-width="7" stroke-linecap="round" fill="none"/>`).join('')+`<circle cx="${cx}" cy="${cy}" r="11" fill="${CAT[2]}" stroke="${INK}"/>`+T(cx,cy+30,'J chain','note mid f12'),artH:130});}
 function scA2(n){
   const N=n?{m:{x:180,y:40,w:230,t:'M cell takes up antigen|from the gut lumen',f:CAT[0]},d:{x:180,y:120,w:230,t:'dendritic cell below|presents it to T cells',f:CAT[1]},b:{x:180,y:200,w:230,t:'B cells respond in the|follicle and switch to IgA',f:CAT[2]},l:{x:180,y:280,w:230,t:'cells leave through|the lymph',f:CAT[3]}}
-    :{m:{x:110,y:60,w:176,t:'M cell takes up|antigen from lumen',f:CAT[0]},d:{x:330,y:60,w:176,t:'dendritic cell below|presents it to T cells',f:CAT[1]},b:{x:530,y:60,w:172,t:'B cells respond|and switch to IgA',f:CAT[2]},l:{x:530,y:150,w:172,t:'cells leave through|the lymph',f:CAT[3]}};
+    :{m:{x:110,y:60,w:176,t:'M cell takes up|antigen from lumen',f:CAT[0]},d:{x:330,y:60,w:176,t:'dendritic cell below|shows it to T cells',f:CAT[1]},b:{x:530,y:60,w:172,t:'B cells respond|and switch to IgA',f:CAT[2]},l:{x:530,y:150,w:172,t:'cells leave through|the lymph',f:CAT[3]}};
   let s=G('a-fade',0,flow(N,[['m','d','',{}],['d','b','',{}],['b','l','',{}]]));
   const b=bullets(n?24:30,n?340:210,[['Peyer’s patches','Clusters of lymphoid follicles in the wall of the small intestine. Together with the appendix and isolated follicles they form the gut-associated lymphoid tissue.'],
    ['M cells','Thin epithelial cells over the follicles, with little mucus above them, that pass particles from the lumen to the immune cells beneath.'],

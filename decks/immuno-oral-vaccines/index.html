@@ -681,7 +681,7 @@ function artBullets(n,art,artW,artH,items,o={}){
 
 /* ===================== deck ===================== */
 const OV=[
- {k:'Polio (Sabin)',rows:[['Type','live attenuated virus, given as drops'],['Strengths','cheap, easy to give, raises gut immunity and so reduces spread'],['Limits','very rarely the vaccine virus regains the ability to cause paralysis; many countries now use the injected vaccine'],['Status','central to the near-eradication of polio']]},
+ {k:'Polio (Sabin)',rows:[['Type','live attenuated virus, given as drops'],['Strengths','cheap, easy to give, raises gut immunity and so reduces spread'],['Limits','very rarely the vaccine virus regains the ability to cause paralysis, and where vaccination coverage is low it can spread between people; many countries now use the injected vaccine'],['Status','central to the near-eradication of polio']]},
  {k:'Rotavirus',rows:[['Type','live attenuated virus, given to young infants'],['Strengths','large falls in severe diarrhoea and hospital admissions'],['Limits','less effective in low-income countries; a small added risk of intussusception'],['Status','in many national programmes since 2006']]},
  {k:'Cholera',rows:[['Type','killed whole bacteria, some with cholera toxin B subunit; one live vaccine'],['Strengths','useful in outbreaks; vaccinated communities also protect others'],['Limits','protection fades over a few years and is weaker in young children'],['Status','a global stockpile is kept for outbreaks']]},
  {k:'Typhoid (Ty21a)',rows:[['Type','live attenuated bacteria in capsules'],['Strengths','no injection; protection for several years'],['Limits','several doses; not for young children or people with weak immune systems'],['Status','mostly for travellers; injected conjugate vaccines are used in programmes']]}];
@@ -706,7 +706,7 @@ function scO5(n){
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 function scO6(n){
-  const c=cards(n,[['The idea','In the 1990s researchers proposed growing vaccine proteins in food plants, to be eaten locally without cold storage.'],['What was shown','Volunteers who ate raw potato containing a bacterial toxin subunit made antibodies to it (1998). Small trials with other antigens followed.'],['What went wrong','The dose varied between plants, cooking destroyed many antigens, tolerance was a worry, and the plants had to be kept apart from the food supply.'],['Where it stands','No edible plant vaccine is licensed for people. Plants are now used more as factories: the protein is purified and given as a measured dose. A plant-made COVID-19 vaccine, given by injection, was approved in Canada in 2022 and later withdrawn.']],{y:24});
+  const c=cards(n,[['The idea','In the 1990s researchers proposed growing vaccine proteins in food plants, to be eaten locally without cold storage.'],['What was shown','Volunteers who ate raw potato containing a bacterial toxin subunit made antibodies to it (1998). Small trials with other antigens followed.'],['What went wrong','The dose varied between plants, cooking destroyed many antigens, tolerance was a worry, and the plants had to be kept apart from the food supply.'],['Where it stands','No edible plant vaccine is licensed for people. Plants are now used more as factories: the protein is purified and given as a measured dose. A plant-made COVID-19 vaccine, given by injection, was approved in Canada in 2022 and discontinued in 2023 when its maker closed.']],{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
 function scO7(n){
