@@ -692,6 +692,18 @@ function scF1(n){return introPlate(n,{q:'The gut holds trillions of bacteria. Ho
   items:['Four jobs at the surface','Why IgA is a quiet antibody','IgA and the microbiota','Breast milk','Selective IgA deficiency','A short history'],
   art:(cx,cy)=>[[-34,-8,20],[34,-6,-20],[0,26,90]].map(([x,y,a])=>blob(cx+x*1.7,cy+y*1.2,20,9,CAT[1])).join('')+dimF(cx,cy-8)+dimF(cx-26,cy+16,55)+dimF(cx+26,cy+16,-55),artH:130});}
 function scF2(n){const c=JOB[jobSel];return explorer(n,{h:c.k,sub:'a job of secretory IgA',rows:c.rows,note:'These jobs overlap: the same antibody can block attachment and hold bacteria together.'},{y:32});}
+function scFd(n){
+  const W=n?320:190,H=150,P=[0,1,2].map(i=>n?[20,24+i*216]:[22+i*203,24]);
+  const heads=['Block attachment','Clump','Enchain'],caps=['IgA covers the parts of a toxin or microbe that would bind to the cell.','IgA links microbes that meet. Mucus carries the clump away.','Daughter cells stay tied together as they divide, so one clone moves as one clump.'];
+  let s='';
+  P.forEach(([x,y],i)=>{const cx=x+W/2,cells=[0,1,2,3].map(k=>box(FX(x+8+k*(W-16)/4),y+H-30,FX((W-16)/4-3),30,CAT[0],4)).join('');
+    let g=badge(x+10,y+2,i+1)+T(x+26,y+7,heads[i],'lab start f14')+cells;
+    if(i===0)g+=rodCell2(cx,y+64,44,11,{fill:CAT[1]})+dimF(cx-38,y+64)+dimF(cx+38,y+64)+dimF(cx,y+91);
+    if(i===1)g+=rodCell2(cx-35,y+50,34,9,{fill:CAT[1]})+rodCell2(cx+35,y+50,34,9,{fill:CAT[2]})+rodCell2(cx,y+92,34,9,{fill:CAT[3]})+dimF(cx,y+50)+dimF(cx-20,y+72,50)+dimF(cx+20,y+72,-50);
+    if(i===2)g+=[0,1,2,3].map(k=>rodCell2(cx,y+36+k*21,40,7,{fill:CAT[1]})).join('')+[0,1,2].map(k=>dimF(cx+(k%2?-10:10),y+46.5+k*21,90)).join('');
+    s+=G('a-fade',(.2+i*.4).toFixed(1),g+wrap(caps[i],n?46:27).map((l,j)=>T(x+4,y+H+18+j*16,l,'note start f12')).join(''));});
+  return {vb:n?slim(P[2][1]+H+58):wide(24+H+88),s};
+}
 function scF3(n){
   const t=wtable(n,['','Secretory IgA','IgG'],[['Main place','mucus and secretions','blood and tissues'],['Complement','does not start the classical pathway','human IgG1 and IgG3 start it well'],['Phagocytes','few of them in the lumen','strong uptake through Fcγ receptors'],['Usual result','microbes kept out, little inflammation','microbes destroyed, often with inflammation']],n?[[12,13],[116,18],[238,17]]:[[24,20],[180,32],[410,32]],{y0:30,R:n?354:620});
   const p=para(n?16:24,t.y+14,'IgA is not always quiet. Neutrophils carry an IgA receptor (FcαRI, CD89) in people, and IgA in the tissues can trigger them. Mice lack this receptor.',n?50:92,'note start f13',17,.8);
@@ -720,6 +732,7 @@ function scF7(n){
 const S=[
  {p:1,title:'A quiet guard',draw:scF1,text:"IgA protects the body’s wet surfaces mostly from the outside. It keeps microbes and toxins away from the epithelium and does so with little inflammation."},
  {p:1,title:'Four jobs',chips:'job',draw:scF2,text:"Secretory IgA can neutralise, exclude, hold dividing bacteria together, and carry antigen back out of the tissue. Pick a job to see how it works."},
+ {p:1,title:'Three ways to stop a microbe',draw:scFd,text:"IgA can cover a microbe so that it cannot attach, link separate microbes into a clump, or hold the daughters of one dividing cell together. The blue cells are the epithelium."},
  {p:1,title:'Why it is quiet',draw:scF3,text:"IgG in the tissues calls in complement and phagocytes. Secretory IgA does not start the classical complement pathway and meets few phagocytes, so it mostly keeps microbes out."},
  {p:2,title:'Living with the microbiota',draw:scF4,text:"IgA coats a share of the bacteria in a healthy gut. The bacteria stimulate IgA, and IgA helps decide which of them live near the gut wall."},
  {p:2,title:'From mother to infant',draw:scF5,text:"A newborn has its mother’s IgG in its blood and receives her IgA in milk. The two protect different places while the infant’s own antibodies build up."},

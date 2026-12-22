@@ -13,6 +13,31 @@ function scU1(n){return introPlate(n,{q:'The gut meets food, trillions of harmle
   items:['Mucus and epithelium','Gut lymphoid tissue','Oral tolerance','The microbiota and T cells','Innate lymphoid cells','Coeliac disease and inflammatory bowel disease'],
   art:(cx,cy)=>box(cx-90,cy-40,180,22,CAT[7],2)+box(cx-90,cy-18,180,18,CAT[2],2)+[0,1,2,3,4,5].map(i=>box(cx-90+i*30,cy,28,32,CAT[0],4)).join('')+T(cx,cy-25,'outer mucus','note mid f12')+T(cx,cy-5,'inner mucus','note mid f12')+T(cx,cy+50,'epithelium of the colon','note mid f12'),artH:140});}
 function scU2(n){const c=CELL[cellSel];return explorer(n,{h:c.k,sub:'cell of the gut lining',rows:c.rows,note:'The colon has two mucus layers, and the inner one is almost free of bacteria. The small intestine has a single, looser layer and relies more on antimicrobial proteins.'},{y:32});}
+function scUd(n){
+  const W=n?320:290,P=n?[[20,20],[20,290]]:[[22,20],[328,20]];
+  const bac=(x,y,k,a)=>rod(x,y,11,4.6,a,CAT[k%2?3:6]);
+  const cell=(x,y,f)=>box(FX(x),y,17,22,f,3);
+  const panel=([x,y],colon)=>{const base=y+170;let g=T(x,y+6,colon?'Colon':'Small intestine','lab start f14');
+    g+=`<rect x="${x}" y="${y+16}" width="${W}" height="190" fill="#F4EFE2" stroke="${INK}"/>`;
+    const N=Math.floor(W/20),x0=x+(W-N*20)/2+1;
+    if(colon){g+=`<rect x="${x}" y="${y+66}" width="${W}" height="40" fill="${CAT[2]}" opacity=".45"/><rect x="${x}" y="${y+106}" width="${W}" height="38" fill="${CAT[2]}"/>`;
+      for(let i=0;i<N;i++)g+=cell(x0+i*20,y+144,i%3===1?CAT[2]:CAT[0]);
+      for(let i=0;i<22;i++)g+=bac(x+14+(i*47)%(W-28),y+26+(i*13)%34,i,i*50);
+      for(let i=0;i<5;i++)g+=bac(x+W*.55+i*W*.09,y+80+(i%2)*12,i,i*70);
+      g+=T(x+8,y+90,'outer mucus: some bacteria','note start f12 halo')+T(x+8,y+129,'inner mucus: almost none','note start f12 halo');
+    }else{g+=`<rect x="${x}" y="${y+100}" width="${W}" height="44" fill="${CAT[2]}" opacity=".45"/>`;
+      for(let i=0;i<N;i++)g+=cell(x0+i*20,y+144,i%6===2?CAT[2]:i===N-3?CAT[1]:CAT[0]);
+      for(let i=0;i<8;i++)g+=bac(x+18+(i*61)%(W-36),y+30+(i*17)%52,i,i*50);
+      g+=T(x+8,y+127,'one looser mucus layer','note start f12 halo')+blob(FX(x0+(N-3)*20+8.5),y+184,34,14,CAT[3])+T(FX(x0+(N-3)*20-34),y+189,'M cell over a follicle','note end f12');}
+    if(colon)g+=T(x+8,y+189,'lamina propria: IgA plasma cells','note start f12');
+    return g;};
+  let s=G('a-fade',.1,panel(P[0],false))+G('a-fade',.6,panel(P[1],true));
+  const ky=P[1][1]+226,kx=n?20:22;
+  const keys=[[CAT[0],'enterocyte'],[CAT[2],'goblet cell'],[CAT[1],'M cell']];
+  s+=G('a-fade',1,keys.map(([f,t],i)=>box(kx+i*(n?110:130),ky,12,12,f,2)+T(kx+18+i*(n?110:130),ky+11,t,'note start f12')).join(''));
+  const p=para(n?16:24,ky+38,'The number of bacteria rises steeply from the upper small intestine to the colon, and the barrier changes with it. Not to scale.',n?50:92,'note start f13',17,1.2);
+  return {vb:n?slim(p.y+4):wide(p.y+6),s:s+p.s};
+}
 function scU3(n){
   const t=wtable(n,['Site','What it holds','Role'],[['Peyer’s patches and isolated follicles','B-cell follicles, T cells, dendritic cells','start responses, especially IgA'],['Mesenteric lymph nodes','T and B cells; receive lymph from the gut wall','start responses and tolerance'],['Lamina propria','plasma cells, effector and memory T cells, macrophages','carry out responses'],['Epithelium','intraepithelial lymphocytes','watch and repair the surface']],n?[[12,14],[122,16],[242,15]]:[[24,24],[220,32],[460,24]],{y0:30,R:n?354:620});
   const p=para(n?16:24,t.y+14,'Resident macrophages in the gut wall take up and kill bacteria but respond with little inflammation, partly under the influence of IL-10.',n?50:92,'note start f13',17,.8);
@@ -41,6 +66,7 @@ function scU7(n){
 const S=[
  {p:1,title:'Keeping the peace',draw:scU1,text:"The gut epithelium is one cell thick and faces a dense community of bacteria. Barriers keep most of them away, and tolerance is the normal response to food and residents."},
  {p:1,title:'Cells of the lining',chips:'cell',draw:scU2,text:"The epithelium is a mixture of specialised cells. Pick one to see what it makes and what it does for defence."},
+ {p:1,title:'Two barriers compared',draw:scUd,text:"The colon holds most of the gut’s bacteria and keeps them behind two layers of mucus. The small intestine has fewer bacteria, one looser layer, and M cells that sample the lumen."},
  {p:1,title:'Where responses happen',draw:scU3,text:"Responses start in the organised lymphoid tissue and lymph nodes, and are carried out in the lamina propria and epithelium."},
  {p:2,title:'Oral tolerance',draw:scU4,text:"A protein met first as food usually leads to regulatory T cells and a weaker response later. This is oral tolerance, and it is one reason most people are not allergic to food."},
  {p:2,title:'What microbes teach',draw:scU5,text:"Different gut bacteria favour different immune cells. Some examples are known in detail in mice; the human picture is less complete."},

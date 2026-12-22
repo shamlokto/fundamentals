@@ -1,5 +1,5 @@
 /*META
-{"title":"The Paradigms of Immunology","eyebrow":"Immunology · an animated primer","h1":"Six ideas that organise the field, and the experiments behind them","parts":["Specificity","Self and recognition","Deciding to respond"],"foot":"Textbook level (Janeway, 9th edition, chapter 1 and appendices). Experiments are simplified to their main result.","description":"Clonal selection, acquired tolerance, MHC restriction, the two-signal model, pattern recognition and the danger model, each told through a key experiment."}
+{"title":"The Paradigms of Immunology","eyebrow":"Immunology · an animated primer","h1":"Six ideas that organise the field, and the experiments behind them","parts":["Specificity","Self and recognition","Deciding to respond"],"foot":"Textbook level (Janeway, 9th edition, chapters 1, 3, 4, 9 and 15). Experiments are simplified to their main result.","description":"Clonal selection, acquired tolerance, MHC restriction, the two-signal model, pattern recognition and the danger model, each told through a key experiment."}
 META*/
 const IDEA=[
  {k:'Clonal selection',rows:[['Claim','each lymphocyte has one specificity, set before it meets antigen; antigen selects cells that then multiply'],['Key test','single cells from rats given two antigens each made antibody to only one (Nossal and Lederberg, 1958)'],['Still true?','yes; it is the foundation of adaptive immunity']]},
@@ -25,10 +25,36 @@ function scP4(n){
   const c=cards(n,[['Owen, 1945','Cattle twins that shared a blood supply before birth kept each other’s blood cells for life, without rejecting them.'],['Burnet and Fenner, 1949','Suggested that the body learns what is self early in development.'],['Billingham, Brent and Medawar, 1953','Mice injected before birth or as newborns with cells from another strain later accepted skin grafts from that strain. Grafts from a third strain were rejected.'],['What it means','Tolerance is specific and can be acquired. Burnet and Medawar shared the 1960 Nobel Prize.']],{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
-function scP5(n){
-  const t=wtable(n,['T cells from','Infected target cell','Killed?'],[['strain A, immunised with the virus','strain A, same virus','yes'],['strain A, immunised with the virus','strain B, same virus','no'],['strain A, immunised with the virus','strain A, different virus','no']],n?[[12,17],[142,16],[276,8]]:[[24,38],[300,28],[520,10]],{y0:30,R:n?354:620});
-  const b=bullets(n?24:30,t.y+24,[['The experiment','Zinkernagel and Doherty (1974) used mouse T cells against a virus, lymphocytic choriomeningitis virus, and target cells of different strains.'],['The conclusion','The T cell must recognise both the virus and the host’s own MHC type.'],['The structure','The first crystal structure of an MHC class I molecule (Bjorkman, Wiley and colleagues, 1987) showed a groove that holds a peptide. Zinkernagel and Doherty received the 1996 Nobel Prize.']],n?44:88,{d0:.8,gap:20});
-  return {vb:n?slim(b.y-4):wide(b.y-4),s:t.s+b.s};
+function graftM(cx,cy,k,coat,patch,dead){return mouse(cx,cy,k)+(patch?`<ellipse cx="${cx-3*k}" cy="${cy-3*k}" rx="${8*k}" ry="${5*k}" fill="${patch}" stroke="${INK}" ${dead?'stroke-dasharray="2 2"':''}/>`:'');}
+function scPg(n){
+  const D=CAT[0],E=CAT[2],k=n?1.15:1.3;
+  const rows=[['Given strain A cells at birth','strain A skin',D,'accepted'],['Given strain A cells at birth','strain C skin',E,'rejected'],['Not given cells','strain A skin',D,'rejected']];
+  let s='',y=n?46:44;
+  rows.forEach((r,i)=>{const inj=i<2;let g='';
+    if(n){g+=T(20,y-22,r[0],'lab start f13')+mouse(86,y+16,.8)+(inj?syringe(32,y+20,22):'')
+        +arw(120,y+16,164,y+16)+T(142,y+6,'adult','note mid f12')+graftM(206,y+16,k,0,r[2],r[3]==='rejected')+T(206,y+48,r[1],'note mid f12')+T(262,y+20,r[3],'lab start f13');y+=100;}
+    else{g+=T(24,y+4,r[0],'lab start f14')+mouse(270,y,.8)+(inj?syringe(216,y+4,22):'')+arw(304,y,352,y)+T(328,y-9,'adult','note mid f12')+graftM(405,y,k,0,r[2],r[3]==='rejected')+T(405,y+32,r[1],'note mid f12')+T(480,y+4,r[3],'lab start f14');y+=78;}
+    s+=G('a-fade',(.2+i*.5).toFixed(1),g);});
+  const b=bullets(n?24:30,y+4,[['First row','The mouse treats strain A as self, because it met strain A cells while its immune system was still developing.'],['Second row','Skin from another strain is still rejected, so the tolerance is specific.'],['Third row','An untreated mouse rejects strain A skin. This is the control.']],n?44:88,{d0:1.6,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
+}
+function scPm(n){
+  const W=n?320:190,P=[0,1,2].map(i=>n?[20,26+i*150]:[22+i*203,26]);
+  const D=[['Same strain, same virus',CAT[0],CAT[2],'killed'],['Other strain, same virus',CAT[3],CAT[2],'not killed'],['Same strain, other virus',CAT[0],CAT[6],'not killed']];
+  let s='';
+  P.forEach(([x,y],i)=>{const cx=x+W/2,[h,mhc,pep,out]=D[i];
+    const tx=cx-46,cx2=cx+46,cy=y+56;
+    let g=badge(x+10,y,i+1)+T(x+26,y+5,h,'lab start f13');
+    g+=`<circle cx="${tx}" cy="${cy}" r="26" fill="${CAT[1]}" stroke="${INK}"/><circle cx="${cx2}" cy="${cy}" r="26" fill="#EFE6D2" stroke="${INK}"/>`
+      +T(tx,cy+4,'T cell','note mid f12')+T(cx2+2,cy+4,'target','note mid f12')
+      +box(cx2-39,cy-8,13,16,mhc,2)+`<circle cx="${cx2-41}" cy="${cy}" r="4.5" fill="${pep}" stroke="${INK}"/>`
+      +`<path d="M${tx+26} ${cy} h6 l5 -7 M${tx+32} ${cy} l5 7" stroke="${INK}" stroke-width="2.2" fill="none"/>`
+      +T(cx,cy+46,out,'lab mid f14');
+    s+=G('a-fade',(.2+i*.4).toFixed(1),g);});
+  const ky=(n?P[2][1]:26)+124,kx=n?20:24;
+  s+=G('a-fade',1.4,[[CAT[0],'own MHC'],[CAT[3],'other MHC'],[CAT[2],'virus peptide'],[CAT[6],'other peptide']].map(([f,t],i)=>{const X=n?kx+(i%2)*150:kx+i*140,Y=n?ky+Math.floor(i/2)*20:ky;return (i<2?box(X,Y,12,12,f,2):`<circle cx="${X+6}" cy="${Y+6}" r="5" fill="${f}" stroke="${INK}"/>`)+T(X+18,Y+11,t,'note start f12');}).join(''));
+  const p=bullets(n?24:30,ky+(n?66:46),[['The experiment','Zinkernagel and Doherty (1974) used mouse T cells against a virus, lymphocytic choriomeningitis virus, and target cells of different strains.'],['The conclusion','The T cell must recognise both the virus and the host’s own MHC type. The drawing shows this as it is understood now; in 1974 the peptide was unknown.'],['The structure','The first crystal structure of an MHC class I molecule (Bjorkman, Wiley and colleagues, 1987) showed a groove that holds a peptide. Zinkernagel and Doherty received the 1996 Nobel Prize.']],n?44:88,{d0:1.6,gap:20});
+  return {vb:n?slim(p.y-4):wide(p.y-4),s:s+p.s};
 }
 function scP6(n){
   const t=wtable(n,['Antigen signal','Costimulation','T-cell outcome'],[['yes','yes (B7 to CD28)','activation'],['yes','no','anergy: the cell stops responding'],['no','yes','no response']],n?[[12,14],[122,16],[242,15]]:[[24,24],[220,28],[430,30]],{y0:30,R:n?354:620});
@@ -49,7 +75,8 @@ const S=[
  {p:1,title:'Six ideas',chips:'idea',draw:scP2,text:"Pick an idea to see what it claims, the evidence that supported it, and how it stands today."},
  {p:1,title:'Clonal selection',draw:scP3,text:"Lymphocytes carry their specificity before they meet antigen. Antigen selects the cells that fit, and those cells multiply."},
  {p:2,title:'Learning self',draw:scP4,text:"Experiments with cattle twins and with newborn mice showed that tolerance is learned early in development and is specific."},
- {p:2,title:'MHC restriction',draw:scP5,text:"T cells from one mouse strain killed infected cells of the same strain but not of another. They recognise the virus together with self MHC."},
+ {p:2,title:'The skin-graft test',draw:scPg,text:"Mice given cells from another strain around birth later accepted skin from that strain, but not from a third strain. An untreated mouse rejected it."},
+ {p:2,title:'MHC restriction',draw:scPm,text:"T cells killed an infected target only when both the virus and the MHC type matched. This is the observation behind MHC restriction."},
  {p:3,title:'Two signals',draw:scP6,text:"Antigen alone is not enough to activate a naive T cell. Without costimulation the cell can become unresponsive, which is one safeguard against self-reactivity."},
  {p:3,title:'What starts a response',draw:scP7,text:"Janeway proposed that microbial patterns start responses; Matzinger proposed that damage does. Both kinds of signal are now known."},
  {p:3,title:'Refining the ideas',draw:scP8,text:"Later findings stretch the paradigms without replacing them. Knowing their limits is part of knowing the subject."}];
