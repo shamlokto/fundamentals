@@ -463,7 +463,7 @@
  },
  {
   "name": "Immunology",
-  "desc": "How the immune system recognises microbes and makes antibodies, from foundations to memory and vaccines.",
+  "desc": "How the immune system recognises microbes and makes antibodies, from foundations to IgA, gut immunity and vaccines.",
   "icon": "immunology",
   "decks": [
    {
@@ -521,6 +521,48 @@
     "title": "Memory and Vaccines",
     "sub": "Why the second response is better",
     "blurb": "Primary and secondary responses, memory cells, kinds of vaccine, adjuvants, prime–boost, correlates of protection, and mice versus people."
+   },
+   {
+    "slug": "immuno-iga-production",
+    "psub": "Making IgA",
+    "title": "How IgA Is Made",
+    "sub": "From Peyer’s patch to mucus",
+    "blurb": "Peyer’s patches and M cells, switching with and without T cells, gut homing, the J chain and polymeric immunoglobulin receptor, IgA1 and IgA2, with mouse and human compared."
+   },
+   {
+    "slug": "immuno-iga-function",
+    "psub": "What IgA does",
+    "title": "What IgA Does",
+    "sub": "Keeping microbes at a distance",
+    "blurb": "Neutralisation, clumping and enchained growth, why IgA causes little inflammation, the microbiota, breast milk, and selective IgA deficiency."
+   },
+   {
+    "slug": "immuno-carbohydrate-antibodies",
+    "psub": "Sugars",
+    "title": "Antibodies to Carbohydrates",
+    "sub": "Responses without T cells, and how to add them",
+    "blurb": "T-independent antigens, marginal-zone and B-1 cells, blood groups, the gap in infancy, and how conjugate vaccines work."
+   },
+   {
+    "slug": "immuno-gut-immunity",
+    "psub": "Gut",
+    "title": "Gut Immunity",
+    "sub": "Tolerance to food, defence against infection",
+    "blurb": "Mucus and epithelium, gut lymphoid tissue, oral tolerance, how gut bacteria shape T cells, coeliac disease and inflammatory bowel disease."
+   },
+   {
+    "slug": "immuno-oral-vaccines",
+    "psub": "Oral vaccines",
+    "title": "Oral Vaccines",
+    "sub": "Why most vaccines are still injected",
+    "blurb": "The barriers to oral delivery, polio, rotavirus, cholera and typhoid vaccines, plant-made vaccines, and measuring mucosal protection."
+   },
+   {
+    "slug": "immuno-paradigms",
+    "psub": "Paradigms",
+    "title": "The Paradigms of Immunology",
+    "sub": "Six ideas and their experiments",
+    "blurb": "Clonal selection, acquired tolerance, MHC restriction, two signals, pattern recognition and danger, each told through a key experiment."
    }
   ]
  }

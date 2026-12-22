@@ -38,15 +38,15 @@ committed or published).
 | 6 | The germinal centre | immuno-germinal-centre | live, passed |
 | 7 | Class switching and effector functions | immuno-class-switching | live, passed |
 | 8 | Memory and vaccines | immuno-memory-vaccines | live, passed |
-| 9 | How IgA is made | immuno-iga-production | drafted, with B for vetting |
-| 10 | What IgA does | immuno-iga-function | drafted, with B for vetting |
-| 11 | Antibodies to carbohydrates | immuno-carbohydrate-antibodies | drafted, with B for vetting |
-| 12 | Gut immunity | immuno-gut-immunity | drafted, with B for vetting |
-| 13 | Oral vaccines | immuno-oral-vaccines | drafted, with B for vetting |
-| 14 | The paradigms | immuno-paradigms | drafted, with B for vetting |
+| 9 | How IgA is made | immuno-iga-production | passed; new plates being re-vetted |
+| 10 | What IgA does | immuno-iga-function | passed; new plates being re-vetted |
+| 11 | Antibodies to carbohydrates | immuno-carbohydrate-antibodies | passed; new plates being re-vetted |
+| 12 | Gut immunity | immuno-gut-immunity | passed; new plates being re-vetted |
+| 13 | Oral vaccines | immuno-oral-vaccines | passed; new plates being re-vetted |
+| 14 | The paradigms | immuno-paradigms | passed; new plates being re-vetted |
 
 Primers 9–14 were drafted by HQ on 22 December on the owner's instruction (textbook level only; stop if a
-safety check stops a step). No stop occurred. Not in the hub until B passes them. Pass 2 (research depth) is not started:
+safety check stops a step). No stop occurred. Hub entries are on the branch; publish to main when B passes the new plates (e1a97e1). Pass 2 (research depth) is not started:
 the owner asked to stay at textbook level.
 
 
@@ -125,3 +125,5 @@ art/fundamentals-covers. Scientist B passed both; published. About $4.85 of that
 - PUBLISHED 21 Dec at 6593eb9. A passed fdf87d8. B passed the whole batch after two fixes (12D label on two lines right of the 12D line; Pasteur wide caption says "heating"). Checks and Publish both succeeded.
 - Kept: Dehalogenimonas "described 2023" (IJSEM May 2023); thaumarchaeal 3HP/4HB cost stays "fewer" (6 ATP unverified).
 - Open, optional: "~" renders like a macron in the italic plate font; consider "≈" in plate strings.
+- 22 Dec: the owner's Janeway PDF in Drive is an empty file (0 bytes). Chapter numbers in the footers of primers 9–14 were
+  matched to a library contents list, not to the book.

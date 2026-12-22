@@ -6,7 +6,7 @@ Animated, click-through teaching primers on bacterial molecular biology, drawn a
 
 Browse online at https://shamlokto.github.io/fundamentals/, or open `index.html` locally. Each deck is one self-contained HTML file.
 
-62 primers in 13 sections: 696 plates, 78 of them interactive, across 59 primers.
+68 primers in 13 sections: 746 plates, 84 of them interactive, across 65 primers.
 
 | # | Primer | Section | Plates | Interactive | Folder |
 |---|---|---|---|---|---|
@@ -72,6 +72,12 @@ Browse online at https://shamlokto.github.io/fundamentals/, or open `index.html`
 | LX | The Germinal Centre | Immunology | 9 | 1 | [`decks/immuno-germinal-centre/`](decks/immuno-germinal-centre/) |
 | LXI | Class Switching and Effector Functions | Immunology | 9 | 1 | [`decks/immuno-class-switching/`](decks/immuno-class-switching/) |
 | LXII | Memory and Vaccines | Immunology | 9 | 1 | [`decks/immuno-memory-vaccines/`](decks/immuno-memory-vaccines/) |
+| LXIII | How IgA Is Made | Immunology | 8 | 1 | [`decks/immuno-iga-production/`](decks/immuno-iga-production/) |
+| LXIV | What IgA Does | Immunology | 8 | 1 | [`decks/immuno-iga-function/`](decks/immuno-iga-function/) |
+| LXV | Antibodies to Carbohydrates | Immunology | 8 | 1 | [`decks/immuno-carbohydrate-antibodies/`](decks/immuno-carbohydrate-antibodies/) |
+| LXVI | Gut Immunity | Immunology | 8 | 1 | [`decks/immuno-gut-immunity/`](decks/immuno-gut-immunity/) |
+| LXVII | Oral Vaccines | Immunology | 9 | 1 | [`decks/immuno-oral-vaccines/`](decks/immuno-oral-vaccines/) |
+| LXVIII | The Paradigms of Immunology | Immunology | 9 | 1 | [`decks/immuno-paradigms/`](decks/immuno-paradigms/) |
 
 Historical attributions, dates and figures in the History decks have been fact-checked twice; some are rounded for teaching.
 
