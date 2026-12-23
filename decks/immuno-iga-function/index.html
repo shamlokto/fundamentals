@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What IgA Does</title>
-<meta name="description" content="Neutralisation, immune exclusion and enchained growth, why IgA causes little inflammation, coating of the microbiota, IgA in breast milk, and selective IgA deficiency.">
+<meta name="description" content="Neutralisation, immune exclusion, enchained growth, bacterial transcriptional reprogramming, IgA-seq and mutualistic anchoring, FcαRI ITAMi/ITAM signalling, maternal SIgA imprinting, and selective IgA deficiency.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="What IgA Does">
-<meta property="og:description" content="Neutralisation, immune exclusion and enchained growth, why IgA causes little inflammation, coating of the microbiota, IgA in breast milk, and selective IgA deficiency.">
+<meta property="og:description" content="Neutralisation, immune exclusion, enchained growth, bacterial transcriptional reprogramming, IgA-seq and mutualistic anchoring, FcαRI ITAMi/ITAM signalling, maternal SIgA imprinting, and selective IgA deficiency.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/immuno-iga-function/">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,12 +150,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <a class="hubback" href="../../">← All primers</a>
   <header>
     <p class="eyebrow">Immunology · an animated primer</p>
-    <h1>Keeping microbes at a distance without a fight</h1>
+    <h1>Sculpting the microbiota and blocking pathogens without inflaming the gut</h1>
   </header>
   <nav class="parts" aria-label="Parts">
     <button id="part1" type="button">I · At the surface</button>
     <button id="part2" type="button">II · The microbiota</button>
-    <button id="part3" type="button">III · When it is missing</button>
+    <button id="part3" type="button">III · Tissue and deficiency</button>
   </nav>
   <section class="stage" aria-live="polite">
     <div class="scene-head"><span class="scene-no" id="sceneNo"></span><h2 id="sceneTitle"></h2></div>
@@ -170,7 +170,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Textbook level (Janeway, 9th edition, chapters 10, 12 and 13). Drawings are schematic; frequencies are rounded and vary between populations.</p>
+  <p class="foot">Research-grade primer (Pass 2: primary literature and current debates). Drawings are schematic; prevalence figures vary by ancestry.</p>
 </div>
 <script>
 /* optional picture for the opening plate: decks/immuno-iga-function/cover.webp (transparent paper) or cover.jpg */
@@ -681,20 +681,20 @@ function artBullets(n,art,artW,artH,items,o={}){
 
 /* ===================== deck ===================== */
 const JOB=[
- {k:'Neutralise',rows:[['What happens','IgA covers the part of a toxin or microbe that binds to host cells'],['Result','the toxin or microbe cannot attach or enter'],['Where','in the mucus, and inside epithelial cells as IgA passes through them'],['Example','antibody to cholera toxin blocks its binding to the gut lining']]},
- {k:'Exclude',rows:[['What happens','IgA links microbes into clumps and holds them in mucus'],['Result','clumps are moved on by the flow of mucus and gut contents'],['Where','in the lumen and the outer mucus layer'],['Name','immune exclusion']]},
- {k:'Enchain growth',rows:[['What happens','IgA holds daughter bacteria together as they divide'],['Result','clones grow as clumps that are cleared together'],['Where','in the gut lumen'],['Evidence','shown in mice given an oral vaccine against Salmonella (2017)']]},
- {k:'Return antigen',rows:[['What happens','IgA in the lamina propria binds antigen that has got through, and pIgR carries both back out'],['Result','antigen is removed from the tissue without inflammation'],['Where','across the epithelium'],['Also','IgA–antigen complexes can be taken up by M cells and sampled again']]}];
+ {k:'Neutralise',rows:[['Mechanism','SIgA blocks adhesins, toxins or viral entry proteins in mucus and inside endosomes during pIgR transcytosis'],['Example','blocks cholera toxin B-subunit binding to GM1 and neutralises rotavirus VP6 intracellularly'],['Extra twist','SC and Fc N/O-glycans also act as decoy ligands for bacterial lectins independently of the Fab site']]},
+ {k:'Exclude',rows:[['Mechanism','cross-links dense microbes into aggregates trapped in the outer mucus layer'],['Limit','classical agglutination requires high bacterial density so cells collide by diffusion'],['Outcome','cleared by peristalsis and mucociliary flow without epithelial contact']]},
+ {k:'Enchain growth',rows:[['Mechanism','binds rapidly dividing bacteria and tethers daughter cells together at septation (Moor et al., 2017)'],['Why it matters','works at low pathogen densities where classical agglutination fails, and blocks conjugative plasmid transfer'],['Evidence','oral Salmonella vaccine in mice; forces monoclonal clumps cleared in stool']]},
+ {k:'Excrete & sample',rows:[['Mechanism','lamina propria dimeric IgA binds breached antigens and pIgR exports the complex back into the lumen'],['Retrograde sampling','SIgA–antigen complexes bind Dectin-1 / transferrin receptor on M cells for controlled Peyer’s patch sampling'],['Outcome','clears tissue antigen quietly while updating mucosal immunity']]}];
 let jobSel=0;
 function dimF(x,y,a=0){return `<g transform="rotate(${a} ${x} ${y})">`+[-1,1].map(d=>`<path d="M${x+d*3} ${y} h${d*8} l${d*7} -6 M${x+d*11} ${y} l${d*7} 6" stroke="${BLUE}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`).join('')+`<circle cx="${x}" cy="${y}" r="3" fill="${CAT[2]}" stroke="${INK}"/></g>`;}
-function scF1(n){return introPlate(n,{q:'The gut holds trillions of bacteria. How can antibody control them without inflaming the gut wall?',
-  belief:'IgA works mostly outside the tissues. It blocks attachment, clumps microbes and helps mucus carry them away. It activates complement poorly, so it does this with little inflammation.',
-  items:['Four jobs at the surface','Why IgA is a quiet antibody','IgA and the microbiota','Breast milk','Selective IgA deficiency','A short history'],
+function scF1(n){return introPlate(n,{q:'The gut holds trillions of bacteria. How does IgA control pathogens and shape commensals without triggering colitis?',
+  belief:'Secretory IgA does far more than passively block attachment. It enchains dividing bacteria, rewrites bacterial gene expression, helps selected commensals anchor in mucus, and — via maternal milk — sets long-term neonatal Treg thresholds.',
+  items:['Four jobs at the surface','Physical modes: block, clump, enchain','Reprogramming bacteria and innate glycan binding','IgA-seq and mutualistic anchoring','FcαRI (CD89): quiet in lumen, active in tissue','Maternal SIgA imprinting and IgA deficiency'],
   art:(cx,cy)=>[[-34,-8,20],[34,-6,-20],[0,26,90]].map(([x,y,a])=>blob(cx+x*1.7,cy+y*1.2,20,9,CAT[1])).join('')+dimF(cx,cy-8)+dimF(cx-26,cy+16,55)+dimF(cx+26,cy+16,-55),artH:130});}
-function scF2(n){const c=JOB[jobSel];return explorer(n,{h:c.k,sub:'a job of secretory IgA',rows:c.rows,note:'These jobs overlap: the same antibody can block attachment and hold bacteria together.'},{y:32});}
+function scF2(n){const c=JOB[jobSel];return explorer(n,{h:c.k,sub:'a mechanism of secretory IgA',rows:c.rows,note:'These mechanisms act in parallel: high-affinity IgA enchains fast-dividing pathogens, while polyreactive SIgA and its glycans buffer dense commensal communities.'},{y:32});}
 function scFd(n){
   const W=n?320:190,H=150,P=[0,1,2].map(i=>n?[20,24+i*216]:[22+i*203,24]);
-  const heads=['Block attachment','Clump','Enchain'],caps=['IgA covers the parts of a toxin or microbe that would bind to the cell.','IgA links microbes that meet. Mucus carries the clump away.','Daughter cells stay tied together as they divide, so one clone moves as one clump.'];
+  const heads=['Block attachment','Clump','Enchain'],caps=['IgA covers adhesins or toxins so microbes cannot bind epithelial cells.','At high density, IgA links colliding microbes into mucus-trapped clumps.','At low density, IgA ties daughter cells together as they divide, clearing clones intact.'];
   let s='';
   P.forEach(([x,y],i)=>{const cx=x+W/2,cells=[0,1,2,3].map(k=>box(FX(x+8+k*(W-16)/4),y+H-30,FX((W-16)/4-3),30,CAT[0],4)).join('');
     let g=badge(x+10,y+2,i+1)+T(x+26,y+7,heads[i],'lab start f14')+cells;
@@ -704,40 +704,56 @@ function scFd(n){
     s+=G('a-fade',(.2+i*.4).toFixed(1),g+wrap(caps[i],n?46:27).map((l,j)=>T(x+4,y+H+18+j*16,l,'note start f12')).join(''));});
   return {vb:n?slim(P[2][1]+H+58):wide(24+H+88),s};
 }
-function scF3(n){
-  const t=wtable(n,['','Secretory IgA','IgG'],[['Main place','mucus and secretions','blood and tissues'],['Complement','does not start the classical pathway','human IgG1 and IgG3 start it well'],['Phagocytes','few of them in the lumen','strong uptake through Fcγ receptors'],['Usual result','microbes kept out, little inflammation','microbes destroyed, often with inflammation']],n?[[12,13],[116,18],[238,17]]:[[24,20],[180,32],[410,32]],{y0:30,R:n?354:620});
-  const p=para(n?16:24,t.y+14,'IgA is not always quiet. Neutrophils carry an IgA receptor (FcαRI, CD89) in people, and IgA in the tissues can trigger them. Mice lack this receptor.',n?50:92,'note start f13',17,.8);
-  return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
-}
 function scF4(n){
-  const c=cards(n,[['Many bacteria are coated','In healthy people and mice, a fraction of gut bacteria carry IgA on their surface. Those living close to the epithelium tend to be coated more.'],['Two kinds of binding','Some IgA binds one microbe tightly. Some binds many bacteria weakly, by shared surface structures; this is called polyreactive.'],['Not only removal','IgA can also help some resident species stay in the mucus. Its effect depends on the microbe and the antibody.'],['A loop','Gut bacteria stimulate IgA production, and IgA in turn shapes which bacteria live near the gut wall. Mice that cannot make normal IgA have an altered microbiota.']],{y:24});
+  const c=cards(n,[['Flagellin down-regulation','Anti-flagellin IgA binds motile gut bacteria and triggers transcriptional repression of flagellar genes, immobilising bacteria without killing them (Cullender et al., 2013).'],
+   ['Metabolic remodelling','Monoclonal IgA against Bacteroides thetaiotaomicron alters expression of polysaccharide utilisation loci (PULs) and outer-membrane proteins (Peterson et al., 2007; Rollenske et al., 2021).'],
+   ['Blocking gene transfer','By enchaining bacteria and sterically separating donor and recipient cells, luminal IgA sharply reduces conjugative plasmid transfer in the gut (Slack lab).'],
+   ['Innate glycan binding','Heavy N- and O-glycans on SC and IgA bind bacterial lectins independently of the Fab region; conversely, Streptococcus pneumoniae CbpA (SpsA) hijacks human pIgR/SC to invade epithelia.']],{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
 function scF5(n){
+  const c=cards(n,[['IgA-seq and pathobionts','Sorting stool bacteria by IgA coating and sequencing them (IgA-seq; Palm et al., 2014; Kau et al., 2015) showed that heavily IgA-coated taxa are enriched for mucus-invading, colitogenic microbes in IBD and malnutrition.'],
+   ['Mutualistic anchoring','IgA is not purely exclusionary: Bacteroides fragilis expresses commensal colonisation factors (CCF) that remodel its capsule to recruit host IgA and anchor itself in colonic crypt mucus (Donaldson et al., 2018).'],
+   ['Polyreactive vs specific','Natural T-independent IgA binds conserved glycans across many commensals; T-dependent PP GC IgA targets specific strains and can drive evolutionary antigenic drift in vivo.'],
+   ['Ecological feedback','IgA-deficient mice and humans show altered microbial composition, increased bacterial translocation to mesenteric lymph nodes, and compensatory systemic IgG against commensals.']],{y:24});
+  return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
+}
+function scF3(n){
+  const t=wtable(n,['','Secretory IgA (lumen)','IgA complexes (tissue)','IgG (tissue)'],[['Complement','no C1q binding','no classical pathway','IgG1/IgG3 strong'],['Receptor','few phagocytes in lumen','FcαRI (CD89) ITAM activation','FcγR activation'],['Outcome','quiet exclusion & sculpting','NETosis, ROS, ADCC, cytokines','phagocytosis & lysis']],n?[[10,11],[100,14],[190,14],[280,13]]:[[24,18],[160,24],[335,24],[500,20]],{y0:30,R:n?354:620});
+  const p=para(n?16:24,t.y+14,'Human FcαRI (CD89, absent in mice) is a dual switch: monomeric serum IgA induces inhibitory ITAMi signalling (via SHP-1) to keep myeloid cells quiet, whereas IgA immune complexes cross-link FcαRI to trigger potent neutrophil activation. In IgA nephropathy, galactose-deficient IgA1 (Gd-IgA1) forms immune complexes that deposit in kidney glomeruli.',n?50:92,'note start f13',17,.8);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
+}
+function scF6(n){
   const A=axes(n?60:70,40,n?276:500,n?150:170,{xr:[0,12],yr:[0,4],xt:[0,3,6,9,12],yt:[],xlab:'months after birth',ylab:'antibody (schematic)'});
   let s=G('a-fade',0,A.s);
   s+=G('a-draw',.3,curve(A,x=>3.5*Math.exp(-x/1.5),{col:'#6A5B47'}))+G('a-draw',.7,curve(A,x=>2.6*(1-Math.exp(-x/6)),{col:BLUE}));
   s+=G('a-fade',1,T(A.px(1.6),A.py(2.2),'maternal IgG in blood','note start f12 halo')+T(A.px(7),A.py(2.35),'the infant’s own IgG','note start f12 halo'));
-  const b=bullets(n?24:30,n?250:270,[['Before birth','Maternal IgG crosses the human placenta and protects the baby for several months while it fades.'],['Through milk','Breast milk supplies secretory IgA to the infant gut, where it blocks microbes in the lumen. In people little of it enters the infant’s blood.'],['Matched to the surroundings','Because B cells from the mother’s gut settle in the breast, her milk carries IgA to microbes she has met.']],n?44:88,{d0:1.2,gap:20});
+  const b=bullets(n?24:30,n?250:270,[['Two compartments','Maternal IgG crosses the placenta via FcRn to protect infant blood; colostrum and milk deliver SIgA to the infant gut lumen (little enters human blood).'],
+   ['Matched to the mother’s gut','Entero-mammary homing populates the lactating breast with IgA plasma cells primed against the mother’s own gut microbes.'],
+   ['Multigenerational Treg imprinting','In mice, maternal milk IgA sets the fraction of colonic RORγt⁺ Tregs in offspring — a non-genetic trait transmitted across generations (Ramanan et al., 2020).']],n?44:88,{d0:1.2,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
-function scF6(n){
-  const c=cards(n,[['How common','Selective IgA deficiency is the commonest primary antibody deficiency: roughly 1 in 500 to 1 in 700 people of European ancestry, and much rarer in some East Asian populations.'],['Often silent','Most people with it are well. IgM is carried across the epithelium by the same receptor and probably compensates in part.'],['When it matters','Some have more airway and gut infections, including Giardia, and allergy and autoimmune disease such as coeliac disease are more common.'],['A clinical point','Coeliac disease is usually screened for with an IgA antibody test, so total IgA is checked too; the test can miss the disease in people who lack IgA.']],{y:24});
+function scF7(n){
+  const c=cards(n,[['Genetics and ancestry','Selective IgA deficiency (serum IgA < 0.07 g/L) affects ~1 in 500–700 people of European ancestry (linked to the HLA-B8/DR3/DQ2 haplotype) but only ~1 in 15,000–18,000 in East Asia.'],
+   ['Imperfect IgM compensation','Secretory IgM uses pIgR and compensates in part, so most people are well — yet Fadlallah et al. (2018) showed gut dysbiosis and systemic anti-commensal IgG still persist.'],
+   ['Disease associations','Higher risk of Giardia and sinopulmonary infections, allergy, coeliac disease and autoimmunity; rare anaphylaxis to IgA-containing blood products.'],
+   ['Diagnostic trap','Coeliac disease is screened with anti-tTG IgA, so total serum IgA must be measured alongside it; otherwise IgA-deficient patients test falsely negative.']],{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
-function scF7(n){
-  const t=wtable(n,['Year','Who','Finding'],[['1919','Besredka','proposed that local immunity in the gut can protect without antibody in the blood'],['1922','Davies','antibody found in the stools of patients with dysentery'],['1963','Chodirker and Tomasi','IgA is the main antibody class in several human secretions'],['1972','Williams and Gibbons','secretory IgA stops oral streptococci attaching to epithelial cells'],['2017','Moor and colleagues','IgA enchains growing Salmonella in the mouse gut']],n?[[10,7],[62,15],[176,22]]:[[24,8],[100,26],[310,40]],{y0:30,R:n?354:620});
+function scF8(n){
+  const t=wtable(n,['Year','Who','Finding'],[['1919','Besredka','local gut immunity can protect independently of serum antibody'],['1963','Chodirker and Tomasi','IgA is the predominant immunoglobulin in human secretions'],['1972','Williams and Gibbons','SIgA blocks attachment of oral streptococci to epithelia'],['2013','Cullender et al.','anti-flagellin IgA transcriptionally silences bacterial motility'],['2014','Palm et al.','IgA-seq identifies colitogenic pathobionts in human IBD'],['2017','Moor et al.','enchained growth clears dividing Salmonella at low density'],['2018','Donaldson et al.','B. fragilis recruits IgA via CCF to anchor in colonic crypts'],['2020','Ramanan et al.','maternal milk IgA sets multigenerational RORγt⁺ Treg levels']],n?[[10,7],[62,15],[176,22]]:[[24,8],[100,26],[310,40]],{y0:30,R:n?354:620});
   return {vb:n?slim(t.y+6):wide(t.y+8),s:t.s};
 }
 const S=[
- {p:1,title:'A quiet guard',draw:scF1,text:"IgA protects the body’s wet surfaces mostly from the outside. It keeps microbes and toxins away from the epithelium and does so with little inflammation."},
- {p:1,title:'Four jobs',chips:'job',draw:scF2,text:"Secretory IgA can neutralise, exclude, hold dividing bacteria together, and carry antigen back out of the tissue. Pick a job to see how it works."},
- {p:1,title:'Three ways to stop a microbe',draw:scFd,text:"IgA can cover a microbe so that it cannot attach, link separate microbes into a clump, or hold the daughters of one dividing cell together. The blue cells are the epithelium."},
- {p:1,title:'Why it is quiet',draw:scF3,text:"IgG in the tissues calls in complement and phagocytes. Secretory IgA does not start the classical complement pathway and meets few phagocytes, so it mostly keeps microbes out."},
- {p:2,title:'Living with the microbiota',draw:scF4,text:"IgA coats a share of the bacteria in a healthy gut. The bacteria stimulate IgA, and IgA helps decide which of them live near the gut wall."},
- {p:2,title:'From mother to infant',draw:scF5,text:"A newborn has its mother’s IgG in its blood and receives her IgA in milk. The two protect different places while the infant’s own antibodies build up."},
- {p:3,title:'Living without IgA',draw:scF6,text:"Selective IgA deficiency is common and usually mild, partly because IgM can take over some of its work. Some people have more infections, allergy or autoimmune disease."},
- {p:3,title:'A short history',draw:scF7,text:"The idea of local immunity in the gut came before IgA was known. Later work showed that IgA dominates secretions and stops bacteria attaching."}];
+ {p:1,title:'An ecological sculptor',draw:scF1,text:"Secretory IgA does not simply coat and discard bacteria. It blocks entry, enchains dividing pathogens, rewrites bacterial gene expression and selectively anchors commensals while keeping the gut wall calm."},
+ {p:1,title:'Four luminal jobs',chips:'job',draw:scF2,text:"Secretory IgA neutralises toxins and viruses, excludes dense clumps, enchains dividing daughter cells at low density, and exports breached antigens back to the lumen. Pick a job to inspect its mechanism."},
+ {p:1,title:'Block, clump, enchain',draw:scFd,text:"Classical agglutination fails when pathogens are sparse, because cells rarely collide. Enchained growth solves this: SIgA binds a bacterium and tethers its daughters at division so the whole clone is swept out."},
+ {p:2,title:'Reprogramming bacteria and innate glycans',draw:scF4,text:"IgA binding actively alters microbial physiology — silencing flagellin, reshaping Bacteroides carbohydrate metabolism and blocking plasmid conjugation — while SC glycans act as innate decoys (sometimes hijacked by pneumococcus)."},
+ {p:2,title:'IgA-seq and mutualistic anchoring',draw:scF5,text:"IgA-seq revealed a paradox: heavy IgA coating marks colitogenic pathobionts, yet commensals such as Bacteroides fragilis actively recruit host IgA via CCF to secure a niche in colonic crypt mucus."},
+ {p:3,title:'Quiet in mucus, potent in tissue',draw:scF3,text:"IgA is quiet only in the lumen or as a serum monomer delivering FcαRI ITAMi signals. Once bacteria breach the barrier, IgA immune complexes cross-link human FcαRI (CD89) on neutrophils to trigger fierce inflammation."},
+ {p:3,title:'Maternal SIgA and imprinting',draw:scF6,text:"Maternal IgG protects the newborn’s blood while milk SIgA guards the gut. Beyond passive defence, maternal milk IgA imprints the offspring’s colonic RORγt⁺ Treg set-point across generations in mice."},
+ {p:3,title:'Selective IgA deficiency',draw:scF7,text:"The commonest primary antibody deficiency is often clinically mild because secretory IgM compensates in part, yet microbiome profiling reveals persistent dysbiosis and elevated systemic IgG against gut bacteria."},
+ {p:3,title:'Primary milestones',draw:scF8,text:"Over the past decade, IgA-seq, enchained growth, bacterial transcriptional reprogramming and maternal Treg imprinting have transformed IgA from a passive barrier coat into an active host–microbiota regulator."}];
 const CHIPS={job:{list:JOB.map(v=>v.k),get:()=>jobSel,set:k=>jobSel=k}};
 const NAR='Narrator';
 const $=id=>document.getElementById(id);

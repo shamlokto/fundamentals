@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Paradigms of Immunology</title>
-<meta name="description" content="Clonal selection, acquired tolerance, MHC restriction, the two-signal model, pattern recognition and the danger model, each told through a key experiment.">
+<meta name="description" content="Clonal selection, acquired tolerance, MHC restriction, two-signal model, pattern recognition, danger model, guard / effector-triggered immunity, discontinuity theory, tissue-centric homeostatic immunity, and central trained immunity.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="The Paradigms of Immunology">
-<meta property="og:description" content="Clonal selection, acquired tolerance, MHC restriction, the two-signal model, pattern recognition and the danger model, each told through a key experiment.">
+<meta property="og:description" content="Clonal selection, acquired tolerance, MHC restriction, two-signal model, pattern recognition, danger model, guard / effector-triggered immunity, discontinuity theory, tissue-centric homeostatic immunity, and central trained immunity.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/immuno-paradigms/">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,12 +150,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <a class="hubback" href="../../">← All primers</a>
   <header>
     <p class="eyebrow">Immunology · an animated primer</p>
-    <h1>Six ideas that organise the field, and the experiments behind them</h1>
+    <h1>From clonal selection to guard immunity, discontinuity and tissue homeostasis</h1>
   </header>
   <nav class="parts" aria-label="Parts">
-    <button id="part1" type="button">I · Specificity</button>
-    <button id="part2" type="button">II · Self and recognition</button>
-    <button id="part3" type="button">III · Deciding to respond</button>
+    <button id="part1" type="button">I · Classical foundations</button>
+    <button id="part2" type="button">II · Activation &amp; sensing</button>
+    <button id="part3" type="button">III · 21st-century paradigms</button>
   </nav>
   <section class="stage" aria-live="polite">
     <div class="scene-head"><span class="scene-no" id="sceneNo"></span><h2 id="sceneTitle"></h2></div>
@@ -170,7 +170,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Textbook level (Janeway, 9th edition, chapters 1, 3, 4, 5, 8, 9 and 15). Experiments are simplified to their main result.</p>
+  <p class="foot">Research-grade primer (Pass 2: primary literature and theoretical immunology). Contrasts classical 1953–1998 frameworks with modern 2010–2025 paradigms.</p>
 </div>
 <script>
 /* optional picture for the opening plate: decks/immuno-paradigms/cover.webp (transparent paper) or cover.jpg */
@@ -681,27 +681,32 @@ function artBullets(n,art,artW,artH,items,o={}){
 
 /* ===================== deck ===================== */
 const IDEA=[
- {k:'Clonal selection',rows:[['Claim','each lymphocyte has one specificity, set before it meets antigen; antigen selects cells that then multiply'],['Key test','single cells from rats given two antigens each made antibody to only one (Nossal and Lederberg, 1958)'],['Still true?','yes; it is the foundation of adaptive immunity']]},
- {k:'Acquired tolerance',rows:[['Claim','not reacting to self is learned during development, not inherited as a fixed list'],['Key test','mice given foreign cells before or around birth later accepted skin from the donor strain (1953)'],['Still true?','yes; extended by anergy, regulatory T cells and AIRE']]},
- {k:'MHC restriction',rows:[['Claim','a T cell recognises a peptide together with a self MHC molecule'],['Key test','virus-specific T cells killed infected cells only when MHC was shared (1974)'],['Still true?','yes, with exceptions such as CD1- and MR1-restricted T cells']]},
- {k:'Two signals',rows:[['Claim','antigen alone is not enough; a second signal is needed, and without it the cell may be switched off'],['Key test','T cells given antigen without costimulation became unresponsive (1980s)'],['Still true?','yes; drugs that block or release costimulatory pathways are in the clinic']]},
- {k:'Pattern recognition',rows:[['Claim','innate receptors recognise conserved microbial molecules and license adaptive responses'],['Key test','mice unable to respond to lipopolysaccharide had a mutation in Tlr4 (1998)'],['Still true?','yes; it explains why most purified proteins need adjuvants']]},
- {k:'Danger',rows:[['Claim','the immune system responds to signs of damage, not to foreignness as such'],['Key evidence','molecules released by dying cells can activate innate cells'],['Still true?','in part; damage signals are real, and most immunologists see them as working beside microbial ones']]}];
+ {k:'Clonal selection',rows:[['Claim','each lymphocyte carries a pre-existing specificity; antigen selects and expands matching clones'],['Decisive test','single cells from doubly immunised rats made antibody to only one antigen (Nossal & Lederberg, 1958); DNA rearrangement (Tonegawa, 1976)'],['Modern nuance','tonic self-reactivity is required for naive T-cell survival, and polyreactive IgA is functionally essential at mucosae']]},
+ {k:'Acquired tolerance',rows:[['Claim','self-tolerance is learned developmentally rather than hard-wired in the germline'],['Decisive test','neonatal mice given donor cells accepted adult skin grafts from that donor strain only (Billingham, Brent & Medawar, 1953)'],['Modern nuance','extended by thymic mimetic cells (2022), AIRE/FEZF2, Foxp3⁺ Tregs (Nobel 2025) and gut RORγt⁺ Thetis cells']]},
+ {k:'MHC restriction',rows:[['Claim','αβ T cells recognise a foreign peptide only in the groove of a self MHC molecule'],['Decisive test','LCMV killer T cells lysed only MHC-matched infected targets (Zinkernagel & Doherty, 1974); HLA-A2 structure (Bjorkman & Wiley, 1987)'],['Modern nuance','complemented by monomorphic MR1 (bacterial metabolites & cancer MR1T), CD1 (lipids) and butyrophilin-sensing γδ T cells']]},
+ {k:'Two signals & checkpoints',rows:[['Claim','antigen (signal 1) without costimulation (signal 2) induces anergy rather than activation'],['Decisive test','chemically fixed APCs induced T-cell anergy (Jenkins & Schwartz, 1987); CTLA-4 & PD-1 checkpoints (Allison & Honjo, Nobel 2018)'],['Modern nuance','signal 2 is counterbalanced by multiple coinhibitory brakes (CTLA-4, PD-1, LAG-3, TIM-3) and TOX-driven exhaustion']]},
+ {k:'PRRs & Guard (ETI)',rows:[['Claim','innate receptors detect both conserved microbial patterns (Janeway 1989) AND pathogen biochemical interference with host targets (guard / effector-triggered immunity)'],['Decisive test','Tlr4 senses LPS (Poltorak/Beutler, 1998); Pyrin senses RhoA toxin inactivation and NLRP1 senses viral proteases'],['Modern nuance','guard immunity explains how hosts distinguish virulent pathogens from harmless commensals carrying identical PAMPs']]},
+ {k:'Discontinuity & Tissue',rows:[['Claim','immunity responds to sudden molecular/tissue discontinuity (Pradeu/Vivier 2013), while tissues themselves dictate effector class and co-opt immune cells for physiology (Medzhitov 2021)'],['Evidence','slowly emerging tumours and lifelong commensals are tolerated; microglia/complement prune brain synapses and Tregs repair muscle/fat'],['Modern nuance','reframes immunity from “warfare against foreignness” to maintenance of tissue integrity and homeostasis']]}];
 let ideaSel=0;
-function scP1(n){return introPlate(n,{q:'How can one system recognise almost anything, spare the body, and know when to act?',
-  belief:'Immunology advanced through a few organising ideas. Each answered a puzzle, was tested by an experiment, and was later refined. Together they still frame how textbooks explain immunity.',
-  items:['Clonal selection','Acquired tolerance','MHC restriction','Two signals','Pattern recognition','Danger'],
+function scP1(n){return introPlate(n,{q:'Why did “self vs non-self” fail to explain the microbiota, pregnancy, tumours and sterile injury — and what replaced it?',
+  belief:'Classical immunology built six enduring pillars from 1953 to 1998. Over the past 15 years, four 21st-century frameworks — guard / effector-triggered immunity, discontinuity theory, tissue-centric homeostatic immunity and central trained immunity — have reshaped how immunologists think.',
+  items:['Clonal selection & productive polyreactivity','Acquired tolerance & skin-graft proof','MHC restriction & non-classical exceptions','Two signals & checkpoint immunotherapy','PRRs, danger & guard / effector-triggered immunity','Discontinuity, tissue homeostasis & trained immunity'],
   art:(cx,cy)=>[-60,-20,20,60].map((d,i)=>`<circle cx="${cx+d}" cy="${cy-34}" r="12" fill="${CAT[i]}" stroke="${INK}"/>`).join('')+arw(cx-20,cy-16,cx-20,cy+8)+[-44,-20,4,-32,-8].map((d,i)=>`<circle cx="${cx+d}" cy="${cy+(i<3?24:46)}" r="11" fill="${CAT[1]}" stroke="${INK}"/>`).join('')+T(cx+26,cy+38,'one clone grows','note start f12'),artH:140});}
-function scP2(n){const c=IDEA[ideaSel];return explorer(n,{h:c.k,sub:'an organising idea',rows:c.rows,note:'The dates are for the key test, not for the idea, which often came earlier.'},{y:32});}
+function scP2(n){const c=IDEA[ideaSel];return explorer(n,{h:c.k,sub:'organising framework of immunology',rows:c.rows,note:'Good paradigms do not get thrown away wholesale; their boundaries are mapped by the anomalies they cannot explain.'},{y:32});}
 function scP3(n){
-  const N=n?{a:{x:180,y:40,w:250,t:'many lymphocytes,|one specificity each',f:CAT[0]},b:{x:180,y:120,w:250,t:'antigen binds the few|that fit',f:CAT[2]},c:{x:180,y:200,w:250,t:'those cells multiply:|effectors and memory',f:CAT[1]}}
-    :{a:{x:110,y:55,w:170,t:'many lymphocytes,|one specificity each',f:CAT[0]},b:{x:320,y:55,w:180,t:'antigen binds the|few that fit',f:CAT[2]},c:{x:530,y:55,w:170,t:'those multiply:|effectors, memory',f:CAT[1]}};
+  const N=n?{a:{x:180,y:40,w:250,t:'pre-existing diverse clones|(cohesin + RAG V(D)J)',f:CAT[0]},b:{x:180,y:120,w:250,t:'antigen selects matching|receptors (tonic self needed)',f:CAT[2]},c:{x:180,y:200,w:250,t:'clonal expansion, SHM|and memory',f:CAT[1]}}
+    :{a:{x:110,y:55,w:175,t:'pre-existing diverse|clones (V(D)J)',f:CAT[0]},b:{x:320,y:55,w:185,t:'antigen selects|matching receptors',f:CAT[2]},c:{x:532,y:55,w:175,t:'clonal expansion,|SHM and memory',f:CAT[1]}};
   let s=G('a-fade',0,flow(N,[['a','b','',{}],['b','c','',{}]]));
-  const b=bullets(n?24:30,n?260:122,[['The rival idea','Instructive theories held that antigen acts as a mould and gives antibody its shape. Pauling set out a version in 1940.'],['The selective idea','Jerne (1955) proposed that antigen selects from antibodies already present. Talmage and Burnet (1957) moved the choice to cells.'],['The test','Nossal and Lederberg put single antibody-forming cells in droplets. Each cell acted against one antigen, not both.'],['The genes','Hozumi and Tonegawa (1976) showed that antibody genes are rearranged in B cells, which explains where the variety comes from.']],n?44:88,{d0:.6,gap:20});
+  const b=bullets(n?24:30,n?260:122,[['Overturning instruction','Pauling (1940) proposed antigen moulds antibody shape. Jerne (1955), Talmage and Burnet (1957) inverted this: receptors pre-exist and antigen selects clones.'],
+   ['Decisive tests','Nossal and Lederberg (1958) isolated single antibody-forming cells in microdroplets and saw one specificity per cell; Hozumi and Tonegawa (1976) proved somatic DNA rearrangement.'],
+   ['Modern nuance — productive self-reactivity','Clonal selection is not absolute “one-clone-one-ligand”: naive T cells require continuous tonic self-pMHC signals to stay alive, and polyreactive mucosal IgA binds broad commensal glycans by design.']],n?44:88,{d0:.6,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 function scP4(n){
-  const c=cards(n,[['Owen, 1945','Cattle twins that shared a blood supply before birth kept each other’s blood cells for life, without rejecting them.'],['Burnet and Fenner, 1949','Suggested that the body learns what is self early in development.'],['Billingham, Brent and Medawar, 1953','Mice injected before birth or as newborns with cells from another strain later accepted skin grafts from that strain. Grafts from a third strain were rejected.'],['What it means','Tolerance is specific and can be acquired. Burnet and Medawar shared the 1960 Nobel Prize.']],{y:24});
+  const c=cards(n,[['Owen, 1945','Dizygotic cattle twins sharing a placental circulation kept each other’s red-cell chimerism for life without rejection.'],
+   ['Burnet & Fenner, 1949','Predicted that self is not genetically encoded but learned during an early developmental window.'],
+   ['Billingham, Brent & Medawar, 1953','Injecting fetal/neonatal mice with allogeneic donor cells induced lifelong donor-specific skin-graft acceptance (Nobel 1960).'],
+   ['Modern resolution','We now know tolerance is both central (AIRE, FEZF2, thymic mimetic cells, B-cell receptor editing) and actively maintained throughout life by Foxp3⁺ Tregs (Nobel 2025) and gut RORγt⁺ Thetis cells.']],{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
 function graftM(cx,cy,k,coat,patch,dead){return mouse(cx,cy,k)+(patch?`<ellipse cx="${cx-3*k}" cy="${cy-3*k}" rx="${8*k}" ry="${5*k}" fill="${patch}" stroke="${INK}" ${dead?'stroke-dasharray="2 2"':''}/>`:'');}
@@ -714,7 +719,9 @@ function scPg(n){
         +arw(120,y+16,164,y+16)+T(142,y+6,'adult','note mid f12')+graftM(206,y+16,k,0,r[2],r[3]==='rejected')+T(206,y+48,r[1],'note mid f12')+T(262,y+20,r[3],'lab start f13');y+=100;}
     else{g+=T(24,y+4,r[0],'lab start f14')+mouse(270,y,.8)+(inj?syringe(216,y+4,22):'')+arw(304,y,352,y)+T(328,y-9,'adult','note mid f12')+graftM(405,y,k,0,r[2],r[3]==='rejected')+T(405,y+32,r[1],'note mid f12')+T(480,y+4,r[3],'lab start f14');y+=78;}
     s+=G('a-fade',(.2+i*.5).toFixed(1),g);});
-  const b=bullets(n?24:30,y+4,[['First row','The mouse treats strain A as self, because it met strain A cells while its immune system was still developing.'],['Second row','Skin from another strain is still rejected, so the tolerance is specific.'],['Third row','An untreated mouse rejects strain A skin. This is the control.']],n?44:88,{d0:1.6,gap:20});
+  const b=bullets(n?24:30,y+4,[['Specificity control','Accepting strain A while rejecting third-party strain C proved the mouse was not globally immunosuppressed — tolerance is antigen-specific.'],
+   ['Modern reinterpretation','Ridge, Fuchs and Matzinger (1996) later showed neonatal mice are NOT intrinsically untrainable: giving donor cells with mature dendritic cells or strong adjuvants primes rejection even in newborns.'],
+   ['Weaning-window echo','A parallel developmental window exists in the gut: RORγt⁺ Thetis cells peak at weaning to imprint lifelong tolerance to commensals and food.']],n?44:88,{d0:1.6,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 function scPm(n){
@@ -732,33 +739,40 @@ function scPm(n){
     s+=G('a-fade',(.2+i*.4).toFixed(1),g);});
   const ky=(n?P[2][1]:26)+124,kx=n?20:24;
   s+=G('a-fade',1.4,[[CAT[0],'own MHC'],[CAT[3],'other MHC'],[CAT[2],'virus peptide'],[CAT[6],'self peptide']].map(([f,t],i)=>{const X=n?kx+(i%2)*150:kx+i*140,Y=n?ky+Math.floor(i/2)*20:ky;return (i<2?box(X,Y,12,12,f,2):`<circle cx="${X+6}" cy="${Y+6}" r="5" fill="${f}" stroke="${INK}"/>`)+T(X+18,Y+11,t,'note start f12');}).join(''));
-  const p=bullets(n?24:30,ky+(n?66:46),[['The experiment','Zinkernagel and Doherty (1974) used mouse T cells against a virus, lymphocytic choriomeningitis virus, and target cells of different strains.'],['The conclusion','The T cell must recognise both the virus and the host’s own MHC type. The drawing shows this as it is understood now; in 1974 the peptide was unknown. Townsend’s group showed in the mid-1980s that T cells see short viral peptides.'],['The structure','The first crystal structure of an MHC class I molecule (Bjorkman, Wiley and colleagues, 1987) showed a groove that holds a peptide. Zinkernagel and Doherty received the 1996 Nobel Prize.']],n?44:88,{d0:1.6,gap:20});
+  const p=bullets(n?24:30,ky+(n?66:46),[['The experiment','Zinkernagel and Doherty (1974; Nobel 1996) showed LCMV-specific killer T cells lyse infected targets only when host MHC matches.'],
+   ['Structural proof','Townsend (1985–86) proved T cells see short viral peptides; Bjorkman and Wiley (1987) solved HLA-A2 revealing the peptide-binding groove.'],
+   ['Beyond classical MHC','Unconventional T cells break strict HLA polymorphism: MAIT and cancer-reactive MR1T cells read monomorphic MR1, iNKT/CD1 T cells read lipids on CD1, and γδ T cells sense butyrophilins and stress ligands directly.']],n?44:88,{d0:1.6,gap:20});
   return {vb:n?slim(p.y-4):wide(p.y-4),s:s+p.s};
 }
 function scP6(n){
-  const t=wtable(n,['Antigen signal','Costimulation','T-cell outcome'],[['yes','yes (B7 to CD28)','activation'],['yes','no','anergy: the cell stops responding'],['no','yes','no response']],n?[[12,14],[122,16],[242,15]]:[[24,24],[220,28],[430,30]],{y0:30,R:n?354:620});
-  const b=bullets(n?24:30,t.y+24,[['The idea','Bretscher and Cohn (1970) proposed two signals for B cells; Lafferty and Cunningham (1975) applied the idea to T cells.'],['The evidence','Jenkins and Schwartz (1987) showed that T cells given antigen by chemically fixed presenting cells became anergic.'],['In medicine','CTLA4-Ig blocks costimulation and is used in rheumatoid arthritis and, as belatacept, in kidney transplants. Antibodies to CTLA-4 and PD-1 release brakes on T cells in cancer.']],n?44:88,{d0:.8,gap:20});
+  const t=wtable(n,['Antigen (Sig 1)','Costimulation (Sig 2)','Checkpoint brake','T-cell outcome'],[['yes','CD28–B7','none','full activation & memory'],['yes','none','none','anergy / peripheral tolerance'],['yes','CD28–B7','CTLA-4 / PD-1 / TOX','exhaustion (reversed via Tpex by anti-PD-1)']],n?[[10,10],[96,12],[184,12],[266,14]]:[[24,18],[150,20],[300,22],[455,26]],{y0:30,R:n?354:620});
+  const b=bullets(n?24:30,t.y+24,[['Origins','Bretscher and Cohn (1970) proposed two signals for B cells; Lafferty and Cunningham (1975) extended it to T cells; Jenkins and Schwartz (1987) demonstrated T-cell anergy with fixed APCs.'],
+   ['Checkpoint revolution (Nobel 2018)','Allison (anti-CTLA-4) and Honjo (PD-1/PD-L1) showed that releasing coinhibitory brakes unleashes durable anti-tumour immunity — mediated by expanding TCF1⁺ progenitor exhausted (Tpex) T cells.'],
+   ['Clinical flip side','Blocking costimulation with CTLA4-Ig (abatacept/belatacept) treats rheumatoid arthritis and kidney transplant rejection; checkpoint blockade causes immune-related colitis, thyroiditis and myocarditis.']],n?44:88,{d0:.8,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:t.s+b.s};
 }
 function scP7(n){
-  const t=wtable(n,['',n?'Patterns':'Pattern recognition','Danger'],[['Proposed by','Janeway, 1989','Matzinger, 1994'],['What starts a response','microbial molecules','signals from damaged or stressed cells'],['Explains well','why adjuvants work; Toll-like receptors','sterile injury; some graft rejection'],['Harder to explain','sterile inflammation','tolerance after some kinds of damage']],n?[[12,14],[122,16],[242,15]]:[[24,26],[220,30],[430,30]],{y0:30,R:n?354:620});
-  const p=para(n?16:24,t.y+14,'In 1996 Lemaitre, Hoffmann and colleagues found that flies need the Toll receptor to resist fungi. In 1997 Medzhitov and Janeway described a human relative, and in 1998 Beutler’s group identified the mouse receptor for lipopolysaccharide signalling. Many textbooks now use both ideas together.',n?50:92,'note start f13',17,.8);
+  const t=wtable(n,['','Pattern recognition','Danger model','Guard / ETI'],[['Proponents','Janeway (1989)','Matzinger (1994)','Vance; Fontana; Medzhitov (from plant immunity)'],['Trigger','conserved microbial PAMPs (LPS, dsRNA, CpG)','host DAMPs from necrosis (ATP, HMGB1, uric acid)','pathogen virulence activities (toxins, proteases, secretion systems)'],['Key proof','TLR4–LPS (1998), cGAS–DNA (2013)','NLRP3/uric acid, DNGR-1 F-actin (2021)','Pyrin senses RhoA inactivation; NLRP1 senses viral protease cleavage'],['Blind spot','commensals carry the same PAMPs!','fails to explain tolerance after physiological injury','requires intracellular pathogen interference']],n?[[10,10],[94,12],[182,12],[268,14]]:[[24,14],[130,22],[295,22],[460,24]],{y0:30,R:n?354:620});
+  const p=para(n?16:24,t.y+14,'Why the gut does not attack trillions of LPS-bearing commensals: pattern recognition alone cannot tell friend from foe. Guard / effector-triggered immunity (ETI) monitors host biochemical integrity (e.g., RhoA GTPase, translation, membrane integrity), firing only when a microbe actively disrupts host cells.',n?50:92,'note start f13',17,.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 function scP8(n){
-  const c=cards(n,[['Innate memory','Some innate cells respond more strongly after an earlier exposure, for example after BCG vaccination. This is called trained immunity.'],['Active tolerance','Regulatory T cells hold back responses throughout life, so tolerance is maintained and not only learned early.'],['Friendly foreigners','Food and resident microbes are foreign but usually tolerated, so foreignness alone does not decide the outcome.'],['How to use a paradigm','Ask what it explains, which experiment supports it, and which observation would not fit.']],{y:24});
+  const c=cards(n,[['Discontinuity theory (Pradeu & Vivier, 2013)','The immune system does not measure static “foreignness”; it responds to sudden temporal changes in molecular motifs. Slow, continuous change (commensals, fetus, slow-growing tumours) induces adaptation and tolerance; abrupt change triggers effector attack.'],
+   ['Tissue-centric & homeostatic immunity (Medzhitov, 2021)','Tissues instruct immune effector class (gut vs skin vs brain) and co-opt immune modules for non-defensive physiology: complement C1q/C3 and microglia prune brain synapses, macrophages regulate iron/thermogenesis, and amphiregulin⁺ Tregs repair muscle and lung.'],
+   ['Central trained immunity (Netea et al.)','Innate memory after BCG or β-glucan is not fleeting: metabolic rewiring (glycolysis, mevalonate, itaconate) deposits H3K4me3/H3K27ac epigenetic marks in bone-marrow haematopoietic stem/progenitor cells, producing hyper-responsive monocytes for months.'],
+   ['Synthesis','Modern immunology replaces “self vs non-self warfare” with layered sensing of molecular patterns, biochemical virulence (guard), temporal discontinuity and tissue homeostasis.']],{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
 const S=[
- {p:1,title:'Ideas and experiments',draw:scP1,text:"A handful of ideas give immunology its shape. This primer takes six of them and asks which experiment made each one convincing."},
- {p:1,title:'Six ideas',chips:'idea',draw:scP2,text:"Pick an idea to see what it claims, the evidence that supported it, and how it stands today."},
- {p:1,title:'Clonal selection',draw:scP3,text:"Lymphocytes carry their specificity before they meet antigen. Antigen selects the cells that fit, and those cells multiply."},
- {p:2,title:'Learning self',draw:scP4,text:"Experiments with cattle twins and with newborn mice showed that tolerance is learned early in development and is specific."},
- {p:2,title:'The skin-graft test',draw:scPg,text:"Mice given cells from another strain around birth later accepted skin from that strain, but not from a third strain. An untreated mouse rejected it."},
- {p:2,title:'MHC restriction',draw:scPm,text:"T cells killed a target only when it was infected and shared their own MHC type. This is the observation behind MHC restriction."},
- {p:3,title:'Two signals',draw:scP6,text:"Antigen alone is not enough to activate a naive T cell. Without costimulation the cell can become unresponsive, which is one safeguard against self-reactivity."},
- {p:3,title:'What starts a response',draw:scP7,text:"Janeway proposed that microbial patterns start responses; Matzinger proposed that damage does. Both kinds of signal are now known."},
- {p:3,title:'Refining the ideas',draw:scP8,text:"Later findings stretch the paradigms without replacing them. Knowing their limits is part of knowing the subject."}];
+ {p:1,title:'Six pillars and four modern shifts',draw:scP1,text:"Classical paradigms solved specificity and MHC restriction, but struggled with commensals, pregnancy and sterile injury. Guard immunity, discontinuity theory, tissue homeostasis and trained immunity now complete the map."},
+ {p:1,title:'Frameworks compared',chips:'idea',draw:scP2,text:"Pick a paradigm to see its core claim, decisive experiment and how 21st-century discoveries refined its boundaries."},
+ {p:1,title:'Clonal selection and self-reactivity',draw:scP3,text:"Nossal, Lederberg and Tonegawa cemented clonal selection. Modern work adds a key twist: tonic self-pMHC signalling keeps naive T cells alive, and polyreactive IgA is functionally essential in the gut."},
+ {p:2,title:'Acquired tolerance',draw:scP4,text:"From Owen’s chimeric cattle twins and Medawar’s neonatal skin grafts to thymic mimetic cells (2022) and Foxp3⁺ Tregs (Nobel 2025), self-tolerance is both developmentally learned and actively enforced for life."},
+ {p:2,title:'The skin-graft test re-examined',draw:scPg,text:"Medawar’s 1953 experiment proved specificity of acquired tolerance. Later work showed newborns are not intrinsically tolerogenic — context (mature DCs vs tolerogenic APCs, and weaning-window Thetis cells) decides the fate."},
+ {p:2,title:'MHC restriction and its exceptions',draw:scPm,text:"Zinkernagel, Doherty, Townsend and Bjorkman established peptide–MHC restriction; monomorphic MR1, CD1 and butyrophilin-sensing γδ T cells now reveal a parallel donor-unrestricted T-cell universe."},
+ {p:2,title:'Two signals and checkpoint brakes',draw:scP6,text:"The two-signal model evolved into a balance of costimulators and coinhibitory checkpoints (CTLA-4, PD-1), whose blockade unleashed cancer immunotherapy by expanding TCF1⁺ progenitor exhausted T cells."},
+ {p:3,title:'PRRs, danger and guard immunity',draw:scP7,text:"Because harmless commensals carry the same PAMPs as pathogens, mammals also use guard / effector-triggered immunity (Pyrin, NLRP1) — borrowed conceptually from plant immunity — to detect pathogen virulence directly."},
+ {p:3,title:'21st-century paradigms',draw:scP8,text:"Discontinuity theory explains tolerance to chronic tumours and commensals; homeostatic immunity reveals complement and Tregs building brains and repairing tissue; central trained immunity writes epigenetic innate memory in bone-marrow stem cells."}];
 const CHIPS={idea:{list:IDEA.map(v=>v.k),get:()=>ideaSel,set:k=>ideaSel=k}};
 const NAR='Narrator';
 const $=id=>document.getElementById(id);

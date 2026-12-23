@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Class Switching and Effector Functions</title>
-<meta name="description" content="The five antibody classes, class-switch recombination and its cytokine control, Fc receptors, complement, FcRn, and how human and mouse IgG subclasses differ.">
+<meta name="description" content="Asymmetric cryo-EM IgM pentamers, IgG4 Fab-arm exchange, cohesin loop-extrusion CSR with 53BP1-Shieldin, Fc N297 afucosylation and sialylation, hexameric IgG C1q recruitment, FcRn engineering, cytosolic TRIM21, and human vs mouse IgG subclasses.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Class Switching and Effector Functions">
-<meta property="og:description" content="The five antibody classes, class-switch recombination and its cytokine control, Fc receptors, complement, FcRn, and how human and mouse IgG subclasses differ.">
+<meta property="og:description" content="Asymmetric cryo-EM IgM pentamers, IgG4 Fab-arm exchange, cohesin loop-extrusion CSR with 53BP1-Shieldin, Fc N297 afucosylation and sialylation, hexameric IgG C1q recruitment, FcRn engineering, cytosolic TRIM21, and human vs mouse IgG subclasses.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/immuno-class-switching/">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,12 +150,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <a class="hubback" href="../../">← All primers</a>
   <header>
     <p class="eyebrow">Immunology · an animated primer</p>
-    <h1>How a B cell changes what its antibody does without changing what it binds</h1>
+    <h1>Loop-extrusion CSR, Fc glycosylation, hexameric IgG, IgG4 arm-exchange and TRIM21</h1>
   </header>
   <nav class="parts" aria-label="Parts">
-    <button id="part1" type="button">I · The classes</button>
-    <button id="part2" type="button">II · Switching</button>
-    <button id="part3" type="button">III · What antibodies do</button>
+    <button id="part1" type="button">I · Classes &amp; structures</button>
+    <button id="part2" type="button">II · Loop-extrusion CSR</button>
+    <button id="part3" type="button">III · Fc effectors &amp; glycans</button>
     <button id="part4" type="button">IV · Species and history</button>
   </nav>
   <section class="stage" aria-live="polite">
@@ -171,7 +171,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Textbook level (Janeway, 9th edition, chapters 5 and 10). Serum levels and half-lives are typical adult human values and vary between people.</p>
+  <p class="foot">Research-grade primer (Pass 2: primary literature, cryo-EM structures and Fc glycoengineering). Serum levels are adult human reference ranges.</p>
 </div>
 <script>
 /* optional picture for the opening plate: decks/immuno-class-switching/cover.webp (transparent paper) or cover.jpg */
@@ -681,18 +681,18 @@ function artBullets(n,art,artW,artH,items,o={}){
 }
 
 /* ===================== deck ===================== */
-function scC1(n){return introPlate(n,{q:'How can one B-cell clone make IgM, then IgG, then IgA, all binding the same antigen?',
-  belief:'The variable region decides what an antibody binds; the constant region decides what it does. Class switching swaps the constant region by cutting out DNA, keeping the same variable region. Cytokines from helper T cells choose the new class, matching the antibody to the kind of infection.',
-  items:['The five classes','Class-switch recombination','Cytokines choose the class','Fc receptors','Complement and FcRn','Human and mouse IgG subclasses'],
-  art:(cx,cy)=>['IgM','IgG','IgA','IgE'].map((t,i)=>{const x=cx-117+i*60;return box(x,cy-14,54,28,CAT[i],4)+T(x+27,cy+5,t,'mono mid f12');}).join('')+T(cx,cy+40,'same V region,','note mid f12')+T(cx,cy+56,'different C region','note mid f12'),artH:120});}
+function scC1(n){return introPlate(n,{q:'How does an antibody’s constant region fine-tune complement, phagocytes, half-life and even intracellular viral destruction?',
+  belief:'Effector function is far richer than five static isotypes: cohesin loop extrusion aligns switch regions for deletional CSR, Fc N297 afucosylation tunes ADCC 10–100-fold, IgG assembles into hexamers to recruit C1q, IgG4 swaps Fab arms in vivo, and cytosolic TRIM21 destroys antibody-coated viruses inside cells.',
+  items:['Asymmetric IgM, boomerang SIgA & IgG4 arm exchange','Cohesin loop-extrusion CSR & 53BP1–Shieldin','Fc receptors & N297 Fc glycosylation (afucosylation)','Hexameric IgG & C1q complement geometry','FcRn recycling, biologics & cytosolic TRIM21','Human vs mouse IgG subclasses & milestones'],
+  art:(cx,cy)=>['IgM','IgG','IgA','IgE'].map((t,i)=>{const x=cx-117+i*60;return box(x,cy-14,54,28,CAT[i],4)+T(x+27,cy+5,t,'mono mid f12');}).join('')+T(cx,cy+40,'same V region,','note mid f12')+T(cx,cy+56,'engineered C effector','note mid f12'),artH:120});}
 function scC2(n){
-  const rows=[['IgM','pentamer (membrane monomer)','~1.5','first antibody made; strong complement activation'],
-   ['IgD','monomer','~0.03','mostly on naive B cells, with IgM'],
-   ['IgG','monomer','~12','the main serum antibody; crosses the placenta; four subclasses in humans'],
-   ['IgA','monomer in blood; dimer in secretions','~3','the main antibody at mucosal surfaces; two subclasses in humans'],
-   ['IgE','monomer','trace','binds mast cells and basophils; worms and allergy']];
-  const t=wtable(n,['Class','Form','mg/mL','Main role'],rows,n?[[10,5],[60,10],[150,7],[214,16]]:[[24,6],[90,20],[290,10],[390,30]],{y0:30,R:n?354:620});
-  const p=para(n?16:24,t.y+14,'The class is set by the heavy-chain constant region: μ, δ, γ, α or ε. Light chains (κ or λ) are shared by all classes.',n?50:92,'note start f13',17,.8);
+  const rows=[['IgM','asymmetric pentamer + J chain (+ serum AIM/CD5L in 50° gap; cryo-EM 2020)','~1.5','potent C1q fixer; decavalent avidity'],
+   ['IgD','monomer (long flexible hinge)','~0.03','co-expressed on naive B cells; mucosal basophil arming'],
+   ['IgG1–4','monomer (IgG4 undergoes Fab-arm exchange → bispecific monovalent)','~12','main serum Ab; FcRn-recycled; crosses placenta'],
+   ['IgA1–2','monomer (blood); asymmetric boomerang dimer + SC (secretions)','~3','mucosal guard & microbiota sculptor'],
+   ['IgE','monomer (rigid bent Fcε3–4)','trace','ultra-high affinity (Kd ~0.1 nM) for FcεRI on mast cells']];
+  const t=wtable(n,['Class','Modern structural form','mg/mL','Key role'],rows,n?[[10,5],[58,12],[160,6],[214,16]]:[[24,6],[85,26],[320,8],[395,29]],{y0:30,R:n?354:620});
+  const p=para(n?16:24,t.y+14,'Two major structural updates: (1) serum IgM is not a symmetric 5-pointed star — cryo-EM (Li et al., Science 2020) shows a pentagon with a 50° gap occupied by J chain and AIM/CD5L; (2) human IgG4 dynamically swaps half-molecules in vivo (Fab-arm exchange), becoming functionally monovalent and non-cross-linking — prominent after allergen immunotherapy and repeated mRNA boosts.',n?50:92,'note start f13',17,.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 function scC3(n){
@@ -701,78 +701,80 @@ function scC3(n){
   const gw=n?29:52, gap=n?4:8;
   let s=G('a-fade',0,ln(x0,y,W-x0,y,INK,1.2));
   genes.forEach((g,i)=>{const x=x0+i*(gw+gap);s+=G('a-pop',(.1+i*.06).toFixed(2),box(x,y-12,gw,24,i===0?CAT[0]:(g==='γ1'?CAT[2]:CAT[6]),3)+T(x+gw/2,y+5,g,'mono mid '+(n?'f10':'f12')));});
-  s+=G('a-fade',.9,T(x0,y+34,'human heavy-chain constant genes (pseudogenes not shown)','note start f12'));
+  s+=G('a-fade',.9,T(x0,y+34,'human IGH constant locus (cohesin aligns Sμ with target Sx)','note start f12'));
   const y2=y+80;
   const after=['VDJ','γ1','α1','γ2','γ4','ε','α2'];
   let r=ln(x0,y2,x0+after.length*(gw+gap)-gap+6,y2,INK,1.2);
   after.forEach((g,i)=>{const x=x0+i*(gw+gap);r+=box(x,y2-12,gw,24,i===0?CAT[0]:(i===1?CAT[2]:CAT[6]),3)+T(x+gw/2,y2+5,g,'mono mid '+(n?'f10':'f12'));});
   const cx=x0+after.length*(gw+gap)+(n?34:40), cr=n?19:20;
   r+=`<circle cx="${cx}" cy="${y2}" r="${cr}" fill="none" stroke="${INK}" stroke-dasharray="3 2"/>`+T(cx,y2+4,n?'μδγ3':'μ δ γ3','mono mid f10');
-  s+=G('a-fade',1.2,r+T(x0,y2+34,n?'after IgG1: μ, δ, γ3 lost as a switch circle':'after switching to IgG1: μ, δ and γ3 are lost as a switch circle; downstream genes remain','note start f12'));
-  const it=[['Switch regions','Each constant gene except δ is preceded by a long repetitive switch region. AID creates breaks in the μ switch region and in the target switch region.'],
-   ['Deletion','The two breaks are joined by end-joining repair and the DNA between them is lost as a circle, so switching is irreversible on that chromosome, although the cell can still switch further downstream, for example from IgG1 to IgE.'],
-   ['Same specificity','The VDJ exon is untouched, so the new antibody binds the same antigen.']];
+  s+=G('a-fade',1.2,r+T(x0,y2+34,n?'after IgG1: μ, δ, γ3 excised as switch circle':'after IgG1: μ, δ, γ3 excised as a switch circle; sequential switching (e.g., IgG1 → IgE) remains possible','note start f12'));
+  const it=[['Cohesin loop extrusion & R-loops','Cytokine-induced germline transcription opens G-rich switch regions into stable R-loops (ssDNA exposed for AID) while cohesin extrudes the 3′ regulatory region (3′RR) to align donor Sμ and acceptor Sx in deletional orientation (Zhang, Alt et al., Nature 2019).'],
+   ['53BP1–Shieldin enforces NHEJ','Double-strand breaks at Sμ and Sx are protected from end resection by 53BP1–RIF1–Shieldin so classical NHEJ joins them productively rather than inverting or deleting via homologous recombination.'],
+   ['Sequential switching','High-affinity IgE rarely switches directly from IgM; it usually arises via sequential switching (IgM → IgG1 memory B cell → IgE) to inherit affinity-matured V regions.']];
   const b=bullets(n?24:30,y2+62,it,n?44:88,{d0:1.4,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 const CYT=[
- {k:'IL-4',rows:[['Made by','Th2 and Tfh cells'],['Human','IgG4 and IgE'],['Mouse','IgG1 and IgE'],['Typical setting','worm infections; allergy']]},
- {k:'IFN-γ',rows:[['Made by','Th1 and some Tfh cells'],['Human','IgG1 and IgG3 are favoured'],['Mouse','IgG2a (IgG2c in some strains)'],['Typical setting','viral and intracellular bacterial infections']]},
- {k:'TGF-β',rows:[['Made by','many cells; activated on the spot in gut tissue'],['Human','IgA (both subclasses)'],['Mouse','IgA, and IgG2b'],['Typical setting','mucosal tissues, often with retinoic acid']]},
- {k:'IL-21',rows:[['Made by','Tfh cells'],['Human','supports IgG1 and IgG3, and plasma-cell differentiation'],['Mouse','supports switching and plasma-cell differentiation'],['Typical setting','germinal centres']]}];
+ {k:'IL-4 / IL-13',rows:[['Source','Th2 and Tfh2/Tfh13 cells (Tfh13 drives high-affinity anaphylactic IgE; Gowthaman et al., Science 2019)'],['Human','IgG4 and IgE (via STAT6)'],['Mouse','IgG1 and IgE'],['Clinical note','dupilumab (anti-IL-4Rα) blocks this axis in asthma and atopic dermatitis']]},
+ {k:'IFN-γ',rows:[['Source','Th1, NK and Tfh1 cells'],['Human','favours IgG1 and IgG3 (plus T-bet⁺ B cells)'],['Mouse','IgG2a (IgG2c in C57BL/6)'],['Setting','viral and intracellular bacterial infections']]},
+ {k:'TGF-β (αvβ8)',rows:[['Source','activated locally by DC integrin αvβ8 in Peyer’s patches & ILFs'],['Human','IgA1 and IgA2 (APRIL boosts colonic IgA2)'],['Mouse','IgA and IgG2b'],['Setting','mucosal tissues, coupled with retinoic acid']]},
+ {k:'IL-21',rows:[['Source','Tfh and Tph cells'],['Human','drives IgG1, IgG3 and Blimp-1 plasma-cell differentiation; suppresses IgE in mice'],['Mouse','co-operates with IL-4/IFN-γ and sustains GC B-cell proliferation'],['Setting','T–B border and germinal centres']]}];
 let cytSel=0;
-function scC4(n){const c=CYT[cytSel];return explorer(n,{h:c.k,sub:'cytokine that steers switching',rows:c.rows,note:'Cytokines make a chosen switch region accessible to AID by switching on its transcription. CD40 signalling from the T cell is needed as well.'},{y:32});}
+function scC4(n){const c=CYT[cytSel];return explorer(n,{h:c.k,sub:'cytokine directing germline switch transcription',rows:c.rows,note:'Recall from Primer LX (Roco et al., 2019): most CSR occurs at the T–B border before germinal-centre entry, requiring CD40L + NF-κB alongside cytokine-driven STAT/SMAD germline transcripts.'},{y:32});}
 function scC5(n){
-  const items=[['FcγRI, FcγRIIA, FcγRIIIA','Activating IgG receptors on macrophages, neutrophils and NK cells: phagocytosis and antibody-dependent cell killing.'],
-   ['FcγRIIB','The only inhibitory Fc receptor. On B cells it damps activation; on myeloid cells it raises the threshold for response.'],
-   ['FcεRI','High-affinity IgE receptor on mast cells and basophils. Cross-linking by antigen triggers release of histamine and other mediators.'],
-   ['FcαRI and pIgR','FcαRI binds IgA on myeloid cells; the polymeric Ig receptor carries IgA and IgM across epithelia into secretions.']];
+  const items=[['FcγR activating vs inhibitory balance','Activating receptors (FcγRI, FcγRIIA, FcγRIIIA) signal via ITAMs; FcγRIIB is the sole inhibitory FcγR (ITIM → SHIP1). The activating-to-inhibitory (A/I) ratio sets the threshold for phagocytosis and ADCC.'],
+   ['N297 Fc glycosylation (critical!)','Every IgG CH2 domain carries a biantennary glycan at Asn297. Loss of core fucose (afucosylation) boosts FcγRIIIA affinity 10–100-fold — driving potent NK ADCC (used in obinutuzumab) but also severe inflammation in dengue ADE and COVID-19. Terminal α2,6-sialylation shifts IgG toward anti-inflammatory activity.'],
+   ['FcεRI & FcαRI','Mast-cell/basophil FcεRI binds IgE at Kd ~0.1 nM; human myeloid FcαRI (CD89, absent in mice) toggles between inhibitory ITAMi (monomeric IgA) and activating ITAM (IgA immune complexes).'],
+   ['Polymorphisms matter','FcγRIIA H131R (IgG2 binding in pneumococcal immunity) and FcγRIIIA V158F (NK ADCC efficacy of rituximab/trastuzumab) directly alter clinical outcomes.']];
   const c=cards(n,items,{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
 function scC6(n){
-  const rows=[['IgM','strong (one pentamer is enough)'],['IgG3','strong'],['IgG1','good'],['IgG2','weak'],['IgG4','none'],['IgA, IgE','none by the classical pathway']];
-  const t=wtable(n,['Human class','Classical-pathway activation'],rows,n?[[10,12],[140,22]]:[[24,20],[260,40]],{y0:30,R:n?354:620});
-  const p=para(n?16:24,t.y+14,'C1q binds the Fc regions of antibodies sitting close together on a surface. A single bound IgM pentamer, or several adjacent IgG molecules, starts the classical pathway, which coats the target with C3b for phagocytosis and can assemble the membrane-attack complex.',n?50:92,'note start f13',17,.8);
+  const rows=[['IgM','very strong (single surface-bound pentamer undergoes staple-like bend exposing C1q site)'],['IgG3','strongest IgG (long 62-aa hinge gives high Fab reach)'],['IgG1','strong once Fc regions assemble into hexamers'],['IgG2','weak unless densely arrayed on repeating polysaccharides'],['IgG4','none (Fab-arm exchange prevents dense arrays; weak C1q site)'],['IgA, IgE','none by classical pathway (IgA can engage lectin/alternative routes weakly)']];
+  const t=wtable(n,['Human class','Classical-pathway complement (C1q)'],rows,n?[[10,12],[140,22]]:[[24,18],[220,44]],{y0:30,R:n?354:620});
+  const p=para(n?16:24,t.y+14,'Hexameric IgG discovery (Diebolder et al., Science 2014; Ugurlar et al., 2018): IgG does not bind C1q as a lone monomer. Antigen-bound IgG molecules diffuse laterally in the membrane to assemble non-covalent Fc hexamers that dock the 6-headed C1q bouquet — explaining why antigen density, epitope height and membrane fluidity dictate complement lysis (and enabling HexaBody engineered antibodies).',n?50:92,'note start f13',17,.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 function scC7(n){
-  const items=[['Long life for IgG','FcRn rescues IgG and albumin taken up by endothelial cells from breakdown and returns them to the blood, giving most IgG a half-life of about three weeks.'],
-   ['Across the placenta','FcRn carries maternal IgG across the placenta, so newborns start life with their mother\'s IgG.'],
-   ['Shorter-lived classes','IgM, IgA and IgE are not rescued: their half-lives are about 5–10 days in serum, and only a few days for IgE.'],
-   ['Used in medicine','Therapeutic antibodies are engineered to bind FcRn more tightly to last longer, and FcRn blockers lower harmful autoantibodies.']];
+  const items=[['FcRn pH-dependent recycling','Endothelial and myeloid cells pinocytose IgG and albumin; at endosomal pH ~6.0, FcRn binds IgG Fc (His310/His435) and recycles it to pH 7.4 blood — giving IgG1/2/4 a ~21-day half-life (IgG3 ~7 days due to Arg435).'],
+   ['Placental transport & engineering','FcRn transports maternal IgG across syncytiotrophoblasts. Half-life-extended mAbs (YTE/LS mutations, e.g., nirsevimab for infant RSV) last ~3–6 months; FcRn blockers (efgartigimod, rozanolixizumab) rapidly deplete pathogenic autoantibodies in myasthenia gravis.'],
+   ['TRIM21 — intracellular antibody immunity','Non-enveloped viruses (adenovirus, rotavirus, norovirus) enter the cytosol still coated with IgG/IgA/IgM. The cytosolic Fc receptor and E3 ubiquitin ligase TRIM21 binds Fc, targets the virion to the proteasome and triggers NF-κB/IRF3 antiviral signalling (James lab).'],
+   ['Antibody-dependent enhancement (ADE)','Sub-neutralising, afucosylated anti-dengue IgG cross-links FcγRIIIA/IIA on myeloid cells, enhancing viral entry and cytokine storm — a key hurdle in dengue vaccine design.']];
   const c=cards(n,items,{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
 function scC8(n){
-  const rows=[['Subclasses','IgG1, IgG2, IgG3, IgG4','IgG1, IgG2a or IgG2c, IgG2b, IgG3'],
-   ['Strong effector subclasses','IgG1 and IgG3','IgG2a/c and IgG2b'],
-   ['Weak effector subclasses','IgG2 and IgG4','IgG1'],
-   ['Typical against carbohydrates','IgG2','IgG3'],
-   ['IgA subclasses','IgA1 and IgA2','one IgA']];
-  const t=wtable(n,['','Human','Mouse'],rows,n?[[10,12],[120,16],[240,16]]:[[24,22],[230,30],[440,28]],{y0:30,R:n?354:620});
-  const p=para(n?16:24,t.y+14,'The subclass names do not correspond across species: mouse IgG1 is not the equivalent of human IgG1. The C57BL/6 strain carries IgG2c in place of IgG2a. Always check which species an antibody result comes from.',n?50:92,'note start f13',17,.8);
+  const rows=[['Subclasses','IgG1, IgG2, IgG3, IgG4','IgG1, IgG2a (or IgG2c in C57BL/6), IgG2b, IgG3'],
+   ['High A/I & C1q fixers','IgG1 and IgG3','IgG2a/c and IgG2b'],
+   ['Low A/I / inhibitory-biased','IgG2 and IgG4 (Fab-arm exchange)','IgG1 (no Fab-arm exchange)'],
+   ['Anti-carbohydrate bias','IgG2 (FcγRIIA-H131 dependent)','IgG3 (forms self-associating cooperative arrays)'],
+   ['FcγR & FcαRI','FcγRIIA, FcγRIIIB (GPI-linked on neutrophils), FcαRI','FcγRIV (no IIA, no IIIB, no FcαRI)']];
+  const t=wtable(n,['','Human','Mouse'],rows,n?[[10,12],[120,16],[240,16]]:[[24,22],[225,31],[440,28]],{y0:30,R:n?354:620});
+  const p=para(n?16:24,t.y+14,'Human and mouse IgG subclasses diverged independently after speciation: never equate mouse IgG1 with human IgG1. Moreover, human neutrophils use FcγRIIA/IIIB and FcαRI whereas mice rely on FcγRIII/IV, so therapeutic mAb effector testing requires humanised FcγR mice.',n?50:92,'note start f13',17,.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 function scC9(n){
-  const rows=[['1959–69','Porter; Edelman','antibody chains and domain structure (Nobel 1972)'],
-   ['1966','Ishizaka and Ishizaka','IgE identified as the antibody of allergy'],
-   ['1978','Honjo and Kataoka','class switching deletes the constant genes in between'],
-   ['1989','Simister and Mostov','FcRn cloned; Brambell had predicted such a receptor in the 1960s'],
-   ['2000','Muramatsu, Honjo and colleagues','AID is needed for class switching']];
+  const rows=[['1959–69','Porter; Edelman','antibody chain and domain structure (Nobel 1972)'],
+   ['1978','Honjo and Kataoka','class switching deletes intervening constant-region DNA'],
+   ['1989','Simister and Mostov','FcRn cloned (confirming Brambell’s 1964 recycling hypothesis)'],
+   ['2007','van der Neut Kolfschoten et al.','human IgG4 Fab-arm exchange generates bispecific antibodies in vivo'],
+   ['2010','Mallery, James et al.','cytosolic Fc receptor TRIM21 neutralises viruses inside cells'],
+   ['2014','Diebolder et al.','antigen-bound IgG assembles into ordered Fc hexamers to bind C1q'],
+   ['2019–20','Zhang/Alt; Li et al.','cohesin loop extrusion in CSR; cryo-EM asymmetric IgM pentamer']];
   const t=wtable(n,['Year','Who','Finding'],rows,n?[[10,7],[66,14],[176,22]]:[[24,8],[100,24],[310,38]],{y0:30,R:n?354:620});
   return {vb:n?slim(t.y+6):wide(t.y+8),s:t.s};
 }
 const S=[
- {p:1,title:'Same binding, new job',draw:scC1,text:"An antibody's variable region decides what it binds and its constant region decides what it does. Class switching changes the constant region and keeps the variable region."},
- {p:1,title:'The five classes',draw:scC2,text:"There are five antibody classes, defined by the heavy-chain constant region. They differ in shape, amount in the blood, where they work and what they trigger."},
- {p:2,title:'Class-switch recombination',draw:scC3,text:"Switching joins the rearranged VDJ to a downstream constant gene by cutting out the DNA in between, at repetitive switch regions. AID starts the cuts."},
- {p:2,title:'Cytokines choose the class',chips:'cyt',draw:scC4,text:"Which class a B cell switches to depends on the cytokines it receives from helper T cells. Pick a cytokine to see what it favours in humans and in mice."},
- {p:3,title:'Fc receptors',draw:scC5,text:"Cells of the immune system read the antibody class through Fc receptors. Most activate the cell; one, FcγRIIB, holds it back."},
- {p:3,title:'Complement',draw:scC6,text:"Antibodies bound close together on a surface start the classical complement pathway. Classes and subclasses differ greatly in how well they do it."},
- {p:3,title:'FcRn',draw:scC7,text:"A single receptor, FcRn, gives IgG its long life in the blood and carries it across the placenta."},
- {p:4,title:'Human and mouse IgG',draw:scC8,text:"Humans and mice both have four IgG subclasses, but they are not equivalents, and the subclasses with strong effector functions have different names in the two species."},
- {p:4,title:'How it was found',draw:scC9,text:"Antibody structure was solved in the 1960s, IgE was found in 1966, switching was shown to delete DNA in 1978, and FcRn and AID were identified later."}];
+ {p:1,title:'Same binding, engineered effector',draw:scC1,text:"Constant regions are not passive handles. Loop-extrusion CSR, Fc N297 glycosylation, hexameric C1q assembly, IgG4 arm exchange and cytosolic TRIM21 turn one specificity into a precision effector toolkit."},
+ {p:1,title:'Modern structures of the five classes',draw:scC2,text:"Cryo-EM showed serum IgM is an asymmetric pentamer housing J chain and AIM/CD5L in a 50° gap, while human IgG4 dynamically swaps Fab arms in vivo to become functionally monovalent."},
+ {p:2,title:'Cohesin loop-extrusion CSR',draw:scC3,text:"Germline transcription opens R-loops for AID while cohesin extrudes the 3′ regulatory region to align Sμ and target switch regions; 53BP1–Shieldin blocks end resection to enforce deletional NHEJ."},
+ {p:2,title:'Cytokines and Tfh13',chips:'cyt',draw:scC4,text:"Cytokines select target switch regions via germline transcription at the T–B border — including Tfh13-driven IL-4/IL-13 directing high-affinity anaphylactic IgE."},
+ {p:3,title:'Fc receptors and N297 glycosylation',draw:scC5,text:"FcγR activating-to-inhibitory ratios and human FcγR polymorphisms govern effector potency, while core afucosylation of the conserved N297 Fc glycan boosts FcγRIIIA ADCC affinity 10–100-fold."},
+ {p:3,title:'Hexameric IgG and complement',draw:scC6,text:"IgG recruits the six-headed C1q bouquet only after assembling into ordered Fc hexamers on an antigenic surface — explaining why antigen density and geometry govern complement fixation."},
+ {p:3,title:'FcRn engineering and TRIM21',draw:scC7,text:"FcRn pH-dependent recycling underpins half-life-extended mAbs and autoantibody-depleting drugs, while cytosolic TRIM21 intercepts antibody-coated non-enveloped viruses inside cells and sends them to the proteasome."},
+ {p:4,title:'Human vs mouse IgG & FcRs',draw:scC8,text:"Mouse and human IgG subclasses and myeloid Fc receptors evolved independently (mice lack FcγRIIA, FcγRIIIB, FcαRI and IgG4 arm exchange), requiring humanised FcγR models for translational antibody work."},
+ {p:4,title:'Primary milestones',draw:scC9,text:"From Porter/Edelman and Honjo to IgG4 Fab-arm exchange (2007), TRIM21 (2010), hexameric IgG (2014) and cohesin CSR / IgM cryo-EM (2019–20), antibody effector biology now drives rational therapeutic design."}];
 const CHIPS={cyt:{list:CYT.map(c=>c.k),get:()=>cytSel,set:k=>cytSel=k}};
 const NAR='Narrator';
 const $=id=>document.getElementById(id);

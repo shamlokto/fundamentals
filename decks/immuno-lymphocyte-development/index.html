@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lymphocyte Development</title>
-<meta name="description" content="B-cell development in the bone marrow, B-cell tolerance and subsets, T-cell development in the thymus, positive and negative selection, AIRE and thymic regulatory T cells, with mouse and human compared.">
+<meta name="description" content="B-cell development and receptor editing, follicular/MZ/B-1 and ABC subsets, kinetic signalling in CD4/CD8 choice, two-step tTreg commitment, AIRE, FEZF2 and thymic mimetic cells, and mouse vs human caveats.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Lymphocyte Development">
-<meta property="og:description" content="B-cell development in the bone marrow, B-cell tolerance and subsets, T-cell development in the thymus, positive and negative selection, AIRE and thymic regulatory T cells, with mouse and human compared.">
+<meta property="og:description" content="B-cell development and receptor editing, follicular/MZ/B-1 and ABC subsets, kinetic signalling in CD4/CD8 choice, two-step tTreg commitment, AIRE, FEZF2 and thymic mimetic cells, and mouse vs human caveats.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/immuno-lymphocyte-development/">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,12 +150,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <a class="hubback" href="../../">← All primers</a>
   <header>
     <p class="eyebrow">Immunology · an animated primer</p>
-    <h1>How B and T cells are made, tested and kept from attacking the body</h1>
+    <h1>Checkpoints, kinetic lineage choice, thymic mimetic cells and tolerance</h1>
   </header>
   <nav class="parts" aria-label="Parts">
     <button id="part1" type="button">I · B cells</button>
     <button id="part2" type="button">II · T cells</button>
-    <button id="part3" type="button">III · Tolerance</button>
+    <button id="part3" type="button">III · Tolerance &amp; mimetic mTECs</button>
     <button id="part4" type="button">IV · Species and history</button>
   </nav>
   <section class="stage" aria-live="polite">
@@ -171,7 +171,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Textbook level (Janeway, 9th edition, chapter 8). Stages and markers are simplified; the B-1 and marginal-zone subsets are described mainly from mouse work.</p>
+  <p class="foot">Research-grade primer (Pass 2: primary literature and current debates). Includes 2022–2025 thymic mimetic-cell and peripheral-tolerance advances.</p>
 </div>
 <script>
 /* optional picture for the opening plate: decks/immuno-lymphocyte-development/cover.webp (transparent paper) or cover.jpg */
@@ -681,99 +681,96 @@ function artBullets(n,art,artW,artH,items,o={}){
 }
 
 /* ===================== deck ===================== */
-function scD1(n){return introPlate(n,{q:'If every receptor is made at random, why does the immune system not attack the body?',
-  belief:'Developing lymphocytes are tested twice: first that their receptor works at all, then that it does not react too strongly with self. Cells that fail are removed, re-edited or silenced. What leaves the bone marrow and thymus is a repertoire that is broad but largely self-tolerant.',
-  items:['B-cell stages in the bone marrow','B-cell subsets','T-cell stages in the thymus','Positive and negative selection','B-cell tolerance','AIRE and regulatory T cells'],
+function scD1(n){return introPlate(n,{q:'How does the immune system test random receptors against thousands of peripheral organs inside one tiny thymus and bone marrow?',
+  belief:'Central tolerance goes far beyond simple deletion: B cells extensively re-edit self-reactive light chains, T cells use kinetic signalling duration to pick CD4 vs CD8, and medullary thymic epithelial cells differentiate into “mimetic cells” that physically imitate peripheral organs.',
+  items:['B-cell bone-marrow checkpoints','B-cell subsets & age-associated B cells (ABCs)','T-cell kinetic signalling (ThPOK vs RUNX3)','Affinity model & two-step tTreg commitment','B-cell receptor editing & peripheral tolerance','AIRE, FEZF2 and thymic mimetic cells'],
   art:(cx,cy)=>blob(cx-60,cy,30,26,CAT[0])+T(cx-60,cy+4,'B','lab mid f14')+blob(cx+60,cy,30,26,CAT[1])+T(cx+60,cy+4,'T','lab mid f14')
     +T(cx-60,cy+44,'bone marrow','note mid f12')+T(cx+60,cy+44,'thymus','note mid f12'),artH:120});}
 function scD2(n){
-  const rows=[['Pro-B cell','heavy chain: D to J, then V to DJ','none yet'],
-   ['Large pre-B cell','heavy chain made; tested with surrogate light chain (VpreB + λ5)','pre-B-cell receptor'],
-   ['Small pre-B cell','light chain rearranges: κ first, then λ','none'],
-   ['Immature B cell','first full receptor; tested for self-reactivity; leaves the marrow as a transitional B cell','IgM'],
-   ['Mature naive B cell','completes maturation in the spleen; recirculates','IgM and IgD']];
-  const t=wtable(n,['Stage','What happens','On the surface'],rows,n?[[10,10],[100,18],[250,11]]:[[24,18],[180,44],[470,22]],{y0:30,R:n?354:620});
-  const p=para(n?16:24,t.y+14,'The pre-B-cell receptor is the first checkpoint: a heavy chain that cannot pair with the surrogate light chain sends no signal, and the cell dies. A working one stops further heavy-chain rearrangement and drives a burst of division before light-chain rearrangement starts.',n?50:92,'note start f13',17,.8);
+  const rows=[['Pro-B (PAX5/EBF1)','IGH D–J then V–DJ (cohesin loop extrusion)','Igα/Igβ only'],
+   ['Large pre-B','μ heavy chain tested with surrogate light chain (VpreB + λ5)','pre-BCR → proliferative burst'],
+   ['Small pre-B','IL-7R signalling drops; FOXO1 turns RAG back on; IGK → IGL','none'],
+   ['Immature B','tested on marrow self antigens; ~25–50% undergo light-chain editing','IgM'],
+   ['Transitional → Mature','T1/T2 spleen survival driven by BAFF–BAFF-R + tonic BCR','IgM and IgD']];
+  const t=wtable(n,['Stage','Molecular checkpoint','Surface'],rows,n?[[10,10],[100,18],[250,11]]:[[24,18],[185,43],[475,21]],{y0:30,R:n?354:620});
+  const p=para(n?16:24,t.y+14,'Pre-BCR signalling requires Bruton’s tyrosine kinase (BTK); BTK mutations arrest human B-cell development at the pro-B/pre-B transition (X-linked agammaglobulinaemia). In the periphery, BAFF availability acts as a competition filter that culls anergic self-reactive transitional B cells.',n?50:92,'note start f13',17,.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 const BSUB=[
- {h:'Follicular B cells',rows:[['Where','follicles of spleen and lymph nodes; recirculate in blood'],['Share','the large majority of mature B cells'],['Answer','protein antigens, with T-cell help'],['Outcome','germinal centres, class switching, memory and long-lived plasma cells']]},
- {h:'Marginal-zone B cells',rows:[['Where','the marginal zone of the spleen, where blood filters past'],['Answer','blood-borne particles and polysaccharides, often without T-cell help'],['Outcome','fast, mostly IgM antibody'],['Note','in mice they stay in the marginal zone; in humans similar cells also recirculate']]},
- {h:'B-1 cells',rows:[['Where','peritoneal and pleural cavities (mouse)'],['Origin','largely from fetal and neonatal precursors; self-renewing'],['Answer','common microbial carbohydrates and lipids'],['Outcome','“natural” IgM present before infection, and gut IgA'],['Note','well defined in mice; the human equivalent is still debated']]}];
-function scD3(n){const c=BSUB[bsubSel];return explorer(n,{h:c.h,sub:'mature B-cell subset',rows:c.rows,note:'Marginal-zone and B-1 cells answer carbohydrate antigens quickly, often without T-cell help.'},{y:32});}
+ {h:'Follicular B cells',rows:[['Niche','spleen and lymph-node follicles; recirculate via blood/lymph'],['Signals','tonic BCR + BAFF-R; low Notch2'],['Answer','T-dependent proteins and glycoconjugates'],['Outcome','germinal centres, SHM, memory B cells and BM long-lived plasma cells']]},
+ {h:'Marginal-zone (MZ) B cells',rows:[['Niche','splenic marginal sinus (mice: sessile; humans: IgM⁺CD27⁺ also recirculate and carry SHM)'],['Signals','Notch2–DLL1 signalling + high CR2 (CD21) and TLRs'],['Answer','blood-borne encapsulated bacteria and TI-2 polysaccharides'],['Outcome','rapid plasmablast wave and shuttle of complement-coated antigen to FDCs']]},
+ {h:'B-1a / B-1b & ABCs',rows:[['B-1 (mouse)','fetal-liver-derived, self-renewing in serosal cavities; B-1a supply natural IgM, B-1b make TI memory; human B-1 identity remains contested'],['ABCs (age-associated)','T-bet⁺ CD11c⁺ CXCR5⁻ B cells driven by TLR7/9 + IFN-γ + IL-21'],['Role of ABCs','accumulate with age, chronic viral/malaria infection and autoimmunity (SLE), where they drive extrafollicular autoantibodies']]}];
+function scD3(n){const c=BSUB[bsubSel];return explorer(n,{h:c.h,sub:'mature B-cell compartment',rows:c.rows,note:'Beyond the textbook trio, T-bet⁺ CD11c⁺ age-associated / atypical B cells (ABCs) are now recognised as major players in chronic infection and systemic lupus.'},{y:32});}
 function scD4(n){
-  const N=n?{dn:{x:180,y:40,w:230,t:'double negative|CD4⁻ CD8⁻ (TCRβ rearranges)',f:CAT[6]},b:{x:180,y:120,w:230,t:'β-selection: pre-TCR|(β + pre-Tα) signals',f:CAT[3]},dp:{x:180,y:200,w:230,t:'double positive|CD4⁺ CD8⁺ (TCRα rearranges)',f:CAT[4]},sel:{x:180,y:280,w:230,t:'positive and negative|selection on self MHC',f:CAT[2]},sp:{x:180,y:360,w:230,t:'single positive|CD4⁺ or CD8⁺, to the blood',f:CAT[1]}}
-    :{dn:{x:100,y:60,w:170,t:'double negative|CD4⁻ CD8⁻',f:CAT[6]},b:{x:300,y:60,w:170,t:'β-selection|pre-TCR signals',f:CAT[3]},dp:{x:510,y:60,w:170,t:'double positive|CD4⁺ CD8⁺',f:CAT[4]},sel:{x:510,y:170,w:170,t:'positive and|negative selection',f:CAT[2]},sp:{x:280,y:170,w:200,t:'single positive|CD4⁺ or CD8⁺',f:CAT[1]}};
+  const N=n?{dn:{x:180,y:40,w:235,t:'DN1–3 (Notch1):|TCRβ rearranges',f:CAT[6]},b:{x:180,y:120,w:235,t:'β-selection: pre-TCR|(β + pTα) + CXCR4',f:CAT[3]},dp:{x:180,y:200,w:235,t:'DP (CD4⁺CD8⁺):|sequential TCRα',f:CAT[4]},sel:{x:180,y:280,w:235,t:'cortex positive →|kinetic CD4/CD8 choice',f:CAT[2]},sp:{x:180,y:360,w:235,t:'medulla (CCR7): negative|selection & tTreg',f:CAT[1]}}
+    :{dn:{x:100,y:60,w:170,t:'DN1–3 (Notch1):|TCRβ rearranges',f:CAT[6]},b:{x:300,y:60,w:170,t:'β-selection:|pre-TCR signals',f:CAT[3]},dp:{x:510,y:60,w:175,t:'DP (CD4⁺CD8⁺):|sequential TCRα',f:CAT[4]},sel:{x:510,y:170,w:175,t:'kinetic CD4/CD8|choice (ThPOK/RUNX3)',f:CAT[2]},sp:{x:270,y:170,w:210,t:'medulla (CCR7): negative|selection & tTreg',f:CAT[1]}};
   const E=[['dn','b','',{}],['b','dp','',{}],['dp','sel','',{}],['sel','sp','',{}]];
   let s=G('a-fade',0,flow(N,E));
-  const it=[['Cortex','Double-negative cells rearrange the β chain; a working β chain pairs with pre-Tα and signals, then the α chain rearranges. Cortical epithelial cells carry out positive selection.'],
-   ['Medulla','Single-positive cells move to the medulla, where dendritic cells and medullary epithelial cells test them against a wide range of self antigens.'],
-   ['Lineage choice','A cell selected on class I becomes CD8; one selected on class II becomes CD4.'],
-   ['γδ cells','A minority of precursors rearrange γ and δ instead and leave as γδ T cells.']];
+  const it=[['Kinetic signalling model (Singer lab)','After positive selection in the cortex, all DP thymocytes first downregulate CD8 (becoming CD4⁺CD8ˡᵒ). If TCR signalling persists (MHC-II), GATA3 and ThPOK lock in the CD4 fate; if signalling drops because CD8 was lost (MHC-I), IL-7 signalling induces RUNX3 and the CD8 fate.'],
+   ['Cortical thymoproteasome','Cortical TECs express a unique β5t proteasome subunit that generates low-affinity “private” self peptides optimised for positive selection of a broad CD8 repertoire.'],
+   ['Two-wave negative selection','Strong self-reactivity triggers Bim-dependent deletion either in the cortex (ubiquitous self antigens) or after CCR7-driven migration to the medulla (tissue-restricted antigens).']];
   const b=bullets(n?24:30,n?420:240,it,n?44:88,{d0:.6,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 function scD5(n){
   const x0=n?24:60, x1=n?336:580, y=n?90:90, w=x1-x0;
-  const z=[[0,.3,n?'neglect':'death by neglect',CAT[6]],[.3,.7,n?'positive':'positive selection',CAT[1]],[.7,1,n?'deleted/Treg':'deleted, or Treg',CAT[3]]];
+  const z=[[0,.28,n?'neglect':'death by neglect',CAT[6]],[.28,.64,n?'positive':'positive selection',CAT[1]],[.64,.82,n?'tTreg/agonist':'tTreg / IEL',CAT[2]],[.82,1,n?'deleted':'deleted',CAT[3]]];
   let s='';
-  z.forEach(([a,b,lab,f],i)=>{s+=G('a-pop',(.2+i*.25).toFixed(2),box(x0+a*w,y-20,(b-a)*w,40,f,0)+T(x0+(a+b)/2*w,y+5,lab,'mono mid '+(n?'f10':'f12')));});
-  s+=G('a-fade',.9,arw(x0,y+40,x1,y+40,{w:1.4})+T((x0+x1)/2,y+64,'strength of binding to self peptide–MHC','note mid f12'));
-  const it=[['Too weak','About nine in ten double-positive cells never receive a survival signal and die in the cortex.'],
-   ['Moderate','A signal of moderate strength rescues the cell and sets its CD4 or CD8 fate. This is why mature T cells are restricted to self MHC.'],
-   ['Too strong','Strong binding, in the cortex or the medulla, triggers apoptosis (clonal deletion). Some cells in this range instead become thymic regulatory T cells.']];
+  z.forEach(([a,b,lab,f],i)=>{s+=G('a-pop',(.2+i*.2).toFixed(2),box(x0+a*w,y-20,(b-a)*w,40,f,0)+T(x0+(a+b)/2*w,y+5,lab,'mono mid '+(n?'f10':'f11')));});
+  s+=G('a-fade',.9,arw(x0,y+40,x1,y+40,{w:1.4})+T((x0+x1)/2,y+64,'strength & duration of self peptide–MHC TCR signal','note mid f12'));
+  const it=[['Death by neglect (>90%)','DP thymocytes fail to engage self pMHC within ~3–4 days and die; multiple sequential TCRα rearrangements give each cell several chances.'],
+   ['Agonist selection','High-affinity self-recognition does not only delete cells: it diverts clones into thymic Tregs (tTregs), CD8αα⁺ gut IEL precursors and iNKT cells.'],
+   ['Two-step tTreg commitment','Strong self-TCR signalling first generates CD25⁺Foxp3⁻ or CD25⁻Foxp3ˡᵒ precursors; IL-2/STAT5 then induces Foxp3 and demethylates the CNS2 (TSDR) enhancer for lifelong lineage stability.']];
   const b=bullets(n?24:30,y+90,it,n?44:88,{d0:1.1,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 function scD6(n){
-  const items=[['Receptor editing','A self-reactive immature B cell keeps rearranging its light chains, replacing the light chain until the receptor is no longer self-reactive. This rescues many cells.'],
-   ['Clonal deletion','If editing fails against a multivalent self antigen, such as a cell-surface molecule, the cell dies by apoptosis.'],
-   ['Anergy','A cell that meets a soluble self antigen can survive but stops responding, and lives only a short time in the periphery.'],
-   ['Ignorance','Cells whose self antigen is hidden or very scarce are left alone; they are a risk if the antigen is later exposed.']];
+  const items=[['Receptor editing (primary mechanism)','Wardemann and Nussenzweig showed ~55–75% of newly formed human bone-marrow B cells are self-reactive. Secondary IGK → IGL light-chain editing rescues ~25–50% of the normal mature B-cell repertoire before deletion is needed.'],
+   ['Clonal deletion','Multivalent membrane-bound self antigens that cannot be edited away trigger apoptosis in the bone marrow.'],
+   ['Anergy & BAFF competition','Soluble self antigens induce anergy (downregulated IgM, preserved IgD, damped Syk signalling); anergic B cells compete poorly for BAFF and die within days unless BAFF is excessive (as in SLE).'],
+   ['Peripheral checkpoints','Even mature human blood retains ~20% autoreactive naive B cells, held in check by T-cell tolerance, inhibitory receptors (CD22, FcγRIIB, Siglec-G) and Tfr cells inside germinal centres.']];
   const c=cards(n,items,{y:24});
-  const p=para(n?16:24,c.y+12,'Central tolerance in the bone marrow is backed up by peripheral tolerance: lack of T-cell help, inhibitory receptors and regulatory T cells.',n?50:92,'note start f13',17,1);
-  return {vb:n?slim(p.y+6):wide(p.y+8),s:c.s+p.s};
+  return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
 function scD7(n){
-  const items=[['AIRE','A transcriptional regulator in medullary thymic epithelial cells that switches on thousands of genes otherwise expressed only in particular tissues, such as insulin, so that T cells can be tested against them.'],
-   ['When AIRE fails','People with mutations in both copies of AIRE develop autoimmune polyendocrine syndrome type 1 (APECED), with autoimmunity against several endocrine organs. Aire-deficient mice show a similar multi-organ autoimmunity.'],
-   ['Thymic regulatory T cells','Some CD4 cells that bind self strongly switch on the transcription factor Foxp3 and become regulatory T cells, which suppress other T cells in the periphery.'],
-   ['When Foxp3 fails','Loss of Foxp3 causes fatal autoimmunity in scurfy mice and the IPEX syndrome in boys.']];
+  const items=[['AIRE & FEZF2','AIRE in medullary TECs releases paused RNA Pol II across thousands of silent tissue-restricted genes; FEZF2 controls an independent set of self antigens. Biallelic AIRE loss causes APECED (APS-1).'],
+   ['Thymic mimetic cells (2022–24)','Paradigm shift (Michelson, Benoist & Mathis, Cell 2022): post-AIRE mTECs co-opt peripheral lineage-defining TFs (POU2F3, HNF4, SOX8, MYOG) to differentiate into thymic tuft, microfold, enterocyte, keratinocyte and muscle-like mimetic cells!'],
+   ['Antigen handover to DCs','mTECs and mimetic cells transfer self proteins directly to thymic XCR1⁺ cDC1s and Sirpα⁺ cDC2s, which cross-present them for efficient negative selection and tTreg induction.'],
+   ['Foxp3 & 2025 Nobel','Loss of Foxp3 causes fatal autoimmunity (scurfy mice; human IPEX). Brunkow, Ramsdell and Sakaguchi shared the 2025 Nobel Prize for peripheral tolerance and regulatory T cells.']];
   const c=cards(n,items,{y:24});
-  const p=para(n?16:24,c.y+12,'Brunkow, Ramsdell and Sakaguchi shared the 2025 Nobel Prize for discoveries on peripheral tolerance and regulatory T cells.',n?50:92,'note start f13',17,1);
-  return {vb:n?slim(p.y+6):wide(p.y+8),s:c.s+p.s};
+  return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
 function scD8(n){
-  const items=[['B-1 cells','A clear population in mouse body cavities; whether humans have a true equivalent is still argued.'],
-   ['Marginal-zone B cells','Mouse cells stay in the splenic marginal zone; human cells with similar function also circulate and carry mutated receptors.'],
-   ['Thymus over life','The human thymus is most active before birth and in childhood and shrinks with age; laboratory mice are usually studied young.'],
-   ['Markers','Developmental stages are often named by different marker sets in the two species (for example B220 in mouse, CD19 and CD10 in human B-cell precursors).']];
+  const items=[['Thymic involution vs adult output','The human thymus involutes rapidly after puberty; adults maintain their naive T-cell pool mainly by peripheral homeostatic proliferation, whereas young laboratory mice still rely heavily on continuous thymic output.'],
+   ['Human B-1 & MZ debates','Mouse B-1a/B-1b cells are well defined in body cavities; whether human CD20⁺CD27⁺CD43⁺ cells are true B-1 equivalents is debated. Human MZ-like IgM⁺CD27⁺ B cells recirculate and carry somatic mutations, unlike sessile mouse MZ cells.'],
+   ['IL-7R vs B-cell development','IL-7 signalling is strictly required for mouse B-cell lymphopoiesis, whereas humans with IL7R mutations lack T cells (SCID) yet still make B cells.'],
+   ['Markers & timing','Precursor markers differ (mouse B220 vs human CD19/CD10), and human fetal immunity matures far earlier in gestation than mouse immunity, which completes maturation postnatally.']];
   const c=cards(n,items,{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
 function scD9(n){
-  const rows=[['1956','Glick, Chang and Jaap','removing the bursa of Fabricius stops antibody production in chickens'],
-   ['1961','Miller','mice thymectomised at birth lack T-cell immunity'],
-   ['1965','Cooper and Good','separate bursal (B) and thymic (T) lineages in chickens'],
-   ['1987','Kappler and Marrack','T cells reactive to self MHC products are deleted in the thymus'],
-   ['1988–89','Goodnow; Nemazee and Bürki','B-cell anergy and deletion in transgenic mice'],
-   ['1993','Tiegs, Gay, Nemazee and colleagues','receptor editing of self-reactive B cells'],
-   ['2002','Anderson and colleagues','AIRE drives expression of tissue antigens in the thymus']];
+  const rows=[['1956–65','Glick; Miller; Cooper & Good','separate bursal (B) and thymic (T) lymphocyte lineages'],
+   ['1987–93','Kappler/Marrack; Goodnow; Nemazee','thymic deletion, B-cell anergy and light-chain receptor editing'],
+   ['2002','Anderson et al.','AIRE drives ectopic tissue-antigen expression in mTECs'],
+   ['2003','Wardemann, Nussenzweig et al.','55–75% of nascent human B cells are self-reactive, pruned at two checkpoints'],
+   ['2008','Singer et al.','kinetic signalling model (ThPOK vs RUNX3) explains CD4/CD8 lineage choice'],
+   ['2022','Michelson, Benoist & Mathis','post-AIRE thymic mimetic cells mirror peripheral organs for T-cell tolerance'],
+   ['2025','Brunkow, Ramsdell & Sakaguchi','Nobel Prize for regulatory T cells and peripheral immune tolerance']];
   const t=wtable(n,['Year','Who','Finding'],rows,n?[[10,7],[66,14],[176,22]]:[[24,8],[100,24],[310,38]],{y0:30,R:n?354:620});
   return {vb:n?slim(t.y+6):wide(t.y+8),s:t.s};
 }
 const S=[
- {p:1,title:'Random receptors, tested cells',draw:scD1,text:"Gene rearrangement gives every new lymphocyte a receptor made at random. Some of those receptors do not work and some recognise the body's own molecules. Development is a series of tests that keeps the useful cells and removes or silences the dangerous ones."},
- {p:1,title:'B cells in the bone marrow',draw:scD2,text:"B cells develop in the bone marrow. They rearrange the heavy chain first, test it with a stand-in light chain, then rearrange a light chain and appear as immature B cells carrying IgM."},
- {p:1,title:'B-cell subsets',chips:'bsub',draw:scD3,text:"Mature B cells are not all alike. Pick a subset to see where it lives and what kind of antigen it answers."},
- {p:2,title:'T cells in the thymus',draw:scD4,text:"T-cell precursors leave the bone marrow for the thymus. There they rearrange their receptor genes, pass through a stage carrying both CD4 and CD8, and leave as cells carrying one or the other."},
- {p:2,title:'Positive and negative selection',draw:scD5,text:"A developing T cell's fate depends on how strongly its receptor binds self peptides on self MHC. Too weak and it dies of neglect; moderate and it survives; too strong and it is deleted or diverted."},
- {p:3,title:'Tolerance in B cells',draw:scD6,text:"An immature B cell whose receptor binds a self antigen in the bone marrow can edit its receptor, be deleted, or be made unresponsive. Tolerance continues in the periphery."},
- {p:3,title:'AIRE and thymic regulatory T cells',draw:scD7,text:"Cells in the thymic medulla make proteins normally found only in other tissues, under the control of the AIRE gene, so that T cells can be tested against them. Some self-reactive cells become regulatory T cells instead of being deleted."},
- {p:4,title:'Mouse and human',draw:scD8,text:"The main stages are shared, but some subsets and timings differ between mouse and human, and much of the subset biology was worked out in mice."},
- {p:4,title:'How it was found',draw:scD9,text:"The roles of the thymus and the bursa were found in the 1950s and 1960s. Clonal deletion, anergy and receptor editing were each shown directly in mice between 1987 and 1993, much of it in transgenic mice, and AIRE was linked to thymic tolerance in 2002."}];
+ {p:1,title:'Random receptors, layered checkpoints',draw:scD1,text:"Receptor assembly generates massive self-reactivity by default. Bone-marrow receptor editing, kinetic thymic lineage choice, AIRE/FEZF2 and thymic mimetic cells prune and repurpose self-reactive clones into a tolerant repertoire."},
+ {p:1,title:'B-cell checkpoints and BTK',draw:scD2,text:"B-cell precursors pass a BTK-dependent pre-BCR checkpoint before light-chain rearrangement and extensive receptor editing, then compete for BAFF in the spleen to survive to maturity."},
+ {p:1,title:'B-cell subsets and ABCs',chips:'bsub',draw:scD3,text:"Beyond follicular, marginal-zone and mouse B-1 cells, T-bet⁺ CD11c⁺ age-associated B cells (ABCs) expand during chronic infection, ageing and lupus. Pick a compartment to inspect."},
+ {p:2,title:'Kinetic CD4/CD8 lineage choice',draw:scD4,text:"After positive selection on β5t-generated cortical peptides, DP thymocytes transiently downregulate CD8: persistent MHC-II signalling induces ThPOK (CD4), whereas interrupted MHC-I signalling plus IL-7 induces RUNX3 (CD8)."},
+ {p:2,title:'Selection and two-step tTregs',draw:scD5,text:"Strong self-reactivity in the thymus does not only delete cells — it also drives agonist selection into tTregs, where TCR signals prime CD25⁺Foxp3⁻ precursors and IL-2/STAT5 demethylates CNS2 for lifelong stability."},
+ {p:3,title:'B-cell editing and peripheral restraint',draw:scD6,text:"Over half of nascent human B cells are autoreactive; receptor editing rescues a huge fraction, while BAFF competition, CD22/FcγRIIB and T-cell tolerance keep the surviving ~20% autoreactive mature B cells quiet."},
+ {p:3,title:'AIRE, FEZF2 and thymic mimetic cells',draw:scD7,text:"A 2022 paradigm shift revealed that post-AIRE medullary TECs physically differentiate into “mimetic cells” — thymic tuft, enterocyte, microfold and muscle-like cells — handing peripheral self antigens to thymic DCs."},
+ {p:4,title:'Mouse vs human caveats',draw:scD8,text:"Adult humans sustain naive T cells largely by peripheral proliferation after thymic involution, do not require IL-7R for B-cell genesis, and have recirculating mutated MZ-like B cells."},
+ {p:4,title:'Primary milestones',draw:scD9,text:"From thymectomy and clonal deletion to kinetic signalling, thymic mimetic cells (2022) and the 2025 Nobel Prize for Tregs, tolerance is now understood as an active, multi-layered programme."}];
 let bsubSel=0;
-const CHIPS={bsub:{list:['Follicular','Marginal zone','B-1'],get:()=>bsubSel,set:k=>bsubSel=k}};
+const CHIPS={bsub:{list:['Follicular','Marginal zone','B-1 & ABCs'],get:()=>bsubSel,set:k=>bsubSel=k}};
 const NAR='Narrator';
 const $=id=>document.getElementById(id);
 const stage=$('stage'), chips=$('chips'), dots=$('dots');
