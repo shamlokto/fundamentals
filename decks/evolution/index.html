@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Mutation, selection, drift and recombination; the fluctuation test, and what it does and does not prove.">
+<meta name="description" content="Mutation, selection, drift and recombination in bacteria: measured mutation rates, sweeps and clonal interference, bottlenecks down to a single cell, the Luria–Delbrück fluctuation test and what it does and does not prove, and recombination relative to mutation (r/m) across species.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Mutation, Selection and Drift">
-<meta property="og:description" content="Mutation, selection, drift and recombination; the fluctuation test, and what it does and does not prove.">
+<meta property="og:description" content="Mutation, selection, drift and recombination in bacteria: measured mutation rates, sweeps and clonal interference, bottlenecks down to a single cell, the Luria–Delbrück fluctuation test and what it does and does not prove, and recombination relative to mutation (r/m) across species.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/evolution/">
 <meta name="twitter:card" content="summary">
 <title>Mutation, Selection and Drift</title>
@@ -167,7 +167,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Rates, frequencies and population sizes are representative figures for teaching and vary widely between species and conditions. Simulations are illustrative, not fitted to data.</p>
+  <p class="foot">Research-grade primer (Pass 2: primary literature). Rates and population sizes are for the organisms and studies named and vary widely between species and conditions; r/m values are the multilocus sequence typing estimates of Vos &amp; Didelot (2009). Simulations are illustrative, not fitted to data.</p>
 </div>
 <script>
 
@@ -501,10 +501,10 @@ function keyRow(x,y,items,o={}){
   return s;}
 /* ===================== Part I · the forces ===================== */
 function scE1(n){
-  const F=[['Mutation','makes variation','Copying errors, damage and mobile elements change the sequence. The raw material, but a slow one: most changes are neutral or harmful.',CORE],
-   ['Selection','sorts variation','Variants that leave more descendants become common. Strong in large populations, and the only force that makes organisms fit their environment.',PHG],
-   ['Drift','randomises variation','Who reproduces is partly luck. In small populations this overwhelms weak selection, and can fix harmful changes.',TNC],
-   ['Recombination','rearranges variation','Horizontal transfer brings in DNA from elsewhere. It lets a lineage acquire in one step what mutation would take ages to build.',INTC]];
+  const F=[['Mutation','makes variation','Copying errors, damage and mobile elements change the sequence. The raw material, but a slow one: about one new mutation per thousand genomes copied.',CORE],
+   ['Selection','sorts variation','Variants that leave more descendants become common. Efficient in large populations, and the only force that fits organisms to their environment.',PHG],
+   ['Drift','randomises variation','Who reproduces is partly luck. In small populations and at bottlenecks this overwhelms weak selection, and can fix harmful changes.',TNC],
+   ['Recombination','rearranges variation','Transformation, transduction and conjugation bring in DNA from other cells: in one step, what mutation would take ages to build.',INTC]];
   let s='',y;
   const maxL=Math.max(...F.map(f=>wrap(f[2],24).length));
   if(!n){F.forEach((f,i)=>{const cx=88+i*156;
@@ -515,23 +515,25 @@ function scE1(n){
     s+=G('a-fade',(i*.4).toFixed(1),`<circle cx="30" cy="${y+4}" r="13" fill="${f[3]}" fill-opacity=".25" stroke="${f[3]}" stroke-width="1.8"/>`
       +T(52,y,f[0],'cname start f14')+T(52,y+16,f[1],'mono acc start f11')+L.map((l,j)=>T(16,y+38+j*15,l,'note start f12')).join(''));
     y+=44+L.length*15+12;});}
-  const p=para(n?16:24,y,'Every bacterial population is shaped by these four at once. Which one dominates depends on numbers: in a large, dense population selection is efficient and drift is weak; in a small one, passing through a bottleneck, the reverse. This deck is about how to tell them apart from data.',n?50:92,'note start f13',17,2);
+  const p=para(n?16:24,y,'Every bacterial population is shaped by all four at once. Which one dominates depends on numbers: selection can see a variant only if its advantage s is larger than about 1/Ne, the reciprocal of the effective population size. In a large population selection is efficient and drift is weak; through a bottleneck, the reverse. This deck is about how to tell the four apart from data.',n?50:92,'note start f13',17,2);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
 function scE2(n){
-  const rows=[['Per base, per generation','1 in 10 billion to 1 in 2 billion','E. coli, mutation-accumulation lines'],
-   ['Per genome, per generation','about 0.001','roughly one mutation per thousand divisions'],
-   ['Per gene, per generation','about 1 in 10 million to 1 in a million','so 10⁹ cells carry mutants of every gene'],
-   ['Mutator strains','10–100× higher','mismatch-repair or GO-system defects'],
-   ['Under SOS induction','raised for the duration','error-prone Pol IV and Pol V']];
+  const rows=[['Per base, per generation','≈2 in 10 billion','E. coli K-12 mutation-accumulation lines, whole genomes sequenced (Lee et al. 2012)'],
+   ['Per genome, per generation','≈0.001','one mutation per thousand divisions; small indels about a tenth as frequent'],
+   ['Per gene, per generation','≈2 in 10 million','any change in a 1 kb gene; so 10⁹ cells carry mutants of every gene'],
+   ['Mutator strain','≈140× higher','mismatch repair lost (mutL); GO-system and proofreading defects are mutators too'],
+   ['Under SOS induction','raised for the duration','error-prone Pol IV and Pol V'],
+   ['Across bacteria','≈100-fold range','lowest where effective populations are largest']];
   const t=wtable(n,['Measure','Typical value','Note'],rows,n?[[10,13],[112,15],[224,20]]:[[24,22],[210,24],[400,34]],{y0:32});
   let y=t.y+16,s=t.s;
   s+=G('a-fade',1.4,n?T(16,y,'Why the per-genome number','cname start f14')+T(16,y+20,'is the one to remember','cname start f14'):T(24,y,'Why the per-genome number is the one to remember','cname start f14'));
   y+=n?42:22;
-  const q=para(n?16:24,y,'An overnight culture reaching 10⁹ cells has gone through about 30 doublings and roughly 10⁹ divisions. At 0.001 mutations per genome per generation that is about a million mutational events in the tube — so roughly a fifth of all the bases in the genome have been changed in at least one cell, and a resistance that several different point mutations can give is almost always already there before you add the drug.',n?50:92,'note start f13',17,1.6);
-  const b=bullets(n?24:30,q.y+12,[['Mutations are not uniform','Transitions outnumber transversions; some sequence contexts and homopolymer runs mutate far more often; and the two strands differ. A “mutation rate” is an average over a very uneven landscape.'],
-   ['The spectrum is informative','Which changes dominate tells you which repair system is missing — the logic of the mutator plate in the DNA repair deck.']],n?44:88,{d0:2,gap:24});
+  const q=para(n?16:24,y,'An overnight culture reaching 10⁹ cells has gone through about 30 doublings and roughly 10⁹ divisions. At 0.001 mutations per genome per generation that is about a million mutational events in the tube, so roughly a fifth of all the bases in the genome have been changed in at least one cell, and a resistance that several different point mutations can give is almost always already there before you add the drug.',n?50:92,'note start f13',17,1.6);
+  const b=bullets(n?24:30,q.y+12,[['Mutations are not uniform','Transitions outnumber transversions; wild-type E. coli is biased from G:C towards A:T; homopolymer runs slip far more often; and the two strands differ. A “mutation rate” is an average over a very uneven landscape.'],
+   ['The spectrum is informative','Which changes dominate tells you which repair system is missing: without mismatch repair the bias reverses, towards A:T to G:C transitions. This is the logic of the mutator plate in the DNA repair deck.'],
+   ['Rates themselves evolve','Selection lowers the mutation rate until further improvement is too small for it to see, about 1/Ne: the drift-barrier hypothesis (Sung et al. 2012). Mutators can still spread by hitchhiking with the beneficial mutations they produce.']],n?44:88,{d0:2,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+q.s+b.s};
 }
 
@@ -547,8 +549,9 @@ function scE3(n){
     :keyRow(P.x+10,P.y+P.h+54,[['s = 0.30',PHG],['s = 0.15',CORE],['s = 0.05',TNC]],{cw:120,fs:'f11'}));
   let y=P.y+P.h+(n?118:80);
   const b=bullets(n?24:30,y,[['A sweep looks like this','One beneficial variant, starting as a single cell in a million, rises as a sigmoid. A 15 percent advantage takes about 90 generations to reach half the population and about 140 to pass 99.9 percent: some three weeks of daily 1:100 transfers, at 6.6 generations a day.'],
+   ['Most winners never start','Every new mutation begins as one cell and is usually lost by chance. Its probability of escaping is only about 2s (Haldane 1927), so even a 5 percent advantage succeeds about one time in ten.'],
    ['Hitchhiking','Everything physically linked to the winner is dragged to fixation with it. In a clonal organism that is the whole chromosome, which is why a single adaptive mutation can wipe out diversity across a genome.'],
-   ['Clonal interference','In large populations several beneficial mutations arise in different lineages at once and compete. Most good mutations are lost, and adaptation is slower than the sum of its parts.']],n?44:88,{d0:1.8,gap:24});
+   ['Clonal interference','In large populations several beneficial mutations arise in different lineages at once and compete (Gerrish & Lenski 1998). Most good mutations are lost, and adaptation is slower than the sum of its parts.']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
@@ -569,8 +572,9 @@ function scE4(n){
     s+=G('a-fade',(.2+i*.6).toFixed(1),T(lx,ly,l[0],'cname start f13')+(n?[l[1]]:wrap(l[1],24)).map((m,j)=>T(lx,ly+(n?14:16)+j*14,m,'note start f11')).join(''));});
   if(!n)s+=G('a-fade',.9,arw(gx[0]+8*19+6,gy[0]+34,gx[1]-8,gy[1]+34)+arw(gx[1]+14+3*19+6,gy[1]+34,gx[2]-8,gy[2]+34));
   let y=n?gy[2]+4*19+40:gy[0]+4*19+84;
-  const b=bullets(n?24:30,y,[['Drift is sampling error','No variant here is fitter. The frequencies changed because only a handful of cells founded the next population, and which ones is luck.'],
+  const b=bullets(n?24:30,y,[['Drift is sampling error','No variant here is fitter. The frequencies changed because only a handful of cells founded the next population, and which ones is luck. A neutral variant at frequency p ends up fixed with probability p.'],
    ['Bacteria pass through bottlenecks constantly','Transmission between hosts, colonisation of a new site, a course of antibiotics, a single-colony purification in the laboratory. Each resets diversity.'],
+   ['Sometimes down to one cell','In infant mice co-infected with influenza A virus, Streptococcus pneumoniae passes through single-cell bottlenecks when it invades the blood and when it transmits to a new host (Kono et al. 2016). In mice given a million pneumococci intravenously, the bacteraemia that follows is usually founded by one cell (Gerlini et al. 2014).'],
    ['Within-host populations are small','Even in a heavy infection the effective population size can be tiny, so neutral and even mildly harmful variants can reach high frequency. That matters when reading genomes from a chronic infection.']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
@@ -594,7 +598,7 @@ function scE5(n){
   s+=G('a-fade',.4,treeA(x,ay)+T(x,ay-28,'If exposure induces resistance','cname start f13')+T(x,ay+h+22,n?'the same small chance at plating;':'the same small chance at plating,','note start f12')+T(x,ay+h+36,n?'no clone behind it':'with no clone behind it','note start f12'));
   s+=G('a-fade',1,treeB(bx,by)+T(bx,by-28,'If mutations arise at random, before exposure','cname start f13')+T(bx,by+h+22,'one early mutation (◆) leaves a whole','note start f12')+T(bx,by+h+36,'clone of resistant descendants','note start f12'));
   let yy=(n?by+h:Math.max(ay,by)+h)+(n?60:62);
-  const p=para(n?16:24,yy,'Both produce resistant colonies. They differ in how the number of resistant cells varies from culture to culture — and that is measurable, which is the whole idea.',n?50:92,'note start f13',17,1.6);
+  const p=para(n?16:24,yy,'Both produce resistant colonies. They differ in how the number of resistant cells varies from culture to culture, and that is measurable, which is the whole idea. Luria and Delbrück, who shared the 1969 Nobel Prize with Alfred Hershey, put the question in 1943 to E. coli B and the phage now called T1.',n?50:92,'note start f13',17,1.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
@@ -609,20 +613,21 @@ function histo(P,data,bins,col){
   return s;}
 function scE6(n){
   const bins=[[0,0],[1,2],[3,6],[7,20],[21,1e6]], labs=['0','1–2','3–6','7–20','>20'];
-  const P1=n?xyPlot(44,46,286,120,[0,5],[0,16],{xlab:'resistant colonies per plate',ylab:'cultures',xdy:36,ydx:14})
-            :xyPlot(60,52,240,130,[0,5],[0,16],{xlab:'resistant colonies per plate',ylab:'cultures',xdy:36,ydx:16});
-  const P2=n?xyPlot(44,252,286,120,[0,5],[0,16],{xlab:'resistant colonies per plate',ylab:'cultures',xdy:36,ydx:14})
-            :xyPlot(350,52,240,130,[0,5],[0,16],{xlab:'resistant colonies per plate',ylab:'cultures',xdy:36,ydx:16});
-  let s=G('a-fade',0,P1.s+T(P1.x+P1.w/2,P1.y-14,'If exposure induced resistance','cname mid f13')+histo(P1,INDUCED,bins,CORE)
+  const P1=n?xyPlot(50,46,280,120,[0,5],[0,16],{xlab:'resistant colonies per plate',ylab:'cultures',xdy:36,ydx:32})
+            :xyPlot(60,52,240,130,[0,5],[0,16],{xlab:'resistant colonies per plate',ylab:'cultures',xdy:36,ydx:30});
+  const P2=n?xyPlot(50,252,280,120,[0,5],[0,16],{xlab:'resistant colonies per plate',ylab:'cultures',xdy:36,ydx:32})
+            :xyPlot(350,52,240,130,[0,5],[0,16],{xlab:'resistant colonies per plate',ylab:'cultures',xdy:36,ydx:30});
+  const yTicks=P=>[0,5,10,15].map(v=>`<path d="M${P.x} ${FX(P.py(v))} h-4" stroke="${AXC}"/>`+T(P.x-7,FX(P.py(v)+3),v,'mono end f10')).join('');
+  let s=G('a-fade',0,P1.s+yTicks(P1)+T(P1.x+P1.w/2,P1.y-14,'If exposure induced resistance','cname mid f13')+histo(P1,INDUCED,bins,CORE)
     +labs.map((l,i)=>T(FX((P1.px(i)+P1.px(i+1))/2),P1.y+P1.h+16,l,'note mid f10')).join(''));
-  s+=G('a-fade',.8,P2.s+T(P2.x+P2.w/2,P2.y-14,'What is actually seen','cname mid f13')+histo(P2,SPONT,bins,PHG)
+  s+=G('a-fade',.8,P2.s+yTicks(P2)+T(P2.x+P2.w/2,P2.y-14,'What is actually seen','cname mid f13')+histo(P2,SPONT,bins,PHG)
     +labs.map((l,i)=>T(FX((P2.px(i)+P2.px(i+1))/2),P2.y+P2.h+16,l,'note mid f10')).join(''));
   let y=(n?P2.y+P2.h:P1.y+P1.h)+(n?66:68);
   const m1=INDUCED.reduce((a,b)=>a+b,0)/INDUCED.length, v1=INDUCED.reduce((a,b)=>a+(b-m1)*(b-m1),0)/(INDUCED.length-1);
   const m2=SPONT.reduce((a,b)=>a+b,0)/SPONT.length, v2=SPONT.reduce((a,b)=>a+(b-m2)*(b-m2),0)/(SPONT.length-1);
   const rows=[[n?'Induced (sim.)':'If induced (simulated)',m1.toFixed(1),v1.toFixed(1),(v1/m1).toFixed(2)],[n?'Spontaneous (sim.)':'Spontaneous (simulated)',m2.toFixed(1),v2.toFixed(0),(v2/m2).toFixed(0)]];
   const t=wtable(n,['',n?'mean':'mean',n?'var.':'variance',n?'var / mean':'variance / mean'],rows,n?[[8,17],[160,5],[216,6],[268,10]]:[[24,22],[260,10],[370,12],[490,12]],{y0:y,d0:1.6});
-  const p=para(n?16:24,t.y+12,'Both sets are simulated, 20 cultures each, to show the pattern. For a Poisson process the variance equals the mean. The real data are wildly over-dispersed: most plates have nothing and a few have a jackpot. That single statistic — variance far larger than the mean — is the whole proof.',n?50:92,'note start f13',17,2);
+  const p=para(n?16:24,t.y+12,'Both sets are simulated, 20 cultures each, to show the pattern. For a Poisson process the variance equals the mean. Under random mutation most plates have nothing and a few have a jackpot, so the variance is far larger than the mean: the Luria–Delbrück distribution. The 1943 cultures looked like the second panel, and that single statistic was the proof. Replica plating later found the resistant clones in place before any exposure (Lederberg & Lederberg 1952).',n?50:92,'note start f13',17,2);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 
@@ -631,8 +636,8 @@ function scE7(n){
   const steps=[['Grow many small parallel cultures','Each is started from a few cells, too few to contain a resistant mutant already, and grown without selection to a final size N.'],
    ['Plate each entire culture on selection','Count resistant colonies per culture. The whole culture is plated, so the count is the number of resistant cells it contained.'],
    ['Plate a few dilutions without selection','To measure N, the final number of cells. The mutation rate is per cell division, so you need the denominator.'],
-   ['Use the distribution, not the mean','The mean is dominated by jackpots and is a poor estimator. Fit m, the expected number of mutational events, from the shape — by the p0 method if there are enough zero plates, or by maximum likelihood (the MSS algorithm).'],
-   ['Convert to a rate','μ = m / N, mutations per cell per division. Report it with a confidence interval; these estimates are noisy.']];
+   ['Use the distribution, not the mean','The mean is dominated by jackpots and is a poor estimator. Fit m, the expected number of mutational events, from the shape: by the p0 method when 10–70% of cultures have no mutants (m from 0.3 to 2.3), or better by maximum likelihood (the Ma–Sandri–Sarkar algorithm).'],
+   ['Convert to a rate','μ = m / N, mutations per cell per division. Report it with a confidence interval; these estimates are noisy. Tools such as rSalvador and FALCOR do the fitting and the intervals.']];
   const x=n?16:24, W=n?332:288;
   if(n){steps.forEach((st,i)=>{const b=boxItem(x,y,W,st[0],st[1],{num:i+1,cw:6.1});s+=G('a-fade',(i*.3).toFixed(1),b.s);y+=b.h+9;});}
   else{for(let r=0;r<2;r++){const a=boxItem(24,y,288,steps[2*r][0],steps[2*r][1],{num:2*r+1}),bb=boxItem(328,y,288,steps[2*r+1][0],steps[2*r+1][1],{num:2*r+2}),h=Math.max(a.h,bb.h);
@@ -645,18 +650,18 @@ function scE7(n){
       :Tc(320,y+28,'p₀ = e⁻ᵐ   so   m = −ln(fraction of cultures with no mutants)','#2F5276',14,'mono mid','600')));
   y+=(n?100:70);
   const b=bullets(n?24:30,y,[['Why not just count mutants in one big culture','Because the answer depends entirely on when the first mutation happened in that one culture. Parallel cultures convert that unknowable timing into a distribution you can fit.'],
-   ['Plating efficiency and phenotypic lag','A newly mutated cell may need several generations before it survives selection. Both inflate or deflate the estimate; good protocols control for them.']],n?44:88,{d0:2,gap:24});
+   ['Plating efficiency and phenotypic lag','Not every mutant plated forms a colony, and a newly mutated cell may need several generations before it survives selection. Both distort the estimate; good protocols measure and correct for them.']],n?44:88,{d0:2,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+eq+b.s};
 }
 
 const LDQ=[
- {q:'Do resistant mutants arise before the antibiotic is added?',a:'Yes, this is exactly what it shows',ok:1,t:'The over-dispersed distribution can only be produced by mutations occurring at random times during growth, before any contact with the selective agent. This was the point in 1943 and it still is.'},
- {q:'Does it measure the mutation rate?',a:'Yes, if you fit the distribution properly',ok:1,t:'Fitting m and dividing by the final population size gives mutations per cell per division. Using the mean number of mutants instead is a common and serious error: the mean is dominated by jackpot cultures.'},
- {q:'Does it prove that mutations are not caused by the environment at all?',a:'No',ok:0,t:'It shows that resistance to this agent was not induced by this agent. Other stresses genuinely do raise mutation rates — the SOS response is the clearest case — and that is not in conflict with Luria and Delbrück.'},
- {q:'Does it rule out all adaptive responses to stress?',a:'No',ok:0,t:'Stress-induced mutagenesis is real and raises mutation rates in response to conditions, and contingency loci keep variation high at particular sites all the time. The fluctuation test addresses the specific claim that the selective agent instructs the specific resistance.'},
+ {q:'Do resistant mutants arise before the antibiotic is added?',a:'Yes, this is exactly what it shows',ok:1,t:'The over-dispersed distribution can only be produced by mutations occurring at random times during growth, before any contact with the selective agent. This was the point in 1943 and it still is. Replica plating gave the direct proof in 1952: the Lederbergs isolated phage-resistant clones from cells that had never met the phage.'},
+ {q:'Does it measure the mutation rate?',a:'Yes, if you fit the distribution properly',ok:1,t:'Fitting m by maximum likelihood and dividing by the final population size gives mutations per cell per division. Using the mean number of mutants instead is a common and serious error: the mean is dominated by jackpot cultures.'},
+ {q:'Does it prove that mutations are not caused by the environment at all?',a:'No',ok:0,t:'It shows that resistance to this agent was not induced by this agent. Other stresses genuinely do raise mutation rates. DNA damage induces the SOS response and its error-prone polymerases, and E. coli that cannot cleave LexA fails to evolve ciprofloxacin resistance during infection (Cirz et al. 2005). That is not in conflict with Luria and Delbrück.'},
+ {q:'Does it rule out all adaptive responses to stress?',a:'No',ok:0,t:'Stress-induced mutagenesis is real, and contingency loci keep variation high at particular sites all the time. The 1988 proposal of Cairns and colleagues that selection directs mutations to where they are needed did not survive later experiments. One system is truly instructed: CRISPR–Cas copies a piece of the invading phage into the genome as a new spacer (Barrangou et al. 2007). The fluctuation test addresses only the claim that the selective agent instructs the specific resistance.'},
  {q:'Can a jackpot culture tell you the rate on its own?',a:'No',ok:0,t:'A single culture gives one number whose value depends on when its first mutation happened. Only the spread across many parallel cultures carries the information.'},
- {q:'Does it distinguish mutation from selection of pre-existing variants?',a:'Partly',ok:2,t:'It shows the variants pre-exist the selection. It does not by itself say whether they arose by mutation in your culture or were already present in the inoculum — which is why cultures are started from very few cells.'},
- {q:'Does it work for things other than resistance?',a:'Yes, for any rare, selectable, heritable change',ok:1,t:'Fluctuation analysis is used for phage resistance, antibiotic resistance, reversion of auxotrophy, loss of a counter-selectable marker, and to compare mutator strains. The requirement is a clean selection and a heritable phenotype.'}];
+ {q:'Does it distinguish mutation from selection of pre-existing variants?',a:'Partly',ok:2,t:'It shows the variants pre-exist the selection. It does not by itself say whether they arose by mutation in your culture or were already present in the inoculum, which is why cultures are started from very few cells.'},
+ {q:'Does it work for things other than resistance?',a:'Yes, for any rare, selectable, heritable change',ok:1,t:'Fluctuation analysis is used for phage resistance, antibiotic resistance (rifampicin and nalidixic acid are the usual reporters), reversion of auxotrophy, loss of a counter-selectable marker, and to compare mutator strains. The requirement is a clean selection and a heritable phenotype.'}];
 let ldSel=0;
 function pmark(x,y,ok,r){return ok===2?`<circle cx="${x}" cy="${y}" r="${r}" fill="#C99A2E"/><path d="M${x-r*.5} ${y} h${r}" stroke="#F3EDE0" stroke-width="${r>6?2.4:1.8}" stroke-linecap="round"/>`:mark(x,y,ok===1,r);}
 function scE8(n){
@@ -688,9 +693,9 @@ function scE9(n){
     +(n?T(x,y+d3-18,'foreign sequence','note start f11'):'')
     +arw(x+.42*w,y+d2+12,x+.42*w,y+d3-(n?46:12),{blue:1}));
   let yy=y+d3+(n?40:44);
-  const b=bullets(n?24:30,yy,[['Bacteria recombine, but not like us','There is no meiosis and no reciprocal exchange of whole genomes. A fragment arrives, and homologous recombination replaces the matching stretch — a patch, typically a few kilobases.'],
-   ['The clonal frame','Most of the chromosome descends vertically, punctuated by imported patches. Reconstructing a phylogeny means finding and masking those patches first, or the tree will be wrong.'],
-   ['r/m','The ratio of nucleotide changes brought in by recombination to those from mutation. It is near zero in Mycobacterium tuberculosis, below 1 in Staphylococcus aureus and Escherichia coli, and about 14 in Helicobacter pylori and 23 in Streptococcus pneumoniae (MLST estimates; other methods give different numbers) — the same species concept does not stretch across that range.']],n?44:88,{d0:1.6,gap:24});
+  const b=bullets(n?24:30,yy,[['Bacteria recombine, but not like us','There is no meiosis and no reciprocal exchange of whole genomes. A fragment arrives by transformation, transduction or conjugation, and homologous recombination replaces the matching stretch: a patch, typically a few kilobases. In pneumococcal transformation the patches average 2.3 kb (Croucher et al. 2012).'],
+   ['The clonal frame','Most of the chromosome descends vertically, punctuated by imported patches. Reconstructing a phylogeny means finding and masking those patches first, or the tree will be wrong. Gubbins and ClonalFrameML find them as dense clusters of substitutions.'],
+   ['r/m','The ratio of nucleotide changes brought in by recombination to those from mutation. It is near zero in Mycobacterium tuberculosis, below 1 in Staphylococcus aureus and Escherichia coli, and about 14 in Helicobacter pylori and 23 in Streptococcus pneumoniae (MLST estimates; other methods give different numbers) — the same species concept does not stretch across that range. Whole genomes of one pneumococcal lineage, PMEN1, gave 7.2 (Croucher et al. 2011).']],n?44:88,{d0:1.6,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
@@ -701,22 +706,24 @@ function scE10(n){
   const TL=n?['Recombination relative to mutation (r/m)','MLST; Vos & Didelot 2009, Table 1','E. coli: ET-1 group; M. tuberculosis: other studies']:['Recombination relative to mutation (r/m), from MLST data','Vos & Didelot 2009, Table 1 (E. coli: ET-1 group); M. tuberculosis from other studies','other methods and datasets give values several-fold different'], t0=(TL.length-1)*18;
   let s=G('a-fade',0,TL.map((l,i)=>T(n?16:24,28+i*18,l,i?'note start '+(n?'f11':'f12'):'cname start '+(n?'f13':'f14'))).join(''));
   const bw=n?150:280, bx=n?170:300;
-  s+=G('a-fade',.3,barRow(n?16:24,62+t0,bw,sp.map(x=>[x[0],x[1],x[3],x[4]]),25,{bx:bx-(n?16:24),rh:n?34:30,fs:n?'f11':'f12'}));
-  let y=62+t0+sp.length*(n?34:30)+(n?16:18);
-  s+=G('a-fade',1.2,sp.filter(x=>x[2]).map((x,i)=>'').join(''));
+  s+=G('a-fade',.3,barRow(n?16:24,62+t0,bw,sp.map(x=>[`<tspan style="font-style:italic">${x[0]}</tspan>`,x[1],x[3],x[4]]),25,{bx:bx-(n?16:24),rh:n?34:30,fs:n?'f11':'f12'}));
+  let y=62+t0+sp.length*(n?34:30)-(n?12:8);
+  s+=G('a-fade',1.2,T(n?16:24,y,n?'the three highest are naturally competent':'the three species with the highest values are naturally competent for transformation','note start '+(n?'f11':'f12')));
+  y+=n?34:36;
   const b=bullets(n?24:30,y,[['Why it matters for typing','In a highly recombining species two isolates can share most of their genome and still differ at the locus you sequenced. MLST was designed around this; whole-genome approaches must still mask recombinant regions.'],
-   ['Why it matters for resistance','Recombination lets a strain acquire a resistant allele from a relative in one step. The mosaic penicillin-binding protein genes of the pneumococcus, assembled from commensal streptococcal DNA, are the classic case.'],
-   ['Why it matters for vaccines','Capsule switching happens by recombination at the cps locus, so a strain can change the thing a vaccine targets without changing anything else.']],n?44:88,{d0:1.6,gap:24});
+   ['Why it matters for resistance','Recombination lets a strain acquire a resistant allele from a relative in one step. The mosaic penicillin-binding protein genes of the pneumococcus, assembled from commensal streptococcal DNA, are the classic case: imported blocks of pbp2b differ from the sensitive allele by about 14% (Dowson et al. 1989).'],
+   ['Why it matters for vaccines','Capsule switching happens by recombination at the cps locus, so a strain can change the thing a vaccine targets and keep the rest. After the seven-valent conjugate vaccine, a serotype 4 genotype reappeared in the United States with a 19A capsule, and the same import brought penicillin non-susceptibility (Brueggemann et al. 2007).']],n?44:88,{d0:1.6,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 function scE11(n){
-  const rows=[['Fluctuation test','mutation rate, and that mutants pre-exist selection','many parallel small cultures; fit the distribution'],
-   ['Mutation accumulation','nearly unbiased mutation rate and spectrum','repeated single-colony bottlenecks for thousands of generations, then sequence'],
-   ['Competition assay','relative fitness of two strains','mix at known ratio, grow, measure the ratio again'],
-   ['Experimental evolution','how adaptation proceeds','serial passage with sequencing over time; detects sweeps and interference'],
+  const rows=[['Fluctuation test','mutation rate, and that mutants pre-exist selection','many parallel small cultures; fit the distribution by maximum likelihood'],
+   ['Mutation accumulation','nearly unbiased mutation rate and spectrum','repeated single-colony bottlenecks for thousands of generations, then whole-genome sequencing'],
+   ['Competition assay','relative fitness of two strains','mix marked strains at a known ratio, grow, count again; fitness is the ratio of their growth rates'],
+   ['Experimental evolution','how adaptation proceeds','serial passage with a frozen record and sequencing over time; detects sweeps and interference'],
    ['Population sequencing','standing variation in a sample','deep sequencing of a mixed population; allele frequencies, not genotypes'],
-   ['Recombination detection','imported patches and r/m','look for clusters of SNPs inconsistent with the clonal tree']];
+   ['Lineage barcoding','bottleneck sizes and the fate of rare lineages','tag cells with random DNA barcodes, then count which barcodes survive growth or infection'],
+   ['Recombination detection','imported patches and r/m','clusters of substitutions inconsistent with the clonal tree (Gubbins, ClonalFrameML)']];
   const t=wtable(n,['Method','What it measures','How'],rows,n?[[10,12],[106,18],[232,20]]:[[24,20],[190,28],[390,36]],{y0:32});
   const p=para(n?16:24,t.y+14,'Each of the four forces leaves a different signature, and each method is designed to isolate one of them. Mutation accumulation deliberately makes drift dominate, by passing single colonies so that selection can remove little more than lethal mutations; competition assays do the reverse.',n?50:92,'note start f13',17,1.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
@@ -725,16 +732,16 @@ function scE11(n){
 const NAR='Narrator';
 const S=[
  {p:1,title:'Four forces',draw:scE1,text:"A bacterial population changes by four processes: mutation makes new variants, selection sorts them, drift randomises them, and recombination brings in variants made elsewhere. Everything in bacterial evolution is some combination of these, and which one dominates is mostly a question of population size."},
- {p:1,title:'How often mutations happen',draw:scE2,text:"The per-base mutation rate in bacteria is extraordinarily low, between one in two billion and one in ten billion per generation. But genomes are large and populations are enormous, so the useful number is per genome: roughly one mutation per thousand divisions. In a single overnight culture that means about a million mutational events, which is why resistance is usually already present before you select for it."},
- {p:1,title:'Selection and sweeps',draw:scE3,text:"A variant with a reproductive advantage rises in frequency along a sigmoid curve. Because bacteria are largely clonal, everything linked to that variant rises with it, so a single adaptive mutation can purge diversity across the whole chromosome. In very large populations, several beneficial mutations compete in different lineages at once, and most are lost."},
- {p:1,title:'Drift and bottlenecks',draw:scE4,text:"When only a few cells found the next population, frequencies change by chance alone. Bacteria meet bottlenecks constantly: transmission to a new host, colonisation of a new site, a course of antibiotics, or simply being streaked to a single colony. Within a host, effective population sizes can be small enough that drift outweighs weak selection."},
- {p:2,title:'The question Luria and Delbrück asked',draw:scE5,text:"Does exposure to a phage or an antibiotic instruct cells to become resistant, or does it merely reveal mutants that were already there? Both ideas predict resistant colonies. They differ in how variable the number of resistant cells should be between identical parallel cultures, and that difference is measurable."},
+ {p:1,title:'How often mutations happen',draw:scE2,text:"The per-base mutation rate is extraordinarily low: about two in ten billion per generation in E. coli, measured by sequencing mutation-accumulation lines. But genomes are large and populations are enormous, so the useful number is per genome: roughly one mutation per thousand divisions. In a single overnight culture that means about a million mutational events, which is why resistance is usually already present before you select for it. Mismatch-repair mutators raise the rate about 140-fold."},
+ {p:1,title:'Selection and sweeps',draw:scE3,text:"A variant with a reproductive advantage rises in frequency along a sigmoid curve, if it survives its first generations: a new beneficial mutation escapes chance loss with a probability of only about twice its advantage. Because bacteria are largely clonal, everything linked to the winner rises with it, so a single adaptive mutation can purge diversity across the whole chromosome. In very large populations, several beneficial mutations compete in different lineages at once, and most are lost."},
+ {p:1,title:'Drift and bottlenecks',draw:scE4,text:"When only a few cells found the next population, frequencies change by chance alone. Bacteria meet bottlenecks constantly: transmission to a new host, colonisation of a new site, a course of antibiotics, or simply being streaked to a single colony. In mouse models the pneumococcus passes through bottlenecks of a single cell on its way into the blood and into a new host. Within a host, effective population sizes can be small enough that drift outweighs weak selection."},
+ {p:2,title:'The question Luria and Delbrück asked',draw:scE5,text:"Does exposure to a phage or an antibiotic instruct cells to become resistant, or does it merely reveal mutants that were already there? In 1943 Luria and Delbrück put the question to E. coli B and phage T1. Both ideas predict resistant colonies. They differ in how variable the number of resistant cells should be between identical parallel cultures, and that difference is measurable."},
  {p:2,title:'What the numbers look like',draw:scE6,text:"If resistance were induced at the moment of plating, each cell would have the same small chance and the counts would follow a Poisson distribution, with variance equal to the mean. What is actually seen is quite different: most cultures give nothing and a few give enormous jackpots, because in those a mutation happened early and its descendants are all resistant."},
- {p:2,title:'Doing the experiment',draw:scE7,text:"The fluctuation test is still the standard way to measure a mutation rate. Grow many small parallel cultures without selection, plate each one entirely, and count. The key step is the one most often got wrong: estimate the number of mutational events from the shape of the distribution, not from the average number of mutants, which jackpot cultures distort beyond use."},
- {p:2,title:'What it does and does not prove',chips:'ld',draw:scE8,text:"The fluctuation test is often summarised too broadly. Pick a question to see what it does and does not establish. It shows that resistance to a given agent is not induced by that agent; it does not show that the environment never influences mutation, which in the case of the SOS response it demonstrably does."},
- {p:3,title:'Recombination in bacteria',draw:scE9,text:"Bacterial recombination is not meiosis. A fragment of DNA arrives from elsewhere and homologous recombination swaps it for the matching stretch, leaving a patch of foreign sequence in an otherwise vertically inherited chromosome. Finding those patches is a prerequisite for building a correct phylogeny."},
- {p:3,title:'How much, and why it matters',draw:scE10,text:"Species differ enormously in how much recombination contributes relative to mutation. Mycobacterium tuberculosis is effectively clonal; Helicobacter pylori and the pneumococcus recombine so freely that their populations are closer to sexual. That difference determines how you type strains, how fast resistance alleles spread, and whether a vaccine target can be swapped out."},
- {p:3,title:'Measuring the forces',draw:scE11,text:"Each force has a method designed to isolate it. Mutation accumulation removes selection by repeated bottlenecks so that drift fixes whatever appears; competition assays remove drift by using large populations; fluctuation tests separate mutation from selection. Knowing which force a method suppresses is the key to reading the result."}];
+ {p:2,title:'Doing the experiment',draw:scE7,text:"The fluctuation test is still the standard way to measure a mutation rate. Grow many small parallel cultures without selection, plate each one entirely, and count. The key step is the one most often got wrong: estimate the number of mutational events from the shape of the distribution, by the p-zero method or better by maximum likelihood, not from the average number of mutants, which jackpot cultures distort beyond use."},
+ {p:2,title:'What it does and does not prove',chips:'ld',draw:scE8,text:"The fluctuation test is often summarised too broadly. Pick a question to see what it does and does not establish. It shows that resistance to a given agent is not induced by that agent; it does not show that the environment never influences mutation, which in the case of the SOS response it demonstrably does, and it says nothing against CRISPR, where the phage itself supplies the new spacer."},
+ {p:3,title:'Recombination in bacteria',draw:scE9,text:"Bacterial recombination is not meiosis. A fragment of DNA arrives from elsewhere and homologous recombination swaps it for the matching stretch, leaving a patch of foreign sequence, a couple of kilobases on average in pneumococcal transformation, in an otherwise vertically inherited chromosome. Finding those patches is a prerequisite for building a correct phylogeny."},
+ {p:3,title:'How much, and why it matters',draw:scE10,text:"Species differ enormously in how much recombination contributes relative to mutation. Mycobacterium tuberculosis is effectively clonal; Helicobacter pylori and the pneumococcus recombine so freely that their populations are closer to sexual. That difference determines how you type strains, how fast resistance alleles spread, and whether a vaccine target can be swapped out, as when a serotype 4 pneumococcus acquired a 19A capsule after the seven-valent vaccine. The values are multilocus sequence typing estimates and differ several-fold by method."},
+ {p:3,title:'Measuring the forces',draw:scE11,text:"Each force has a method designed to isolate it. Mutation accumulation removes selection by repeated bottlenecks so that drift fixes whatever appears; competition assays remove drift by using large populations; fluctuation tests separate mutation from selection; barcoded lineages measure bottlenecks directly. Knowing which force a method suppresses is the key to reading the result."}];
 const CHIPS={ld:{list:LDQ.map((q,i)=>String(i+1)),get:()=>ldSel,set:k=>ldSel=k}};
 /* cover: written by tools/covers.py */
 const COVER={"src": "cover.webp", "w": 868, "h": 560};
