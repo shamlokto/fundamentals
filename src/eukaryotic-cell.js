@@ -1,5 +1,5 @@
 /*META
-{"title":"Organelles and Endosymbiosis","eyebrow":"Cell structure · an animated primer","h1":"Eukaryotic compartments, Asgard archaea and endosymbiosis","parts":["Compartments","Trafficking","Eukaryogenesis"],"foot":"Research-grade primer (Pass 2: primary literature and current debates). Organelles are schematic and not to scale; gene counts and phylogenomic placements reflect current comparative and structural studies.","description":"Eukaryotic organelles and membrane contact sites, secretory and endocytic pathways, intracellular pathogen hijacking, Asgard archaea (Heimdallarchaeia) and eukaryogenesis, mitochondrial and plastid endosymbiosis, genome reduction and secondary plastids."}
+{"title":"Organelles and Endosymbiosis","eyebrow":"Cell structure · an animated primer","h1":"Eukaryotic compartments, Asgard archaea and endosymbiosis","parts":["Compartments","Trafficking","Eukaryogenesis","Endosymbiosis"],"foot":"Research-grade primer (Pass 2: primary literature and current debates). Organelles are schematic and not to scale; gene counts and phylogenomic placements reflect current comparative and structural studies.","description":"Eukaryotic organelles and membrane contact sites, secretory and endocytic pathways, intracellular pathogen hijacking, Asgard archaea and Heimdallarchaeia, competing trees, cultured relatives, dated timeline and models of eukaryogenesis, mitochondrial and plastid endosymbiosis, genome reduction and secondary plastids."}
 META*/
 function euCell(cx,cy,k=1){
   let s=`<ellipse cx="${cx}" cy="${cy}" rx="${110*k}" ry="${78*k}" fill="#EEF0E2" stroke="${INK}" stroke-width="1.6" class="tint"/>`;
@@ -10,11 +10,11 @@ function euCell(cx,cy,k=1){
   s+=`<circle cx="${cx-70*k}" cy="${cy+40*k}" r="${8*k}" fill="#C6D3A8" stroke="${INK}"/><circle cx="${cx+20*k}" cy="${cy+50*k}" r="${7*k}" fill="#E0C88A" stroke="${INK}"/>`;
   return s;}
 function scK1(n){return introPlate(n,{q:'How did a compartmentalised eukaryotic cell arise from an Asgard archaeon and bacterial symbionts?',
-  belief:'Eukaryotes divide chemistry across membrane-bound organelles linked by vesicle traffic and membrane contact sites. Phylogenomics and cryo-ET place the host within Asgard archaea (near Heimdallarchaeia), while mitochondria and plastids descend from bacterial endosymbionts.',
-  items:['A tour of the organelles and contact sites','The secretory and endocytic pathways','Intracellular pathogens that hijack traffic','Asgard archaea, Heimdallarchaeia & eukaryogenesis','Endosymbiosis, gene transfer and protein import','Secondary plastids and reduced mitochondria'],
+  belief:'Eukaryotes divide chemistry across membrane-bound organelles linked by vesicle traffic and membrane contact sites. Phylogenomics places the host within Asgard archaea, in or beside Heimdallarchaeia, while mitochondria and plastids descend from bacterial endosymbionts.',
+  items:['A tour of the organelles and contact sites','The secretory and endocytic pathways','Intracellular pathogens that hijack traffic','Asgard archaea: trees, cultures, dates and models','Endosymbiosis, gene transfer and protein import','Secondary plastids and reduced mitochondria'],
   art:(cx,cy)=>euCell(cx,cy,1)+T(cx-28,cy+44,'nucleus','note mid f10')+T(cx+48,cy-38,'Golgi','note mid f10')+T(cx+70,cy+94,'mitochondrion','note mid f10')+ln(cx+62,cy+44,cx+68,cy+84,'#9A8E78',.8)+T(cx+4,cy-31,'ER','note mid f10'),artH:180});}
 function scK2(n){
-  const items=[['Nucleus','Chromosomes sit behind a double nuclear envelope perforated by nuclear pore complexes; separating transcription from translation permits spliceosomal intron removal.'],['Endoplasmic reticulum','Rough ER imports secreted and membrane proteins via Sec61 (homologue of bacterial SecY); smooth ER makes lipids and forms membrane contact sites (MCS) with other organelles.'],['Golgi apparatus','Polarised cisternae trim and rebuild N- and O-glycans, then sort cargo towards the plasma membrane, endosomes or lysosomes.'],['Endosomes & lysosomes','Sort endocytosed cargo and digest macromolecules at pH ≈ 4.5–5 maintained by V-ATPase proton pumps.'],['Mitochondria','Generate ATP by oxidative phosphorylation and assemble iron–sulfur clusters and haem; inner-membrane cristae are shaped by MICOS.'],['Plastids','Sites of oxygenic photosynthesis and isoprenoid/fatty-acid synthesis in plants and algae; descended from a cyanobacterium.'],['Peroxisomes','Catalyse β-oxidation of very-long-chain fatty acids and H₂O₂ detoxification via catalase; import folded proteins via Pex peroxins without a genome.'],['Cytoskeleton','Actin, microtubules and motor proteins (myosin, kinesin, dynein) drive vesicle transport; Asgard archaea already encode Lokiactin filaments.']];
+  const items=[['Nucleus','Chromosomes sit behind a double nuclear envelope perforated by nuclear pore complexes; separating transcription from translation permits spliceosomal intron removal.'],['Endoplasmic reticulum','Rough ER imports secreted and membrane proteins via Sec61 (homologue of bacterial SecY); smooth ER makes lipids and forms membrane contact sites (MCS) with other organelles.'],['Golgi apparatus','Polarised cisternae trim and rebuild N- and O-glycans, then sort cargo towards the plasma membrane, endosomes or lysosomes.'],['Endosomes & lysosomes','Sort endocytosed cargo and digest macromolecules at pH ≈ 4.5–5 maintained by V-ATPase proton pumps.'],['Mitochondria','Generate ATP by oxidative phosphorylation and assemble iron–sulfur clusters and haem; inner-membrane cristae are shaped by MICOS.'],['Plastids','Sites of oxygenic photosynthesis and isoprenoid/fatty-acid synthesis in plants and algae; descended from a cyanobacterium.'],['Peroxisomes','Catalyse β-oxidation of very-long-chain fatty acids and H₂O₂ detoxification via catalase; import folded proteins via Pex peroxins without a genome.'],['Cytoskeleton','Actin, microtubules and motor proteins (myosin, kinesin, dynein) drive vesicle transport; some Asgard archaea already build Lokiactin filaments.']];
   const c=cards(n,items,{y:20,cw:6.5});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
@@ -42,88 +42,114 @@ function scK4(n){
   const c=cards(n,items,{y:20,cw:6.5});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
-const EUK_MODES=[
- {k:'Asgard phylogeny',h:'Eukaryotes nest within Asgard archaea',sub:'Two-domain tree · Heimdallarchaeia',
-  rows:[['2015–2017','Spang et al. (2015) discover Lokiarchaeota; Zaremba-Niedzwiedzka et al. (2017) define the Asgard superphylum encoding actin, ESCRT, ubiquitin and Rab-like GTPases'],
-   ['2023–2025','Eme et al. (2023, Nature) place eukaryotes inside Heimdallarchaeia as sister to Hodarchaeales; Zhang et al. (2025, Nature) debate a deeper branching outside Heimdallarchaeia within Asgardarchaeota'],
-   ['Implication','Supports a two-domain tree of life: eukaryotes arose from an Asgard archaeal host rather than as a separate sister domain to all Archaea']],
-  note:'Eukaryotic informational and cytoskeletal systems trace to Asgard archaea, whereas most metabolic enzymes and G3P ester membrane lipids reflect bacterial contributions.'},
- {k:'Cultured Asgards',h:'Protrusions and Lokiactin without organelles',sub:'Promethearchaeum & L. ossiferum',
-  rows:[['MK-D1 (2020)','Imachi et al. isolate Promethearchaeum syntrophicum after 12 years of enrichment from deep-sea sediment: an obligately syntrophic amino-acid degrader partnered with Methanogenium'],
-   ['L. ossiferum (2023)','Rodrigues-Oliveira et al. enrich Ca. Lokiarchaeum ossiferum (7–14 d doubling); cryo-ET reveals a Lokiactin cytoskeleton inside long, branched surface protrusions'],
-   ['Cell interior','Both isolates remain internally simple, lacking a nucleus or endomembranes despite expressing ESCRT-III, actin, profilin and ubiquitin homologues']],
-  note:'Asgard archaea show that complex actin-driven protrusions and syntrophic partner contact predated phagocytosis and internal organelles.'},
- {k:'Symbiosis models',h:'Entangle–engulf–endogenise vs mito-late',sub:'Asgard host & protomitochondrion',
-  rows:[['Syntrophy / E³','Hydrogen hypothesis (Martin & Müller, 1998) and E³ model (Imachi et al., 2020): an anaerobic Asgard host entangled an H₂/O₂-exchanging alphaproteobacterium with surface protrusions before internalisation'],
-   ['Mito-late','Phagocytosing-archaeon models propose that internal membranes and primitive phagocytosis evolved before mitochondrial acquisition; timing remains actively debated'],
-   ['Lipid transition','How the host replaced archaeal G1P ether lipids with bacterial-type G3P ester membranes during eukaryogenesis remains an open mechanistic puzzle']],
-  note:'Whether mitochondria arrived early (driving endomembrane expansion) or late, LECA already possessed a nucleus, spliceosome, secretory pathway and mitochondria.'}];
+/* ---- names in italics: SVG text outside the already-italic .note class, and the caption ---- */
+const NAMES=/(Legionella|Salmonella|Mycobacterium|Listeria|Shigella|Reclinomonas americana|Gloeomargarita|Paulinella|Monocercomonoides exilis|Plasmodium|Promethearchaeum syntrophicum|Promethearchaeum|L\.\sossiferum|P\.\ssyntrophicum|Braarudosphaera bigelowii)/g;
+const _wrap=wrap;wrap=(t,m)=>_wrap(String(t).replace(/\b(Ca\.|[A-Z]\.) (?=[A-Za-z]{4})/g,'$1\u00a0'),m);
+if(typeof render==='function'){const _render=render;render=function(){_render();
+  stage.querySelectorAll('text:not(.note)').forEach(t=>{if(!t.children.length&&t.textContent.search(NAMES)>=0)t.innerHTML=t.innerHTML.replace(NAMES,'<tspan font-style="italic">$1</tspan>');});
+  $('narr').innerHTML=$('narr').innerHTML.replace(NAMES,'<em>$1</em>');};}
+
+/* the two published placements of eukaryotes; nested arrays are clades, strings are tips */
+const TREES=[
+ {k:'Inside Heimdallarchaeia',h:'Eukaryotes as sister to Hodarchaeales',sub:'Eme et al., 2023; corrected 2026',
+  t:['Other archaea',['Lokiarchaeia',['Other Heimdallarchaeia',['Hodarchaeales','Eukarya']]]],
+  rows:[['Placement','eukaryotes branch within Heimdallarchaeia, next to the order Hodarchaeales'],['Robustness','a 2026 author correction cut the marker set from 57 to 54 proteins and upheld the conclusion'],['Implied host','close kin of Hodarchaeales, a group with many eukaryotic signature proteins']],
+  note:'If this tree is right, features found in Hodarchaeales are the best guide to the host.'},
+ {k:'Beside Heimdallarchaeia',h:'Eukaryotes as sister to all Heimdallarchaeia',sub:'Zhang et al., 2025',
+  t:['Other archaea',['Lokiarchaeia',['Eukarya',['Hodarchaeales','Other Heimdallarchaeia']]]],
+  rows:[['Placement','eukaryotes split off before Heimdallarchaeia diversified, still inside Asgard archaea'],['Reason given','Njordarchaeales genomes used earlier appear to be chimaeras of Asgard and TACK sequences; without them the eukaryotic branch moves out'],['Implied host','probably an anaerobic, H₂-dependent acetogen']],
+  note:'Both trees agree on an Asgard host and two primary domains. They disagree on which relatives to compare.'}];
 let eukSel=0;
-function drawEukArt(cx,cy,n){
-  const W=n?328:580, x0=cx-W/2, y0=cy-58;
-  if(eukSel===0){
-    // Rooted 2-domain schematic tree with endosymbiotic arrow from Alphaproteobacteria to Eukarya
-    const tx=n?x0+6:x0+60, rx=n?x0+176:x0+W-190;
-    const b1=n?22:34, ax=tx+(n?54:78), hx=tx+(n?98:170), h2=n?24:34;
-    let s=`<path d="M${tx} ${y0+66} H${tx+b1} M${tx+b1} ${y0+22} V${y0+104}" stroke="${INK}" stroke-width="1.4" fill="none"/>`;
-    // Bacteria branch (top)
-    s+=`<path d="M${tx+b1} ${y0+22} H${rx}" stroke="${INK}" stroke-width="1.4" fill="none"/>`
-      +T(rx+6,y0+26,n?'Bacteria (α-proteo.)':'Bacteria (α-proteobacteria)','lab start f12');
-    // Archaea branch (bottom) -> Eury/TACK + Asgard -> Heimdallarchaeia -> Hodarchaeales + Eukarya
-    s+=`<path d="M${tx+b1} ${y0+104} H${ax} M${ax} ${y0+58} V${y0+112}" stroke="${INK}" stroke-width="1.4" fill="none"/>`
-      +`<path d="M${ax} ${y0+112} H${rx}" stroke="${INK}" stroke-width="1.4" fill="none"/>`+T(rx+6,y0+116,n?'Eury- / TACK':'Euryarchaeota / TACK','note start f11')
-      +`<path d="M${ax} ${y0+58} H${hx} M${hx} ${y0+48} V${y0+84}" stroke="${INK}" stroke-width="1.6" fill="none"/>`
-      +T((ax+hx)/2,y0+52,'Asgard','note mid f11')
-      +`<path d="M${hx} ${y0+84} H${rx}" stroke="${INK}" stroke-width="1.4" fill="none"/>`+T(rx+6,y0+88,n?'Loki- / Thorarchaeia':'Loki- / Thorarchaeia','note start f11')
-      +`<path d="M${hx} ${y0+48} H${hx+h2} M${hx+h2} ${y0+42} V${y0+66}" stroke="${BLUE}" stroke-width="1.8" fill="none"/>`
-      +`<path d="M${hx+h2} ${y0+66} H${rx}" stroke="${BLUE}" stroke-width="1.6" fill="none"/>`+T(rx+6,y0+70,n?'Hodarchaeales':'Hodarchaeales (Heimdall.)','note start f11')
-      +`<path d="M${hx+h2} ${y0+42} H${rx}" stroke="${BLUE}" stroke-width="2.2" fill="none"/>`+Tc(rx+6,y0+46,'Eukarya',BLUE,12,'lab start','600');
-    // Endosymbiosis dashed blue arrow from Bacteria to Eukarya stem
-    s+=arw(rx-38,y0+25,rx-12,y0+40,{blue:1,dash:'4 3',w:1.5})+T(rx-44,y0+14,'mitochondrion','note end f11');
-    return s;
-  }
-  if(eukSel===1){
-    // Cultured Asgard archaeon with actin-supported branching protrusions contacting a syntrophic partner
-    const ax=cx-(n?42:76), ay=cy+2, px=cx+(n?66:96), py=cy-6;
-    let s='';
-    // Protrusions from Asgard cell
-    s+=`<path d="M${ax+20} ${ay-8} C ${ax+54} ${ay-24}, ${ax+72} ${ay-26}, ${px-18} ${py-6}" stroke="${INK}" stroke-width="6" stroke-linecap="round" fill="none"/>`
-      +`<path d="M${ax+20} ${ay-8} C ${ax+54} ${ay-24}, ${ax+72} ${ay-26}, ${px-18} ${py-6}" stroke="#C6D3A8" stroke-width="3.6" stroke-linecap="round" fill="none"/>`
-      +`<path d="M${ax+22} ${ay+8} C ${ax+52} ${ay+22}, ${ax+74} ${ay+18}, ${px-16} ${py+12}" stroke="${INK}" stroke-width="5.5" stroke-linecap="round" fill="none"/>`
-      +`<path d="M${ax+22} ${ay+8} C ${ax+52} ${ay+22}, ${ax+74} ${ay+18}, ${px-16} ${py+12}" stroke="#C6D3A8" stroke-width="3.2" stroke-linecap="round" fill="none"/>`
-      +`<path d="M${ax-18} ${ay-14} C ${ax-44} ${ay-34}, ${ax-58} ${ay-18}, ${ax-70} ${ay-30}" stroke="${INK}" stroke-width="5" stroke-linecap="round" fill="none"/>`
-      +`<path d="M${ax-18} ${ay-14} C ${ax-44} ${ay-34}, ${ax-58} ${ay-18}, ${ax-70} ${ay-30}" stroke="#C6D3A8" stroke-width="2.8" stroke-linecap="round" fill="none"/>`;
-    // Lokiactin filament dashed line inside protrusion
-    s+=`<path d="M${ax+12} ${ay-6} C ${ax+48} ${ay-22}, ${ax+68} ${ay-24}, ${px-22} ${py-6}" stroke="${BLUE}" stroke-width="1.3" stroke-dasharray="3 2" fill="none"/>`;
-    // Asgard cell body
-    s+=`<circle cx="${ax}" cy="${ay}" r="24" fill="#C6D3A8" stroke="${INK}" stroke-width="1.4"/>`
-      +T(ax,ay+4,'Asgard','mono mid f11')+T(ax,ay+40,'Lokiactin protrusions','note mid f11');
-    // Syntrophic partner
-    s+=`<ellipse cx="${px}" cy="${py}" rx="20" ry="13" fill="${PAL.blue}" stroke="${INK}" stroke-width="1.3"/>`
-      +T(px,py+4,'partner','mono mid f11')+T(px,py+30,'H₂ / metabolite','note mid f11')+T(px,py+44,'syntrophy','note mid f11');
-    return s;
-  }
-  // Symbiosis E3 model: 3-step flow
-  const N=n?{a:{x:cx-106,y:cy,w:96,t:'Asgard +|α-proteo.',f:PAL.green},b:{x:cx,y:cy,w:98,t:'entangle &|engulf (E³)',f:PAL.gold},c:{x:cx+108,y:cy,w:96,t:'LECA|organelles',f:PAL.lilac}}
-    :{a:{x:cx-185,y:cy,w:146,t:'Asgard host +|α-proteobacterium',f:PAL.green},b:{x:cx,y:cy,w:146,t:'entangle, engulf|& endogenise (E³)',f:PAL.gold},c:{x:cx+185,y:cy,w:146,t:'LECA: nucleus,|ER & mitochondria',f:PAL.lilac}};
-  return flow(N,[['a','b','syntrophy',{side:-1}],['b','c','EGT & import',{side:-1}]]);
+function treeArt(cx,cy,n){
+  const m=TREES[eukSel], tips=[], x0=cx-(n?160:280), xt=cx+(n?0:20), y0=cy-54, gap=27;let s='';
+  const depth=t=>typeof t==='string'?0:1+Math.max(...t.map(depth)), D=depth(m.t), X=t=>typeof t==='string'?xt:x0+16+(D-depth(t))*((xt-x0-30)/D);
+  const has=t=>typeof t==='string'?t==='Eukarya':t.some(has);
+  const go=t=>{if(typeof t==='string'){const y=y0+tips.length*gap;tips.push(t);const e=t==='Eukarya';
+      s+=e?Tc(xt+8,y+5,t,BLUE,13,'lab start','600'):T(xt+8,y+5,t,'lab start f13');return y;}
+    const Y=t.map(go), x=X(t);t.forEach((c,i)=>{const e=c==='Eukarya';s+=ln(x,Y[i],X(c),Y[i],e?BLUE:INK,e?2.6:1.4);});s+=ln(x,Y[0],x,Y[1],INK,1.4);return (Y[0]+Y[1])/2;};
+  const yr=go(m.t);s+=ln(x0,yr,x0+16,yr,INK,1.4);
+  // Asgard bracket covers every tip except the outgroup
+  const bx=xt+(n?152:180);s+=`<path d="M${bx-5} ${y0+gap-6} H${bx} V${y0+4*gap+6} H${bx-5}" fill="none" stroke="#8C7A52" stroke-width="1.3"/>`;
+  if(!n)s+=T(bx+8,y0+2.5*gap+4,'Asgard archaea','note start f12');
+  else s+=T(bx,y0+gap-12,'Asgard clade','note end f12');
+  return s;}
+function scK5(n){const m=TREES[eukSel];return explorer(n,{h:m.h,sub:m.sub,rows:m.rows,note:m.note,art:treeArt,artH:148},{y:22});}
+
+function scKcult(n){
+  const rows=n?[['Lineage','Lokiarchaeia','Lokiarchaeia','Hodarchaeales'],['Culture','isolate, with a methanogen','enrichment','co- and tri-culture with methanogens'],['Cell size','≈ 0.55 µm','0.3–1.0 µm','1.3 and 0.9 µm'],['Doubling','14–25 days','7–14 days','7–12 and 14–20 days'],['Oxygen','anaerobe','anaerobe','anaerobes; HC1 has an oxidase'],['Interior','no organelles','no organelles','no lasting inner membranes']]
+   :[['Lineage','Lokiarchaeia','Lokiarchaeia','Heimdallarchaeia, order Hodarchaeales'],['Culture','isolate, grown with a methanogen','enrichment culture','pure co-culture (HC1) and tri-culture (SC1) with methanogens'],['Cell size','≈ 0.55 µm','0.3–1.0 µm','mean 1.3 µm (HC1), 0.9 µm (SC1)'],['Doubling time','14–25 days','7–14 days','7–12 days (HC1), 14–20 days (SC1)'],['Energy','amino acids, passing on H₂ or formate','organic substrates, anaerobic','peptides, with H₂-consuming partners'],['Interior','no organelles','no organelles; actin in protrusions','no persistent internal membranes']];
+  const t=wtable(n,n?['','MK-D1','L. ossiferum','HC1, SC1']:['','MK-D1 (2020)','L. ossiferum (2023)','HC1 and SC1 (2026)'],rows,n?[[12,9],[80,13],[166,14],[256,15]]:[[24,14],[136,24],[296,24],[452,27]],{y0:30});
+  const b=bullets(n?24:30,t.y+14,[['A real cytoskeleton','L. ossiferum has four actin homologues, and Lokiactin filaments run through its cell body and protrusions (Rodrigues-Oliveira et al., 2023). Asgard tubulins can also form small microtubules (Wollweber et al., 2025).'],
+    ['Did the host breathe oxygen?','Metagenomes reveal oxidase, haem and detoxification genes in Heimdallarchaeia (Appler et al., 2026). Yet HC1 carries the oxidase and cannot grow in oxygen without aerobic partners, which points to detoxification (Imachi et al., 2026).'],
+    ['What the cultures cannot show','These are living cousins, not ancestors. Simple cells today do not prove that the host two billion years ago was equally simple.']],n?44:88,{d0:.9,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:t.s+b.s};
 }
-function scK5(n){
-  const m=EUK_MODES[eukSel];
-  return explorer(n,{h:m.h,sub:m.sub,rows:m.rows,note:m.note,art:drawEukArt,artH:132},{y:22});
+function scKtime(n){
+  // molecular-clock ranges, Kay et al. 2025; x axis in billions of years, older on the left
+  const xa=n?20:206, xb=n?340:606, F=v=>FX(xa+(3.2-v)/(3.2-1.6)*(xb-xa));
+  const R=[['first lineage (nFECA)',3.05,2.79,'#7E8F5A'],['TRAPPC3: vesicle tethering',3.00,2.54,'#A9C4DC'],['RNA polymerase copies',2.91,2.34,'#A9C4DC'],['ARP3: branched actin',2.90,2.47,'#A9C4DC'],['α- and β-tubulin split',2.47,1.92,'#A9C4DC'],['mitochondrial stem (mFECA)',2.37,2.13,'#D9A441'],['TIM14: protein import',2.24,1.99,'#D9A441'],['last common ancestor (LECA)',1.80,1.67,'#C9A9D6']];
+  const st=n?38:27, y0=n?52:44;let s='',H=R.length*st, yb=y0+H;
+  [3.2,2.8,2.4,2.0,1.6].forEach(v=>{s+=ln(F(v),y0-14,F(v),yb,'#CDBF9C',1)+T(F(v),yb+17,v.toFixed(1),'mono mid f11');});
+  s+=T((xa+xb)/2,yb+36,'billions of years ago (Ga)','note mid f12');
+  s=G('a-fade',0,s);
+  R.forEach((r,i)=>{const y=y0+i*st, by=n?y+4:y-8;s+=G('a-fade',(.2+i*.12).toFixed(2),(n?T(xa,y-1,r[0],'lab start f13 halo'):T(xa-10,y+5,r[0],'lab end f13'))
+    +`<rect x="${F(r[1])}" y="${by}" width="${FX(F(r[2])-F(r[1]))}" height="14" rx="3" fill="${r[3]}" stroke="${INK}" stroke-width=".9"/>`
+    +(n&&+F(r[2])>290?T(+F(r[1])-6,by+12,`${r[1].toFixed(2)}–${r[2].toFixed(2)}`,'note end f12 halo'):T(+F(r[2])+6,by+12,`${r[1].toFixed(2)}–${r[2].toFixed(2)}`,'note start f12 halo')));});
+  const b=bullets(n?24:30,yb+64,[['How to read it','Bars are age ranges for gene duplications or lineage splits. Blue marks archaeal-derived host systems, gold the mitochondrial line and purple the last eukaryotic common ancestor.'],
+    ['The claim','About 85% of duplications in archaeal-derived genes come before the mitochondrial symbiosis, which was under way by ≈ 2.2 Ga. The authors infer a host already complex when it met its partner (Kay et al., 2025).'],
+    ['The counter-claim','An earlier analysis of duplicated genes inferred the opposite order, with mitochondria arriving early (Tria et al., 2021). Clocks depend on calibration, tree shape and assumed rates.']],n?44:88,{d0:1.4,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
+}
+const MODELS=[
+ {k:'Hydrogen',h:'Hydrogen hypothesis',sub:'Martin and Müller, 1998',cap:['partner|releases H₂','host wraps|its supplier','symbiont|inside'],st:[{s:'out',h2:1},{s:'wrap'},{s:'in'}],
+  rows:[['Host','an H₂-dependent archaeon without a nucleus'],['Driver','dependence on H₂ from a facultatively anaerobic bacterium'],['Mitochondrion','first; other compartments follow']],note:'Favoured by the H₂-dependent ancestor inferred by Zhang et al. (2025). Cultured Asgards instead pass H₂ to partners, the reverse direction.'},
+ {k:'Inside-out',h:'Inside-out model',sub:'Baum and Baum, 2014',cap:['blebs reach|the partner','blebs grow|around it','blebs meet:|new cytoplasm'],st:[{s:'out',bl:1},{s:'near',bl:2},{s:'in',nuc:1,bl:3}],
+  rows:[['Host','an archaeon that extends blebs through its surface layer'],['Driver','closer contact with bacteria living on the surface'],['Nucleus','the original cell body; the gaps between blebs become the ER']],note:'Needs no phagocytosis. Protrusions in cultured Asgards fit the first step only.'},
+ {k:'E³',h:'Entangle, engulf, endogenise',sub:'Imachi et al., 2020',cap:['protrusions|entangle','host engulfs|partner','partner becomes|organelle'],st:[{s:'out',pr:1},{s:'near',pr:1},{s:'in',nuc:1}],
+  rows:[['Host','an anaerobic, syntrophic, amino-acid-degrading archaeon'],['Driver','a partner that removes oxygen as surface waters became oxygenated'],['Mitochondrion','starts as an oxygen scavenger, later exchanges ATP']],note:'Based on MK-D1. The 2026 Hodarchaeales cultures extend its low-oxygen setting to closer relatives.'},
+ {k:'Complex host first',h:'Host complexity before mitochondria',sub:'mitochondria-intermediate or late models',cap:['simple|Asgard cell','inner membranes|and cytoskeleton','partner taken|up last'],st:[{},{nuc:1,er:1,s:'out'},{nuc:1,er:1,s:'in'}],
+  rows:[['Host','an archaeon that already had a cytoskeleton, membrane traffic and perhaps a nucleus'],['Driver','engulfment becomes possible once the cell can remodel its membranes'],['Mitochondrion','later, into a complex host']],note:'Supported by dated duplications (Kay et al., 2025). No cultured Asgard yet shows a lasting endomembrane system.'}];
+let modSel=0;
+function modArt(cx,cy,n){
+  const m=MODELS[modSel], dx=n?116:190, R=n?28:32;let s='';
+  m.st.forEach((o,i)=>{const x=cx+(i-1)*dx-(n?6:8), y=cy-16;
+    const sym=(sx,sy,k=1)=>`<ellipse cx="${sx}" cy="${sy}" rx="${11*k}" ry="${7*k}" fill="#E7A99B" stroke="${INK}" stroke-width="1.3"/>`;
+    if(i<2)s+=arw(x+R+(n?28:40),y,x+dx-R-(n?10:16),y);
+    if(o.bl)for(let k=0;k<6;k++){const a=k*Math.PI/3+.5, q=o.bl===1?6:o.bl===2?11:14, e=R-(o.bl===3?6:5);s+=`<circle cx="${FX(x+Math.cos(a)*e)}" cy="${FX(y+Math.sin(a)*e)}" r="${q}" fill="#E4E8D4" stroke="${INK}" stroke-width="1.1"/>`;}
+    if(o.pr)s+=[-.35,.35,2.4,3.9].map(a=>`<path d="M${FX(x+Math.cos(a)*R)} ${FX(y+Math.sin(a)*R)} q ${FX(Math.cos(a)*8+3)} ${FX(Math.sin(a)*12)} ${FX(Math.cos(a)*18)} ${FX(Math.sin(a)*16)}" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>`).join('');
+    const rr=o.bl?R-9:R;
+    s+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${o.bl===3?'#D9CDE6':'#C6D3A8'}" stroke="${INK}" stroke-width="1.6"/>`;
+    if(o.nuc&&!o.bl)s+=`<circle cx="${x-9}" cy="${y-5}" r="11" fill="#D9CDE6" stroke="${INK}" stroke-width="1.2"/>`;
+    if(o.er)s+=`<path d="M${x-18} ${y+13} q 9 6 18 0 M${x-14} ${y+19} q 7 5 14 0" fill="none" stroke="#7D4A98" stroke-width="1.8"/>`;
+    if(o.s==='out')s+=sym(x+R+13,y+(o.h2?-20:16));
+    if(o.h2)s+=T(x+R+4,y-34,'H₂','note mid f12');
+    if(o.s==='near')s+=sym(x+R+2,y+12);
+    if(o.s==='wrap')s+=`<circle cx="${x+R-1}" cy="${y+4}" r="14" fill="#F1ECDF" stroke="${INK}" stroke-width="1.2"/>`+sym(x+R+1,y+4,.9);
+    if(o.s==='in')s+=o.bl?sym(x+R-5,y+4,.8):sym(x+10,y+11,.9);
+    s+=lines(m.cap[i]).map((l,j)=>T(x,y+R+(o.bl||o.pr?30:26)+j*15,l,'note mid f12')).join('');});
+  return s;}
+function scKmod(n){const m=MODELS[modSel];return explorer(n,{h:m.h,sub:m.sub,rows:m.rows,note:m.note,art:modArt,artH:150},{y:18});}
+function scKcomp(n){
+  const rows=n?[['Mitochon- drion','bacterium near Alpha- proteobacteria','under way by ≈ 2.2 Ga','≥ 1,100 human proteins, nearly all imported'],['Plastid','relative of Gloeomargarita','> 1.05 Ga; clock ≈ 1.25 Ga','most proteins via TOC–TIC'],['Chromato- phore','α-cyano- bacterium','90–140 Ma','≈ 1 Mb genome; imports host proteins'],['Nitroplast','UCYN-A','lineages split ≈ 91 Ma ago','1.44 Mb genome; imports host proteins']]
+   :[['Mitochondrion','almost all eukaryotes','bacterium closely related to Alphaproteobacteria','symbiosis under way by ≈ 2.2 Ga','≥ 1,100 human proteins, nearly all imported'],['Primary plastid','plants, red and green algae','cyanobacterium near Gloeomargarita','> 1.05 Ga by fossil; clock ≈ 1.25 Ga','most proteins enter through TOC and TIC'],['Chromatophore','Paulinella chromatophora','α-cyanobacterium','≈ 90–140 Ma','≈ 1 Mb genome, ≈ 900 genes; imports host proteins'],['Nitroplast','Braarudosphaera bigelowii','N₂-fixing cyanobacterium UCYN-A','UCYN-A lineages split ≈ 91 Ma ago','1.44 Mb genome, no photosystem II; imports host proteins']];
+  const t=wtable(n,n?['Organelle','Source','Age','Integration']:['Organelle','Host','Source','Age','Genome and import'],rows,n?[[12,11],[92,14],[186,14],[272,13]]:[[24,15],[130,17],[246,20],[380,18],[498,20]],{y0:30});
+  const b=bullets(n?24:30,t.y+14,[['What makes an organelle?','Protein import is the usual line: the symbiont depends on proteins that the host makes and delivers. UCYN-A crossed it when host-encoded proteins were found inside and its division was seen to follow the host cycle (Coale et al., 2024).'],
+    ['Four ages of one process','Mitochondria and plastids show the end point, with tiny genomes. The chromatophore and nitroplast still carry large genomes and show earlier stages of reduction.'],
+    ['Not a single genetic donor','Eukaryotic genes come from more than the two partners. A 2026 analysis traces most conserved functional systems to Asgard archaea, energy and Fe–S pathways to Alphaproteobacteria, and scattered genes to other bacteria (Tobiasson et al., 2026).']],n?44:88,{d0:.9,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:t.s+b.s};
 }
 function scK6(n){
-  const rows=[['Two membranes','inner membrane like a bacterium’s; outer membrane has β-barrel porins inserted by SAM50, a homologue of bacterial BamA'],['Cristae & MICOS','inner-membrane cristae are shaped by MICOS (Mic60), homologous to alphaproteobacterial intracytoplasmic membranes'],['Own genome','circular (or linear in some protists) DNA without histones, organised in nucleoids'],['Own ribosomes','70S-like, sensitive to bacterial translation inhibitors (chloramphenicol, tetracyclines)'],['Division','plastids and many protist mitochondria divide with FtsZ; animals and fungi replaced it with dynamin-related Drp1'],['Phylogeny & lipids','cardiolipin in the inner mitochondrial membrane; mitochondrial genes branch near/within Alphaproteobacteria, plastids near Gloeomargarita']];
+  const rows=[['Two membranes','inner membrane like a bacterium’s; outer membrane has β-barrel porins inserted by SAM50, a homologue of bacterial BamA'],['Cristae & MICOS','inner-membrane cristae are shaped by MICOS (Mic60), related to the Mic60 that shapes intracytoplasmic membranes in Alphaproteobacteria'],['Own genome','circular (or linear in some protists) DNA without histones, organised in nucleoids'],['Own ribosomes','of bacterial descent and sensitive to chloramphenicol; plastids keep 70S, while mammalian mitochondria have protein-rich 55S'],['Division','plastids and many protist mitochondria divide with FtsZ; animals and fungi replaced it with dynamin-related Drp1'],['Phylogeny & lipids','cardiolipin in the inner mitochondrial membrane; mitochondrial genes branch beside known Alphaproteobacteria, plastid genes near Gloeomargarita']];
   const top=para(n?16:24,30,'Building on Mereschkowsky (1905) and Wallin (1927), Lynn Margulis (Sagan) argued in 1967 that mitochondria and plastids began as free-living bacteria. Phylogenomics made the case decisive.',n?50:92,'lab start f13',17,0);
   const t=wtable(n,['Evidence','What is seen'],rows,n?[[16,14],[120,30]]:[[30,20],[200,60]],{y0:top.y+18,d0:.3});
-  const p=para(n?16:24,t.y+12,'The exact sister lineage of mitochondria — sister to all sampled Alphaproteobacteria (Martijn et al., 2018) vs nested within marine clades — remains debated; the primary plastid ancestor was closest to the freshwater cyanobacterium Gloeomargarita lithophora (Ponce-Toledo et al., 2017).',n?50:92,'note start f13',17,1);
+  const p=para(n?16:24,t.y+12,'Two analyses that correct for compositional bias place mitochondria beside all known Alphaproteobacteria, not inside them (Martijn et al., 2018; Muñoz-Gómez et al., 2022), so the closest free-living relative is still unsampled. The primary plastid ancestor was closest to the freshwater cyanobacterium Gloeomargarita lithophora (Ponce-Toledo et al., 2017).',n?50:92,'note start f13',17,1);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:top.s+t.s+p.s};
 }
 function scK7(n){
   const items=[['Endosymbiotic gene transfer','Most symbiont genes were lost or transferred to the nucleus. Human mtDNA is 16.6 kb (13 protein genes) and Plasmodium keeps just 3, whereas the jakobid Reclinomonas americana retains 69 kb with 97 genes (67 protein-coding, including a bacterial RNA polymerase).'],
-   ['Protein import complexes','Over 1,000 nuclear-encoded mitochondrial proteins cross the outer membrane via TOM40 and are sorted by TIM23 (matrix, Δψ-driven), TIM22 (inner-membrane carriers) or SAM50 (β-barrels). Plastids use TOC and TIC.'],
-   ['Why keep any genes?','Retained organellar genes encode hydrophobic core subunits of respiratory and photosynthetic chains — explained by CoRR (co-location for redox regulation) and the difficulty of importing very hydrophobic transmembrane proteins.'],
-   ['Variant codes & editing','Organellar genomes drifted from the standard code: in human mitochondria UGA encodes Trp, AUA encodes Met and AGA/AGG act as stops; land-plant mitochondria rely extensively on C-to-U RNA editing.']];
+   ['Protein import complexes','MitoCarta3.0 lists 1,136 human genes for mitochondrial proteins, 13 of them in mtDNA. The rest are imported, mostly through TOM40, then sorted by TIM23 (matrix, Δψ-driven), TIM22 (inner-membrane carriers) or SAM50 (β-barrels). Plastids use TOC and TIC.'],
+   ['Why keep any genes?','Retained organellar genes encode hydrophobic core subunits of respiratory and photosynthetic chains. Proposed reasons are CoRR (co-location for redox regulation) and the difficulty of importing very hydrophobic transmembrane proteins.'],
+   ['Variant codes & editing','Organellar genomes drifted from the standard code: in human mitochondria UGA encodes Trp, AUA encodes Met and AGA and AGG end two genes (mtRF1 reads AGA in COX1); land-plant mitochondria rely extensively on C-to-U RNA editing.']];
   const c=cards(n,items,{y:20,num:1});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
@@ -145,12 +171,16 @@ function scK8(n){
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 const S=[
- {p:1,title:'A cell of compartments',draw:scK1,text:"Eukaryotic cells divide metabolism among membrane-bound organelles linked by vesicle traffic and membrane contact sites. Phylogenomics and cryo-ET place the eukaryotic host within Asgard archaea (near Heimdallarchaeia), while mitochondria and plastids descend from bacterial endosymbionts."},
+ {p:1,title:'A cell of compartments',draw:scK1,text:"Eukaryotic cells divide metabolism among membrane-bound organelles linked by vesicle traffic and membrane contact sites. Phylogenomics places the host within Asgard archaea, in or beside Heimdallarchaeia, while mitochondria and plastids descend from bacterial endosymbionts."},
  {p:1,title:'A tour of the organelles',draw:scK2,text:"The nucleus separates transcription from translation to permit splicing; the ER and Golgi fold, glycosylate and sort proteins; acidic lysosomes (pH ≈ 4.5–5) digest cargo; mitochondria and plastids power metabolism; peroxisomes oxidise very-long-chain fatty acids; and an actin–microtubule cytoskeleton moves it all."},
  {p:2,title:'The secretory and endocytic pathways',draw:scK3,text:"Secreted proteins enter the ER through Sec61, receive dolichol-PP-linked N-glycans for folding quality control, and move in COPII vesicles to the Golgi. COPI retrieves escaped ER residents, mannose-6-phosphate diverts enzymes to lysosomes, and membrane contact sites exchange lipids directly."},
  {p:2,title:'Endocytosis, and the bacteria that hijack it',draw:scK4,text:"Phagocytes engulf bacteria into phagosomes that mature from Rab5 to Rab7 and fuse with acidic lysosomes. Intracellular pathogens subvert this programme using secretion-system effectors: Legionella disguises its vacuole as ER, Salmonella builds membrane tubules, Mycobacterium arrests maturation, and Listeria and Shigella escape to polymerise host actin."},
- {p:3,title:'Asgard archaea and eukaryogenesis',chips:'euk',draw:scK5,text:"Pick a view to explore how eukaryotes emerged from Asgard archaea. Phylogenomics nests eukaryotes near Heimdallarchaeia (Hodarchaeales), cultured Lokiarchaeia reveal Lokiactin-supported protrusions for syntrophic contact, and models debate whether mitochondrial endosymbiosis drove or followed early membrane complexity."},
- {p:3,title:'The evidence for endosymbiosis',draw:scK6,text:"Mitochondria and plastids retain double membranes with bacterial-type β-barrel insertases (SAM50), MICOS-shaped cristae, circular nucleoids, 70S-like ribosomes and FtsZ division in many lineages. Building on early proposals, Lynn Margulis championed the theory in 1967, and phylogenomics links plastids to Gloeomargarita and mitochondria to deep Alphaproteobacteria."},
- {p:3,title:'Genes that moved, proteins that return',draw:scK7,text:"Endosymbiotic gene transfer moved most symbiont genes to the nucleus, shrinking human mtDNA to 13 protein genes while the jakobid Reclinomonas americana still retains 97 genes. Over 1,000 proteins return via TOM/TIM or TOC/TIC translocons, leaving a hydrophobic core translated with variant genetic codes."},
- {p:3,title:'Plastids within plastids, and reduced mitochondria',draw:scK8,text:"Secondary endosymbiosis engulfed eukaryotic algae to produce 3- and 4-membrane plastids, including the malaria parasite’s druggable apicoplast, while Paulinella independently acquired a cyanobacterial chromatophore ≈ 90–140 million years ago. In anaerobes, mitochondria shrank into hydrogenosomes, mitosomes, or vanished entirely in Monocercomonoides exilis."}];
-const CHIPS={euk:{list:EUK_MODES.map(m=>m.k),get:()=>eukSel,set:k=>eukSel=k}};
+ {p:3,title:'Where eukaryotes sit among Asgard archaea',chips:'euk',draw:scK5,text:"Eukaryotes branch inside the Asgard archaea, but the exact twig is disputed. One analysis makes them sister to Hodarchaeales, within Heimdallarchaeia; another places them beside all Heimdallarchaeia. The choice decides which living archaea best model the host."},
+ {p:3,title:'Asgard archaea in culture',draw:scKcult,text:"Cultured Asgard archaea are tiny, slow and dependent on partners. They build actin-supported protrusions but no organelles. In 2026 the first Hodarchaeales joined them, and although one carries an oxidase, neither can live by breathing oxygen."},
+ {p:3,title:'Dating the steps',draw:scKtime,text:"Molecular clocks turn gene duplications into dates. One study puts host systems for actin, transcription and vesicle tethering before the mitochondrial symbiosis, and the last common ancestor near 1.7 to 1.8 billion years ago. An earlier study read duplicated genes the other way, so the order remains contested."},
+ {p:3,title:'Four models of the merger',chips:'mod',draw:scKmod,text:"Pick a model of how an archaeon and a bacterium became one cell. They differ in what drove the partnership and in whether the mitochondrion came before or after inner membranes. No living archaeon yet shows an intermediate stage."},
+ {p:4,title:'The evidence for endosymbiosis',draw:scK6,text:"Mitochondria and plastids retain double membranes with bacterial-type β-barrel insertases (SAM50), MICOS-shaped cristae, compact nucleoids, ribosomes of bacterial descent and FtsZ division in many lineages. Building on early proposals, Lynn Margulis championed the theory in 1967, and phylogenomics links plastids to Gloeomargarita and mitochondria to a branch beside known Alphaproteobacteria."},
+ {p:4,title:'Genes that moved, proteins that return',draw:scK7,text:"Endosymbiotic gene transfer moved most symbiont genes to the nucleus, shrinking human mtDNA to 13 protein genes while the jakobid Reclinomonas americana still retains 97 genes. Over 1,000 proteins return via TOM/TIM or TOC/TIC translocons, leaving a hydrophobic core translated with variant genetic codes."},
+ {p:4,title:'Four symbionts that became organelles',draw:scKcomp,text:"Mitochondria and plastids are the famous cases, but two younger ones show the process part-way: the chromatophore of Paulinella and the nitrogen-fixing nitroplast of the alga Braarudosphaera bigelowii. All four import proteins made by the host."},
+ {p:4,title:'Plastids within plastids, and reduced mitochondria',draw:scK8,text:"Secondary endosymbiosis engulfed eukaryotic algae to produce 3- and 4-membrane plastids, including the malaria parasite’s druggable apicoplast, while Paulinella independently acquired a cyanobacterial chromatophore ≈ 90–140 million years ago. In anaerobes, mitochondria shrank into hydrogenosomes, mitosomes, or vanished entirely in Monocercomonoides exilis."}];
+const CHIPS={euk:{list:TREES.map(m=>m.k),get:()=>eukSel,set:k=>eukSel=k},mod:{list:MODELS.map(m=>m.k),get:()=>modSel,set:k=>modSel=k}};

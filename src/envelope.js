@@ -1,5 +1,5 @@
 /*META
-{"title":"Cell Envelopes","eyebrow":"Cell structure · an animated primer","h1":"Cell envelopes, peptidoglycan synthases and Und-P competition","parts":["Three envelopes","Peptidoglycan","Surface polymers","Archaea and the domains"],"foot":"Research-grade primer (Pass 2: primary literature and current debates). Layer thicknesses and compositions are typical; S. pneumoniae D39 serves as the Gram-positive focal model alongside E. coli and B. subtilis.","description":"Gram-positive, Gram-negative and acid-fast envelopes; peptidoglycan chemistry, MurJ/Lipid II and SEDS–bPBP synthases; S. pneumoniae D39 Und-P competition, CpsABCD, WTA and LTA; LPS asymmetry and mycolic acids; archaeal membranes and S-layers."}
+{"title":"Cell Envelopes","eyebrow":"Cell structure · an animated primer","h1":"Cell envelopes, peptidoglycan synthases and Und-P competition","parts":["Three envelopes","Peptidoglycan","Surface polymers","Archaea and the domains"],"foot":"Research-grade primer (Pass 2: primary literature and current debates). Layer thicknesses and compositions are typical; S. pneumoniae D39 serves as the Gram-positive focal model alongside E. coli and B. subtilis.","description":"Gram-positive, Gram-negative and acid-fast envelopes; peptidoglycan chemistry, MurJ/Lipid II and SEDS–bPBP synthases; S. pneumoniae D39 envelope in section, Und-P competition, CpsABCD, WTA and LTA; LPS asymmetry and mycolic acids; archaeal membranes and S-layers."}
 META*/
 const LAY={om:['outer membrane, LPS outside','#D9C89B'],lps:['LPS sugar chains','#C9A9D6'],pg:['peptidoglycan','#C6D3A8'],pgT:['thick peptidoglycan','#C6D3A8'],peri:['periplasm','#F1ECDF'],im:['cytoplasmic membrane','#EDE0B8'],ta:['teichoic acids','#E7A99B'],ag:['arabinogalactan','#E0C88A'],myc:['mycomembrane','#B9A0C8'],caps:['capsule','#E8E0CC'],sl:['S-layer','#A9C4DC'],arch:['ether-lipid membrane','#D6C79F'],cyto:['cytoplasm','#E4E8D4']};
 function stack(n,x,y,w,layers,o={}){let s='',yy=y,post='';
@@ -19,14 +19,14 @@ function stack(n,x,y,w,layers,o={}){let s='',yy=y,post='';
   return {s:s+post+`<rect x="${x}" y="${y}" width="${w}" height="${yy-y}" fill="none" stroke="${INK}" stroke-width=".8"/>`,y:yy};}
 const ENV=[
  {k:'Gram-negative',L:[['lps',12],['om',16],['peri',16],['pg',8],['peri',14],['im',16],['cyto',18]],rows:[['Examples','Escherichia coli, Pseudomonas aeruginosa, Neisseria'],['Wall','thin peptidoglycan (≈ 2–7 nm) in the periplasm, tethered to the OM by Lpp and OmpA'],['Outer layer','asymmetric outer membrane: phospholipids inside, LPS outside (delivered by Lpt, maintained by Mla); porins pass small solutes'],['Gram stain','pink: alcohol dissolves the OM so the thin wall loses the crystal-violet–iodine complex']],note:'The asymmetric outer membrane is a major permeability barrier that excludes detergents, bile and large drugs such as vancomycin (> 1.4 kDa).'},
- {k:'Gram-positive',L:[['caps',14],['ta',6],['pgT',44],['im',16],['cyto',18]],rows:[['Examples','Streptococcus pneumoniae D39, Bacillus subtilis, Staphylococcus aureus'],['Wall','≈ 20–80 nm of peptidoglycan threaded with wall teichoic acids (WTA) and membrane-anchored lipoteichoic acids (LTA), plus capsule (CPS)'],['Outer layer','no outer membrane; cryo-EM reveals a narrow periplasmic space occupied by LTA; proteins anchor via Sortase A or choline-binding domains'],['Gram stain','purple: ethanol dehydrates the thick wall and traps the crystal-violet–iodine complex']],note:'Without an outer membrane, lysozyme and β-lactams reach the wall directly, while the thick matrix withstands high turgor (≈ 15–20 atm).'},
+ {k:'Gram-positive',L:[['caps',14],['ta',6],['pgT',44],['im',16],['cyto',18]],rows:[['Examples','Streptococcus pneumoniae D39, Bacillus subtilis, Staphylococcus aureus'],['Wall','thick peptidoglycan (textbook ≈ 20–80 nm; ≈ 16 nm measured in S. pneumoniae R800) threaded with wall teichoic acid (WTA)'],['Outer layer','no outer membrane; lipoteichoic acid (LTA) fills a narrow periplasmic space; many strains add a capsule (CPS)'],['Gram stain','purple: ethanol dehydrates the thick wall and traps the crystal-violet–iodine complex']],note:'Without an outer membrane, lysozyme and β-lactams reach the wall directly, while the thick matrix withstands high turgor (≈ 15–20 atm).'},
  {k:'Acid-fast',L:[['caps',10],['myc',18],['ag',14],['pg',10],['im',16],['cyto',18]],rows:[['Examples','Mycobacterium tuberculosis, M. smegmatis; Corynebacterium has a simpler mycomembrane'],['Wall','peptidoglycan covalently linked to arabinogalactan (AG), esterified to long mycolic acids'],['Outer layer','waxy mycomembrane of C60–C90 mycolic acids plus free glycolipids (trehalose dimycolate, PDIM)'],['Stain','retains carbol fuchsin after acid-alcohol wash: acid-fast (Ziehl–Neelsen)']],note:'The low-permeability mycomembrane drives slow growth and intrinsic drug resistance; tuberculosis therapy targets InhA (isoniazid) and EmbABC (ethambutol).'},
  {k:'Archaeon',L:[['sl',18],['peri',10],['arch',16],['cyto',18]],rows:[['Examples','Haloferax, Sulfolobus, Methanococcus, Promethearchaeum'],['Wall','typically a paracrystalline glycoprotein S-layer; some methanogens build lysozyme-resistant pseudomurein (β1→3)'],['Membrane','isoprenoid chains ether-linked to glycerol-1-phosphate (G1P); hyperthermophiles form membrane-spanning GDGT tetraether monolayers'],['Gram stain','variable and phylogenetically uninformative']],note:'Archaeal lipids have opposite glycerol stereochemistry to bacterial G3P esters; ether bonds and isoprenoids resist heat, acid and hydrolysis.'},
- {k:'No wall',L:[['im',16],['cyto',18]],rows:[['Examples','Mycoplasma pneumoniae, Ureaplasma'],['Wall','none: genome-reduced descendants of Gram-positive Firmicutes lacking Mur and PBP genes'],['Membrane','stabilised by host-derived sterols (cholesterol)'],['Consequences','pleomorphic, osmotically fragile, intrinsically resistant to all β-lactams and glycopeptides']],note:'Mycoplasmas survive without a wall only inside osmotically sheltered host niches, relying on macrolides or tetracyclines for clinical control.'}];
+ {k:'No wall',L:[['im',16],['cyto',18]],rows:[['Examples','Mycoplasma pneumoniae, Ureaplasma'],['Wall','none: genome-reduced relatives of Gram-positive Bacillota that lost the peptidoglycan pathway'],['Membrane','stabilised by host-derived sterols (cholesterol)'],['Consequences','pleomorphic, osmotically fragile, intrinsically resistant to all β-lactams and glycopeptides']],note:'Mycoplasmas live in osmotically sheltered host niches; macrolides or tetracyclines are used instead of wall-active drugs.'}];
 let envSel=0;
 function scV1(n){return introPlate(n,{q:'What surrounds a microbial cell, and how do competing envelope pathways stay balanced?',
   belief:'The cell envelope withstands turgor pressure, filters antibiotics, presents antigens to host immunity, and channels a shared lipid carrier (Und-P) across peptidoglycan, teichoic acids and capsule. Its architectures underlie the Gram stain and modern antimicrobial design.',
-  items:['Three bacterial envelopes and the Gram stain','Peptidoglycan chemistry and SEDS–bPBPs','Lipid II, MurJ flipping and antibiotic blocks','Wall turnover, recycling and LytA control','LPS, S. pneumoniae Und-P & CpsABCD','Archaeal ether lipids and the three domains'],
+  items:['Three bacterial envelopes and the Gram stain','Peptidoglycan chemistry and SEDS–bPBPs','Lipid II, MurJ flipping and antibiotic blocks','Wall turnover, recycling and LytA control','LPS, then the S. pneumoniae D39 envelope','Und-P competition and the capsule machine','Archaeal ether lipids and the three domains'],
   art:(cx,cy)=>stack(true,cx-110,cy-70,76,[['lps',12],['om',16],['peri',14],['pg',8],['peri',12],['im',16],['cyto',20]]).s,artH:170});}
 function scV2(n){
   const steps=[['Crystal violet','Primary basic dye enters all bacterial cells and stains the cytoplasm purple.'],['Gram’s iodine','Mordant forms a bulky, water-insoluble crystal-violet–iodine complex inside the cell.'],['Decolourise','Ethanol or acetone dissolves the Gram-negative OM and washes dye from thin PG, whereas thick Gram-positive PG dehydrates and traps it.'],['Safranin','Counterstain colours decolourised Gram-negative cells pink while purple cells stay dark.']];
@@ -72,7 +72,7 @@ function scV4(n){
   const bx=n?24:372, by=n?y1+66:44;
   const items=[['Stem peptide','Linked to MurNAc: L-Ala¹–D-γ-Glu²–m-DAP³ (E. coli, B. subtilis) or L-Lys³ (S. pneumoniae, S. aureus)–D-Ala⁴–D-Ala⁵. In S. pneumoniae, MurT–GatD amidates D-Glu² to D-iso-Gln.'],
     ['SEDS–bPBP pairs & aPBPs','SEDS glycosyltransferases partner with class B PBPs for de novo synthesis: FtsW–PBP2x (septum) and RodA–PBP2b (periphery) in S. pneumoniae D39, or FtsW–PBP3 and RodA–PBP2 in E. coli. Bifunctional class A PBPs (PBP1a/1b/2a) mature and repair the wall.'],
-    ['Cross-bridges & 3→3 links','S. pneumoniae MurM/MurN add L-Ala/L-Ser–L-Ala branches to Lipid II (essential for high-level β-lactam resistance in mosaic PBP strains); S. aureus FemXAB adds Gly₅. Mycobacteria and stationary-phase E. coli form 3→3 links via L,D-transpeptidases (blocked by carbapenems).']];
+    ['Cross-bridges & 3→3 links','S. pneumoniae MurM/MurN add L-Ala/L-Ser–L-Ala branches to Lipid II (their role in β-lactam resistance is on the next plates); S. aureus FemXAB adds Gly₅. Mycobacteria and stationary-phase E. coli form 3→3 links via L,D-transpeptidases (blocked by carbapenems).']];
   const b=bullets(bx,by,items,n?44:34,{d0:1.8,gap:18});
   return {vb:n?slim(b.y-4):wide(Math.max(b.y-4,y1+54)),s:s+b.s};
 }
@@ -102,7 +102,7 @@ function scV5(n){
       +bx(300,my+mh+40,110,'Lipid II',PAL.gold)+anch(300,my+4,my+mh+22)
       +bx(84,my+mh+40,130,'cross-linked|wall','#C6D3A8')+arw(244,my+mh+40,152,my+mh+40)+lab(198,my+mh+76,'SEDS–bPBPs, aPBPs','mid')
       +red(412,my+mh+44,'β-lactams ⊣ PBPs','start')+red(412,my+mh+62,'vancomycin ⊣ D-Ala–D-Ala','start')+red(412,my+mh+80,'bacitracin ⊣ Und-PP recycling','start'));
-    const p=para(24,my+mh+108,'Precursor synthesis begins in the cytoplasm, moves onto undecaprenyl phosphate (Und-P) as Lipid I and Lipid II (branched by MurMN in S. pneumoniae), is flipped outside by the alternating-access flippase MurJ (Sham et al., 2014), and polymerised by SEDS–bPBP and aPBP synthases. Released Und-PP is dephosphorylated back to Und-P by UppP/PAP2 phosphatases.',84,'note start f13',17,1.4);
+    const p=para(24,my+mh+108,'Precursor synthesis begins in the cytoplasm, moves onto undecaprenyl phosphate (Und-P) as Lipid I and Lipid II (branched by MurMN in S. pneumoniae), is flipped outside by MurJ (YtgP in S. pneumoniae; Sham et al., 2014), and polymerised by SEDS–bPBP and aPBP synthases. Released Und-PP is dephosphorylated back to Und-P by UppP/PAP2 phosphatases.',84,'note start f13',17,1.4);
     return {vb:wide(p.y+8),s:s+p.s};
   }
   const my=330, mh=30;
@@ -125,7 +125,7 @@ function scV5(n){
   return {vb:slim(p.y+6),s:s+p.s};
 }
 function scV6(n){
-  const items=[['Autolysins & LytA control','Amidases, endopeptidases and lytic transglycosylases cut PG for growth and division. In S. pneumoniae D39, the amidase LytA is sequestered on membrane LTA during exponential growth; upon penicillin stress or stationary phase, FtsH degrades TacL, shifting flux to WTA and unleashing LytA to lyse the wall.'],
+  const items=[['Autolysins & LytA control','Amidases, endopeptidases and lytic transglycosylases cut PG for growth and division. In S. pneumoniae D39, the amidase LytA is sequestered on membrane LTA during exponential growth; upon penicillin stress or stationary phase, FtsH-dependent loss of TacL shifts synthesis to WTA and LytA attacks the wall (Flores-Kim et al., 2019).'],
    ['Gram-negative recycling','E. coli turns over ≈ 40–50% of its sidewall PG per generation. Lytic transglycosylases release 1,6-anhydro-muropeptides, imported through AmpG and processed by NagZ and AmpD for reuse in precursor synthesis.'],
    ['β-lactam sensing (AmpR–AmpC)','In Enterobacter, Citrobacter and Pseudomonas, β-lactam wall damage floods the cytosol with anhydro-muropeptides that displace UDP-MurNAc-pentapeptide on AmpR, inducing chromosomal AmpC β-lactamase.'],
    ['Host & spore signalling','Shed muropeptides activate cytosolic innate receptors: NOD1 recognises m-DAP-containing Gram-negative fragments and NOD2 recognises muramyl dipeptide (MDP). In B. subtilis, they bind the kinase PrkC to trigger spore germination.']];
@@ -174,50 +174,111 @@ function scV7(n){
     :bullets(24,yb,[['Endotoxin & remodelling','Hexa-acylated, bis-phosphorylated lipid A activates TLR4–MD-2 at picomolar levels, driving septic shock. Pathogens such as Yersinia pestis (tetra-acylated at 37 °C) remodel lipid A to evade detection.'],['Asymmetry: Lpt and Mla','Tight Mg²⁺-bridged LPS excludes bile, detergents and hydrophobic drugs. The LptB₂FGCADE bridge pushes LPS to the outer leaflet, while the Mla system retrieves mislocalised phospholipids.'],['Polymyxins & mcr resistance','Colistin binds anionic lipid A phosphates and disrupts both membranes; resistance neutralises lipid A via ArnT (L-Ara4N) or EptA and plasmid-borne mcr-1 phosphoethanolamine transferases.']],80,{d0:2,gap:18});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
-function scV8(n){
-  // S. pneumoniae D39 focal plate: shared Und-P (C55-P) pool feeding PG, shared WTA/LTA, and CpsABCD-regulated CPS
-  let s='';
-  if(!n){
-    const my=136, mh=28;
-    s+=G('a-fade',0,membraneBand(16,624,my,mh,{sides:['cytoplasm','outside'],sideX:22}));
-    const N={
-      u:{x:320,y:66,w:184,t:'shared Und-P pool|(C₅₅-P lipid carrier)',f:PAL.gold},
-      pg:{x:106,y:216,w:176,t:'Peptidoglycan|Lipid II → MurJ',f:PAL.green,sub:'FtsW–PBP2x / RodA–PBP2b'},
-      ta:{x:320,y:216,w:178,t:'WTA & LTA (shared)|Und-PP-TA → TacF',f:PAL.teal,sub:'LCP → WTA | TacL → LTA'},
-      cps:{x:534,y:216,w:174,t:'Capsule (CPS)|Wzx → CpsH (Wzy)',f:PAL.lilac,sub:'CpsABCD at divisome'}
-    };
-    const E=[
-      ['u','pg','MraY, MurG',{side:-1,off:14}],
-      ['u','ta','common TA|precursor',{side:1,off:12}],
-      ['u','cps','CpsE–G',{side:1,off:14}]
-    ];
-    s+=G('a-fade',.2,flow(N,E));
-    // red loss/sequestration note on CPS/WTA stall
-    s+=G('a-fade',.8,Tc(320,278,'stalling late CPS (e.g. ΔcpsC/D) or WTA steps traps Und-P → PG starvation & lysis',RED,12,'note mid','600'));
-    const b=bullets(24,308,[
-      ['Und-P competition','In S. pneumoniae D39, peptidoglycan, teichoic acids and Wzx/Wzy capsule all draw from one finite Und-P (C₅₅-P) pool. Blocking late polymerisation or transfer sequesters Und-P in dead-end intermediates, starving Lipid II synthesis and killing the cell.'],
-      ['Shared WTA and LTA precursor','Unlike B. subtilis or S. aureus, S. pneumoniae builds both WTA and LTA from the identical phosphorylcholine-decorated Und-PP precursor flipped by TacF. TacL transfers it to membrane Glc₂-DAG (LTA), whereas LCP enzymes (LytR, Cps2A, Psr) attach it to PG MurNAc (WTA), which WhyD trims during exponential growth.'],
-      ['CpsABCD at the divisome','The conserved CpsABCD phosphoregulatory system (transmembrane co-polymerase CpsC, tyrosine autokinase CpsD, Mn²⁺ phosphatase CpsB, LCP-family CpsA) is recruited by the divisome to activate CpsH (Wzy) and tune capsule chain length without stalling Und-P recycling.']
-    ],84,{d0:1.0,gap:18});
-    return {vb:wide(b.y-4),s:s+b.s};
-  }
-  const my=110, mh=24;
-  s+=G('a-fade',0,membraneBand(8,352,my,mh,{sides:['cytoplasm','outside'],sideX:12}));
-  const N={
-    u:{x:180,y:50,w:210,t:'shared Und-P pool (C₅₅-P)',f:PAL.gold},
-    pg:{x:180,y:186,w:260,t:'Peptidoglycan|Lipid II → MurJ → SEDS–bPBPs',f:PAL.green},
-    ta:{x:180,y:256,w:260,t:'WTA & LTA (shared)|TacF → LCP (WTA) / TacL (LTA)',f:PAL.teal},
-    cps:{x:180,y:326,w:260,t:'Capsule (CPS)|Wzx → CpsH (Wzy) + CpsABCD',f:PAL.lilac}
-  };
-  const E=[['u','pg','MraY/MurG',{side:1,off:12}],['pg','ta','competing',{side:1,dash:'3 3',none:1}],['ta','cps','Und-P flux',{side:1,dash:'3 3',none:1}]];
-  s+=G('a-fade',.2,flow(N,E));
-  s+=G('a-fade',.8,Tc(180,372,'ΔcpsC/D or stalled TA traps Und-P → lysis',RED,12,'note mid','600'));
-  const b=bullets(20,400,[
-    ['Und-P competition','PG, WTA, LTA and CPS in S. pneumoniae D39 share one finite Und-P pool; dead-end intermediates starve PG synthesis.'],
-    ['Shared WTA & LTA','One Und-PP precursor flipped by TacF feeds both LTA (via TacL) and WTA (via LCP ligases, trimmed by WhyD).'],
-    ['CpsABCD regulation','Recruited to the divisome, the CpsBCD tyrosine kinase/phosphatase activates CpsH (Wzy) and governs capsule chain length.']
-  ],44,{d0:1.0,gap:18});
-  return {vb:slim(b.y-4),s:s+b.s};
+/* ---- names in italics: SVG text outside the already-italic .note class, chips and the caption ---- */
+const NAMES=/(Escherichia coli|E\.\scoli|Pseudomonas aeruginosa|Neisseria|Streptococcus pneumoniae|S\.\spneumoniae|Bacillus subtilis|B\.\ssubtilis|Staphylococcus aureus|S\.\saureus|Mycobacterium tuberculosis|M\.\ssmegmatis|Corynebacterium|Haloferax|Sulfolobus|Methanococcus|Promethearchaeum|Mycoplasma pneumoniae|Yersinia pestis|Bdellovibrio|mcr-1|pbp2x|pbp2b|pbp1a|murM|(?<=Δ)cps[A-Z](?:\/[A-Z])?)/g;
+const _wrap=wrap;wrap=(t,m)=>_wrap(String(t).replace(/\b([A-Z]\.) (?=[a-z]{4})/g,'$1\u00a0'),m);  // keep “S. pneumoniae” on one line
+if(typeof render==='function'){const _render=render;render=function(){_render();
+  stage.querySelectorAll('text:not(.note)').forEach(t=>{if(!t.children.length&&t.textContent.search(NAMES)>=0)t.innerHTML=t.innerHTML.replace(NAMES,'<tspan font-style="italic">$1</tspan>');});
+  [$('narr'),...chips.children].forEach(e=>{e.innerHTML=e.innerHTML.replace(NAMES,'<em>$1</em>');});};}
+
+function scVpbp(n){
+  // ovoid cell with the two synthesis zones at midcell
+  const cx=n?180:150, cy=78, rx=n?104:100, ry=44;let s='';
+  s+=G('a-fade',0,`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#E4E8D4" stroke="#7E8F5A" stroke-width="7"/><ellipse cx="${cx}" cy="${cy}" rx="${rx-6}" ry="${ry-6}" fill="none" stroke="#B89A5E" stroke-width="2"/>`);
+  s+=G('a-pop',.4,`<path d="M${cx-15} ${cy-44} H${cx+15} M${cx-15} ${cy+44} H${cx+15}" stroke="#D9A441" stroke-width="8"/>`
+    +`<path d="M${cx} ${cy-40} V${cy-14} M${cx} ${cy+40} V${cy+14}" stroke="${BLUE}" stroke-width="7" stroke-linecap="round"/>`);
+  if(n){s+=T(cx,144,'gold: peripheral, FtsZ-guided elongation','note mid f12')+Tc(cx,161,'blue: septal synthesis, closing inwards',BLUE,12,'note mid');}
+  else s+=ln(cx+18,34,292,40,'#9A8E78',.8)+T(298,44,'peripheral synthesis: RodA–PBP2b','lab start f13')+T(298,60,'lengthens the ovoid cell beside midcell','note start f12')
+    +ln(cx+6,cy-18,292,84,'#9A8E78',.8)+Tc(298,88,'septal synthesis: FtsW–PBP2x',BLUE,13,'lab start')+T(298,104,'closes the division septum inwards','note start f12');
+  const rows=[['FtsW–PBP2x','septal polymerase plus cross-linking transpeptidase','FtsW–PBP3 (FtsI)'],
+    ['RodA–PBP2b','peripheral polymerase plus transpeptidase','RodA–PBP2'],
+    ['PBP1a, PBP1b, PBP2a','class A: both activities; work apart from the SEDS pairs and mature new wall','PBP1a, PBP1b, PBP1c'],
+    ['PBP3 (DacA)','only D,D-carboxypeptidase: trims D-Ala⁵, limiting cross-links','PBP5 and others'],
+    ['MurM, MurN','add a dipeptide branch to Lipid II','none']];
+  const t=wtable(n,n?['Enzyme','Pneumococcal job','E. coli']:['Enzyme','Job in the pneumococcus','E. coli counterpart'],rows,n?[[14,12],[108,24],[256,14]]:[[24,20],[180,42],[450,24]],{y0:n?192:150,d0:.6});
+  const b=bullets(n?24:30,t.y+12,[['Order of work','The CHAP amidase CbpD digests freshly made wall. Class A PBPs convert it to a CbpD-resistant form, so they finish what the SEDS pairs begin (Straume et al., 2020).'],
+    ['Resistance is a mosaic','Recombination with other streptococci remodels the β-lactam-binding PBPs. High amoxicillin resistance was rebuilt by transferring pbp2x, pbp2b, pbp1a and murM alleles (Gibson et al., 2022).'],
+    ['What does MurM contribute?','Deleting murM lowers resistance, yet neither swapping murM versions nor increasing branching raised it (Gjennestad et al., 2025). Branches look permissive, not the main driver.']],n?44:88,{d0:1.2,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:s+t.s+b.s};
+}
+function scVd39(n){
+  // section through the D39 envelope; wall and periplasm drawn to one scale (5 units per nm)
+  const x=n?12:36, w=n?176:290, X=x+w, y0=40, cap=50, W=80, P=54, M=28, yw=y0+cap, yp=yw+W, ym=yp+P, yc=ym+M;let s='';
+  const zig=(px,a,b,c)=>{let d=`M${px} ${a}`;const k=Math.round((b-a)/7);for(let i=1;i<=k;i++)d+=` L${px+(i%2?3:-3)} ${FX(a+(b-a)*i/k)}`;return `<path d="${d}" fill="none" stroke="${c}" stroke-width="1.8"/>`;};
+  const cho=(px,py)=>`<circle cx="${px}" cy="${py}" r="3.4" fill="#D9A441" stroke="${INK}" stroke-width=".5"/>`;
+  s+=G('a-fade',0,`<rect x="${x}" y="${yw}" width="${w}" height="${W}" fill="#C6D3A8"/>`+[...Array(10)].map((_,i)=>`<path d="M${x} ${yw+6+i*7.6} H${X}" stroke="#7E8F5A" stroke-width="1" stroke-dasharray="12 4" stroke-dashoffset="${i%2*8}"/>`).join('')
+    +`<rect x="${x}" y="${yp}" width="${w}" height="${P}" fill="#F1ECDF"/>`+membraneBand(x,X,ym,M)+`<rect x="${x}" y="${yc}" width="${w}" height="26" fill="#E4E8D4"/>`);
+  const st=n?44:48;let cps='',wta='',lta='';
+  for(let px=x+14;px<X-8;px+=st){cps+=`<path d="M${px} ${yw+10} C ${px-12} ${yw-12}, ${px+16} ${yw-22}, ${px+2} ${y0+4}" fill="none" stroke="#7D4A98" stroke-width="2.4"/>`;
+    wta+=zig(px+16,yw-10,yw+58,'#8C6D46')+cho(px+21,yw-6)+cho(px+21,yw+16)+cho(px+21,yw+38);
+    if(px+42<X)lta+=zig(px+30,yp+4,ym+4,'#5E7F86')+cho(px+35,yp+12)+cho(px+35,yp+32);}
+  s+=G('a-fade',.3,wta+lta)+G('a-fade',.6,cps);
+  const lx=X+12, lab=(y,t,sub,d)=>G('a-fade',d,ln(X+2,y,lx-2,y,'#9A8E78',.8)+T(lx+2,y+4,t,'lab start f13')+lines(sub).map((l,i)=>T(lx+2,y+19+i*14,l,'note start f12')).join(''));
+  s+=T(x,y0-12,'outside','note start f12')+T(x+4,yc+18,'cytoplasm','note start f12');
+  s+=lab(y0+12,'capsule (CPS)',n?'thickness not to scale':'purple; joined to peptidoglycan; not drawn to scale',.8)
+    +lab(yw+20,n?'wall, 15.9 ± 2.5 nm':'peptidoglycan wall, 15.9 ± 2.5 nm',n?'WTA (brown)|threads through':'WTA (brown) threads through it',1)
+    +lab(yp+16,n?'periplasm, 10.8 nm':'periplasmic space, 10.8 ± 1.4 nm',n?'LTA (blue-green)':'LTA (blue-green) rooted in the membrane',1.2)
+    +lab(ym+12,n?'membrane':'cytoplasmic membrane',n?'LTA anchor: Glc-DAG':'LTA anchor: glucosyl-diacylglycerol',1.4);
+  s+=G('a-fade',1.5,cho(x+6,yc+42)+T(x+16,yc+46,n?'phosphorylcholine: docks LytA, LytB, CbpA, PspA':'phosphorylcholine (P-Cho): docking site for LytA, LytB, CbpA and PspA','note start f12'));
+  const b=bullets(n?24:30,yc+78,[['Where the numbers come from','Cryo-electron microscopy of vitreous sections of the unencapsulated strain R800, not D39 itself. The periplasm thins by 34% without TacL and by 29% without LytR (Nguyen et al., 2025).'],
+    ['One chain, two anchors','WTA and LTA share a repeat with P-Cho, made on Und-P and flipped by TacF. TacL moves the chain to Glc-DAG (LTA); LytR moves most of it to the wall, probably at MurNAc C6 (WTA).'],
+    ['Which form dominates?','Gels suggest that LTA dominates in growing cells and holds LytA at the membrane (Flores-Kim et al., 2019). Metabolic labelling instead puts ≈ 80% of labelled chains on the wall (Nguyen et al., 2025). Unresolved.'],
+    ['How is capsule attached?','Serotype 2 CPS was assigned a direct Glc–GlcNAc C6 glycosidic bond (Larson and Yother, 2017). Release by hydrofluoric acid argues for a phosphate-containing link, and the ligase is unidentified (Zik et al., 2026).']],n?44:88,{d0:1.6,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
+}
+/* Und-P competition: lane 0 PG, 1 teichoic acid, 2 capsule; step 1 load, 2 flip, 3 polymerise or transfer */
+const UNDP=[
+ {k:'Wild type',h:'Wild type: every carrier comes back',sub:'viable',free:12,rows:[['Flow','each pathway loads Und-P, flips the lipid-linked unit, then releases the carrier outside'],['Return','released Und-PP is dephosphorylated by UppP or the PAP2 enzyme Spr0434; DUF368 proteins such as Spr0889 help return Und-P'],['Drug link','bacitracin binds Und-PP; losing UppP lowers the bacitracin MIC 40–200-fold']],note:'The pool is finite, so a pathway that loads carriers must also unload them.'},
+ {k:'ΔcpsE',h:'ΔcpsE: capsule never starts',sub:'viable, unencapsulated',lane:2,step:1,free:12,rows:[['Block','no Glc-1-phosphate is placed on Und-P, so no carrier enters the capsule lane'],['Why it lives','peptidoglycan and teichoic acid keep the whole pool'],['Evidence','suppressors of lethal late capsule mutations repeatedly hit cps2E (Xayarath and Yother, 2007)']],note:'Blocking the first step is safe. Blocking a late step, after the carrier is loaded, is not.'},
+ {k:'ΔcpsJ',h:'ΔcpsJ: flippase lost',sub:'lethal when capsule is made',lane:2,step:2,free:3,bad:1,rows:[['Block','finished repeat units on Und-PP cannot cross the membrane'],['Trapped','carriers accumulate on the cytoplasmic side'],['Evidence','inducing CpsE kills the mutant (Zik et al., 2026)']],note:'Lipid II synthesis is starved of Und-P although every wall enzyme is intact.'},
+ {k:'ΔcpsH',h:'ΔcpsH: polymerase lost',sub:'lethal when capsule is made',lane:2,step:3,free:3,bad:1,rows:[['Block','repeat units reach the outside but are not polymerised'],['Trapped','single units stay on Und-PP on the outer side'],['Evidence','lethal unless capsule synthesis is shut off by a suppressor']],note:'The outside-facing trap starves the wall just as the inside-facing one does.'},
+ {k:'ΔcpsC/D',h:'ΔcpsC or ΔcpsD: polymerase underperforms',sub:'lethal when capsule is made',lane:2,step:3,free:5,bad:1,partial:1,rows:[['Block','CpsH still works, but only short, low-molecular-weight chains accumulate'],['Trapped','many short chains hold more Und-P than a few long ones'],['Evidence','killing needs more CpsE induction than in ΔcpsJ or ΔcpsH (Zik et al., 2026)']],note:'A graded trap: how much capsule is started sets how quickly the pool runs out.'},
+ {k:'ΔcpsA',h:'ΔcpsA: the ligase puzzle',sub:'viable',free:12,rows:[['Expectation','CpsA is an LCP-family protein, once a favourite for the capsule ligase'],['Result','the mutant lives and attaches a normal amount of capsule'],['Side effect','capsule then competes with WTA for the remaining LCP ligases, a problem in cells lacking walK (Zik et al., 2026)']],note:'Competition continues after the lipid step: polymers also share attachment enzymes.'},
+ {k:'YtgP depleted',h:'YtgP depletion: Lipid II flipping fails',sub:'lethal',lane:0,step:2,free:4,bad:1,rows:[['Block','YtgP is the pneumococcal MurJ; without it Lipid II stays inside'],['Trapped','the wall loses both its precursor and the carrier'],['Rescue','variants of the capsule flippase can replace YtgP (Chua et al., 2025)']],note:'Flippases are normally specific, but a few substitutions can relax that specificity.'}];
+let undSel=0;
+function undArt(cx,cy,n){
+  const u=UNDP[undSel], y=cy-150, dx=n?114:180, w=n?106:138, C=[cx-dx,cx,cx+dx], x0=cx-(n?168:290), x1=cx+(n?168:290);let s='';
+  const bx=(x,yy,h,t,f,red)=>`<rect x="${x-w/2}" y="${yy}" width="${w}" height="${h}" rx="5" fill="${f}" stroke="${red?RED:INK}" stroke-width="${red?2.4:1.1}"/>`+Tc(x,yy+h/2+4,t,'#2A2118',11,'mono mid','600');
+  s+=`<rect x="${x0}" y="${y}" width="${x1-x0}" height="42" rx="6" fill="#F3E3B0" stroke="${INK}" stroke-width="1.2"/>`+T(x0+8,y+16,'shared Und-P pool','lab start f13');
+  for(let i=0;i<12;i++)s+=`<circle cx="${x0+14+i*(n?16:20)}" cy="${y+30}" r="5" fill="${i<u.free?'#D9A441':'none'}" stroke="${INK}" stroke-width=".9"${i<u.free?'':' stroke-dasharray="2 2"'}/>`;
+  s+=T(x1-8,y+34,u.bad?(n?'dashed: reduced':'filled: free carrier; dashed arrow: reduced flow (schematic)'):(n?'schematic':'filled: free carrier (schematic, not counts)'),'note end f12');
+  const L=[['Lipid II','Lipid II','cross-linked wall',PAL.green,n?'MurG':'MraY, MurG','YtgP',n?'SEDS':'SEDS–PBPs'],['PP–TA','PP–TA','WTA and LTA',PAL.teal,n?'TA set':'TA enzymes','TacF',n?'LCP':'LytR, TacL'],['PP–repeat','PP–CPS','capsule',PAL.lilac,'CpsE …','CpsJ',n?'CpsH':'CpsH + CpsC/D']];
+  s+=membraneBand(x0,x1,y+128,24)+T(x0,y+122,n?'cytoplasm':'cytoplasm','note start f12')+T(x0,y+167,'outside','note start f12');
+  const Y=[[y+44,y+76],[y+104,y+176],[y+204,y+242]];
+  C.forEach((x,l)=>{const l0=L[l], hit=u.lane===l, off=j=>hit&&!u.partial&&j>=u.step, ax=x+(n?-2:0);
+    const op=(j,g)=>`<g opacity="${off(j)?.32:1}">${g}</g>`;
+    s+=op(1,bx(x,y+78,26,l0[0],l0[3],hit&&u.bad&&u.step===2))+op(2,bx(x,y+178,26,l0[1],l0[3],hit&&u.bad&&u.step===3))+op(3,bx(x,y+244,26,n&&l===0?'wall':n&&l===1?'WTA, LTA':l0[2],l0[3]));
+    Y.forEach(([a,b],j)=>{const bl=hit&&u.step===j+1, my=j===1?y+140:(a+b)/2;
+      if(bl&&!u.partial)s+=`<path d="M${ax} ${a} V${my}" stroke="#6A5B47" stroke-width="1.6"/>`+`<path d="M${ax-9} ${my} H${ax+9}" stroke="${RED}" stroke-width="3.2"/>`;
+      else s+=arw(ax,a,ax,b,{dash:bl||(u.bad&&!hit&&j===0)?'4 3':''});
+      s+=bl?Tc(ax+(bl?13:7),my+4,l0[4+j],RED,11,'note start halo','600'):T(ax+7,my+4,l0[4+j],'note start f11 halo');});});
+  return s;
+}
+function scVund(n){const u=UNDP[undSel];
+  const ex=explorer(n,{h:u.h,sub:u.sub,rows:u.rows,note:u.note,art:undArt,artH:288},{y:16});
+  return ex;}
+function scVcps(n){
+  // serotype 2 repeat unit in SNFG symbols, reducing end at the left on Und-PP
+  const x0=n?44:90, d=n?66:104, y=n?98:96, r=n?12:14;let s='';
+  const glc=x=>yy=>`<circle cx="${x}" cy="${yy}" r="${r}" fill="#3E7FC1" stroke="${INK}"/>`;
+  const rha=x=>`<path d="M${x} ${y-r} L${x+r+1} ${y+r-2} H${x-r-1} Z" fill="#6FA35A" stroke="${INK}"/>`;
+  const X=[1,2,3,4].map(i=>x0+i*d);
+  const link=(a,b,l,t)=>ln(a,y,b,y,INK,1.4)+T((a+b)/2,y+(n?32:32),l,'mono mid f11');
+  s+=G('a-fade',0,ln(x0,y,X[3],y,INK,1.4)+box(x0-(n?30:34),y-13,n?60:68,26,PAL.gold,5)+Tc(x0,y+4,'Und-PP','#2A2118',11,'mono mid','600'));
+  s+=G('a-fade',.3,glc(X[0])(y)+rha(X[1])+rha(X[2])+rha(X[3])+ln(X[3],y-r,X[3],y-(n?46:46),INK,1.4)
+    +glc(X[3])(y-46)+ln(X[3]-r,y-46,X[3]-d+r,y-46,INK,1.4)
+    +`<path d="M${X[2]} ${y-46-r} L${X[2]+r} ${y-46} L${X[2]} ${y-46+r} L${X[2]-r} ${y-46} Z" fill="#fff" stroke="${INK}"/><path d="M${X[2]-r} ${y-46} H${X[2]+r} L${X[2]} ${y-46+r} Z" fill="#3E7FC1" stroke="${INK}" stroke-width=".6"/>`);
+  s+=G('a-fade',.6,['CpsE','CpsT','CpsF','CpsF'].map((t,i)=>T(X[i],y+32,t,'mono mid f11')).join('')+['Glc','Rha','Rha','Rha'].map((t,i)=>T(X[i],y+48,t,'note mid f12')).join('')
+    +T(X[3]+r+6,y-42,n?'CpsG':'Glc, added by CpsG',n?'mono start f11':'note start f12')+T(X[2]-r-6,y-42,n?'CpsI (predicted)':'GlcA, added by CpsI (predicted)','note end f12'));
+  s+=T(n?16:24,y+72,n?'Side chain: Glc–GlcA. Branch position is schematic.':'Repeat unit of serotype 2 (D39). CpsT adds the committed second sugar. Branch position is schematic.','note start f12');
+  const rows=[['CpsE','starts the repeat on Und-P','viable; no capsule'],['CpsJ (Wzx)','flips finished repeats','lethal'],['CpsH (Wzy)','polymerises outside','lethal'],
+    ['CpsC','membrane co-polymerase; activates CpsH','lethal; short chains'],['CpsD','tyrosine autokinase; phosphorylation shortens chains','lethal; short chains'],
+    ['CpsB','phosphatase that resets CpsD','viable'],['CpsA','LCP family; role in attachment unsettled','viable; capsule still attached']];
+  const t=wtable(n,['Protein','Job',n?'If lost':'If lost while capsule is made'],rows,n?[[14,11],[104,23],[250,15]]:[[24,16],[150,46],[430,28]],{y0:y+100,d0:.8});
+  const b=bullets(n?24:30,t.y+12,[['CpsB, CpsC and CpsD are the switch','Together they tune chain length: too little polymerisation traps Und-P in many short chains (Nakamoto et al., 2021). CpsA is encoded beside them but is not part of the kinase cycle.'],
+    ['CpsD acts as a bridge','Joining CpsC to CpsH artificially bypasses the need for CpsD, so its main essential job is to connect them (Zik et al., 2026).'],
+    ['Built where the cell divides','The divisome, not the elongasome, recruits the complex: CpsC and CpsD first, CpsA and CpsH next, then the glycosyltransferases and CpsJ (Nakamoto et al., 2023).']],n?44:88,{d0:1.4,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:s+t.s+b.s};
 }
 function scV9(n){
   const items=[['D-alanylation (DltABCD)','Adds D-alanine esters to WTA and LTA in S. pneumoniae, S. aureus and B. subtilis, reducing negative surface charge to repel cationic antimicrobial peptides (CAMPs) and host defensins.'],
@@ -228,20 +289,23 @@ function scV9(n){
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
 function scV10(n){
-  const rows=[['Membrane lipids','ester-linked fatty acids, G3P','ether-linked isoprenoids, G1P (or GDGT monolayers)','ester-linked fatty acids, G3P'],['Wall','peptidoglycan (most)','S-layer; pseudomurein (β1→3) in some methanogens','none, or cellulose / chitin'],['RNA polymerase','one, 5 core subunits','one, 12+ subunits, eukaryote-like','three or more'],['Translation start','formyl-Met','Met','Met'],['Nucleus, organelles','no','no (Asgards encode ESPs)','yes'],['Histones','no (HU, H-NS)','many encode archaeal histones','yes'],['Introns in genes','rare','rare (tRNA, rRNA)','common']];
+  const rows=[['Membrane lipids','ester-linked fatty acids, G3P','ether-linked isoprenoids, G1P (or GDGT monolayers)','ester-linked fatty acids, G3P'],['Wall','peptidoglycan (most)','S-layer; pseudomurein (β1→3) in some methanogens','none, or cellulose / chitin'],['RNA polymerase','one, 5 core subunits','one, 12+ subunits, eukaryote-like','three or more'],['Translation start','formyl-Met','Met','Met'],['Nucleus, organelles','no','no (Asgards encode eukaryotic signature proteins)','yes'],['Histones','rare (Bdellovibrio); most use HU, H-NS','many encode archaeal histones','yes'],['Introns in genes','rare','rare (tRNA, rRNA)','common']];
   const t=wtable(n,['Feature','Bacteria','Archaea','Eukarya'],rows,n?[[10,9],[78,13],[178,11],[268,10]]:[[24,16],[170,24],[340,26],[500,20]],{y0:30,R:n?354:620});
-  const p=para(n?16:24,t.y+12,'The “lipid divide” between bacterial G3P esters and archaeal G1P ethers is one of the deepest splits in biology. Archaea pair a prokaryotic cell plan with eukaryote-like information processing — a mosaic that Asgard archaea (Heimdallarchaeia) bridge towards eukaryotes.',n?50:92,'note start f13',17,1);
+  const p=para(n?16:24,t.y+12,'The “lipid divide” between bacterial G3P esters and archaeal G1P ethers is deep but not absolute: some FCB-group bacteria carry archaeal-type lipid genes, and engineered E. coli grows with 20–30% archaeal lipids (Caforio et al., 2018). Archaea pair a prokaryotic cell plan with eukaryote-like information processing.',n?50:92,'note start f13',17,1);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 const S=[
  {p:1,title:'The envelope',draw:scV1,text:"Every microbe is wrapped in an envelope that resists turgor pressure, filters antibiotics, and interfaces with host immunity. Bacteria use three main designs and archaea a fourth, while inside the membrane a shared lipid carrier (Und-P) links wall, teichoic acid and capsule synthesis."},
  {p:1,title:'The Gram stain',draw:scV2,text:"Hans Christian Gram’s 1884 stain sorts most bacteria in minutes by envelope architecture. Crystal violet and iodine form a bulky complex inside the cell; ethanol dissolves the Gram-negative outer membrane and washes dye from thin walls, whereas thick Gram-positive walls dehydrate and trap it."},
  {p:1,title:'Five envelopes compared',chips:'env',draw:scV3,text:"Pick an envelope to compare its layers, representative species, and permeability rules. These architectural differences explain why vancomycin fails against Gram-negatives, why mycobacteria require multi-drug regimens, and why mycoplasmas ignore β-lactams."},
- {p:2,title:'Peptidoglycan',draw:scV4,text:"Peptidoglycan is a single covalent mesh of alternating GlcNAc and MurNAc cross-linked through stem peptides containing D-amino acids. SEDS–bPBP pairs (such as FtsW–PBP2x and RodA–PBP2b in S. pneumoniae D39) drive de novo 4→3 synthesis, while class A PBPs mature the wall and MurMN branches support β-lactam resistance."},
- {p:2,title:'Building the wall',draw:scV5,text:"Peptidoglycan synthesis begins in the cytoplasm, moves onto undecaprenyl phosphate as Lipid I and Lipid II, crosses the membrane through the alternating-access flippase MurJ, and ends outside with SEDS–bPBP and aPBP polymerisation. Each red label marks an antibiotic block, from fosfomycin on MurA to bacitracin on Und-PP recycling."},
- {p:2,title:'Turnover, recycling and autolysins',draw:scV6,text:"A growing wall must be cut as well as built. In S. pneumoniae D39, the autolysin LytA is held on membrane LTA until FtsH degrades TacL and shifts teichoic acids to WTA; meanwhile Gram-negatives recycle nearly half their sidewall per generation and reuse shed muropeptides as AmpR–AmpC β-lactam sensors."},
+ {p:2,title:'Peptidoglycan',draw:scV4,text:"Peptidoglycan is a single covalent mesh of alternating GlcNAc and MurNAc cross-linked through stem peptides containing D-amino acids. SEDS–bPBP pairs (such as FtsW–PBP2x and RodA–PBP2b in S. pneumoniae D39) drive de novo 4→3 synthesis, while class A PBPs mature the wall and MurM and MurN add short branches."},
+ {p:2,title:'Building the wall',draw:scV5,text:"Peptidoglycan synthesis begins in the cytoplasm, moves onto undecaprenyl phosphate as Lipid I and Lipid II, crosses the membrane through the flippase MurJ (YtgP in the pneumococcus), and ends outside with SEDS–bPBP and aPBP polymerisation. Each red label marks an antibiotic block, from fosfomycin on MurA to bacitracin on Und-PP recycling."},
+ {p:2,title:'Who builds the pneumococcal wall',draw:scVpbp,text:"The pneumococcus is an ovoid cell with two synthesis zones at midcell: FtsW with PBP2x closes the septum, and RodA with PBP2b lengthens the periphery. Class A PBPs then mature the new wall. Resistance to β-lactams comes from mosaic PBPs, with MurM needed in the background."},
+ {p:2,title:'Turnover, recycling and autolysins',draw:scV6,text:"A growing wall must be cut as well as built. In S. pneumoniae D39, the autolysin LytA is held on membrane LTA until TacL is lost and teichoic acid shifts to the wall; meanwhile Gram-negatives recycle nearly half their sidewall per generation and reuse shed muropeptides as AmpR–AmpC β-lactam sensors."},
  {p:3,title:'Lipopolysaccharide and OM asymmetry',draw:scV7,text:"The outer leaflet of the Gram-negative outer membrane is packed with Mg²⁺-bridged lipopolysaccharide delivered by the Lpt bridge while Mla clears mislocalised phospholipids. Hexa-acylated lipid A triggers TLR4–MD-2 septic shock, and colistin resistance works by neutralising its negative phosphates."},
- {p:3,title:'Und-P competition and CpsABCD in S. pneumoniae',draw:scV8,text:"In Streptococcus pneumoniae D39, peptidoglycan, teichoic acids and Wzx/Wzy capsule all compete for one finite pool of undecaprenyl phosphate (Und-P). A single Und-PP precursor flipped by TacF feeds both LTA (via TacL) and WTA (via LCP ligases), while the divisome-localised CpsABCD tyrosine kinase system activates CpsH to keep capsule polymerisation moving without trapping Und-P."},
+ {p:3,title:'The pneumococcal envelope in section',draw:scVd39,text:"In Streptococcus pneumoniae the wall and the space beneath it are ≈ 16 and ≈ 11 nm deep, and teichoic acids fill them: WTA on peptidoglycan, LTA on a glycolipid in the membrane. Measurements come from the unencapsulated strain R800; how WTA and LTA are balanced, and how capsule is bonded to the wall, are still argued."},
+ {p:3,title:'Three pathways, one carrier: Und-P competition',chips:'und',draw:scVund,text:"Peptidoglycan, teichoic acid and capsule all travel on undecaprenyl phosphate, Und-P. Pick a mutant to see where carriers get stuck. Stopping capsule at its first step leaves the cell viable, but blocking a later step traps the carrier and starves the cell wall."},
+ {p:3,title:'CpsABCD and the serotype 2 capsule machine',draw:scVcps,text:"Five glycosyltransferases build the serotype 2 repeat on Und-P, CpsJ flips it and CpsH polymerises it. CpsB, CpsC and CpsD form the regulatory switch that keeps chains long and carriers moving, while CpsA, an LCP-family protein, can be deleted without stopping capsule attachment."},
  {p:3,title:'Surface modifications and mycolic acids',draw:scV9,text:"Gram-positive bacteria tune surface charge by D-alanylation (DltABCD) and, in pneumococci, anchor virulence factors via phosphorylcholine on WTA and LTA. Mycobacteria instead build a waxy C60–C90 mycomembrane linked to arabinogalactan, targeted by isoniazid, ethambutol and MmpL3 inhibitors."},
- {p:4,title:'Archaea and the three domains',draw:scV10,text:"Archaeal membranes use isoprenoid chains ether-linked to glycerol-1-phosphate, and most archaea replace peptidoglycan with a glycoprotein S-layer. Paired with eukaryote-like transcription and translation — and eukaryotic signature proteins in Asgard archaea — these traits define the archaeal domain."}];
-const CHIPS={env:{list:ENV.map(e=>e.k),get:()=>envSel,set:k=>envSel=k}};
+ {p:4,title:'Archaea and the three domains',draw:scV10,text:"Archaeal membranes use isoprenoid chains ether-linked to glycerol-1-phosphate, and most archaea replace peptidoglycan with a glycoprotein S-layer. Paired with eukaryote-like transcription and translation, and eukaryotic signature proteins in Asgard archaea, these traits define the archaeal domain."}];
+const CHIPS={und:{list:UNDP.map(u=>u.k),get:()=>undSel,set:k=>undSel=k},env:{list:ENV.map(e=>e.k),get:()=>envSel,set:k=>envSel=k}};
