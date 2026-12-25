@@ -129,6 +129,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#6A5B47"/></marker>
   <marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#3A2E22"/></marker>
   <marker id="ahn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#3E5F82"/></marker>
+  <marker id="tbar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 V10" stroke="#A4473A" stroke-width="2.4"/></marker>
   <filter id="plate" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="warp"/>
     <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="wob"/>
@@ -175,7 +176,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const ITAL_RE=/\b(E\. coli|B\. subtilis|S\. aureus|S\. pneumoniae|S\. gordonii|C\. jejuni|H\. pylori|M\. tuberculosis|Campylobacter jejuni|Campylobacter|Staphylococcus aureus|Streptococcus pneumoniae|Bacillus subtilis|Neisseria|Salmonella|Shigella|Yersinia|Klebsiella|Agrobacterium|Legionella|Vibrio cholerae|Pseudomonas aeruginosa|Mycobacterium tuberculosis|Listeria monocytogenes|Enterococcus faecalis|Bacillus cereus|prlA|secY|secA|secB|secD|secE|secF|secG|lnt|lnsAB|lit|cps2A|lytR|psr|ssrA)\b/g;
+const ITAL_RE=/\b(E\. coli|B\. subtilis|S\. aureus|S\. pneumoniae|S\. gordonii|C\. jejuni|H\. pylori|M\. tuberculosis|Campylobacter jejuni|Campylobacter|Staphylococcus aureus|Streptococcus pneumoniae|Bacillus subtilis|Neisseria|Salmonella|Shigella|Yersinia|Klebsiella|Agrobacterium|Legionella|Vibrio cholerae|Pseudomonas aeruginosa|Mycobacterium tuberculosis|Listeria monocytogenes|Enterococcus faecalis|Bacillus cereus|prlA|secY|secA|secB|secD|secE|secF|secG|lnt|lnsAB|lit|cps2A|lytR|psr|ssrA|srtA|murM|L\. monocytogenes|E\. faecalis|B\. cereus|P\. aeruginosa)\b/g;
 const fmtItal=s=>String(s).replace(ITAL_RE,'<tspan font-style="italic">$1</tspan>');
 const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${fmtItal(s)}</text>`;
 const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${fmtItal(s)}</text>`;
@@ -200,6 +201,14 @@ function portrait(cx,cy,k,glasses=true){const bust='M-62 70 Q-56 22 0 20 Q56 22 
 function rnap(cx,cy,k=1,sigma=false,dim=false){return `<g opacity="${dim?.25:1}" transform="translate(${cx} ${cy}) scale(${k})" class="tint"><ellipse rx="30" ry="20" fill="${POLC}" stroke="${INK}" stroke-width="1.2"/><path d="M-14 -8 q14 -10 28 0" stroke="${INK}" stroke-width=".8" fill="none" opacity=".5"/>${sigma?`<ellipse cx="-24" cy="12" rx="14" ry="8" fill="${SIG}" stroke="${INK}" stroke-width="1"/>`:''}</g>`;}
 function ribo(cx,cy,k=1,fill='#BBA27A'){return `<g transform="translate(${cx} ${cy}) scale(${k})" class="tint"><ellipse cx="0" cy="-6" rx="11" ry="8" fill="${fill}" stroke="${INK}" stroke-width=".8"/><ellipse cx="0" cy="5" rx="9" ry="5" fill="${fill}" opacity=".8" stroke="${INK}" stroke-width=".8"/></g>`;}
 function medal(cx,cy,r,year,lines){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#D9B85A" stroke="${INK}" stroke-width="1.4" class="tint"/><circle cx="${cx}" cy="${cy}" r="${r*.8}" fill="none" stroke="${INK}" stroke-width=".8"/>`+Tc(cx,cy-3,'NOBEL','#3A2E22',r>40?14:12,'mono mid','600')+Tc(cx,cy+15,year,'#3A2E22',r>40?13:12,'mono mid','600')+lines.map((l,i)=>T(cx,cy+r+22+i*18,l[0],l[1])).join('');}
+
+/* inhibition: red line ending in a perpendicular bar at (x2,y2), drug named in red at the tail (as in tools/base_helpers.js) */
+const FX=x=>+(+x).toFixed(1);
+function inh(x1,y1,x2,y2,o={}){const L=Math.hypot(x2-x1,y2-y1)||1, ux=(x1-x2)/L, uy=(y1-y2)/L;
+  let s=`<path d="M${FX(x1)} ${FX(y1)} L${FX(x2)} ${FX(y2)}" stroke="${RED}" stroke-width="${o.w||1.6}" fill="none" marker-end="url(#tbar)"/>`;
+  if(o.drug){const hz=Math.abs(ux)>=Math.abs(uy), tx=x1+ux*6+(o.dx||0), ty=y1+uy*6+(hz?4:uy>0?12:-4)+(o.dy||0);
+    s+=Tc(FX(tx),FX(ty),o.drug,RED,12,'note halo '+(hz?(ux>0?'start':'end'):'mid'));}
+  return s;}
 
 /* ===================== shared translation glyphs ===================== */
 const SSU='#D9C89B', LSU='#BBA27A', TRNA_C='#8FB1CF', AA_C='#4F7A3F', CHAIN=['#4F7A3F','#3E5F82','#7D4A98','#C17A2C','#2E7D78','#8C6D46','#B4766E','#5E7F7A'];
@@ -358,7 +367,7 @@ function scSecY(n){
     +ln(cx+62,y+24,cx+31,y+20,INK,1)+(n?T(cx+64,y+22,'signal helix','note start f12 halo')+T(cx+64,y+36,'in lateral gate','note start f12 halo'):T(cx+64,y+28,'signal helix in lateral gate (TM2b/TM7)','note start f12 halo')));
   s+=G('a-fade',1.8,Tc(cx+36,y-4,'✂',RED,13,'mid')+T(cx+44,y-22,n?'SPase I cuts':'SPase I (LepB) cuts here','note start f12'));
   s+=G('a-pop',1.8,blob(cx-14,y+92,30,18,SECA)+T(cx-14,y+96,'SecA','mono mid f12')+beadChain(cx-48,y+98,5,-9,2.5,CH)+T(cx-14,y+128,'2HF power-stroke vs Brownian ratchet','note mid f12'));
-  s+=G('a-fade',2.2,n?T(cx,y+146,'+ PMF & SecDF (Allen 2016; Catipovic 2019)'):T(cx+80,y+100,'+ proton motive force','note start f12')+T(cx+80,y+116,'(SecDF periplasmic pull)','note start f12'));
+  s+=G('a-fade',2.2,n?T(cx,y+146,'+ proton motive force and SecDF','note mid f12'):T(cx+80,y+100,'+ proton motive force','note start f12')+T(cx+80,y+116,'(SecDF periplasmic pull)','note start f12'));
   const ty=y+(n?176:156);
   s+=G('a-fade',2.6,T(n?180:320,ty,n?'Hourglass pore + lateral gate (2004)':'Hourglass pore + lateral gate (van den Berg 2004; Allen 2016; Catipovic 2019)','lab mid f13'));
   return {vb:n?slim(ty+12):wide(ty+14),s};
@@ -386,7 +395,7 @@ function scLipo(n){
   if(!n)s+=G('a-fade',3.6,`<path d="M${x2-14} ${OM+16} C ${x2-10} ${OM+30}, ${x2-18} ${PGy-14}, ${x2-14} ${PGy+4}" stroke="${CHAIN[1]}" stroke-width="3" fill="none"/>`+`<path d="M${x2-18} ${OM+16} v-8 M${x2-14} ${OM+16} v-8 M${x2-10} ${OM+16} v-8" stroke="${LIP}" stroke-width="2"/>`+T(x2-6,PGy-12,'Lpp','mono start f12'));
   let ty=IM+(n?60:92);
   if(n){s+=G('a-fade',3.6,T(14,ty,'Lgt adds lipid · LspA cuts · Lnt acylates','note start f12')+T(14,ty+18,'LolCDE → LolA → LolB: to the OM','note start f12'));ty+=46;}
-  const lipoL=wrap(n?'E. coli: Lpp (Braun 1969) ties OM to PG; globomycin blocks LspA. Firmicutes lack lnt: S. aureus uses LnsAB (triacyl, Gardiner 2020); S. pneumoniae & E. faecalis use Lit (lyso-form).':'E. coli: Braun’s Lpp (1969) ties the OM to PG; globomycin inhibits LspA. Firmicutes lack lnt & Lol: many keep diacylated Cys (TLR2/6), S. aureus uses LnsAB for triacylation (TLR2/1, Gardiner 2020), and E. faecalis / B. cereus / S. pneumoniae form lyso-lipoproteins via Lit.',n?46:80);
+  const lipoL=wrap(n?'E. coli: Lpp (Braun 1969) ties OM to PG; globomycin blocks LspA. Firmicutes lack lnt: S. aureus uses LnsAB (triacyl, Gardiner 2020); E. faecalis uses Lit (lyso form).':'E. coli: Braun’s Lpp (1969) ties the OM to PG; globomycin inhibits LspA. Firmicutes lack lnt & Lol: many keep diacylated Cys (TLR2/6), S. aureus uses LnsAB for triacylation (TLR2/1, Gardiner 2020), and E. faecalis and B. cereus form lyso-lipoproteins via Lit.',n?46:80);
   s+=G('a-fade',3.8,lipoL.map((l,i)=>T(n?14:30,ty+i*19,l,'lab start '+(n?'f13':'f14'))).join(''));
   return {vb:n?slim(ty+lipoL.length*19+8):wide(ty+lipoL.length*19+10),s};
 }
@@ -491,22 +500,120 @@ function scGramPos(n){
   const x1=n?66:100, x2=n?350:620, e=envelope('pos',x1,x2,24,{labels:x1-6}), w=x2-x1;
   let s=G('a-fade',0,e.s);
   const a=x1+w*.14, b=x1+w*.40, c=x1+w*.64, d=x1+w*.86;
-  s+=G('a-pop',.4,`<rect x="${a-32}" y="${e.Y.im-2}" width="22" height="20" rx="5" fill="#9C7FB0" stroke="${INK}" class="tint"/>`+lab(a-21,e.Y.im+36,'SrtA','mono mid f10')+`<path d="M${a} ${e.Y.im-14} V${e.Y.pg-10}" stroke="${CHAIN[1]}" stroke-width="3"/><circle cx="${a}" cy="${e.Y.im-14}" r="3.5" fill="${RED}" stroke="${INK}" stroke-width=".6"/>`+blob(a,e.Y.pg-24,15,10,'#8FB1CF')+lab(a+18,e.Y.pg+4,'LPXT↓G','mono start f10'));
+  s+=G('a-pop',.4,`<rect x="${a-32}" y="${e.Y.im-2}" width="22" height="20" rx="5" fill="#9C7FB0" stroke="${INK}" class="tint"/>`+lab(a-21,e.Y.im+36,'SrtA','mono mid f10')+`<path d="M${a} ${e.Y.im-14} V${e.Y.pg-10}" stroke="${CHAIN[1]}" stroke-width="3"/><circle cx="${a}" cy="${e.Y.im-14}" r="3.5" fill="#2F5276" stroke="${INK}" stroke-width=".6"/>`+blob(a,e.Y.pg-24,15,10,'#8FB1CF')+lab(a+18,e.Y.pg+4,'LPXT↓G','mono start f10'));
   s+=G('a-pop',.9,blob(b,e.Y.cap,16,11,'#8FB1CF')+`<path d="M${b} ${e.Y.cap+10} V${e.Y.pg+20}" stroke="${CHAIN[1]}" stroke-width="3"/>`+[0,1,2].map(i=>`<circle cx="${b+8}" cy="${e.Y.pg-6+i*12}" r="4" fill="#E0B84A" stroke="${INK}"/>`).join('')+lab(b+16,e.Y.pg+2,n?'Cbp':'CbpA/PspA','mono start f10'));
   s+=G('a-pop',1.4,`<rect x="${c-12}" y="${e.Y.im-4}" width="24" height="22" rx="5" fill="#C99A2E" stroke="${INK}" class="tint"/>`+lab(c,e.Y.im+36,'LCP','mono mid f10')+`<path d="M${c} ${e.Y.im-6} V${e.Y.pg-14}" stroke="${TAC}" stroke-width="3" stroke-dasharray="3 2"/>`+lab(c,e.Y.cap+6,n?'CPS/WTA':'Cps2A/LytR/Psr','mono mid f10'));
-  s+=G('a-pop',1.9,`<rect x="${d-26}" y="${e.Y.im-4}" width="18" height="22" rx="4" fill="${SECY}" stroke="${INK}" class="tint"/><rect x="${d+6}" y="${e.Y.im-4}" width="18" height="22" rx="4" fill="#2E7D78" stroke="${INK}" class="tint"/>`+lab(d-17,e.Y.im+36,'SecY','mono mid f10')+lab(d+15,e.Y.im+36,'SecY2','mono mid f10')+`<path d="M${d+15} ${e.Y.im-6} C ${d+14} ${e.Y.pg}, ${d+6} ${e.Y.cap}, ${d+14} ${e.Y.out}" stroke="#C17A2C" stroke-width="4" fill="none"/>`+lab(d+18,e.Y.cap,'SRR','mono start f10'));
+  s+=G('a-pop',1.9,`<rect x="${d-26}" y="${e.Y.im-4}" width="18" height="22" rx="4" fill="${SECY}" stroke="${INK}" class="tint"/><rect x="${d+6}" y="${e.Y.im-4}" width="18" height="22" rx="4" fill="#2E7D78" stroke="${INK}" class="tint"/>`+lab(d-4,e.Y.im+36,'SecY','mono end f10')+lab(d+4,e.Y.im+36,'SecY2','mono start f10')+`<path d="M${d+15} ${e.Y.im-6} C ${d+14} ${e.Y.pg}, ${d+6} ${e.Y.cap}, ${d+14} ${e.Y.out}" stroke="#C17A2C" stroke-width="4" fill="none"/>`+lab(d+18,e.Y.cap,'SRR','mono start f10'));
   const ty=e.Y.cyto+(n?26:32);
-  const L=wrap(n?'One membrane: Sec or Tat exports directly. Sortase A (Schneewind 1999) links LPXTG proteins to lipid II. Pneumococcal PspA/CbpA grip choline on WTA. LCP phosphotransferases (Cps2A, LytR, Psr in S. pneumoniae D39) attach capsule & WTA to MurNAc C6-OH. SecA2–SecY2 exports SRR adhesins (PsrP).':'With one membrane, Sec or Tat exports directly into the wall. Sortase A cleaves LPXTG motifs and links proteins (e.g. S. aureus protein A) to lipid II (Schneewind 1999). Pneumococcal PspA and CbpA grip phosphorylcholine on teichoic acids; LCP phosphotransferases (Cps2A, LytR, Psr in S. pneumoniae D39; Kawai 2011; Eberhardt 2012) covalently attach capsule and WTA from Und-PP to peptidoglycan MurNAc. SecA2–SecY2 exports glycosylated PsrP.',n?46:80);
+  const L=wrap(n?'One membrane: Sec or Tat exports directly. Sortase A (Schneewind 1999) links LPXTG proteins to lipid II. Pneumococcal PspA/CbpA grip choline on WTA. LCP enzymes (Cps2A, LytR, Psr in D39) attach polymers to the wall: see the plate after next. SecA2–SecY2 exports SRR adhesins (PsrP in TIGR4; absent from D39).':'With one membrane, Sec or Tat exports directly into the wall. Sortase A cleaves LPXTG motifs and links proteins (e.g. S. aureus protein A) to lipid II (Schneewind 1999). Pneumococcal PspA and CbpA grip phosphorylcholine on teichoic acids; LCP enzymes (Cps2A, LytR, Psr in S. pneumoniae D39; Kawai 2011; Eberhardt 2012) attach polymers from Und-PP to the wall (plate after next). SecA2–SecY2 exports glycosylated PsrP in strains such as TIGR4; D39 lacks it.',n?46:80);
   s+=G('a-fade',2.4,L.map((l,i)=>T(n?14:30,ty+i*19,l,'lab start '+(n?'f13':'f14'))).join(''));
   return {vb:n?slim(ty+L.length*19+6):wide(ty+L.length*19+8),s};
 }
 
-/* ===================== Part V · glycosylation and other marks ===================== */
 const SNFG={GlcNAc:(x,y,r=5)=>`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="#3E7FC1" stroke="${INK}" stroke-width=".7"/>`,
   GalNAc:(x,y,r=5)=>`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="#F2C94C" stroke="${INK}" stroke-width=".7"/>`,
   Man:(x,y,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#3E9C4B" stroke="${INK}" stroke-width=".7"/>`,
   Glc:(x,y,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#3E7FC1" stroke="${INK}" stroke-width=".7"/>`,
   Bac:(x,y,r=5)=>`<path d="M${x-r} ${y-r} h${2*r} v${2*r} h${-2*r} z M${x-r} ${y-r} l${2*r} ${2*r}" fill="#FFFFFF" stroke="${INK}" stroke-width=".9"/>`};
+/* ===================== Pass 2 plates: signal peptidases, Firmicute lipoproteins, sortase, LCP enzymes ===================== */
+const SPC='#C99A2E';
+function scSPase(n){
+  let s='';
+  const one=(x1,x2,y,o)=>{const cx=(x1+x2)/2,h=36;
+    let g=T(x1,y-104,o.t,'cname start f15')+T(x1,y-86,o.sub,'note start f12')+bilayer(x1,x2,y,h)+T(x2,y-8,'outside','note end f11 halo')+T(x2,y+h+16,'cytoplasm','note end f11');
+    g+=`<rect x="${cx-34}" y="${y+2}" width="12" height="${h-4}" rx="5" fill="${SPC}" stroke="${INK}"/><path d="M${cx-28} ${y+h-2} q -2 12 -12 16" stroke="${SPC}" stroke-width="3" fill="none"/>`+Tc(cx-46,y+h+20,'N (+)','#3A2E22',10,'mono end');
+    g+=`<path d="M${cx-28} ${y+2} V${y-12} C ${cx-28} ${y-30}, ${cx-50} ${y-34}, ${cx-52} ${y-46}" stroke="${CHAIN[1]}" stroke-width="3" fill="none"/>`+blob(cx-56,y-56,22,14,'#8FB1CF');
+    if(o.lip)g+=[0,1].map(i=>`<path d="M${cx-37+i*-5} ${y-2} v14" stroke="${TAC}" stroke-width="2.2" stroke-linecap="round"/>`).join('')+`<circle cx="${cx-34}" cy="${y-5}" r="5" fill="#E3D9C3" stroke="${INK}"/>`+Tc(cx-46,y-6,'Cys','#3A2E22',10,'mono end halo','600');
+    g+=(o.lip?`<rect x="${cx-8}" y="${y-2}" width="34" height="${h+2}" rx="8" fill="#9C7FB0" stroke="${INK}" class="tint"/>`:`<rect x="${cx+17}" y="${y}" width="10" height="${h}" rx="4" fill="#9C7FB0" stroke="${INK}"/>`+blob(cx+22,y-18,30,17,'#9C7FB0'))
+      +Tc(cx+(o.lip?9:22),y+(o.lip?22:-14),o.e,'#F3EDE0',10,'mono mid','600');
+    g+=Tc(cx-(o.lip?20:21),y-(o.lip?2:4),'✂',RED,15,'mid');
+    g+=inh(cx+(n?92:92),y-(o.lip?50:60),cx+(o.lip?22:46),y-(o.lip?4:31),{drug:o.drug});
+    return g+[...o.rows].map((r,i)=>T(x1,y+h+42+i*21,r[0],'note start f12')+T(x1+92,y+h+42+i*21,r[1],'lab start f13')).join('');};
+  const A={t:'SPase I (LepB)',sub:'secreted and wall proteins',e:'SPase I',drug:'arylomycin',rows:[['cuts after','A-X-A, on the outer face'],['chemistry','Ser–Lys dyad'],['E. coli','Ser91, Lys146 (or 90, 145)'],['S. pneumoniae','Ser38, Lys76; essential']]};
+  const B={t:'SPase II (LspA)',sub:'lipoproteins, after Lgt',e:'LspA',lip:true,drug:'globomycin',rows:[['cuts before','the lipid-bearing Cys'],['chemistry','two Asp: an aspartyl protease'],['inhibitor','mimics an uncuttable peptide'],['structure','P. aeruginosa LspA, 2016']]};
+  if(n){s+=G('a-fade',0,one(16,344,124,A))+G('a-fade',.8,one(16,344,410,B));
+    s+=G('a-fade',1.6,T(180,584,'SPase I leaves a free N-terminus;','lab mid f14')+T(180,603,'SPase II leaves a lipid-anchored Cys','lab mid f14'));return {vb:slim(616),s};}
+  s+=G('a-fade',0,one(24,306,124,A))+G('a-fade',.8,one(336,618,124,B));
+  s+=G('a-fade',1.6,T(320,296,'SPase I leaves a free N-terminus; SPase II leaves a cysteine anchored by lipid','lab mid'));
+  s+=G('a-fade',1.9,T(320,316,'Peng 2001 · Smith 2018 (G0775 bonds to Lys146) · Vogeley 2016','note mid f12'));
+  return {vb:wide(328),s};
+}
+
+function scFirmLipo(n){
+  const F=[['diacyl',2,0,'','L. monocytogenes'],['N-acetyl',2,1,'Ac','B. subtilis'],['triacyl',3,0,'','S. aureus'],['lyso',2,2,'','E. faecalis'],['unsettled',2,3,'?','S. pneumoniae']];
+  const EN=['Lgt, LspA only','N-acetylated','LnsA + LnsB','Lit','Lgt, LspA act'];
+  const one=(x,y,f)=>{let g='';
+    const L=f[1]===3?[-7,0,7]:f[2]===2?[-7,6]:[-5,5];
+    L.forEach((d,i)=>g+=`<path d="M${x+d} ${y+2} v15" stroke="${f[2]===3?'#9A8C74':(f[1]===3&&i===0)||(f[2]===2&&i===0)?'#2E7D78':TAC}" stroke-width="2.6" stroke-linecap="round" ${f[2]===3?'stroke-dasharray="3 3"':''}/>`);
+    g+=`<path d="M${x} ${y-4} v-12" stroke="${CHAIN[1]}" stroke-width="2.6"/>`+blob(x,y-27,17,12,'#8FB1CF')+`<circle cx="${x}" cy="${y-2}" r="5" fill="#E3D9C3" stroke="${INK}"/>`;
+    if(f[3])g+=Tc(x+11,y-3,f[3],f[3]==='?'?'#7D4A98':'#2F5276',12,'mono start halo','600');
+    return g;};
+  let s='';
+  if(!n){
+    s+=G('a-fade',0,bilayer(20,620,96,36)+T(20,60,'outside','note start f12')+T(20,150,'cytoplasm','note start f12'));
+    F.forEach((f,i)=>{const x=84+i*118;s+=G('a-pop',(.4+i*.3).toFixed(1),one(x,96,f)+T(x,178,f[0],'lab mid f15')+T(x,196,f[4],'note mid f12')+T(x,214,EN[i],'mono mid f10'));});
+    s+=G('a-fade',2.2,`<path d="M210 240 v7" stroke="${TAC}" stroke-width="2.6"/><path d="M210 237 v12" stroke="${TAC}" stroke-width="2.6"/>`+T(220,248,'on the glycerol','note start f12')+`<path d="M356 237 v12" stroke="#2E7D78" stroke-width="2.6"/>`+T(366,248,'on the Cys amino group','note start f12'));
+    const L=['No Lnt homologue and no Lol: a Firmicute lipoprotein stays on the outer leaflet.','S. pneumoniae D39 has more than 30. Without Lgt they lose their lipid, and TLR2 signalling falls.'];
+    s+=G('a-fade',2.6,L.map((l,i)=>T(320,276+i*21,l,'lab mid f14')).join('')+T(320,320,'Gardiner 2020 (Lns) · Armbruster & Meredith 2017 (Lit)','note mid f12'));
+    return {vb:wide(332),s};}
+  s+=G('a-fade',0,T(14,18,'outside','note start f12')+[0,1].map(r=>bilayer(12,348,56+r*150,34)).join('')+T(14,104,'','note'));
+  F.forEach((f,i)=>{const r=i<3?0:1,x=r?(110+(i-3)*140):(66+i*114),y=56+r*150;s+=G('a-pop',(.4+i*.3).toFixed(1),one(x,y,f)+T(x,y+54,f[0],'lab mid f14')+T(x,y+70,f[4],'note mid f11')+T(x,y+86,EN[i],'mono mid f10'));});
+  s+=G('a-fade',2.2,`<path d="M20 316 v12" stroke="${TAC}" stroke-width="2.6"/>`+T(28,327,'on the glycerol','note start f12')+`<path d="M160 316 v12" stroke="#2E7D78" stroke-width="2.6"/>`+T(168,327,'on the Cys amino group','note start f12'));
+  const L=wrap('No Lnt homologue and no Lol: a Firmicute lipoprotein stays on the outer leaflet. S. pneumoniae D39 has more than 30. Without Lgt they lose their lipid, and TLR2 signalling falls.',46);
+  s+=G('a-fade',2.6,L.map((l,i)=>T(14,354+i*19,l,'lab start f13')).join(''));
+  return {vb:slim(354+L.length*19),s};
+}
+
+function scSortase(n){
+  const W=n?340:305,H=n?150:152,pos=[];for(let i=0;i<4;i++)pos.push(n?[10,10+i*(H+10)]:[10+(i%2)*(W+10),10+Math.floor(i/2)*(H+12)]);
+  const P=[['Hold','an LPXTG motif, a helix, then a + tail'],['Cut','between Thr and Gly; Cys184 holds the chain'],['Hand over','the amine of lipid II attacks the thioester'],['Build in','wall synthesis adds it to peptidoglycan']];
+  const U=(x,y)=>SNFG.GlcNAc(x-7,y,6)+`<path d="M${x+13} ${y-6} h12 v12 h-12 z" fill="#B9A0C8" stroke="${INK}" stroke-width=".7"/>`+ln(x-1,y,x+13,y,INK,1.4);
+  let s='';
+  P.forEach((p,i)=>{const [x,y]=pos[i],my=y+H-30,cx=x+W/2;
+    let g=box(x,y,W,H,'#E7DEC9',4)+badge(x+14,y+14,i+1)+T(x+28,y+19,p[0],'lab start f14')+T(x+14,y+38,p[1],'note start f12')+bilayer(x+8,x+W-8,my,20);
+    const srt=(sx,l)=>`<rect x="${sx-5}" y="${my}" width="10" height="20" rx="4" fill="#9C7FB0" stroke="${INK}"/>`+blob(sx,my-15,25,14,'#9C7FB0')+Tc(sx,my-11,l||'SrtA','#F3EDE0',10,'mono mid','600');
+    const pr=(px,py)=>blob(px,py,20,12,'#8FB1CF');
+    if(i===0)g+=srt(cx+64)+pr(cx-92,my-48)+`<path d="M${cx-72} ${my-46} H${cx-54}" stroke="${CHAIN[1]}" stroke-width="3"/>`+Tc(cx-52,my-42,'LPXTG','#2F5276',12,'mono start','600')+`<path d="M${cx-6} ${my-46} q 14 4 14 46" stroke="${CHAIN[1]}" stroke-width="3" fill="none"/><rect x="${cx+2}" y="${my+1}" width="12" height="18" rx="5" fill="${SPC}" stroke="${INK}"/>`+Tc(cx+8,my+29,'+ +','#3E5F82',11,'mono mid','600');
+    if(i===1)g+=srt(cx+20)+pr(cx-92,my-42)+`<path d="M${cx-72} ${my-40} H${cx-60}" stroke="${CHAIN[1]}" stroke-width="3"/>`+Tc(cx-58,my-36,'LPXT','#2F5276',12,'mono start','600')+`<path d="M${cx-24} ${my-38} q 14 2 22 10" stroke="${INK}" stroke-width="1.6" fill="none"/>`+Tc(cx+2,my-34,'S','#3A2E22',12,'mono start halo','600')+Tc(cx+58,my-38,'✂',RED,15,'mid')+Tc(cx+74,my-36,'G','#2F5276',12,'mono start','600')+`<path d="M${cx+84} ${my-38} q 12 6 12 38" stroke="${CHAIN[1]}" stroke-width="3" fill="none"/><rect x="${cx+90}" y="${my+1}" width="12" height="18" rx="5" fill="${SPC}" stroke="${INK}"/>`;
+    if(i===2)g+=srt(cx-30)+pr(cx-104,my-42)+Tc(cx-82,my-38,'LPXT','#2F5276',12,'mono start','600')+Tc(cx-46,my-36,'–S','#3A2E22',12,'mono start halo','600')+`<path d="M${cx+62} ${my+4} v-14" stroke="${INK}" stroke-width="2"/>`+U(cx+62,my-20)+T(cx+70,my-2,'lipid II','mono start f10 halo')+`<path d="M${cx+80} ${my-28} v-14" stroke="${INK}" stroke-width="1.6"/>`+Tc(cx+80,my-46,'NH₂','#2F5276',12,'mono mid','600')+`<path d="M${cx+64} ${my-50} Q ${cx+24} ${my-62} ${cx-18} ${my-46}" class="arrow"/>`;
+    if(i===3){const wy=my-26;for(let j=0;j<5;j++)g+=U(cx-104+j*46,wy);for(let j=0;j<4;j++)g+=ln(cx-104+j*46+25,wy,cx-104+j*46+33,wy,INK,1.4);
+      g+=`<path d="M${cx+6} ${wy-7} v-10" stroke="${INK}" stroke-width="1.6"/>`+Tc(cx+2,wy-20,'T–NH','#2F5276',12,'mono start halo','600')+`<path d="M${cx+0} ${wy-24} h-14" stroke="${CHAIN[1]}" stroke-width="3"/>`+pr(cx-34,wy-26)+T(cx+62,wy-16,'peptidoglycan','note start f11');}
+    s+=G('a-fade',(i*.7).toFixed(1),g);});
+  let yb=pos[3][1]+H+24;
+  const L=wrap(n?'S. aureus joins at a pentaglycine bridge; S. pneumoniae lacks that bridge, and losing murM (branched stems) frees some protein. D39 has about 13 LPXTG proteins.':'S. aureus joins proteins to a pentaglycine bridge. S. pneumoniae has no such bridge: its stem peptides are linked directly or through dipeptide branches made by MurM and MurN. D39 carries 13 LPXTG proteins; TIGR4 has 19.',n?46:88);
+  s+=G('a-fade',2.8,L.map((l,i)=>T(n?14:20,yb+i*20,l,'lab start '+(n?'f13':'f14'))).join(''));yb+=L.length*20+2;
+  s+=G('a-fade',3.1,T(n?180:320,yb,n?'Mazmanian 1999 · Perry 2002 · Kharat 2003':'Mazmanian 1999 · Perry 2002 (lipid II) · Frankel 2005 (Cys184) · Kharat & Tomasz 2003','note mid f12'));
+  return {vb:n?slim(yb+12):wide(yb+12),s};
+}
+
+function scLCP(n){
+  const W=n?340:200,H=n?186:214,pos=[0,1,2].map(i=>n?[10,10+i*(H+10)]:[10+i*(W+10),10]);
+  const P=[['Wall teichoic acid','LytR: main ligase','#2E7D78','LytR','MurNAc C6','phosphodiester'],['Capsule','ligase not proven','#7D4A98','Cps2A ?','GlcNAc C6','glycosidic, no phosphate'],['Lipoteichoic acid','TacL, not an LCP enzyme','#8C6D46','TacL','glycolipid','stays in the membrane']];
+  let s='';
+  P.forEach((p,i)=>{const [x,y]=pos[i],cx=x+W/2,my=y+H-44,wy=y+66;
+    let g=box(x,y,W,H,'#E7DEC9',4)+badge(x+14,y+14,i+1)+T(x+28,y+19,p[0],'lab start f14')+T(x+14,y+38,p[1],'note start f12')+bilayer(x+8,x+W-8,my,20);
+    // wall: GlcNAc–MurNAc repeats
+    for(let j=0;j<(n?7:4);j++){const gx=x+22+j*46;g+=SNFG.GlcNAc(gx,wy,6)+`<path d="M${gx+17} ${wy-6} h12 v12 h-12 z" fill="#B9A0C8" stroke="${INK}" stroke-width=".7"/>`+ln(gx+6,wy,gx+17,wy,INK,1.4)+(gx+46<x+W-14?ln(gx+29,wy,gx+40,wy,INK,1.4):'');}
+    const lx=x+(n?110:52), tgt=i===0?x+22+(n?4:2)*46+23:x+22+(n?4:2)*46, ex=tgt+(n?0:0);
+    const poly=(px,y1,m)=>{let q='';for(let j=0;j<m;j++)q+=`<circle cx="${px}" cy="${y1-j*10}" r="4.4" fill="${p[2]}" stroke="${INK}" stroke-width=".6"/>`;return q;};
+    if(i<2){
+      g+=`<path d="M${lx} ${my+3} v14" stroke="${INK}" stroke-width="2"/>`+Tc(lx-9,my-3,'PP','#6A5B47',10,'mono end halo','600')+poly(lx,my-7,4)+T(lx,my+36,'Und-PP','mono mid f10');
+      g+=`<rect x="${ex-5}" y="${my}" width="10" height="20" rx="4" fill="${SPC}" stroke="${INK}"/>`+blob(ex,my-14,30,13,i===1?'#EADDB9':SPC,i===1?'stroke-dasharray="4 3"':'')+Tc(ex,my-10,p[3],'#3A2E22',10,'mono mid','600');
+      g+=`<path d="M${lx+8} ${my-34} C ${lx+26} ${my-52}, ${tgt-34} ${wy+36}, ${tgt-8} ${wy+30}" class="arrow"/>`+ln(tgt,wy+6,tgt,wy+16,INK,1.6)+(i===0?Tc(tgt+7,wy+17,'P','#2F5276',10,'mono start halo','600'):'')+[0,1].map(j=>`<circle cx="${tgt}" cy="${wy+20+j*10}" r="4.4" fill="${p[2]}" stroke="${INK}" stroke-width=".6"/>`).join('');
+    }else{
+      g+=`<path d="M${lx} ${my+3} v14" stroke="${INK}" stroke-width="2"/>`+Tc(lx-9,my-3,'PP','#6A5B47',10,'mono end halo','600')+poly(lx,my-7,4)+T(lx,my+36,'Und-PP','mono mid f10');
+      g+=`<path d="M${ex+30} ${my+2} v9 M${ex+36} ${my+2} v9" stroke="${TAC}" stroke-width="2.2"/>`+poly(ex+33,my-6,4)+blob(ex-10,my-14,24,12,'#B9A0C8')+Tc(ex-10,my-10,p[3],'#3A2E22',10,'mono mid','600')+`<path d="M${lx+8} ${my-34} Q ${(lx+ex+33)/2} ${my-60} ${ex+24} ${my-40}" class="arrow"/>`;
+    }
+    g+=T(ex+(n?0:4),my+36,p[4],'mono mid f10');
+    s+=G('a-fade',(i*.8).toFixed(1),g);});
+  let yb=n?pos[2][1]+H+24:H+36;
+  s+=G('a-fade',2.2,SNFG.GlcNAc(n?24:200,yb-4,6)+T(n?36:212,yb,'GlcNAc','note start f12')+`<rect x="${n?110:290}" y="${yb-10}" width="12" height="12" fill="#B9A0C8" stroke="${INK}" stroke-width=".7"/>`+T(n?128:308,yb,'MurNAc','note start f12')+(n?'':T(380,yb,'· wall chain shown as repeats','note start f12')));yb+=26;
+  const R=[['Bond','WTA: phosphodiester to MurNAc C6. Capsule: direct glycosidic bond to GlcNAc C6, with no phosphate (Larson & Yother 2017).'],['Mutants','A cps2A lytR double mutant grows poorly and sheds about half its capsule (Eberhardt 2012).'],['Open','Loss of CpsA (Cps2A) alone does not detectably change capsule attachment; the ligases overlap (Zik 2026).']];
+  R.forEach((r,i)=>{const L=wrap(r[1],n?40:76);s+=G('a-fade',(2.5+i*.3).toFixed(1),T(n?14:20,yb,r[0],'cname start f14')+L.map((l,j)=>T(n?76:92,yb+j*18,l,'lab start '+(n?'f13':'f14'))).join(''));yb+=L.length*18+8;});
+  return {vb:n?slim(yb+2):wide(yb+2),s};
+}
+
+/* ===================== Part V · glycosylation and other marks ===================== */
 function scEukGly(n){
   const x1=n?10:30, x2=n?350:610, y=n?150:160;
   let s=G('a-fade',0,bilayer(x1,x2,y,18)+T(x1,y-14,'ER lumen','note start f12')+T(x1,y+40,'cytoplasm','note start f12'));
@@ -551,9 +658,9 @@ function scUndP(n){
   const out=[['peptidoglycan','lipid II'],['capsule','Wzy'],['O-antigen','LPS'],['teichoic acids','WTA'],['protein glycans','Pgl'],['ECA','ECA']];
   out.forEach((o,i)=>{const a=-Math.PI/2+i*Math.PI/3,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);
     s+=G('a-pop',(.5+i*.3).toFixed(1),`<path d="M${cx+(n?42:48)*Math.cos(a)} ${cy+(n?42:48)*Math.sin(a)} L${x-36*Math.cos(a)} ${y-36*Math.sin(a)}" class="arrow"/>`+`<circle cx="${x}" cy="${y}" r="34" fill="${i===1?CAPC:'#E7DEC9'}" stroke="${INK}"/>`+T(x,y+(Math.sin(a)>.3?52:Math.sin(a)<-.3?-42:4)+(Math.abs(Math.sin(a))<.3?0:0),o[0],'lab mid '+(n?'f12':'f14')).replace(`y="${y+4}"`,`y="${y+4}"`)+Tc(x,y+4,o[1],'#3A2E22',9,'mono mid'));});
-  if(!n){const L=['Nearly every surface polymer is','built on the same lipid carrier,','undecaprenyl phosphate (C₅₅).','','In S. pneumoniae D39, most of the','≈100 capsule types use Wzx/Wzy;','LCP enzymes (Cps2A, LytR, Psr)','transfer capsule & WTA onto','peptidoglycan MurNAc C6-OH,','releasing Und-P.','','Bacitracin traps Und-PP.'];
+  if(!n){const L=['Nearly every surface polymer is','built on the same lipid carrier,','undecaprenyl phosphate (C₅₅).','','S. pneumoniae makes over 100','capsule types, nearly all by','Wzx and Wzy. Teichoic acid is','joined to MurNAc and capsule','to GlcNAc. The carrier is then','flipped back in and reused.','','Bacitracin traps Und-PP.'];
     s+=G('a-fade',2.4,L.map((l,i)=>T(400,46+i*20,l,'lab start')).join(''));return {vb:wide(386),s};}
-  const L=wrap('Nearly every surface polymer is built on undecaprenyl phosphate. In S. pneumoniae D39, most of the ≈100 capsule types use Wzx/Wzy, and LCP phosphotransferases (Cps2A, LytR, Psr) attach capsule and WTA to peptidoglycan MurNAc. Bacitracin traps Und-PP.',46);
+  const L=wrap('Nearly every surface polymer is built on undecaprenyl phosphate. S. pneumoniae makes over 100 capsule types, nearly all by the Wzx/Wzy pathway. Teichoic acid is joined to MurNAc and capsule to GlcNAc. Bacitracin traps Und-PP.',46);
   s+=G('a-fade',2.4,L.map((l,i)=>T(14,cy+r+80+i*20,l,'lab start f13')).join(''));
   return {vb:slim(cy+r+80+L.length*20),s};
 }
@@ -628,14 +735,15 @@ function scOther(n){
 /* ===================== Part VI · where does it go? ===================== */
 const ROUTES=[
  {p:'MalE',t:'neg',org:'E. coli maltose-binding protein',dest:'periplasm',stops:[['SecB','#7FA59B','cy',.2],['SecA + SecYEG',SECA,'im',.35],['SPase I','#9C7FB0','im',.5],['folds in the periplasm','#8FB1CF','peri',.62]]},
- {p:'OmpA',t:'neg',org:'E. coli outer-membrane protein, an 8-stranded β-barrel',dest:'outer membrane',stops:[['SecA + SecYEG',SECA,'im',.25],['SurA','#7FA59B','peri',.45],['BAM',BAMC,'om',.65]]},
+ {p:'OmpA',t:'neg',org:'E. coli outer-membrane protein, an 8-stranded β-barrel',dest:'outer membrane',stops:[['SecB','#7FA59B','cy',.2],['SecA + SecYEG',SECA,'im',.34],['SPase I','#9C7FB0','im',.48],['SurA','#7FA59B','peri',.62],['BAM',BAMC,'om',.76]]},
  {p:'Lpp',t:'neg',org:'Braun’s lipoprotein',dest:'outer membrane, inner leaflet',stops:[['SecYEG',SECY,'im',.2],['Lgt, LspA, Lnt','#9C7FB0','im',.38],['LolCDE',LOLC,'im',.55],['LolA',LOLC,'peri',.7],['LolB',LOLC,'om',.85]]},
  {p:'LacY',t:'neg',org:'lactose permease, 12 helices',dest:'inner membrane',stops:[['SRP',SRPC,'cy',.25],['FtsY','#9C7FB0','cy',.4],['SecYEG + YidC',SECY,'im',.55]]},
  {p:'F₀c',t:'neg',org:'ATP synthase subunit c, a small hairpin',dest:'inner membrane',stops:[['YidC alone','#9C7FB0','im',.45]]},
  {p:'TorA',t:'neg',org:'TMAO reductase with a molybdenum cofactor',dest:'periplasm, folded',stops:[['folds with cofactor','#8FB1CF','cy',.25],['Tat',TATC,'im',.45],['periplasm','#8FB1CF','peri',.62]]},
  {p:'HlyA',t:'neg',org:'E. coli haemolysin',dest:'outside the cell',stops:[['T1SS in one step','#7FA59B','im',.45],['TolC',BAMC,'om',.45],['released','#C17A2C','out',.45]]},
- {p:'Protein A',t:'pos',org:'Staphylococcus aureus (Sortase A)',dest:'cell wall surface',stops:[['SecA + SecYEG',SECA,'im',.25],['SrtA cuts LPXT↓G','#9C7FB0','im',.45],['linked to lipid II pentaglycine → wall','#8FB1CF','pg',.6]]},
- {p:'PspA',t:'pos',org:'S. pneumoniae D39 surface protein A',dest:'surface, held on choline',stops:[['SecA + SecYEG',SECA,'im',.3],['SPase I (LepB)','#9C7FB0','im',.48],['grips choline on LCP-attached WTA','#8FB1CF','pg',.66]]}];
+ {p:'Protein A',t:'pos',org:'Staphylococcus aureus (Sortase A)',dest:'cell wall surface',stops:[['SecA + SecYEG',SECA,'im',.25],['SPase I','#9C7FB0','im',.4],['SrtA cuts LPXT↓G','#B9A0C8','im',.55],['lipid II, then wall','#8FB1CF','pg',.7]]},
+ {p:'PspA',t:'pos',org:'S. pneumoniae D39 surface protein A',dest:'surface, held on choline',stops:[['SecA + SecYEG',SECA,'im',.3],['SPase I (LepB)','#9C7FB0','im',.48],['grips choline on teichoic acid','#8FB1CF','pg',.66]]},
+ {p:'PsaA',t:'pos',org:'S. pneumoniae D39 manganese-binding lipoprotein',dest:'membrane, outer face',stops:[['SecA + SecYEG',SECA,'im',.25],['Lgt adds lipid','#9C7FB0','im',.42],['Lsp cuts before Cys','#B9A0C8','im',.58],['stays on the outer leaflet','#8FB1CF','im',.75]]}];
 let rtSel=0;
 function scRoute(n){
   const m=ROUTES[rtSel], x1=n?66:120, x2=n?350:620, y0=n?40:40, e=envelope(m.t,x1,x2,y0,{labels:x1-6}), w=x2-x1;
@@ -644,9 +752,10 @@ function scRoute(n){
   const rx=x1+w*.08, rY=e.Y.cyto+(n?50:50);
   s+=G('a-pop',.2,ribosome(rx,rY,n?.26:.3,{mrna:false}));
   let pts=[[rx,rY-20]];m.stops.forEach(st=>pts.push([x1+w*st[3],ry(st[2])]));
-  let d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
-  s+=G('a-fade',.4,`<path d="${d}" stroke="${BLUE}" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#ahp)"/>`);
-  m.stops.forEach((st,i)=>{const [x,y]=pts[i+1];s+=G('a-pop',(.8+i*.5).toFixed(1),blob(x,y,12,9,st[1])+badge(x+(n?14:16),y-14,i+1));});
+  // each step is its own arrow, trimmed at both ends so it never crosses a number
+  let seg='';for(let i=0;i<pts.length-1;i++){const [xa,ya]=pts[i],[xb,yb]=pts[i+1],L=Math.hypot(xb-xa,yb-ya),r1=i?17:4,r2=19;if(L>r1+r2+4)seg+=`<path d="M${FX(xa+(xb-xa)*r1/L)} ${FX(ya+(yb-ya)*r1/L)} L${FX(xb-(xb-xa)*r2/L)} ${FX(yb-(yb-ya)*r2/L)}" stroke="${BLUE}" stroke-width="2" fill="none" marker-end="url(#ahn)"/>`;}
+  s+=G('a-fade',.4,seg);
+  m.stops.forEach((st,i)=>{const [x,y]=pts[i+1];s+=G('a-pop',(.8+i*.5).toFixed(1),blob(x,y,15,12,st[1])+badge(x,y,i+1));});
   const ty=e.Y.cyto+(n?86:84);
   const OL=n?wrap(m.org+' → '+m.dest,58):[m.org+' → '+m.dest], dy=(OL.length-1)*16;
   s+=G('a-fade',.4,T(n?14:30,ty,m.p,'cname start')+OL.map((l,j)=>T(n?14:30,ty+18+j*16,l,'note start '+(n?'f11':'f13'))).join(''));
@@ -703,10 +812,14 @@ const S=[
   text:"Secretory preproteins with milder signal peptides bypass SRP. Trigger factor meets them at the exit tunnel and, in <i>E. coli</i>, the tetrameric chaperone SecB holds them unfolded (Firmicutes lack SecB and rely on SecA, trigger factor and general chaperones). SecA binds SecYEG and drives translocation using ATP, aided by the proton motive force and the periplasmic pulling complex SecDF; SPase I (LepB) then cleaves the signal peptide so the protein folds in the periplasm."},
  {p:2,title:'Inside SecYEG',draw:scSecY,
   text:"The crystal structure of archaeal SecYEβ (van den Berg, Rapoport and colleagues, 2004) revealed an hourglass channel sealed by a hydrophobic pore ring and a plug helix (TM2a), with a lateral gate (TM2b/TM7) opening into the lipid bilayer. How SecA drives transport remains an active mechanistic debate: single-molecule FRET supports a power-stroke in which SecA’s two-helix finger pushes the chain on ATP binding while a clamp prevents backsliding (Catipovic and Rapoport, 2019), whereas kinetic and allosteric data favour a Brownian ratchet where SecA gates SecYEG to rectify thermal diffusion aided by the PMF (Allen and Collinson, 2016)."},
+ {p:2,title:'Cutting off the signal',draw:scSPase,
+  text:"Two unrelated enzymes remove signal peptides. Signal peptidase I works on the outer face of the membrane with a serine–lysine pair, cutting after Ala-X-Ala; in <i>S. pneumoniae</i> these are Ser38 and Lys76 (Peng 2001), and the enzyme is essential. Signal peptidase II, LspA, sits inside the membrane, uses two aspartates, and cuts just before the cysteine that Lgt has already given a lipid. Each has its own natural inhibitor. Arylomycins block SPase I, and the optimised arylomycin G0775 bonds covalently to the catalytic lysine of <i>E. coli</i> LepB (Smith 2018). Globomycin sits in the active site of LspA like a peptide that cannot be cut (Vogeley 2016)."},
  {p:2,title:'Lipoproteins',draw:scLipo,
-  text:"In all bacteria, Lgt transfers diacylglycerol onto the lipobox cysteine and LspA (SPase II, inhibited by globomycin) cleaves the signal peptide. In <i>E. coli</i>, Lnt adds a third N-acyl chain before LolCDE, LolA and LolB ferry outer-membrane lipoproteins across the periplasm (Braun’s Lpp, 1969, crosslinks the OM to peptidoglycan; +2 Asp retains IM lipoproteins). Firmicutes lack <i>lnt</i> and Lol: many retain diacylated lipoproteins (TLR2/6 agonists), whereas <i>S. aureus</i> uses the two-component LnsAB system to make triacylated lipoproteins (shifting sensing to TLR2/1; Gardiner 2020), and <i>E. faecalis</i>, <i>B. cereus</i> and <i>S. pneumoniae</i> can form lyso-lipoproteins via Lit intramolecular transacylation."},
+  text:"In all bacteria, Lgt transfers diacylglycerol onto the lipobox cysteine and LspA (SPase II, inhibited by globomycin) cleaves the signal peptide. In <i>E. coli</i>, Lnt adds a third N-acyl chain before LolCDE, LolA and LolB ferry outer-membrane lipoproteins across the periplasm (Braun’s Lpp, 1969, crosslinks the OM to peptidoglycan; +2 Asp retains IM lipoproteins). Firmicutes lack <i>lnt</i> and Lol: many retain diacylated lipoproteins (TLR2/6 agonists), whereas <i>S. aureus</i> uses the two-component LnsAB system to make triacylated lipoproteins (shifting sensing to TLR2/1; Gardiner 2020), and <i>E. faecalis</i> and <i>B. cereus</i> form lyso-lipoproteins with Lit. The Firmicute forms have their own plate, next."},
+ {p:2,title:'Lipoproteins in Firmicutes',draw:scFirmLipo,
+  text:"Firmicutes have no outer membrane and no Lnt homologue, yet their lipoproteins are not all alike. <i>Listeria</i> keeps the diacyl form that Lgt and LspA leave. <i>B. subtilis</i> acetylates the new N-terminus. <i>S. aureus</i> adds a third fatty acid with LnsA and LnsB (Gardiner 2020). <i>E. faecalis</i> uses Lit to move one chain from the glycerol to the amino group, giving a lyso form. In <i>S. pneumoniae</i>, Lgt and Lsp both act and D39 encodes more than 30 lipoproteins, such as the manganese-binding protein PsaA, but reports disagree on whether the final form is diacyl or lyso."},
  {p:2,title:'Tat: folded proteins',draw:scTat,
-  text:"Proteins that must fold in the cytoplasm to acquire complex metal or flavin cofactors (such as TorA with its molybdenum cofactor) cannot pass through SecYEG. The twin-arginine translocation (Tat) system (Sargent, Berks and Palmer, 1998) recognises the RR motif via TatBC in <i>E. coli</i> (whereas <i>B. subtilis</i> uses a minimal TatAC system lacking TatB), recruits TatA oligomers that locally thin or open the bilayer, and moves the folded cargo using only the proton motive force."},
+  text:"Proteins that must fold in the cytoplasm to acquire complex metal or flavin cofactors (such as TorA with its molybdenum cofactor) cannot pass through SecYEG. The twin-arginine translocation (Tat) system (Sargent, Berks and Palmer, 1998) recognises the RR motif via TatBC in <i>E. coli</i> (whereas <i>B. subtilis</i> uses a minimal TatAC system lacking TatB), recruits TatA, and moves the folded cargo using only the proton motive force. Recent cryo-EM shows a TatB₃C₃ core, with the signal peptide held by TatC and TatB (Deme 2026; Zhao and Sazanov 2026); whether cargo crosses through a TatA patch or a TatBC opening is still debated. <i>S. pneumoniae</i> strains TIGR4 and R6 (a D39 derivative) have no Tat system."},
  {p:2,title:'Inserting membrane proteins',draw:scInsert,
   text:"During co-translational insertion, hydrophobic transmembrane helices slide sideways out of SecYEG’s lateral gate into the bilayer. The insertase YidC (a member of the universal Oxa1/Alb3/EMC3/Get1 superfamily) cooperates with SecYEG via a hydrophilic membrane groove and can insert small single- or double-spanning proteins such as F₀c independently. Helix orientation follows Gunnar von Heijne’s positive-inside rule (1986), reinforced by the negative-inside membrane potential Δψ."},
  {p:3,title:'Disulfide bonds',draw:scDsb,
@@ -716,15 +829,19 @@ const S=[
  {p:4,title:'Secretion systems',chips:'sys',draw:scSystems,
   text:"Gram-negative and mycobacterial envelopes require dedicated secretion systems (T1SS–T7SS) to deliver proteins across the outer membrane or directly into target cells—ranging from one-step ABC–TolC tunnels (T1SS) and contractile phage-tail weapons (T6SS) to mycobacterial ESX/T7SS. Pick a system to inspect its architecture and energy source."},
  {p:4,title:'Gram-positive surfaces',draw:scGramPos,
-  text:"Across a single Gram-positive membrane, Sec or Tat exports directly into the cell wall. Sortase A (Schneewind 1999) cleaves LPXTG motifs via a Cys–His–Arg triad and transpeptidates adhesins such as <i>S. aureus</i> protein A onto lipid II. In <i>S. pneumoniae</i> D39, choline-binding proteins (PspA, CbpA, LytA) grip phosphorylcholine on teichoic acids, while the three LCP phosphotransferases (Cps2A, LytR and Psr; Kawai 2011; Eberhardt 2012) covalently attach capsular polysaccharide and wall teichoic acid from Und-PP onto peptidoglycan MurNAc C6-OH. Glycosylated PsrP exits via accessory SecA2–SecY2."},
+  text:"Across a single Gram-positive membrane, Sec or Tat exports directly into the cell wall. Sortase A (Schneewind 1999) cleaves LPXTG motifs via a Cys–His–Arg triad and transpeptidates adhesins such as <i>S. aureus</i> protein A onto lipid II. In <i>S. pneumoniae</i> D39, choline-binding proteins (PspA, CbpA, LytA) grip phosphorylcholine on teichoic acids, while LCP enzymes (Cps2A, LytR and Psr) attach wall polymers from Und-PP to peptidoglycan. Some strains, such as TIGR4, also export the glycosylated adhesin PsrP by an accessory SecA2–SecY2 system; D39 lacks it. The next two plates take sortase and the LCP enzymes in turn."},
+ {p:4,title:'How sortase A works',draw:scSortase,
+  text:"Sortase A is a transpeptidase, not just a protease. The protein is held in the membrane by its C-terminal helix and charged tail while SrtA finds the LPXTG motif. Cys184 of the <i>S. aureus</i> enzyme attacks the bond between threonine and glycine and keeps the protein as a thioester (Mazmanian 1999; Frankel 2005). The amino group on lipid II then takes the protein over (Perry 2002), and wall synthesis builds it in. In <i>S. pneumoniae</i>, loss of <i>srtA</i> releases NanA and other LPXTG proteins into the medium, and loss of <i>murM</i>, which makes branched stem peptides, releases some too (Kharat and Tomasz 2003)."},
+ {p:4,title:'LCP enzymes in the pneumococcus',draw:scLCP,
+  text:"LytR–Cps2A–Psr (LCP) enzymes sit on the outer face of the membrane and move finished polymers from undecaprenyl pyrophosphate onto peptidoglycan (Kawai 2011). <i>S. pneumoniae</i> D39 has three: Cps2A, LytR and Psr. LytR is the main ligase for wall teichoic acid, which joins MurNAc through a phosphodiester (Minhas 2023). Lipoteichoic acid is made by a different enzyme, TacL, and stays in the membrane (Heß 2017). Capsule is joined by a direct glycosidic bond to C6 of GlcNAc, not MurNAc (Larson and Yother 2017). Which enzyme makes that bond is still open: Cps2A is the usual candidate, but deleting it alone does not detectably change attachment, and the LCP enzymes overlap (Zik 2026)."},
  {p:5,title:'Eukaryotic N-glycosylation',draw:scEukGly,
   text:"Eukaryotes assemble a 14-sugar Glc₃Man₉GlcNAc₂ tree on dolichol pyrophosphate and transfer it <i>en bloc</i> via oligosaccharyltransferase (OST, catalytic subunits STT3A/B) onto asparagine in N-X-S/T sequons as chains enter the ER lumen. Trimming of the terminal glucoses drives calnexin/calreticulin folding quality control before extensive Golgi remodelling."},
  {p:5,title:'Bacteria glycosylate too',draw:scPgl,
   text:"Once thought exclusive to eukaryotes, general bacterial N-glycosylation was discovered in <i>Campylobacter jejuni</i> (Szymanski 1999). A heptasaccharide starting with bacillosamine is assembled on undecaprenyl pyrophosphate (Und-PP), flipped by the ABC transporter PglK, and transferred onto D/E-X-N-X-S/T by PglB, a bacterial homologue of eukaryotic STT3. Functional transfer of <i>C. jejuni</i> Pgl into <i>E. coli</i> (Wacker and Aebi, 2002) launched recombinant bioconjugate vaccine engineering."},
  {p:5,title:'O-linked glycans',draw:scOGly,
-  text:"Bacterial O-glycosylation modifies serine and threonine via two strategies: <i>en bloc</i> transfer from Und-PP in the periplasm (such as <i>Neisseria</i> PglL acting on pilin), or stepwise cytoplasmic glycosylation before export—as in streptococcal GtfA/B modifying serine-rich repeat adhesins (<i>S. gordonii</i> GspB, <i>S. pneumoniae</i> PsrP) ahead of SecA2–SecY2 secretion, and pseudaminic-acid decoration of <i>Campylobacter</i> flagellin."},
+  text:"Bacterial O-glycosylation modifies serine and threonine via two strategies: <i>en bloc</i> transfer from Und-PP in the periplasm (such as <i>Neisseria</i> PglL acting on pilin), or stepwise cytoplasmic glycosylation before export—as in streptococcal GtfA/B modifying serine-rich repeat adhesins (<i>S. gordonii</i> GspB; PsrP in <i>S. pneumoniae</i> strains such as TIGR4) ahead of SecA2–SecY2 secretion, and pseudaminic-acid decoration of <i>Campylobacter</i> flagellin."},
  {p:5,title:'One carrier, many sugars',draw:scUndP,
-  text:"Whereas eukaryotes use dolichol, bacteria build almost every surface glycopolymer on the C₅₅ lipid undecaprenyl phosphate (Und-P): peptidoglycan (lipid II), O-antigen, capsules, wall teichoic acids, ECA and protein glycans. In <i>S. pneumoniae</i> D39, most of the ≈100 capsule serotypes are flipped by Wzx, polymerised by Wzy, and transferred together with WTA onto peptidoglycan MurNAc C6-OH by Mg²⁺-dependent LCP phosphotransferases (Cps2A, LytR, Psr), releasing Und-P. Bacitracin traps Und-PP and stalls all these pathways."},
+  text:"Whereas eukaryotes use dolichol, bacteria build almost every surface glycopolymer on the C₅₅ lipid undecaprenyl phosphate (Und-P): peptidoglycan (lipid II), O-antigen, capsules, wall teichoic acids, ECA and protein glycans. Nearly all of the more than 100 pneumococcal capsule serotypes are flipped by Wzx and polymerised by Wzy. The used carrier is dephosphorylated outside and brought back by flippases found in 2023, UptA and PopT (Roney and Rudner; Sit and colleagues). Bacitracin binds Und-PP and so starves all these pathways of carrier."},
  {p:5,title:'Folding and the chaperones',draw:scChap,
   text:"Emerging polypeptides are prone to aggregation. Ribosome-bound trigger factor shields nascent hydrophobic stretches at the exit tunnel; the DnaK–DnaJ–GrpE (Hsp70) ATPase cycle repeatedly binds and releases unfolded segments; and the GroEL–GroES (Hsp60) double-ring cage isolates ≈10% of <i>E. coli</i> cytoplasmic proteins (including obligate substrates) to fold without aggregation. ClpB cooperates with DnaK to thread proteins out of heat-shock aggregates."},
  {p:5,title:'Quality control',draw:scQC,
@@ -732,7 +849,7 @@ const S=[
  {p:5,title:'Other finishing touches',draw:scOther,
   text:"Post-translational marks tune bacterial physiology and division: two-component His/Asp phosphorelays and eukaryotic-like Ser/Thr kinases such as pneumococcal StkP (which coordinates septal peptidoglycan synthesis), proteolytic leader cleavage, lysine/N-terminal acetylation, chemotaxis receptor methylation (CheR/CheB), and mycobacterial Pup tagging (by PafA) for proteasomal degradation."},
  {p:6,title:'Where does it go?',chips:'route',draw:scRoute,
-  text:"Pick a bacterial protein to trace its complete targeting pathway from the ribosome through chaperones, translocons, processing enzymes and envelope-assembly machines—from <i>E. coli</i> MalE, OmpA, Lpp, LacY, F₀c, TorA and HlyA to <i>S. aureus</i> Protein A and <i>S. pneumoniae</i> D39 PspA."}
+  text:"Pick a bacterial protein to trace its complete targeting pathway from the ribosome through chaperones, translocons, processing enzymes and envelope-assembly machines—from <i>E. coli</i> MalE, OmpA, Lpp, LacY, F₀c, TorA and HlyA to <i>S. aureus</i> Protein A and <i>S. pneumoniae</i> D39 PspA and PsaA."}
 ];
 const CHIPS={sys:{list:SYS.map(s=>s.k),get:()=>sysSel,set:k=>sysSel=k},route:{list:ROUTES.map(r=>r.p),get:()=>rtSel,set:k=>rtSel=k}};
 /* cover: written by tools/covers.py */

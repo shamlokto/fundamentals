@@ -129,6 +129,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#6A5B47"/></marker>
   <marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#3A2E22"/></marker>
   <marker id="ahn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#3E5F82"/></marker>
+  <marker id="tbar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 V10" stroke="#A4473A" stroke-width="2.4"/></marker>
   <filter id="plate" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="warp"/>
     <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="wob"/>
@@ -175,7 +176,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const ITAL_RE=/\b(E\. coli|B\. subtilis|S\. aureus|S\. pneumoniae|T\. thermophilus|H\. marismortui|Mycoplasma|Spiroplasma|Tetrahymena|Paramecium|Candida albicans|Candida|Staphylococcus aureus|Staphylococcus|Streptococcus pneumoniae|Bacillus subtilis|cfr|rqcH|rqcP|mutS2|ssrA|rrn|rII)\b/g;
+const ITAL_RE=/\b(E\. coli|Mycoplasma pneumoniae|B\. subtilis|S\. aureus|S\. pneumoniae|T\. thermophilus|H\. marismortui|Mycoplasma|Spiroplasma|Tetrahymena|Paramecium|Candida albicans|Candida|Staphylococcus aureus|Staphylococcus|Streptococcus pneumoniae|Bacillus subtilis|cfr|rqcH|rqcP|mutS2|ssrA|rrn|rII)\b/g;
 const fmtItal=s=>String(s).replace(ITAL_RE,'<tspan font-style="italic">$1</tspan>');
 const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${fmtItal(s)}</text>`;
 const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${fmtItal(s)}</text>`;
@@ -200,6 +201,14 @@ function portrait(cx,cy,k,glasses=true){const bust='M-62 70 Q-56 22 0 20 Q56 22 
 function rnap(cx,cy,k=1,sigma=false,dim=false){return `<g opacity="${dim?.25:1}" transform="translate(${cx} ${cy}) scale(${k})" class="tint"><ellipse rx="30" ry="20" fill="${POLC}" stroke="${INK}" stroke-width="1.2"/><path d="M-14 -8 q14 -10 28 0" stroke="${INK}" stroke-width=".8" fill="none" opacity=".5"/>${sigma?`<ellipse cx="-24" cy="12" rx="14" ry="8" fill="${SIG}" stroke="${INK}" stroke-width="1"/>`:''}</g>`;}
 function ribo(cx,cy,k=1,fill='#BBA27A'){return `<g transform="translate(${cx} ${cy}) scale(${k})" class="tint"><ellipse cx="0" cy="-6" rx="11" ry="8" fill="${fill}" stroke="${INK}" stroke-width=".8"/><ellipse cx="0" cy="5" rx="9" ry="5" fill="${fill}" opacity=".8" stroke="${INK}" stroke-width=".8"/></g>`;}
 function medal(cx,cy,r,year,lines){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#D9B85A" stroke="${INK}" stroke-width="1.4" class="tint"/><circle cx="${cx}" cy="${cy}" r="${r*.8}" fill="none" stroke="${INK}" stroke-width=".8"/>`+Tc(cx,cy-3,'NOBEL','#3A2E22',r>40?14:12,'mono mid','600')+Tc(cx,cy+15,year,'#3A2E22',r>40?13:12,'mono mid','600')+lines.map((l,i)=>T(cx,cy+r+22+i*18,l[0],l[1])).join('');}
+
+/* inhibition: red line ending in a perpendicular bar at (x2,y2), drug named in red at the tail (as in tools/base_helpers.js) */
+const FX=x=>+(+x).toFixed(1);
+function inh(x1,y1,x2,y2,o={}){const L=Math.hypot(x2-x1,y2-y1)||1, ux=(x1-x2)/L, uy=(y1-y2)/L;
+  let s=`<path d="M${FX(x1)} ${FX(y1)} L${FX(x2)} ${FX(y2)}" stroke="${RED}" stroke-width="${o.w||1.6}" fill="none" marker-end="url(#tbar)"/>`;
+  if(o.drug){const hz=Math.abs(ux)>=Math.abs(uy), tx=x1+ux*6+(o.dx||0), ty=y1+uy*6+(hz?4:uy>0?12:-4)+(o.dy||0);
+    s+=Tc(FX(tx),FX(ty),o.drug,RED,12,'note halo '+(hz?(ux>0?'start':'end'):'mid'));}
+  return s;}
 
 /* ===================== shared translation glyphs ===================== */
 const SSU='#D9C89B', LSU='#BBA27A', TRNA_C='#8FB1CF', AA_C='#4F7A3F', CHAIN=['#4F7A3F','#3E5F82','#7D4A98','#C17A2C','#2E7D78','#8C6D46','#B4766E','#5E7F7A'];
@@ -427,7 +436,7 @@ function scRibozyme(n){
   let s='';
   const cx=n?90:140, cy=n?96:120, r=n?62:80;
   s+=G('a-fade',0,`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#E8E0CC" stroke="${INK}" stroke-dasharray="4 4"/>`+[0,1,2,3,4,5,6].map(i=>{const a=i/7*2*Math.PI;return `<path d="M${cx} ${cy} L${(cx+Math.cos(a)*r*.6).toFixed(1)} ${(cy+Math.sin(a)*r*.6).toFixed(1)}" stroke="${RNAC}" stroke-width="5" stroke-linecap="round"/>`;}).join('')
-    +`<circle cx="${cx}" cy="${cy}" r="7" fill="${SIG}" stroke="${INK}"/>`+T(cx,cy+r+20,n?'only rRNA near the active site':'only rRNA within 18 Å of the active site','note mid f12'));
+    +`<circle cx="${cx}" cy="${cy}" r="7" fill="${SIG}" stroke="${INK}"/>`+T(cx,cy+r+20,n?'only rRNA near the active site':'no protein within 18 Å in the 50S crystal','note mid f12'));
   [[cx+r+18,cy-30],[cx-r-16,cy+34],[cx+r*.4,cy-r-14]].forEach(([x,y])=>s+=G('a-fade',.6,blob(x,y,12,9,'#9DB4AE')));
   const tx=n?14:290, ty=n?220:40;
   const ev=[['1992','Harry Noller strips most protein from the large subunit; peptidyl transfer survives'],['2000','Steitz and Moore’s atomic structure of the 50S subunit: the catalytic centre is RNA'],['2000','Ramakrishnan’s and Yonath’s labs solve the 30S subunit']];
@@ -479,8 +488,8 @@ function scTable(n){
   const B='UCAG', W=n?80:148, Hh=n?15:16, x0=n?6:30, y0=n?38:42;
   let s=G('a-fade',0,B.split('').map((b,j)=>Tc(x0+18+j*W+W/2,y0-10,b,'#2F5276',13,'mono mid','600')).join('')+T(x0+18+2*W,y0-24,'second base','note mid f11'));
   B.split('').forEach((b1,i)=>{const yb=y0+i*(4*Hh+8);
-    s+=G('a-fade',(.2+i*.3).toFixed(1),Tc(x0+6,yb+2*Hh+4,b1,'#2F5276',14,'mono mid','600')+B.split('').map((b2,j)=>B.split('').map((b3,k2)=>{const c=b1+b2+b3,a=tr(c),x=x0+18+j*W,y=yb+k2*Hh;const col=a==='*'?RED:a==='M'?'#4F7A3F':'#3A2E22';
-      return `<rect x="${x+1}" y="${y}" width="${W-2}" height="${Hh-1}" fill="${a==='*'?'#F0D3CC':a==='M'?'#D3E2C8':(j%2?'#E9E1CF':'#E3D9C3')}"/>`+Tc(x+4,y+Hh-4,c,'#6A3E12',n?10:11,'mono start')+Tc(x+(n?32:44),y+Hh-4,THREE[a],col,n?10:11,'mono start',a==='*'||a==='M'?'600':'');}).join('')).join(''));});
+    s+=G('a-fade',(.2+i*.3).toFixed(1),Tc(x0+6,yb+2*Hh+4,b1,'#2F5276',14,'mono mid','600')+B.split('').map((b2,j)=>B.split('').map((b3,k2)=>{const c=b1+b2+b3,a=tr(c),x=x0+18+j*W,y=yb+k2*Hh;const col=a==='*'?PURP:a==='M'?'#4F7A3F':'#3A2E22';
+      return `<rect x="${x+1}" y="${y}" width="${W-2}" height="${Hh-1}" fill="${a==='*'?'#DDD0E4':a==='M'?'#D3E2C8':(j%2?'#E9E1CF':'#E3D9C3')}"/>`+Tc(x+4,y+Hh-4,c,'#6A3E12',n?10:11,'mono start')+Tc(x+(n?32:44),y+Hh-4,THREE[a],col,n?10:11,'mono start',a==='*'||a==='M'?'600':'');}).join('')).join(''));});
   const yb=y0+4*(4*Hh+8)+(n?14:16);
   s+=G('a-fade',1.6,T(n?180:320,yb,n?'61 sense codons, 3 stops; AUG usually starts':'61 codons for 20 amino acids, 3 stops; AUG is the usual start codon','lab mid'));
   return {vb:n?slim(yb+12):wide(yb+14),s};
@@ -553,8 +562,8 @@ function scReader(n){
   let s='',stop=false,prot='';
   cods.forEach((c,i)=>{const r=Math.floor(i/per),col=i%per,x=x0+col*cw,y=30+r*84,a=tr(c),changed=m.at>=i*3&&m.at<i*3+3,after=m.k==='Frameshift'&&i*3>m.at;
     const dim=stop;if(!stop)prot+=a==='*'?'':a;if(a==='*')stop=true;
-    s+=G('a-fade',(i*.12).toFixed(2),`<g opacity="${dim?.3:1}">`+box(x,y,cw-8,28,changed?'#F0D3CC':after?'#F3E6C9':'#F0DEC6',4)+Tc(x+(cw-8)/2,y+19,c,'#6A3E12',14,'mono mid','600')
-      +`<rect x="${x}" y="${y+36}" width="${cw-8}" height="24" rx="12" fill="${a==='*'?RED:a==='M'?'#4F7A3F':'#E3D9C3'}" stroke="${INK}" stroke-width=".7"/>`+Tc(x+(cw-8)/2,y+52,THREE[a],a==='*'||a==='M'?'#F3EDE0':'#3A2E22',12,'mono mid','600')+'</g>');});
+    s+=G('a-fade',(i*.12).toFixed(2),`<g opacity="${dim?.3:1}">`+box(x,y,cw-8,28,changed?'#F0D48A':after?'#F3E6C9':'#F0DEC6',4)+Tc(x+(cw-8)/2,y+19,c,'#6A3E12',14,'mono mid','600')
+      +`<rect x="${x}" y="${y+36}" width="${cw-8}" height="24" rx="12" fill="${a==='*'?(m.k==='Nonsense'&&i<cods.length-1?RED:PURP):a==='M'?'#4F7A3F':'#E3D9C3'}" stroke="${INK}" stroke-width=".7"/>`+Tc(x+(cw-8)/2,y+52,THREE[a],a==='*'||a==='M'?'#F3EDE0':'#3A2E22',12,'mono mid','600')+'</g>');});
   const rows=Math.ceil(cods.length/per), ty=30+rows*84+10;
   s+=G('a-fade',.8,T(x0,ty,'protein:','note start f12')+Tc(x0+60,ty,prot.split('').join('-'),'#2F5276',13,'mono start','600'));
   const L=wrap(m.text,n?46:80);
@@ -619,7 +628,7 @@ function scElong(n){
     s+=G('a-fade',(i*.8).toFixed(1),g);});
   const yb=n?pos[3][1]+H+24:2*(H+12)+26;
   s+=G('a-fade',3.4,T(n?180:320,yb,n?'≈15–20 aa/s in E. coli; cryo-EM (2021)':'≈15–20 aa/s in E. coli; EF-G rectifies 30S rotation & head swivel (2021)','lab mid f14')
-    +T(n?180:320,yb+20,n?'anticodons are written 3′→5′ under codons':'Codons read 5′→3′; anticodons 3′→5′ beneath (wobble: plate XVI)','note mid f12'));
+    +T(n?180:320,yb+20,n?'anticodons are written 3′→5′ under codons':'Codons read 5′→3′; anticodons 3′→5′ beneath (wobble: plate XVII)','note mid f12'));
   return {vb:n?slim(yb+32):wide(yb+34),s};
 }
 
@@ -659,13 +668,99 @@ function scTerm(n){
     const cod=[['P','CUG'],['A','UAA']];
     const mr=`<path d="M${x+20} ${my} H${x+W-20}" stroke="${RNAC}" stroke-width="2.4"/>`+Tc(x+11,my+4,'5′','#6A5B47',11,'mono mid')+Tc(x+W-11,my+4,'3′','#6A5B47',11,'mono mid');
     if(!n)g+=mr;
-    if(i<2)g+=ribosome(cx,my,k,{mrna:n,codons:cod,sites:true,codonCol:{A:'#A4473A'},trnas:[{site:'P',ac:'GAC',aa:''}],chainOn:i===0?'P':null,chainN:5})+`<path d="M${cx+k*44} ${my-k*8} v${-k*70} h${k*14} v${k*70} z" fill="#7D4A98" stroke="${INK}" class="tint"/>`+Tc(cx+k*62,my-k*50,'RF','#7D4A98',11,'mono start halo','600');
-    if(i===1)g+=chain(cx-k*30,my-k*150,k,5);
+    if(i<2)g+=ribosome(cx,my,k,{mrna:n,codons:cod,sites:true,codonCol:{A:'#7D4A98'},trnas:[{site:'P',ac:'GAC',aa:''}],chainOn:i===0?'P':null,chainN:5})+`<path d="M${cx+k*44} ${my-k*8} v${-k*70} h${k*14} v${k*70} z" fill="#7D4A98" stroke="${INK}" class="tint"/>`+Tc(cx+k*62,my-k*50,'RF','#7D4A98',11,'mono start halo','600');
+    if(i===1)g+=chain(cx-k*30,my-k*150,k,5)+Tc(cx-k*2,my-k*(n?122:122),'✂',RED,14,'mid');
     if(i===2)g+=`<path d="M${cx-k*110} ${my-k*70} C ${cx-k*130} ${my-k*170}, ${cx+k*130} ${my-k*170}, ${cx+k*110} ${my-k*70} Z" fill="${LSU}" opacity=".55" stroke="${INK}"/>`+`<path d="M${cx-k*120} ${my+k*14} C ${cx-k*126} ${my+k*60}, ${cx+k*126} ${my+k*60}, ${cx+k*120} ${my+k*14} Z" fill="${SSU}" opacity=".7" stroke="${INK}"/>`+(n?`<path d="M${cx-k*170} ${my-k*14} H${cx+k*170}" stroke="${RNAC}" stroke-width="2.4"/>`:'');
     s+=G('a-fade',(i*.9).toFixed(1),g);});
   const yb=n?pos[2][1]+H+24:H+42;
   s+=G('a-fade',2.8,n?T(180,yb,'Eukaryotes: one factor, eRF1,','lab mid')+T(180,yb+20,'reads all three stops','lab mid'):T(320,yb,'In eukaryotes a single factor, eRF1, reads all three stop codons','lab mid'));
   return {vb:n?slim(yb+32):wide(yb+14),s};
+}
+
+/* ===================== Pass 2 plates: decoding, hybrid states, collisions ===================== */
+function ssuPath(cx,my,k){const S=v=>v*k;return `<path d="M${cx-S(120)} ${my+S(4)} C ${cx-S(126)} ${my+S(56)}, ${cx+S(126)} ${my+S(56)}, ${cx+S(120)} ${my+S(4)} C ${cx+S(80)} ${my-S(10)}, ${cx-S(80)} ${my-S(10)}, ${cx-S(120)} ${my+S(4)} Z" fill="${SSU}" opacity=".7" stroke="${INK}" stroke-width="1.2" class="tint"/>`;}
+/* a tRNA whose anticodon end (30S) and acceptor end (50S) can sit in different sites */
+function leanT(xb,xt,my,k,ac,col){const S=v=>v*k;return `<path d="M${xb-S(10)} ${my-S(10)} L${xt-S(10)} ${my-S(70)} Q ${xt-S(8)} ${my-S(86)} ${xt} ${my-S(92)} Q ${xt+S(8)} ${my-S(86)} ${xt+S(10)} ${my-S(70)} L${xb+S(10)} ${my-S(10)} Z" fill="${col||TRNA_C}" stroke="${INK}" stroke-width="1" class="tint"/>`+Tc(xb,my-S(13),ac,'#3A2E22',Math.max(S(9),9),'mono mid halo','600');}
+function scDecode(n){
+  const W=n?340:200,H=n?190:226,pos=panelGrid(n,3,3,W,H),k=n?.62:.56;
+  const P=[['Sample','30S open; EF-Tu off the 50S'],['Latch and close','G530 latches; EF-Tu meets SRL'],['Proofread','EF-Tu·GDP leaves; lock or lose']];
+  let s='';
+  P.forEach((p,i)=>{const [x,y]=pos[i],cx=x+W/2-(n?20:4),my=y+H-(n?34:44),S=v=>v*k;
+    let g=box(x,y,W,H,'#E7DEC9',4)+badge(x+14,y+14,i+1)+T(x+28,y+19,p[0],'lab start f14')+T(x+14,y+38,p[1],'note start f12');
+    g+=ribosome(cx,my,k,{small:false,mrna:false});
+    g+=`<g transform="rotate(${i===0?5:0} ${cx-S(120)} ${my})">${ssuPath(cx,my,k)}</g>`;
+    g+=`<path d="M${cx-S(134)} ${my} H${cx+S(134)}" stroke="${RNAC}" stroke-width="2.4"/>`+Tc(cx-S(134)-3,my+4,'5′','#6A5B47',11,'mono end')+Tc(cx+S(134)+3,my+4,'3′','#6A5B47',11,'mono start');
+    g+=trna(cx,my-S(4),k,'',null)+chain(cx+S(3),my-S(116),k,4);
+    g+=`<circle cx="${cx+S(104)}" cy="${my-S(82)}" r="6" fill="${SIG}" stroke="${INK}"/>`+(i<2?T(cx+S(104)+10,my-S(82)-6,'SRL','mono start f11 halo'):'');
+    const tl=i===0?20:i===1?10:0, ax=cx+S(50);
+    g+=`<g transform="rotate(${tl} ${ax} ${my})">${trna(ax,my-S(4),k,'','G','#A9D0C0')}</g>`;
+    if(i===0)g+=blob(ax+S(52),my-S(38),20,10,'#7FA59B')+Tc(ax+S(52),my-S(38)+4,'EF-Tu','#3A2E22',9,'mono mid','600');
+    if(i===1)g+=blob(ax+S(40),my-S(66),20,10,'#7FA59B')+Tc(ax+S(40),my-S(66)+4,'EF-Tu','#3A2E22',9,'mono mid','600')+Tc(x+W-10,my-S(150),'GTP → GDP','#2F5276',9,'mono end halo','600');
+    if(i===2)g+=`<path d="M${ax+S(14)} ${my-S(38)} C ${ax+S(50)} ${my-S(40)}, ${ax+S(100)} ${my-S(40)}, ${ax+S(98)} ${my-S(128)}" stroke="${RED}" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>`+Tc(x+W-8,my-S(134)-15,'near-cognate',RED,9,'mono end halo')+Tc(x+W-8,my-S(134),'falls off',RED,9,'mono end halo');
+    g+=['P','A'].map((z,j)=>Tc(cx+S(50)*j,my+S(30)+(n?4:6),z,'#2F5276',11,'mono mid','600')).join('');
+    s+=G('a-fade',(i*.9).toFixed(1),g);});
+  const yb=n?pos[2][1]+H+22:H+40;
+  s+=G('a-fade',2.8,n?T(180,yb,'Wrong tRNAs can leave before and','lab mid f14')+T(180,yb+19,'after GTP is hydrolysed','lab mid f14')+T(180,yb+40,'Loveland 2017, 2020 · E. coli','note mid f12')
+    :T(320,yb,'Near-cognate tRNAs can leave both before and after GTP is hydrolysed','lab mid')+T(320,yb+20,'E. coli 70S: ensemble cryo-EM (Loveland 2017); time-resolved cryo-EM, 33 states (Loveland 2020)','note mid f12'));
+  return {vb:n?slim(yb+50):wide(yb+32),s};
+}
+
+const HYB=[
+ {k:'Classical',tb:[0,50],tt:[0,50],names:['P/P','A/A'],rows:[['30S','not rotated'],['chain','on the A-site tRNA'],['EF-G','absent']],text:'Straight after peptide-bond formation. The P-site tRNA is empty; the A-site tRNA carries the chain. Both sit upright, in the same site on each subunit.'},
+ {k:'Hybrid',tb:[0,50],tt:[-50,0],names:['P/E','A/P'],rot:true,rows:[['30S','rotated ≈8–10°'],['acceptor ends','moved on the 50S'],['EF-G','not needed']],text:'The acceptor ends move on the 50S while the anticodons stay put on the 30S (Moazed and Noller, 1989). The change is spontaneous and reversible, and goes with rotation of the 30S (Frank and Agrawal, 2000).'},
+ {k:'EF-G·GTP',tb:[0,50],tt:[-50,0],names:['P/E','A/P'],rot:true,efg:'GTP',rows:[['30S','held rotated'],['EF-G','bound, GTP form'],['effect','unlocks the tRNA']],text:'EF-G binds the rotated ribosome in its active GTP form and unlocks the peptidyl-tRNA from the decoding centre (Rundlet 2021).'},
+ {k:'Head swivel',tb:[-25,25],tt:[-50,0],names:['pe/E','ap/P'],swiv:true,efg:'GDP',drug:['spectinomycin','fusidic acid'],rows:[['30S body','rotating back'],['30S head','swivelled'],['mRNA','part-way along']],text:'As the 30S rotates back, its head swivels and the anticodons slip between sites with the mRNA. Spectinomycin traps an early intermediate; fusidic acid traps a later one with EF-G·GDP (Rundlet 2021).'},
+ {k:'Post',tb:[-50,0],tt:[-50,0],names:['E/E','P/P'],rows:[['30S','not rotated'],['mRNA','moved one codon'],['EF-G·GDP','gone']],text:'Both tRNAs have moved on both subunits, the mRNA with them. A new codon waits in the empty A site, and EF-G·GDP leaves.'}];
+let hybSel=1;
+function scHybrid(n){
+  const D=HYB[hybSel],k=n?.86:1.05,cx=n?168:210,my=n?212:228,S=v=>v*k;
+  let s=ribosome(cx,my,k,{mrna:false})+`<path d="M${cx-S(166)} ${my} H${cx+S(166)}" stroke="${RNAC}" stroke-width="2.6"/>`+Tc(cx-S(166)-4,my+4,'5′','#6A5B47',11,'mono end')+Tc(cx+S(166)+4,my+4,'3′','#6A5B47',11,'mono start');
+  s+=T(cx-S(128),my-S(126),'50S','mono mid f12')+T(cx-S(134),my+S(48),'30S','mono mid f12');
+  s+=leanT(cx+S(D.tb[0]),cx+S(D.tt[0]),my,k,'AAG','#C9BFAB')+leanT(cx+S(D.tb[1]),cx+S(D.tt[1]),my,k,'CCA',TRNA_C);
+  s+=chain(cx+S(D.tt[1])+S(3),my-S(104),k,5);
+  [['UUC',D.tb[0]],['GGU',D.tb[1]],['AAA',D.tb[1]+50]].forEach(c=>s+=Tc(cx+S(c[1]),my+S(17),c[0],'#6A3E12',Math.max(S(11),10),'mono mid','600'));
+  ['E','P','A'].forEach((z,i)=>s+=Tc(cx+S(-50+50*i),my+S(35),z,'#2F5276',12,'mono mid','600'));
+  s+=[0,1].map(i=>Tc(cx+S(D.tt[i])+(i?S(12):-S(12)),my-S(i?80:98),D.names[i],'#2F5276',12,'mono halo '+(i?'start':'end'),'600')).join('');
+  if(D.rot||D.swiv)s+=`<path d="M${cx-S(60)} ${my+S(62)} q ${S(60)} ${S(14)} ${S(120)} 0" stroke="${BLUE}" stroke-width="2" fill="none" marker-end="url(#ahn)" ${D.swiv?'marker-start="url(#ahn)"':''}/>`+T(cx,my+S(62)+22,D.swiv?'body back, head swivels':'30S rotates ≈8–10°','note mid f12');
+  if(D.efg)s+=blob(cx+S(D.swiv?92:112),my-S(44),24,14,'#C9A0B8')+Tc(cx+S(D.swiv?92:112),my-S(44)+4,'EF-G','#3A2E22',11,'mono mid','600')+Tc(cx+S(D.swiv?92:112),my-S(44)-19,D.efg,'#2F5276',11,'mono mid halo','600');
+  const tx=n?14:420;let y=n?my+S(62)+52:52;
+  if(D.drug){const ex=cx+S(92),ey=my-S(44);
+    if(n){s+=inh(268,40,ex+4,ey-36,{drug:D.drug[1],dy:-2})+inh(cx+S(124),my+S(76),cx+S(102),my+S(36),{drug:D.drug[0]});}
+    else s+=inh(352,64,ex+8,ey-34,{drug:D.drug[1],dy:-2})+inh(cx+S(150),my+S(72),cx+S(96),my+S(38),{drug:D.drug[0]});}
+  D.rows.forEach((r,i)=>s+=T(tx,y+i*24,r[0],'note start f13')+T(tx+(n?110:84),y+i*24,r[1],'lab start f13'));
+  y+=D.rows.length*24+(n?10:14);
+  const L=wrap(D.text,n?48:31);
+  s+=L.map((l,i)=>T(tx,y+i*(n?18:18),l,'lab start '+(n?'f13':'f13'))).join('');
+  const yb=n?y+L.length*18+14:Math.max(my+S(62)+58,y+L.length*18+12);
+  s+=T(n?180:320,yb,n?'Name = site on the 30S / site on the 50S':'A hybrid name gives the 30S site first, then the 50S site; pe and ap lie between sites on the swivelled head','note mid f12');
+  return {vb:n?slim(yb+12):wide(yb+12),s};
+}
+
+function scCollide(n){
+  const W=n?340:200,H=n?178:214,pos=panelGrid(n,3,3,W,H);
+  const P=[['Collide',n?'E. coli: SmrB cuts the mRNA upstream of the stall':'E. coli: SmrB cuts the mRNA'],['Split',n?'B. subtilis: MutS2 is proposed to split the subunits':'B. subtilis: MutS2, proposed'],['Add an Ala tail',n?'RqcH and RqcP extend the chain without mRNA':'RqcH + RqcP, no mRNA or 30S']];
+  let s='';
+  P.forEach((p,i)=>{const [x,y]=pos[i],cx=x+W/2;
+    let g=box(x,y,W,H,'#E7DEC9',4)+badge(x+14,y+14,i+1)+T(x+28,y+19,p[0],'lab start f14')+T(x+14,y+38,p[1],'note start f12');
+    if(i===0){const k=n?.4:.29,my=y+H-(n?52:70),d=k*146;
+      g+=`<path d="M${x+22} ${my} H${x+W-24}" stroke="${RNAC}" stroke-width="2.4"/>`+Tc(x+18,my+4,'5′','#6A5B47',11,'mono end')+Tc(x+W-20,my+4,'3′','#6A5B47',11,'mono start');
+      [-1,1].forEach(q=>g+=ribosome(cx+q*d,my,k,{mrna:false,trnas:[{site:'P',ac:'',aa:null}]})+chain(cx+q*d,my-k*108,k*1.1,q<0?3:5));
+      g+=`<path d="M${cx} ${my-8} v16" stroke="${RED}" stroke-width="2" stroke-dasharray="3 2"/>`+Tc(cx,my-14,'✂',RED,14,'mid')+blob(cx,my+k*96,20,10,'#C9A0B8')+Tc(cx,my+k*96+4,'SmrB','#3A2E22',10,'mono mid','600')
+        +T(cx-d,my+k*96+(n?10:22),'trailing','note mid f11')+T(cx+d,my+k*96+(n?10:22),'stalled','note mid f11');}
+    if(i===1){const k=n?.44:.46,my=y+H-(n?34:52);
+      g+=G('a-move',.9,ribosome(cx,my-k*42,k,{small:false,mrna:false,trnas:[{site:'P',ac:'',aa:null}],chainOn:'P',chainN:4}),'--dx:0px;--dy:14px')+ssuPath(cx,my,k)+`<path d="M${cx-k*166} ${my} H${cx+k*166}" stroke="${RNAC}" stroke-width="2.4"/>`+Tc(cx-k*166-3,my+4,'5′','#6A5B47',11,'mono end')+Tc(cx+k*166+3,my+4,'3′','#6A5B47',11,'mono start')
+        +blob(cx+k*104,my-k*34,24,10,'#B9A0C8')+Tc(cx+k*104,my-k*34+4,'MutS2','#3A2E22',10,'mono mid','600')+T(cx-k*122,my-k*170,'50S','mono mid f11')+T(cx-k*122,my+k*66,'30S','mono mid f11');}
+    if(i===2){const k=n?.52:.54,my=y+H-(n?22:42);
+      g+=ribosome(cx,my,k,{small:false,mrna:false,trnas:[{site:'P',ac:'',aa:null}]});
+      const N=6;for(let j=0;j<N;j++){const xx=cx+k*4-j*k*6,yy=my-k*114-j*k*13;g+=`<circle cx="${xx}" cy="${yy}" r="${k*7.5}" fill="${j<3?SIG:CHAIN[j]}" stroke="${INK}" stroke-width=".8" class="tint"/>`;}
+      g+=T(cx-k*34,my-k*120,'Ala','mono end f11 halo')+blob(cx+k*74,my-k*48,24,12,'#C9A0B8')+Tc(cx+k*74,my-k*48+4,'RqcH','#3A2E22',10,'mono mid','600')+blob(cx-k*60,my-k*34,22,10,'#A9D0C0')+Tc(cx-k*60,my-k*34+4,'RqcP','#3A2E22',10,'mono mid','600')+T(cx-k*128,my-k*142,'50S','mono mid f11');}
+    s+=G('a-fade',(i*.9).toFixed(1),g);});
+  let yb=n?pos[2][1]+H+22:H+40;
+  const L=n?['ClpXP degrades Ala-tailed proteins.','S. pneumoniae D39 encodes an RqcH','homologue, PavA; its role is inferred.']:['ClpXP degrades the Ala-tailed protein. S. pneumoniae D39 encodes an','RqcH homologue, PavA (SPD_0854); its tailing role is inferred by similarity.'];
+  s+=G('a-fade',2.8,L.map((l,i)=>T(n?180:320,yb+i*20,l,'lab mid '+(n?'f14':'f15'))).join(''));
+  yb+=L.length*20+2;
+  s+=G('a-fade',3.1,(n?['Saito 2022 · Cerullo 2022','Lytvynenko 2019 · Crowe-McAuliffe 2021']:['Saito 2022 (SmrB) · Cerullo 2022 (MutS2) · Lytvynenko 2019 and Crowe-McAuliffe 2021 (RqcH, RqcP)']).map((l,i)=>T(n?180:320,yb+i*17,l,'note mid f12')).join(''));
+  return {vb:n?slim(yb+30):wide(yb+14),s};
 }
 
 function scPolysome(n){
@@ -691,18 +786,19 @@ function scFate(n){
   const yb=n?150:180;
   s+=G('a-fade',2.0,T(rx,yb,'…or be exported','cname start')+blob(rx+20,yb+34,18,12,'#E0B84A')+T(rx+20,yb+38,'SRP','mono mid f11')
     +`<rect x="${rx-6}" y="${yb+62}" width="${n?150:270}" height="16" fill="#D6C79F" stroke="${INK}"/><rect x="${rx+(n?60:110)}" y="${yb+56}" width="22" height="28" rx="4" fill="#5E7F7A" stroke="${INK}"/>`
-    +T(rx+(n?71:121),yb+100,n?'SecYEG':'SecYEG / Sec61','mono mid f12')+T(rx+(n?144:258),yb+54,'cytoplasm','note end f11')+T(rx+(n?144:258),yb+92,'outside / periplasm','note end f11'));
+    +T(rx+(n?71:121),yb+100,n?'SecYEG':'SecYEG / Sec61','mono mid f12')+T(rx+(n?144:264),yb+54,'cytoplasm','note end f11')+T(rx+(n?144:264),yb+(n?118:100),'periplasm','note end f11'));
   s+=G('a-fade',2.6,T(n?180:320,n?my+70:my+66,n?'Signal peptides send proteins to the membrane':'A signal peptide steers the ribosome to a membrane channel','lab mid '+(n?'f13':'')));
   return {vb:n?slim(my+84):wide(my+80),s};
 }
 
 const ABX=[
- {d:'Streptomycin',cls:'aminoglycoside',at:[50,22],step:1,text:'Binds 16S rRNA (h44) at the decoding centre and locks A1492/A1493 flipped out, stabilising near-cognate pairs so misread proteins accumulate and disrupt membranes. Kanamycin and gentamicin act similarly.'},
+ {d:'Streptomycin',cls:'aminoglycoside',at:[50,22],step:1,text:'Binds 16S rRNA (h44) at the decoding centre and contacts h18, h27 and uS12, stabilising a state that accepts near-cognate tRNAs, so misread proteins build up. Kanamycin and gentamicin also cause misreading, but sit inside h44 and push A1492 and A1493 out.'},
  {d:'Tetracycline',cls:'tetracycline',at:[54,40],step:0,text:'Binds 16S rRNA (h31/h34) at the 30S A site and sterically blocks aa-tRNA·EF-Tu delivery. Bacteriostatic; resistance arises via efflux or ribosomal protection proteins (TetM, TetO) that dislodge the drug.'},
- {d:'Chloramphenicol',cls:'phenicol',at:[34,-112],step:2,text:'Occupies the A-site cleft of the 50S peptidyl transferase centre, blocking peptide bond formation in a context-dependent manner. Methylation of 23S A2503 by Cfr confers resistance.'},
+ {d:'Chloramphenicol',cls:'phenicol',at:[34,-112],step:2,text:'Occupies the A-site cleft of the 50S peptidyl transferase centre, blocking peptide bonds most strongly when the residue before last in the chain is Ala, Ser or Thr. Methylation of 23S A2503 by Cfr confers resistance.'},
  {d:'Erythromycin',cls:'macrolide',at:[-4,-114],step:3,text:'Binds the upper 50S exit tunnel near 23S A2058, arresting translation selectively on specific nascent-chain motifs rather than all proteins. Erm methyltransferases (A2058) confer MLSB resistance.'},
  {d:'Linezolid',cls:'oxazolidinone',at:[26,-104],step:2,text:'Binds the 50S PTC A-site pocket (overlapping chloramphenicol), preventing productive positioning of A-site aa-tRNA. Active against MRSA and VRE; Cfr methylation of A2503 confers cross-resistance.'},
  {d:'Fusidic acid',cls:'fusidane antibiotic',at:[68,-44],step:4,text:'Permits one round of EF-G·GTP translocation and GTP hydrolysis, then traps EF-G·GDP on the post-translocation 70S ribosome so elongation halts. FusB-family proteins rescue stalled EF-G.'},
+ {d:'Spectinomycin',cls:'aminocyclitol',at:[84,20],step:4,text:'Binds helix h34 at the neck of the 30S and hinders the head swivel that translocation needs. It traps an early intermediate with EF-G bound (Rundlet 2021). It does not cause misreading.'},
  {d:'Puromycin',cls:'aa-tRNA mimic',at:[50,-104],step:2,text:'Mimics the 3′ tyrosyl-adenosine end of aa-tRNA, enters the PTC A site, accepts the nascent chain via a non-hydrolysable amide bond, and causes premature release. Acts on bacterial and eukaryotic ribosomes.'}];
 let abxSel=0;
 function scAbx(n){
@@ -724,7 +820,7 @@ function scAbx(n){
 /* ================= bacteria-centric additions ================= */
 function scFMet(n){
   let s='';
-  const y1=n?110:120, x0=n?40:60;
+  const y1=n?110:120, x0=n?58:62;
   s+=G('a-fade',0,trna(x0,y1,.9,'UAC','M')+T(x0,y1+22,'Met-tRNAᶠᴹᵉᵗ','note mid f12'));
   s+=G('a-fade',.6,`<path d="M${x0+30} ${y1-50} h${n?80:120}" class="arrow"/>`+T(x0+30+(n?40:60),y1-60,'FMT','mono mid f13')+T(x0+30+(n?40:60),y1-34,n?'+ formyl':'+ formyl, from folate','note mid f11'));
   const x1=x0+(n?150:200);
@@ -756,9 +852,9 @@ function scTmRNA(n){
     if(i===2)g+=Tc(cx,my+k*30,'…AANDENYALAA','#7D3F5A',Math.max(9,k*15),'mono mid','600');
     s+=G('a-fade',(i*.9).toFixed(1),g);});
   const by=n?pos[2][1]+H+14:H+24, bw=n?340:620;
-  const rqcL=wrap(n?'RqcH–RqcP (B. subtilis, S. pneumoniae; absent in E. coli): after MutS2 splits collided ribosomes, RqcH adds C-terminal poly-Ala tails on the 50S subunit without mRNA → ClpXP (Lytvynenko 2019; Crowe-McAuliffe 2021).':'Bacterial RQC (RqcH–RqcP in B. subtilis & S. pneumoniae; absent in E. coli): after MutS2 splits stalled ribosomes, RqcH + RqcP recruit Ala-tRNA to obstructed 50S subunits without mRNA, adding poly-Ala degrons for ClpXP (Lytvynenko 2019; Crowe-McAuliffe 2021).',n?46:86);
+  const rqcL=wrap(n?'RqcH–RqcP (B. subtilis; absent in E. coli) add C-terminal Ala tails to chains stuck on split 50S subunits. The next plate shows how.':'RqcH–RqcP (B. subtilis; absent in E. coli) act once the ribosome has been split: they add C-terminal Ala tails, a signal for ClpXP, to chains stuck on the 50S subunit. The next plate shows how (Lytvynenko 2019).',n?46:86);
   const bh=28+rqcL.length*16;
-  s+=G('a-fade',2.8,box(10,by,bw,bh,'#E7DEC9',4)+T(22,by+18,'Second rescue route in Firmicutes: 50S RqcH–RqcP Ala-tailing','cname start f13')
+  s+=G('a-fade',2.8,box(10,by,bw,bh,'#E7DEC9',4)+T(22,by+18,n?'A second route: Ala tails on the 50S':'A second route in Firmicutes: Ala tails on the 50S','cname start f13')
     +rqcL.map((l,j)=>T(22,by+36+j*16,l,'note start f12')).join(''));
   const yb=by+bh+20;
   s+=G('a-fade',3.2,T(n?180:320,yb,n?'E. coli backups: ArfA/ArfB · Firmicutes: RqcH':'tmRNA–SmpB frees 70S (E. coli: ArfA/ArfB); Firmicutes add 50S RqcH–RqcP','lab mid f13'));
@@ -792,8 +888,8 @@ function scHibernate(n){
   s+=G('a-pop',.8,blob(cx-k*40,my+k*30,k*16,k*10,'#7D3F5A')+blob(cx+k*40,my+k*30,k*16,k*10,'#9C7FB0')+T(cx+k*140,my+k*30-4,'RMF','mono start f12')+T(cx+k*140,my+k*30+14,'HPF','mono start f12'));
   s+=G('a-fade',1.2,T(cx,n?24:22,'100S dimer','lab mid'));
   const tx=n?14:340, ty=n?my+k*230:56;
-  const L=n?['In stationary phase, E. coli pairs','70S ribosomes into idle 100S dimers','with RMF + sHPF (RaiA arrests 70S).','Firmicutes (S. aureus, B. subtilis,','S. pneumoniae) use one long HPF.','HflX splits dimers when food returns.']
-           :['In stationary phase, E. coli pairs','70S ribosomes into idle 100S dimers','with RMF and short HPF (RaiA arrests','monomeric 70S ribosomes).','','Firmicutes (S. aureus, B. subtilis,','S. pneumoniae) use a single long HPF.','','Dormant ribosomes resist decay; HflX','splits dimers when nutrients return.'];
+  const L=n?['In stationary phase, E. coli pairs','70S ribosomes into idle 100S dimers','with RMF + sHPF (RaiA arrests 70S).','Most others (S. aureus, B. subtilis)','use one long HPF.','HflX can split the S. aureus dimers.']
+           :['In stationary phase, E. coli pairs','70S ribosomes into idle 100S dimers','with RMF and short HPF (RaiA arrests','monomeric 70S ribosomes).','','Most other bacteria (S. aureus,','B. subtilis) use a single long HPF.','','Dormant ribosomes resist decay; HflX','can split the S. aureus dimers.'];
   s+=G('a-fade',1.6,L.map((l,i)=>T(tx,ty+i*20,l,'lab start '+(n?'f13':''))).join(''));
   return {vb:n?slim(ty+L.length*20):wide(Math.max(330,ty+L.length*20)),s};
 }
@@ -822,7 +918,7 @@ const S=[
  {p:3,title:'Where the work happens',draw:scSites,
   text:"The mRNA threads through the 30S subunit, where the decoding centre checks codon–anticodon geometry. Above it, the 50S subunit houses the peptidyl transferase centre (PTC) and an ≈100 Å polypeptide exit tunnel (holding ≈30–40 residues, narrowed by uL4 and uL22). tRNAs transit three sites—A (aminoacyl), P (peptidyl) and E (exit)—with mRNA running 5′→3′ left to right and anticodons antiparallel (3′→5′)."},
  {p:3,title:'A ribozyme at the core',draw:scRibozyme,
-  text:"In 1992 Harry Noller showed that 50S subunits stripped of most proteins still catalyse peptide-bond formation. In 2000, atomic crystal structures of the <i>Haloarcula marismortui</i> 50S (Steitz and Moore) and <i>Thermus thermophilus</i> 30S (Ramakrishnan; Yonath) confirmed that no protein side chain sits within 18 Å of the active site: the ribosome is a ribozyme. Ramakrishnan, Steitz and Yonath shared the 2009 Nobel Prize in Chemistry."},
+  text:"In 1992 Harry Noller showed that 50S subunits stripped of most proteins still catalyse peptide-bond formation. In 2000, atomic crystal structures of the <i>Haloarcula marismortui</i> 50S (Steitz and Moore) and <i>Thermus thermophilus</i> 30S (Ramakrishnan; Yonath) found no protein within ≈18 Å of the active site in the isolated 50S: the ribosome is a ribozyme. In the intact 70S, the flexible N-terminus of bacterial bL27 does come close to the substrates (Voorhees 2009), but the catalyst is still RNA. Ramakrishnan, Steitz and Yonath shared the 2009 Nobel Prize in Chemistry."},
  {p:4,title:'The coding problem',draw:scProblem,
   text:"Four bases must specify twenty amino acids, so codons must be at least triplets (4³ = 64). In 1961 Francis Crick, Leslie Barnett, Sydney Brenner and Richard Watts-Tobin proved this using proflavin-induced frameshift mutations in the phage T4 <i>rII</i> locus: single insertions or deletions scrambled the gene, whereas +1/−1 pairs or three +1 insertions restored function. The code is read in non-overlapping triplets from a fixed start."},
  {p:4,title:'The first word: UUU',draw:scPolyU,
@@ -844,28 +940,34 @@ const S=[
  {p:5,title:'Formylmethionine',draw:scFMet,
   text:"Bacterial proteins begin with N-formylmethionine: methionyl-tRNA formyltransferase (FMT) transfers a formyl group from 10-formyltetrahydrofolate onto Met-tRNA, licensing recognition by IF2 and preventing premature EF-Tu binding. As the nascent chain leaves the tunnel, peptide deformylase (PDF, a metalloprotease inhibited by actinonin) removes the formyl group so methionine aminopeptidase (MetAP) can trim Met when the second residue is small."},
  {p:5,title:'The elongation cycle',draw:scElong,
-  text:"EF-Tu·GTP delivers aa-tRNA to the A site; cognate decoding triggers 30S closure, GTP hydrolysis and peptide-bond formation. The 30S subunit then spontaneously rotates ≈6–10° relative to 50S, shifting tRNA acceptor ends into hybrid A/P and P/E states. Time-resolved cryo-EM (Carbone 2021; Petrychenko 2021; Rundlet 2021) shows EF-G·GTP engaging this rotated state and driving 30S head swivel (≈18–21°) through chimeric intermediates to move mRNA–tRNA by one codon."},
+  text:"EF-Tu·GTP delivers aa-tRNA to the A site; cognate decoding triggers 30S closure, GTP hydrolysis and peptide-bond formation. The 30S subunit then spontaneously rotates ≈8–10° relative to 50S, shifting tRNA acceptor ends into hybrid A/P and P/E states. Time-resolved cryo-EM (Carbone 2021; Petrychenko 2021; Rundlet 2021) shows EF-G·GTP engaging this rotated state and driving 30S head swivel (≈18–21°) through chimeric intermediates to move mRNA–tRNA by one codon."},
  {p:5,title:'How the ribosome checks',draw:scFidelity,
   text:"Ensemble and time-resolved cryo-EM of decoding (Loveland, Demo and Korostelev 2017, 2020) resolved 33 intermediates showing how 16S rRNA bases G530, A1492 and A1493 latch onto the minor groove of cognate positions 1–2 (Ogle and Ramakrishnan 2001). Latching closes the 30S subunit and docks EF-Tu’s G-domain at the 50S sarcin–ricin loop (SRL) to activate GTP hydrolysis. Near-cognate tRNAs fail to latch and dissociate both before and after hydrolysis (Hopfield’s kinetic proofreading, 1974), keeping errors to ≈1 in 10³–10⁴ codons."},
+ {p:5,title:'Decoding, seen by cryo-EM',draw:scDecode,
+  text:"Cryo-EM has caught decoding in the act on the <i>E. coli</i> ribosome. At first the 30S is open and both right and wrong tRNAs sample the codon, with EF-Tu held away from the 50S. When the pairing is cognate, G530 latches, the 30S closes and EF-Tu docks on the sarcin–ricin loop, which switches on GTP hydrolysis (Loveland 2017). EF-Tu·GDP then extends away and releases the tRNA. A cognate tRNA is locked in and swings into the peptidyl transferase centre; a near-cognate one is not locked, and can leave both before and after hydrolysis (Loveland 2020)."},
  {p:5,title:'Making the bond',draw:scPTC,
-  text:"In the 50S peptidyl transferase centre, the A-site α-amino group attacks the P-site peptidyl-tRNA ester bond. No protein side chain participates: 23S rRNA (including U2585 and U2506) positions the substrates while the P-site tRNA A76 2′-OH shuttles protons in substrate-assisted catalysis. Polyproline tracts stall the PTC because proline is a poor donor and acceptor; bacterial EF-P binds between the E and P sites to rescue them."},
+  text:"In the 50S peptidyl transferase centre, the A-site α-amino group attacks the P-site peptidyl-tRNA ester bond. No protein side chain does the chemistry, though the N-terminus of bL27 lies nearby in the 70S: 23S rRNA (including U2585 and U2506) positions the substrates while the P-site tRNA A76 2′-OH shuttles protons in substrate-assisted catalysis. Polyproline tracts stall the PTC because proline is a poor donor and acceptor; bacterial EF-P binds between the E and P sites to rescue them."},
+ {p:5,title:'Hybrid states and EF-G',chips:'hyb',draw:scHybrid,
+  text:"Translocation happens in two halves. First the acceptor ends of the tRNAs shift on the 50S, giving the hybrid states A/P and P/E, while the 30S rotates; this needs no factor. EF-G·GTP then binds the rotated ribosome. As the 30S turns back and its head swivels, the anticodons and mRNA move by one codon. Time-resolved cryo-EM agrees on this order, but not on how EF-G uses its energy: one study sees a nearly rigid pawl that rectifies thermal motion (Carbone 2021), another a force-generating rotation of EF-G when phosphate leaves (Petrychenko 2021). Step through the states."},
  {p:5,title:'Stop',draw:scTerm,
   text:"No tRNA decodes stop codons. Instead, class-I release factors RF1 (UAA, UAG) and RF2 (UAA, UGA) recognise the stop codon in the A site, switch from a compact to an extended conformation, and insert their conserved GGQ motif into the PTC to coordinate a hydrolytic water molecule. RF3·GTP accelerates RF1/RF2 release; RRF and EF-G·GTP then split the 70S ribosome into 30S and 50S subunits, with IF3 preventing re-association."},
- {p:5,title:'Rescue: tmRNA–SmpB & RqcH',draw:scTmRNA,
-  text:"When a ribosome stalls on a truncated mRNA lacking a stop codon, bacterial tmRNA–SmpB rescues it: SmpB’s C-terminal tail probes the empty mRNA channel, Ala-tmRNA enters the A site, and translation switches to tmRNA’s internal reading frame to append the <i>ssrA</i> degron (AANDENYALAA in <i>E. coli</i>) for ClpXP/SspB proteolysis. <i>E. coli</i> uses ArfA and ArfB as backups, whereas Firmicutes such as <i>B. subtilis</i> and <i>S. pneumoniae</i> also possess bacterial RQC: after MutS2 splits stalled ribosomes, RqcH and RqcP add C-terminal poly-alanine tails on obstructed 50S subunits without mRNA for ClpXP degradation (Lytvynenko 2019; Crowe-McAuliffe 2021)."},
+ {p:5,title:'Rescue: tmRNA and SmpB',draw:scTmRNA,
+  text:"When a ribosome stalls on a truncated mRNA lacking a stop codon, bacterial tmRNA–SmpB rescues it: SmpB’s C-terminal tail probes the empty mRNA channel, Ala-tmRNA enters the A site, and translation switches to tmRNA’s internal reading frame to append the <i>ssrA</i> degron (AANDENYALAA in <i>E. coli</i>) for ClpXP/SspB proteolysis. <i>E. coli</i> uses ArfA and ArfB as backups, whereas <i>B. subtilis</i> also has RqcH, which tails chains left on a split 50S subunit (next plate). The <i>S. pneumoniae</i> tag is AKNNTSYALAA; tmRNA is not essential there, but cells without it grow more slowly (Ahlawat and Morrison 2009; Brito 2017)."},
+ {p:5,title:'Collisions and quality control',draw:scCollide,
+  text:"When one ribosome stalls, the next runs into it, and the collision itself is the alarm. In <i>E. coli</i>, SmrB recognises collided ribosomes and cuts the mRNA upstream of the stalled one, so that tmRNA can rescue the ribosomes left behind (Saito 2022). In <i>B. subtilis</i>, MutS2 senses the collision and is proposed to split the stalled ribosome (Cerullo 2022). The chain is then stuck on a 50S subunit; RqcH and RqcP extend it with alanines, using no mRNA, no 30S and no EF-G, and ClpXP degrades it. The pneumococcal homologue of RqcH, PavA, was first known as a virulence factor."},
  {p:5,title:'Polysomes',draw:scPolysome,
-  text:"Multiple ribosomes translate a single mRNA simultaneously as a polysome, spaced as closely as ≈80 nucleotides. In <i>E. coli</i>, the leading ribosome often couples physically to RNA polymerase via NusG in a transcription–translation ‘expressome’, preventing Rho termination; by contrast, <i>B. subtilis</i> RNA polymerase outruns ribosomes in ‘runaway’ transcription."},
+  text:"Multiple ribosomes translate a single mRNA simultaneously as a polysome, spaced as closely as ≈80 nucleotides. In <i>E. coli</i>, the leading ribosome often couples physically to RNA polymerase via NusG in a transcription–translation ‘expressome’, preventing Rho termination; by contrast, <i>B. subtilis</i> RNA polymerase outruns ribosomes in ‘runaway’ transcription (Johnson 2020). In-cell cryo-electron tomography of <i>Mycoplasma pneumoniae</i> resolves 13 ribosome states and shows neighbours in a polysome arranged through protein bL9, which may limit collisions (Xue 2022)."},
  {p:6,title:'Folding and finding home',draw:scFate,
   text:"Nascent chains emerge from the 50S exit tunnel into a crowded cytoplasm. Trigger factor docks at uL23 to hold exposed hydrophobic patches, handing larger substrates to DnaK/DnaJ/GrpE and the GroEL/GroES chaperonin. Hydrophobic signal peptides or transmembrane helices recruit SRP (Ffh + 4.5S RNA) and its receptor FtsY to dock the ribosome onto SecYEG (Sec61 in eukaryotes), while SecB/SecA and Tat export secretory and folded proteins."},
  {p:6,title:'Starvation: the stringent response',draw:scStringent,
-  text:"During amino-acid starvation, uncharged tRNA in the A site activates ribosome-bound RelA to synthesise (p)ppGpp, the ‘magic spot’ discovered by Cashel and Gallant (1969). In <i>E. coli</i> (which also carries bifunctional SpoT), (p)ppGpp binds RNA polymerase with DksA to repress <i>rrn</i> and tRNA promoters and activate amino-acid synthesis. In Firmicutes (<i>B. subtilis</i>, <i>S. pneumoniae</i>), a single bifunctional Rel makes (p)ppGpp, which directly inhibits GTP biosynthesis enzymes (Gmk, HprT), collapsing GTP pools to shut down <i>rrn</i> initiation."},
+  text:"During amino-acid starvation, uncharged tRNA in the A site activates ribosome-bound RelA to synthesise (p)ppGpp, the ‘magic spot’ discovered by Cashel and Gallant (1969). In <i>E. coli</i> (which also carries bifunctional SpoT), (p)ppGpp binds RNA polymerase with DksA to repress <i>rrn</i> and tRNA promoters and activate amino-acid synthesis. In <i>B. subtilis</i>, a bifunctional Rel makes (p)ppGpp, which directly inhibits enzymes of GTP synthesis; the fall in GTP shuts down <i>rrn</i> initiation (Kriel 2012). In <i>S. pneumoniae</i> D39, Rel drives the stringent response and is needed for full virulence (Kazmierczak 2009)."},
  {p:6,title:'Ribosomes asleep',draw:scHibernate,
-  text:"Because ribosomes represent a huge energetic investment, stationary-phase bacteria protect them in dormant complexes. <i>E. coli</i> pairs 70S ribosomes into inactive 100S dimers using RMF and short HPF (while RaiA/YfiA arrests 70S monomers). Firmicutes such as <i>S. aureus</i>, <i>B. subtilis</i> and <i>S. pneumoniae</i> form 100S dimers using a single long HPF (lHPF). When nutrients return, the GTPase HflX splits hibernating ribosomes to restart growth."},
+  text:"Because ribosomes represent a huge energetic investment, stationary-phase bacteria protect them in dormant complexes. <i>E. coli</i> pairs 70S ribosomes into inactive 100S dimers using RMF and short HPF (while RaiA/YfiA arrests 70S monomers). Most other bacteria, including <i>B. subtilis</i> and <i>S. aureus</i>, form 100S dimers with one long HPF (Beckert 2017). In <i>S. aureus</i>, the GTPase HflX can split them again. Another factor, Balon, enters the A site with EF-Tu and can shut down ribosomes that are still translating (Helena-Bueno 2024)."},
  {p:6,title:'Antibiotics that hit the ribosome',chips:'abx',draw:scAbx,
   text:"Structural differences between bacterial 70S and eukaryotic 80S ribosomes make translation a premier antibacterial target. Pick an antibiotic to inspect its cryo-EM binding site, the step it blocks, and key clinical resistance mechanisms (such as Erm methylation of 23S A2058, Cfr methylation of A2503, and TetM/TetO ribosomal protection)."}
 ];
 
-const CHIPS={read:{list:READ.map(r=>r.k),get:()=>readSel,set:k=>readSel=k},abx:{list:ABX.map(a=>a.d),get:()=>abxSel,set:k=>abxSel=k}};
+const CHIPS={read:{list:READ.map(r=>r.k),get:()=>readSel,set:k=>readSel=k},hyb:{list:HYB.map(h=>h.k),get:()=>hybSel,set:k=>hybSel=k},abx:{list:ABX.map(a=>a.d),get:()=>abxSel,set:k=>abxSel=k}};
 /* cover: written by tools/covers.py */
 const COVER={"src": "cover.webp", "w": 868, "h": 560};
 if(COVER)S.unshift({p:S[0].p, title:document.title||'Plate', text:(document.querySelector('meta[name="description"]')||{}).content||'',
