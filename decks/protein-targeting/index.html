@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Signal peptides, Sec and Tat, SRP, YidC, envelope assembly, secretion systems and glycosylation.">
+<meta name="description" content="Signal peptides, SecYEG/SecA power-stroke and Brownian ratchet, SRP/FtsY, Tat, SPase I/II, Firmicute lipoproteins (LnsAB, Lit), sortase A, pneumococcal LCP enzymes (Cps2A, LytR, Psr), secretion systems and glycosylation.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Protein Targeting and Modification">
-<meta property="og:description" content="Signal peptides, Sec and Tat, SRP, YidC, envelope assembly, secretion systems and glycosylation.">
+<meta property="og:description" content="Signal peptides, SecYEG/SecA power-stroke and Brownian ratchet, SRP/FtsY, Tat, SPase I/II, Firmicute lipoproteins (LnsAB, Lit), sortase A, pneumococcal LCP enzymes (Cps2A, LytR, Psr), secretion systems and glycosylation.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/protein-targeting/">
 <meta name="twitter:card" content="summary">
 <title>Protein Targeting and Modification</title>
@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:11px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#F3EDE0}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -168,15 +168,17 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Bacterial systems are shown for <i>E. coli</i> unless named; eukaryotic systems are given for comparison. Envelopes and machines are schematics, not to scale. Glycans use the standard symbol nomenclature.</p>
+  <p class="foot">Research-grade primer (Pass 2: structural, genetic and primary literature). Bacterial systems are shown for <i>E. coli</i> unless <i>B. subtilis</i>, <i>S. aureus</i> or <i>S. pneumoniae</i> D39 is named; eukaryotic systems are given for comparison. Envelopes and machines are schematics, not to scale. Glycans use SNFG symbols.</p>
 </div>
 <script>
 
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
-const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
+const ITAL_RE=/\b(E\. coli|B\. subtilis|S\. aureus|S\. pneumoniae|S\. gordonii|C\. jejuni|H\. pylori|M\. tuberculosis|Campylobacter jejuni|Campylobacter|Staphylococcus aureus|Streptococcus pneumoniae|Bacillus subtilis|Neisseria|Salmonella|Shigella|Yersinia|Klebsiella|Agrobacterium|Legionella|Vibrio cholerae|Pseudomonas aeruginosa|Mycobacterium tuberculosis|Listeria monocytogenes|Enterococcus faecalis|Bacillus cereus|prlA|secY|secA|secB|secD|secE|secF|secG|lnt|lnsAB|lit|cps2A|lytR|psr|ssrA)\b/g;
+const fmtItal=s=>String(s).replace(ITAL_RE,'<tspan font-style="italic">$1</tspan>');
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${fmtItal(s)}</text>`;
+const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${fmtItal(s)}</text>`;
 const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>`;
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
 const box=(x,y,w,h,fill,rx=3,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${INK}" stroke-width="1" class="tint" ${extra}/>`;
@@ -290,8 +292,8 @@ function scSignalHyp(n){
     +`<path d="M${cx-k*170} ${yM} H${cx+k*170}" stroke="${RNAC}" stroke-width="2"/>`+Tc(cx-k*174,yM+4,'5′','#6A5B47',11,'mono end')+Tc(cx+k*174,yM+4,'3′','#6A5B47',11,'mono start')
     +T(n?14:24,yM-k*60,'cytosol','note start f11'));
   s+=G('a-pop',1.0,chan(cx,my+26,SECY,24,9,12)+T(cx+k*136,my+18,'translocon','mono start f11'));
-  // signal sequence (red) sits in the channel, N-terminus towards the cytosol; the mature chain (blue) loops into the lumen
-  s+=G('a-fade',1.4,`<path d="M${cx+3} ${2*F-(my-k*104)} V${my+48} C ${cx+3} ${my+72}, ${cx-3} ${my+72}, ${cx-3} ${my+46}" stroke="${CHAIN[1]}" stroke-width="4" fill="none"/><path d="M${cx-3} ${my+46} V${my+24}" stroke="${RED}" stroke-width="5" stroke-linecap="round"/><circle cx="${cx-3}" cy="${my+23}" r="2.6" fill="${RED}"/>`
+  // signal sequence (ochre) sits in the channel, N-terminus towards the cytosol; the mature chain (blue) loops into the lumen
+  s+=G('a-fade',1.4,`<path d="M${cx+3} ${2*F-(my-k*104)} V${my+48} C ${cx+3} ${my+72}, ${cx-3} ${my+72}, ${cx-3} ${my+46}" stroke="${CHAIN[1]}" stroke-width="4" fill="none"/><path d="M${cx-3} ${my+46} V${my+24}" stroke="#C99A2E" stroke-width="5" stroke-linecap="round"/><circle cx="${cx-3}" cy="${my+23}" r="2.6" fill="#C99A2E"/>`
     +`<path d="M${cx-9} ${my+24} C ${cx-40} ${my+10}, ${cx-60} ${my}, ${n?cx-70:cx-82} ${my-2}" stroke="${INK}" stroke-width=".8" fill="none"/>`+(n?T(10,my-10,'signal sequence','note start f12'):T(cx-84,my-8,'signal','note end f12')+T(cx-84,my+7,'sequence','note end f12'))
     +T(cx+18,my+66,n?'signal peptidase cuts it off':'cut off by signal peptidase in the lumen','note start f11')+T(n?14:24,my+84,'ER lumen','note start f11'));
   const tx=n?14:360, ty=n?my+124:50;
@@ -306,7 +308,7 @@ function scSecGenes(n){
   let s=G('a-fade',0,e.s);
   const cx=(x1+x2)/2;
   s+=G('a-pop',.5,chan(cx,e.Y.im,SECY,24,9,6));
-  s+=G('a-fade',.9,`<path d="M${cx} ${e.Y.im+22} v28" stroke="${RED}" stroke-width="4"/>`+blob(cx,e.Y.im+60,n?30:36,n?18:20,'#C9A0B8')+Tc(cx,e.Y.im+64,'LacZ','#3A2E22',11,'mono mid','600')+beadChain(cx-4,e.Y.im-20,3,0,-8,CHAIN[1])+T(cx+(n?36:44),e.Y.im-12,'MalE','mono start f11'));
+  s+=G('a-fade',.9,`<path d="M${cx} ${e.Y.im+22} v28" stroke="#C99A2E" stroke-width="4"/>`+blob(cx,e.Y.im+60,n?30:36,n?18:20,'#C9A0B8')+Tc(cx,e.Y.im+64,'LacZ','#3A2E22',11,'mono mid','600')+beadChain(cx-4,e.Y.im-20,3,0,-8,CHAIN[1])+T(cx+(n?36:44),e.Y.im-12,'MalE','mono start f11'));
   s+=G('a-pop',1.4,mark(cx+(n?50:60),e.Y.im+32,false,10)+T(cx+(n?66:76),e.Y.im+36,'jammed','note start f12'));
   const tx=n?14:416, ty=n?e.Y.bottom+90:40;
   const L=n?['Beckwith and Silhavy fused LacZ to','exported proteins: the fusions jammed','the export machine. Selecting suppressors','found prlA (secY); other screens found','secA, secB, secD, secE, secF, secG.','','Yeast sec mutants (Schekman, 1980)','mapped the eukaryotic pathway.']
@@ -337,7 +339,7 @@ function scRoutes(n){
   s+=G('a-fade',.3,T(ax,e.Y.cyto+100,n?'membrane proteins':'membrane proteins','lab mid f14')+T(ax,e.Y.cyto+118,'co-translational','note mid f12'));
   s+=G('a-fade',.3,T(bx,e.Y.cyto+100,'secreted proteins','lab mid f14')+T(bx,e.Y.cyto+118,'post-translational','note mid f12'));
   s+=G('a-pop',.8,ribosome(ax,e.Y.cyto+54,k,{mrna:false,small:true})+blob(ax+k*70,e.Y.cyto+10,14,10,SRPC)+T(ax+k*70+20,e.Y.cyto+14,'SRP','mono start f11')+blob(ax-k*90,e.Y.im+32,13,9,'#9C7FB0')+(n?lab(ax-k*90,e.Y.im+16,'FtsY','mono mid f10'):T(ax-k*90-18,e.Y.im+36,'FtsY','mono end f10')));
-  s+=G('a-pop',1.2,chan(ax,e.Y.im,SECY)+`<path d="M${ax} ${e.Y.cyto+4} V${e.Y.im+20}" stroke="${RED}" stroke-width="3" stroke-dasharray="4 3"/>`);
+  s+=G('a-pop',1.2,chan(ax,e.Y.im,SECY)+`<path d="M${ax} ${e.Y.cyto+4} V${e.Y.im+20}" stroke="#C99A2E" stroke-width="3" stroke-dasharray="4 3"/>`);
   s+=G('a-pop',1.6,beadChain(bx+50,e.Y.cyto+70,6,-9,0)+blob(bx+20,e.Y.cyto+52,22,12,'#7FA59B')+T(bx+20,e.Y.cyto+56,'SecB','mono mid f10')+blob(bx,e.Y.im+30,22,13,SECA)+T(bx,e.Y.im+34,'SecA','mono mid f10')+chan(bx,e.Y.im,SECY));
   s+=G('a-fade',2.2,T((ax+bx)/2,e.Y.im+(n?-8:-6),'SecYEG','mono mid f12'));
   s+=G('a-fade',2.6,T(n?180:320,e.Y.cyto+(n?148:150),n?'Signal hydrophobicity picks the route':'The signal’s hydrophobicity picks the route; both end at SecYEG (Sec61 in eukaryotes)','lab mid'));
@@ -351,14 +353,14 @@ function scSecY(n){
     +ln(cx-64,y+28,cx-15,y+21,INK,1)+T(cx-66,y+32,'pore ring','note end f12 halo'));
   s+=G('a-move',1.0,`<rect x="${cx-44}" y="${y-34}" width="20" height="10" rx="4" fill="#E0B84A" stroke="${INK}"/>`,'--dx:34px;--dy:38px')+T(cx-50,y-26,n?'plug, aside':'plug, moved aside','note end f12');
   s+=G('a-fade',1.4,`<path d="M${cx+24} ${y-2} C ${cx+30} ${y-50}, ${cx-4} ${y-52}, ${cx} ${y-22} V${y+76}" stroke="${CH}" stroke-width="3" fill="none" stroke-linecap="round"/>`
-    +`<rect x="${cx+18}" y="${y-2}" width="12" height="42" rx="5" fill="${RED}" stroke="${INK}"/><path d="M${cx+24} ${y+40} q4 10 10 14" stroke="${RED}" stroke-width="3" fill="none"/>`
+    +`<rect x="${cx+18}" y="${y-2}" width="12" height="42" rx="5" fill="#C99A2E" stroke="${INK}"/><path d="M${cx+24} ${y+40} q4 10 10 14" stroke="#C99A2E" stroke-width="3" fill="none"/>`
     +T(cx+44,y+66,n?'N (+)':'N-terminus (+)','mono start f12')
-    +ln(cx+62,y+24,cx+31,y+20,INK,1)+(n?T(cx+64,y+22,'signal helix','note start f12 halo')+T(cx+64,y+36,'in lateral gate','note start f12 halo'):T(cx+64,y+28,'signal helix in the lateral gate','note start f12 halo')));
-  s+=G('a-fade',1.8,Tc(cx+36,y-4,'✂',RED,13,'mid')+T(cx+44,y-22,n?'SPase I cuts':'signal peptidase I cuts here','note start f12'));
-  s+=G('a-pop',1.8,blob(cx-14,y+92,30,18,SECA)+T(cx-14,y+96,'SecA','mono mid f12')+beadChain(cx-48,y+98,5,-9,2.5,CH)+T(cx-14,y+128,'ATP → ADP: pushes in steps','note mid f12'));
-  s+=G('a-fade',2.2,n?T(cx,y+146,'+ proton motive force; SecDF helps pull','note mid f12'):T(cx+80,y+100,'+ proton motive force','note start f12')+T(cx+80,y+116,'(SecDF helps pull)','note start f12'));
+    +ln(cx+62,y+24,cx+31,y+20,INK,1)+(n?T(cx+64,y+22,'signal helix','note start f12 halo')+T(cx+64,y+36,'in lateral gate','note start f12 halo'):T(cx+64,y+28,'signal helix in lateral gate (TM2b/TM7)','note start f12 halo')));
+  s+=G('a-fade',1.8,Tc(cx+36,y-4,'✂',RED,13,'mid')+T(cx+44,y-22,n?'SPase I cuts':'SPase I (LepB) cuts here','note start f12'));
+  s+=G('a-pop',1.8,blob(cx-14,y+92,30,18,SECA)+T(cx-14,y+96,'SecA','mono mid f12')+beadChain(cx-48,y+98,5,-9,2.5,CH)+T(cx-14,y+128,'2HF power-stroke vs Brownian ratchet','note mid f12'));
+  s+=G('a-fade',2.2,n?T(cx,y+146,'+ PMF & SecDF (Allen 2016; Catipovic 2019)'):T(cx+80,y+100,'+ proton motive force','note start f12')+T(cx+80,y+116,'(SecDF periplasmic pull)','note start f12'));
   const ty=y+(n?176:156);
-  s+=G('a-fade',2.6,T(n?180:320,ty,n?'An hourglass with a side door':'An hourglass with a plug and a side door (van den Berg, Rapoport and colleagues, 2004)','lab mid'));
+  s+=G('a-fade',2.6,T(n?180:320,ty,n?'Hourglass pore + lateral gate (2004)':'Hourglass pore + lateral gate (van den Berg 2004; Allen 2016; Catipovic 2019)','lab mid f13'));
   return {vb:n?slim(ty+12):wide(ty+14),s};
 }
 
@@ -369,12 +371,12 @@ function scLipo(n){
     +T(LX,OM+12,n?'OM':'outer membrane','note end f12')+T(LX,PGy+9,n?'PG':'peptidoglycan','note end f12')+T(LX,PGy+34,n?'peri.':'periplasm','note end f12')+T(LX,IM+12,n?'IM':'inner membrane','note end f12')+T(LX,IM+36,n?'cyto.':'cytoplasm','note end f12'));
   // a lipoprotein: protein blob joined to the lipidated Cys, acyl chains dipped into a leaflet (up=true: into the OM from below)
   const lipo=(x,yy,k,up=false)=>{let t='';for(let i=0;i<k;i++){const xx=x-4+i*4;t+=`<path d="M${xx} ${yy} v${up?-9:9}" stroke="${LIP}" stroke-width="2.2" stroke-linecap="round"/>`;}
-    return t+blob(x,up?yy+13:yy-13,10,7,PROT)+`<circle cx="${x}" cy="${up?yy+4:yy-4}" r="2.6" fill="${RED}"/>`;};
+    return t+blob(x,up?yy+13:yy-13,10,7,PROT)+`<circle cx="${x}" cy="${up?yy+4:yy-4}" r="2.6" fill="#7D4A98"/>`;};
   const st=[[.07,'Lgt','adds lipid to Cys','#9C7FB0'],[.24,'LspA','cuts before Cys','#9C7FB0'],[.41,'Lnt','adds a third acyl','#9C7FB0'],[.58,'LolCDE','lifts it out',LOLC]];
   st.forEach((p,i)=>{const x=x1+w*p[0];s+=G('a-pop',(.4+i*.5).toFixed(1),blob(x,IM+8,n?10:14,10,p[3])+T(x,IM+34,p[1],'mono mid f12')+(n?'':wrap(p[2],12).map((l,j)=>T(x,IM+50+j*15,l,'note mid f12')).join('')));});
   const off=n?14:20, L1=x1+w*.07+off, L2=x1+w*.24+off, L3=x1+w*.41+off;
-  s+=G('a-fade',.6,`<rect x="${L1+10}" y="${IM-1}" width="8" height="18" rx="3" fill="${RED}" stroke="${INK}"/><path d="M${L1+14} ${IM-1} Q ${L1+12} ${IM-10} ${L1+6} ${IM-12}" stroke="${RED}" stroke-width="2" fill="none"/>`+lipo(L1,IM+2,2));
-  s+=G('a-fade',1.1,lipo(L2-6,IM+2,2)+`<rect x="${L2+8}" y="${IM-1}" width="8" height="18" rx="3" fill="${RED}" stroke="${INK}" opacity=".55"/>`+Tc(L2+4,IM-8,'✂',RED,12,'mid'));
+  s+=G('a-fade',.6,`<rect x="${L1+10}" y="${IM-1}" width="8" height="18" rx="3" fill="#C99A2E" stroke="${INK}"/><path d="M${L1+14} ${IM-1} Q ${L1+12} ${IM-10} ${L1+6} ${IM-12}" stroke="#C99A2E" stroke-width="2" fill="none"/>`+lipo(L1,IM+2,2));
+  s+=G('a-fade',1.1,lipo(L2-6,IM+2,2)+`<rect x="${L2+8}" y="${IM-1}" width="8" height="18" rx="3" fill="#C99A2E" stroke="${INK}" opacity=".55"/>`+Tc(L2+4,IM-8,'✂',RED,12,'mid'));
   s+=G('a-fade',1.6,lipo(L3-4,IM+2,3));
   const xC=x1+w*.58, xA=x1+w*.75, xB=x1+w*.84;
   s+=G('a-fade',2.1,lipo(xC+4,IM-14,3)+`<path d="M${xC+18} ${IM-24} C ${xC+30} ${IM-34}, ${xA-30} ${IM-34}, ${xA-18} ${IM-24}" stroke="${LOLC}" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#ahp)"/>`);
@@ -384,14 +386,15 @@ function scLipo(n){
   if(!n)s+=G('a-fade',3.6,`<path d="M${x2-14} ${OM+16} C ${x2-10} ${OM+30}, ${x2-18} ${PGy-14}, ${x2-14} ${PGy+4}" stroke="${CHAIN[1]}" stroke-width="3" fill="none"/>`+`<path d="M${x2-18} ${OM+16} v-8 M${x2-14} ${OM+16} v-8 M${x2-10} ${OM+16} v-8" stroke="${LIP}" stroke-width="2"/>`+T(x2-6,PGy-12,'Lpp','mono start f12'));
   let ty=IM+(n?60:92);
   if(n){s+=G('a-fade',3.6,T(14,ty,'Lgt adds lipid · LspA cuts · Lnt acylates','note start f12')+T(14,ty+18,'LolCDE → LolA → LolB: to the OM','note start f12'));ty+=46;}
-  s+=G('a-fade',3.8,wrap(n?'Braun’s lipoprotein, Lpp, is the most abundant protein in E. coli, tying the outer membrane to the peptidoglycan. Globomycin blocks LspA.':'Braun’s lipoprotein, Lpp, found in 1969, is the most abundant protein in E. coli; it ties the outer membrane to the peptidoglycan. Globomycin blocks LspA.',n?46:78).map((l,i)=>T(n?14:30,ty+i*20,l,'lab start '+(n?'f13':''))).join(''));
-  return {vb:n?slim(ty+64):wide(ty+46),s};
+  const lipoL=wrap(n?'E. coli: Lpp (Braun 1969) ties OM to PG; globomycin blocks LspA. Firmicutes lack lnt: S. aureus uses LnsAB (triacyl, Gardiner 2020); S. pneumoniae & E. faecalis use Lit (lyso-form).':'E. coli: Braun’s Lpp (1969) ties the OM to PG; globomycin inhibits LspA. Firmicutes lack lnt & Lol: many keep diacylated Cys (TLR2/6), S. aureus uses LnsAB for triacylation (TLR2/1, Gardiner 2020), and E. faecalis / B. cereus / S. pneumoniae form lyso-lipoproteins via Lit.',n?46:80);
+  s+=G('a-fade',3.8,lipoL.map((l,i)=>T(n?14:30,ty+i*19,l,'lab start '+(n?'f13':'f14'))).join(''));
+  return {vb:n?slim(ty+lipoL.length*19+8):wide(ty+lipoL.length*19+10),s};
 }
 
 function scTat(n){
   const x1=n?66:100, x2=n?350:440, e=envelope('neg',x1,x2,20,{labels:x1-6}), cx=(x1+x2)/2-(n?0:60);
   let s=G('a-fade',0,e.s);
-  s+=G('a-pop',.4,blob(cx,e.Y.cyto+40,26,20,'#8FB1CF')+`<circle cx="${cx+8}" cy="${e.Y.cyto+36}" r="6" fill="#E0B84A" stroke="${INK}"/>`+`<path d="M${cx-24} ${e.Y.cyto+44} q -16 4 -20 -20" stroke="${RED}" stroke-width="3" fill="none"/>`+T(cx-46,e.Y.cyto+64,'RR','mono mid f11')+T(cx+40,e.Y.cyto+64,'folded, with cofactor','note start f11'));
+  s+=G('a-pop',.4,blob(cx,e.Y.cyto+40,26,20,'#8FB1CF')+`<circle cx="${cx+8}" cy="${e.Y.cyto+36}" r="6" fill="#E0B84A" stroke="${INK}"/>`+`<path d="M${cx-24} ${e.Y.cyto+44} q -16 4 -20 -20" stroke="#C99A2E" stroke-width="3" fill="none"/>`+T(cx-46,e.Y.cyto+64,'RR','mono mid f11')+T(cx+40,e.Y.cyto+64,'folded, with cofactor','note start f11'));
   s+=G('a-pop',1.0,`<rect x="${cx-48}" y="${e.Y.im-2}" width="24" height="20" rx="5" fill="${TATC}" stroke="${INK}" class="tint"/>`+lab(cx-36,e.Y.im-8,'TatBC','mono mid f10'));
   s+=G('a-pop',1.6,[0,1,2,3].map(i=>`<rect x="${cx-6+i*8}" y="${e.Y.im-2}" width="6" height="20" rx="2" fill="#B9A0C8" stroke="${INK}"/>`).join('')+lab(cx+10,e.Y.im+34,'TatA','mono mid f10'));
   s+=G('a-fade',2.2,blob(cx+(n?60:90),e.Y.peri,22,16,'#8FB1CF')+`<circle cx="${cx+(n?66:96)}" cy="${e.Y.peri-4}" r="5" fill="#E0B84A" stroke="${INK}"/>`+`<path d="M${cx+12} ${e.Y.im-6} C ${cx+20} ${e.Y.peri+10}, ${cx+40} ${e.Y.peri}, ${cx+(n?36:66)} ${e.Y.peri}" class="arrow"/>`);
@@ -422,7 +425,7 @@ function scDsb(n){
   const x1=n?66:100, x2=n?350:620, e=envelope('neg',x1,x2,20,{labels:x1-6}), w=x2-x1;
   let s=G('a-fade',0,e.s);
   const px=x1+w*.22, ax=x1+w*.48, bx=x1+w*.7, cxx=x1+w*.9;
-  s+=G('a-fade',.4,`<path d="M${px-30} ${e.Y.peri} q 15 -18 30 0 q 15 18 30 0" stroke="${CHAIN[1]}" stroke-width="3" fill="none"/>`+Tc(px-15,e.Y.peri+20,'SH SH','#A4473A',9,'mono mid')+(n?'':T(px-36,e.Y.peri+4,'new protein','note end f11')));
+  s+=G('a-fade',.4,`<path d="M${px-30} ${e.Y.peri} q 15 -18 30 0 q 15 18 30 0" stroke="${CHAIN[1]}" stroke-width="3" fill="none"/>`+Tc(px-15,e.Y.peri+20,'SH SH','#2F5276',9,'mono mid')+(n?'':T(px-36,e.Y.peri+4,'new protein','note end f11')));
   s+=G('a-pop',1.0,blob(ax,e.Y.peri,18,13,DSB)+Tc(ax,e.Y.peri+4,'DsbA','#F3EDE0',10,'mono mid','600')+`<path d="M${ax-20} ${e.Y.peri} H${px+34}" class="arrow"/>`+T(ax,e.Y.peri-20,'S–S','mono mid f11'));
   s+=G('a-pop',1.6,`<rect x="${bx-12}" y="${e.Y.im-2}" width="24" height="20" rx="5" fill="#7FA59B" stroke="${INK}" class="tint"/>`+lab(bx,e.Y.im+36,'DsbB','mono mid f10')+`<path d="M${bx-10} ${e.Y.im-6} C ${bx-30} ${e.Y.peri+8}, ${ax+30} ${e.Y.peri+8}, ${ax+18} ${e.Y.peri+4}" class="arrow"/>`+(n?'':T(bx+18,e.Y.im+36,'→ quinones','note start f10')));
   s+=G('a-pop',2.2,blob(cxx,e.Y.peri,16,12,'#9C7FB0')+lab(cxx-22,e.Y.peri+4,'DsbC','mono end f10')+`<rect x="${cxx-10}" y="${e.Y.im-2}" width="20" height="20" rx="5" fill="#B9A0C8" stroke="${INK}"/>`+lab(cxx,e.Y.im+36,'DsbD','mono mid f10'));
@@ -465,7 +468,7 @@ function sysDraw(k,e,x1,x2){
   if(k==='T3SS'){s+=`<rect x="${c-26}" y="${Y.im-4}" width="52" height="24" rx="6" fill="#7FA59B" stroke="${INK}" class="tint"/><rect x="${c-20}" y="${Y.om-4}" width="40" height="24" rx="6" fill="${BAMC}" stroke="${INK}" class="tint"/><rect x="${c-5}" y="${Y.om+18}" width="10" height="${Y.im-Y.om-20}" fill="#C9A0B8" stroke="${INK}"/><rect x="${c-4}" y="${Y.out-46}" width="8" height="${Y.om-Y.out+42}" fill="#B9A0C8" stroke="${INK}"/>`+bilayer(c-90,c+90,Y.out-62,14)+`<rect x="${c-10}" y="${Y.out-64}" width="20" height="18" rx="4" fill="#C99A2E" stroke="${INK}"/>`+lab(x2-c<200?c+60:c+96,Y.out-(x2-c<200?66:52),'host membrane','note start f10')+lab(c+20,Y.out-20,'needle','mono start f10')+sub(c,Y.out-80);}
   if(k==='T4SS'){s+=`<rect x="${c-26}" y="${Y.im-6}" width="52" height="${Y.im-Y.om+30}" rx="8" transform="translate(0 ${-(Y.im-Y.om)})" fill="#7FA59B" opacity=".85" stroke="${INK}" class="tint"/>`+[0,1,2,3,4].map(i=>`<rect x="${c-4}" y="${Y.om-14-i*9}" width="8" height="8" fill="#B9A0C8" stroke="${INK}" stroke-width=".6"/>`).join('')+lab(c+34,Y.peri,'core complex','mono start f10')+lab(c+12,Y.out-30,'pilus','mono start f10')+`<path d="M${c-60} ${Y.cyto} q 20 -10 40 0 q 20 10 40 0" stroke="${OLD}" stroke-width="2" fill="none"/>`+(x2-x1<300?lab(c+24,Y.cyto+4,'DNA or protein','note start f10'):lab(c-80,Y.cyto+4,'DNA or protein','note end f10'));}
   if(k==='T5SS'){s+=chan(c-60,Y.im)+lab(c-60,Y.im+40,'Sec','mono mid f10')+barrel(c+10,Y.om,26,24,'#8FB1CF')+barrel(c+46,Y.om,22,24,BAMC)+lab(c+46,Y.om-30,'BAM','mono mid f10')+`<path d="M${c+10} ${Y.om-6} C ${c+6} ${Y.out-10}, ${c-10} ${Y.out-20}, ${c-40} ${Y.out-14}" stroke="#C17A2C" stroke-width="5" fill="none" stroke-linecap="round"/>`+lab(c-44,Y.out-26,'passenger','mono end f10');}
-  if(k==='T6SS'){s+=`<rect x="${c-12}" y="${Y.im+20}" width="24" height="40" rx="6" fill="#B9A0C8" stroke="${INK}" class="tint"/><rect x="${c-4}" y="${Y.out-40}" width="8" height="${Y.im-Y.out+60}" fill="#C9A0B8" stroke="${INK}"/><path d="M${c-8} ${Y.out-40} L${c} ${Y.out-56} L${c+8} ${Y.out-40} Z" fill="${RED}"/>`+`<rect x="${c-24}" y="${Y.im-6}" width="48" height="26" rx="6" fill="#7FA59B" opacity=".7" stroke="${INK}"/>`+lab(c+20,Y.cyto+6,'sheath','mono start f10')+lab(c+14,Y.out-44,'spike','mono start f10')+bilayer(c-90,c+90,Y.out-74,12)+lab(c+96,Y.out-64,'target cell','note start f10');}
+  if(k==='T6SS'){s+=`<rect x="${c-12}" y="${Y.im+20}" width="24" height="40" rx="6" fill="#B9A0C8" stroke="${INK}" class="tint"/><rect x="${c-4}" y="${Y.out-40}" width="8" height="${Y.im-Y.out+60}" fill="#C9A0B8" stroke="${INK}"/><path d="M${c-8} ${Y.out-40} L${c} ${Y.out-56} L${c+8} ${Y.out-40} Z" fill="#7D4A98"/>`+`<rect x="${c-24}" y="${Y.im-6}" width="48" height="26" rx="6" fill="#7FA59B" opacity=".7" stroke="${INK}"/>`+lab(c+20,Y.cyto+6,'sheath','mono start f10')+lab(c+14,Y.out-44,'spike','mono start f10')+bilayer(c-90,c+90,Y.out-74,12)+lab(c+96,Y.out-64,'target cell','note start f10');}
   if(k==='T7SS'){s+=`<rect x="${c-26}" y="${Y.im-6}" width="52" height="28" rx="6" fill="#7FA59B" stroke="${INK}" class="tint"/>`+lab(c+34,Y.im+12,'EccB–E','mono start f10')+`<path d="M${c} ${Y.im-8} V${Y.om+26}" stroke="#C17A2C" stroke-width="2" stroke-dasharray="4 3"/>`+`<rect x="${c-10}" y="${Y.om-4}" width="20" height="22" rx="4" fill="none" stroke="${INK}" stroke-dasharray="3 3"/>`+lab(c+16,Y.om+10,'?','mono start f12')+sub(c,Y.out-6)+lab(c+12,Y.out-4,'EsxA','mono start f10');}
   return s;
 }
@@ -487,14 +490,15 @@ function scSystems(n){
 function scGramPos(n){
   const x1=n?66:100, x2=n?350:620, e=envelope('pos',x1,x2,24,{labels:x1-6}), w=x2-x1;
   let s=G('a-fade',0,e.s);
-  const a=x1+w*.18, b=x1+w*.5, c=x1+w*.8;
-  s+=G('a-pop',.4,`<rect x="${a-42}" y="${e.Y.im-2}" width="24" height="20" rx="5" fill="#9C7FB0" stroke="${INK}" class="tint"/>`+lab(a-30,e.Y.im+36,'SrtA','mono mid f10')+`<path d="M${a} ${e.Y.im-14} V${e.Y.pg-10}" stroke="${CHAIN[1]}" stroke-width="3"/><circle cx="${a}" cy="${e.Y.im-14}" r="3.5" fill="${RED}" stroke="${INK}" stroke-width=".6"/>`+blob(a,e.Y.pg-24,16,11,'#8FB1CF')+lab(a+22,e.Y.pg+4,'LPXT↓G','mono start f10'));
-  s+=G('a-pop',1.0,blob(b,e.Y.cap,18,12,'#8FB1CF')+`<path d="M${b} ${e.Y.cap+10} V${e.Y.pg+20}" stroke="${CHAIN[1]}" stroke-width="3"/>`+[0,1,2].map(i=>`<circle cx="${b+8}" cy="${e.Y.pg-6+i*12}" r="4" fill="#E0B84A" stroke="${INK}"/>`).join('')+lab(b+26,e.Y.pg+2,n?'Cbp':'choline-binding','mono start f10'));
-  s+=G('a-pop',1.6,`<rect x="${c-32}" y="${e.Y.im-4}" width="22" height="24" rx="5" fill="${SECY}" stroke="${INK}" class="tint"/><rect x="${c+10}" y="${e.Y.im-4}" width="22" height="24" rx="5" fill="#2E7D78" stroke="${INK}" class="tint"/>`+lab(c-21,e.Y.im+38,'SecY','mono mid f10')+lab(c+21,e.Y.im+38,'SecY2','mono mid f10')+`<path d="M${c+21} ${e.Y.im-6} C ${c+20} ${e.Y.pg}, ${c+10} ${e.Y.cap}, ${c+20} ${e.Y.out}" stroke="#C17A2C" stroke-width="4" fill="none"/>`+lab(c+26,e.Y.cap,'SRR','mono start f10'));
+  const a=x1+w*.14, b=x1+w*.40, c=x1+w*.64, d=x1+w*.86;
+  s+=G('a-pop',.4,`<rect x="${a-32}" y="${e.Y.im-2}" width="22" height="20" rx="5" fill="#9C7FB0" stroke="${INK}" class="tint"/>`+lab(a-21,e.Y.im+36,'SrtA','mono mid f10')+`<path d="M${a} ${e.Y.im-14} V${e.Y.pg-10}" stroke="${CHAIN[1]}" stroke-width="3"/><circle cx="${a}" cy="${e.Y.im-14}" r="3.5" fill="${RED}" stroke="${INK}" stroke-width=".6"/>`+blob(a,e.Y.pg-24,15,10,'#8FB1CF')+lab(a+18,e.Y.pg+4,'LPXT↓G','mono start f10'));
+  s+=G('a-pop',.9,blob(b,e.Y.cap,16,11,'#8FB1CF')+`<path d="M${b} ${e.Y.cap+10} V${e.Y.pg+20}" stroke="${CHAIN[1]}" stroke-width="3"/>`+[0,1,2].map(i=>`<circle cx="${b+8}" cy="${e.Y.pg-6+i*12}" r="4" fill="#E0B84A" stroke="${INK}"/>`).join('')+lab(b+16,e.Y.pg+2,n?'Cbp':'CbpA/PspA','mono start f10'));
+  s+=G('a-pop',1.4,`<rect x="${c-12}" y="${e.Y.im-4}" width="24" height="22" rx="5" fill="#C99A2E" stroke="${INK}" class="tint"/>`+lab(c,e.Y.im+36,'LCP','mono mid f10')+`<path d="M${c} ${e.Y.im-6} V${e.Y.pg-14}" stroke="${TAC}" stroke-width="3" stroke-dasharray="3 2"/>`+lab(c,e.Y.cap+6,n?'CPS/WTA':'Cps2A/LytR/Psr','mono mid f10'));
+  s+=G('a-pop',1.9,`<rect x="${d-26}" y="${e.Y.im-4}" width="18" height="22" rx="4" fill="${SECY}" stroke="${INK}" class="tint"/><rect x="${d+6}" y="${e.Y.im-4}" width="18" height="22" rx="4" fill="#2E7D78" stroke="${INK}" class="tint"/>`+lab(d-17,e.Y.im+36,'SecY','mono mid f10')+lab(d+15,e.Y.im+36,'SecY2','mono mid f10')+`<path d="M${d+15} ${e.Y.im-6} C ${d+14} ${e.Y.pg}, ${d+6} ${e.Y.cap}, ${d+14} ${e.Y.out}" stroke="#C17A2C" stroke-width="4" fill="none"/>`+lab(d+18,e.Y.cap,'SRR','mono start f10'));
   const ty=e.Y.cyto+(n?26:32);
-  const L=wrap(n?'One membrane, so secretion is one step through Sec or Tat. Sortase (Schneewind, 1999) links LPXTG proteins such as S. aureus protein A to the wall. Pneumococcal PspA and CbpA grip choline on teichoic acids. Glycosylated SRR adhesins such as PsrP leave by the accessory SecA2–SecY2 system.':'With one membrane, Sec or Tat is enough to leave the cell. Sortase A cuts LPXTG motifs and links proteins such as S. aureus protein A to the wall (Schneewind and colleagues, 1999). Pneumococcal choline-binding proteins such as PspA and CbpA grip phosphorylcholine on teichoic acids. Glycosylated serine-rich adhesins, such as pneumococcal PsrP, use an accessory SecA2–SecY2 system.',n?46:78);
-  s+=G('a-fade',2.2,L.map((l,i)=>T(n?14:30,ty+i*20,l,'lab start '+(n?'f13':''))).join(''));
-  return {vb:n?slim(ty+L.length*20):wide(ty+L.length*20+4),s};
+  const L=wrap(n?'One membrane: Sec or Tat exports directly. Sortase A (Schneewind 1999) links LPXTG proteins to lipid II. Pneumococcal PspA/CbpA grip choline on WTA. LCP phosphotransferases (Cps2A, LytR, Psr in S. pneumoniae D39) attach capsule & WTA to MurNAc C6-OH. SecA2–SecY2 exports SRR adhesins (PsrP).':'With one membrane, Sec or Tat exports directly into the wall. Sortase A cleaves LPXTG motifs and links proteins (e.g. S. aureus protein A) to lipid II (Schneewind 1999). Pneumococcal PspA and CbpA grip phosphorylcholine on teichoic acids; LCP phosphotransferases (Cps2A, LytR, Psr in S. pneumoniae D39; Kawai 2011; Eberhardt 2012) covalently attach capsule and WTA from Und-PP to peptidoglycan MurNAc. SecA2–SecY2 exports glycosylated PsrP.',n?46:80);
+  s+=G('a-fade',2.4,L.map((l,i)=>T(n?14:30,ty+i*19,l,'lab start '+(n?'f13':'f14'))).join(''));
+  return {vb:n?slim(ty+L.length*19+6):wide(ty+L.length*19+8),s};
 }
 
 /* ===================== Part V · glycosylation and other marks ===================== */
@@ -512,7 +516,7 @@ function scEukGly(n){
   s+=G('a-fade',.4,tree+T(gx+40,gy-96,'Glc₃Man₉GlcNAc₂','mono start f11'));
   const ox=n?190:330;
   s+=G('a-pop',1.2,`<rect x="${ox-20}" y="${y-6}" width="40" height="30" rx="6" fill="#7FA59B" stroke="${INK}" class="tint"/>`+T(ox,y+48,'OST','mono mid f11'));
-  s+=G('a-fade',1.6,beadChain(ox+40,gy-30,6,10,0)+Tc(ox+70,gy-12,'N-X-S/T','#A4473A',11,'mono mid','600')+`<path d="M${gx+20} ${gy-40} C ${ox-60} ${gy-80}, ${ox} ${gy-80}, ${ox+60} ${gy-40}" class="arrow"/>`);
+  s+=G('a-fade',1.6,beadChain(ox+40,gy-30,6,10,0)+Tc(ox+70,gy-12,'N-X-S/T','#2F5276',11,'mono mid','600')+`<path d="M${gx+20} ${gy-40} C ${ox-60} ${gy-80}, ${ox} ${gy-80}, ${ox+60} ${gy-40}" class="arrow"/>`);
   const ty=y+(n?70:76);
   const L=wrap(n?'A 14-sugar tree built on dolichol is moved whole onto Asn in N-X-S/T, then trimmed and rebuilt in the ER and Golgi. Bacteria use a similar plan with undecaprenyl phosphate.':'In eukaryotes, oligosaccharyltransferase moves a 14-sugar tree, prebuilt on dolichol, onto Asn in N-X-S/T as the chain enters the ER. It is trimmed and rebuilt in the ER and Golgi. Bacteria follow the same plan with a different lipid, undecaprenyl phosphate.',n?46:78);
   s+=G('a-fade',2.2,L.map((l,i)=>T(n?14:30,ty+i*20,l,'lab start '+(n?'f13':''))).join(''));
@@ -526,7 +530,7 @@ function scPgl(n){
   const glycan=(x,y,dir)=>{let g=SNFG.Bac(x,y);for(let i=1;i<6;i++)g+=SNFG.GalNAc(x,y+dir*12*i);g+=SNFG.Glc(x+12,y+dir*36);return g;};
   s+=G('a-fade',.3,`<path d="M${gx} ${e.Y.im+16} v14" stroke="${INK}" stroke-width="2"/>`+glycan(gx,e.Y.im+36,1)+lab(gx+28,e.Y.im+76,'Und-PP','mono start f10'));
   s+=G('a-pop',1.0,`<rect x="${fx-12}" y="${e.Y.im-4}" width="24" height="24" rx="5" fill="#9C7FB0" stroke="${INK}" class="tint"/>`+lab(fx+18,e.Y.im+38,'PglK','mono start f10')+`<path d="M${gx+18} ${e.Y.im+56} C ${fx-40} ${e.Y.im+60}, ${fx-14} ${e.Y.im+44}, ${fx-14} ${e.Y.im+26}" class="arrow"/>`);
-  s+=G('a-pop',1.6,`<rect x="${bx-16}" y="${e.Y.im-6}" width="32" height="28" rx="6" fill="#7FA59B" stroke="${INK}" class="tint"/>`+lab(bx,e.Y.im+38,'PglB','mono mid f10')+`<path d="M${bx-30} ${e.Y.im+6} V${e.Y.im-7}" stroke="${INK}" stroke-width="2"/>`+(()=>{const sp=n?9:12,r=n?4:5;let g=SNFG.Bac(bx-30,e.Y.im-12,r);for(let i=1;i<6;i++)g+=SNFG.GalNAc(bx-30-sp*i,e.Y.im-12,r);return g+SNFG.Glc(bx-30-3*sp,e.Y.im-12-sp,r);})()+beadChain(bx+24,e.Y.im-12,5,9,0)+Tc(bx+(n?36:42),e.Y.im-22,'D/E-X-N-X-S/T','#A4473A',11,'mono mid','600'));
+  s+=G('a-pop',1.6,`<rect x="${bx-16}" y="${e.Y.im-6}" width="32" height="28" rx="6" fill="#7FA59B" stroke="${INK}" class="tint"/>`+lab(bx,e.Y.im+38,'PglB','mono mid f10')+`<path d="M${bx-30} ${e.Y.im+6} V${e.Y.im-7}" stroke="${INK}" stroke-width="2"/>`+(()=>{const sp=n?9:12,r=n?4:5;let g=SNFG.Bac(bx-30,e.Y.im-12,r);for(let i=1;i<6;i++)g+=SNFG.GalNAc(bx-30-sp*i,e.Y.im-12,r);return g+SNFG.Glc(bx-30-3*sp,e.Y.im-12-sp,r);})()+beadChain(bx+24,e.Y.im-12,5,9,0)+Tc(bx+(n?36:42),e.Y.im-22,'D/E-X-N-X-S/T','#2F5276',11,'mono mid','600'));
   const ty=e.Y.cyto+(n?112:96);
   const L=wrap(n?'Campylobacter jejuni builds a 7-sugar glycan on undecaprenyl-PP, flips it, and PglB (an OST relative) attaches it to Asn. Moved into E. coli in 2002 (Wacker, Aebi and colleagues), PglB now makes conjugate vaccines.':'Campylobacter jejuni builds a seven-sugar glycan, starting with bacillosamine, on undecaprenyl pyrophosphate in the cytoplasm. PglK flips it and PglB, a relative of eukaryotic OST, attaches it to Asn in the periplasm (Szymanski, 1999). Moved into E. coli in 2002 by Wacker, Aebi and colleagues, PglB is now used to make glycoconjugate vaccines.',n?46:78);
   s+=G('a-fade',2.2,L.map((l,i)=>T(n?14:30,ty+i*20,l,'lab start '+(n?'f13':''))).join('')+SNFG.GalNAc(n?150:330,ty-30)+T(n?160:340,ty-26,'GalNAc','note start f11')+SNFG.Glc(n?218:410,ty-30)+T(n?228:420,ty-26,'Glc','note start f11')+SNFG.Bac(n?262:464,ty-30)+T(n?272:474,ty-26,'Bac','note start f11'));
@@ -547,9 +551,9 @@ function scUndP(n){
   const out=[['peptidoglycan','lipid II'],['capsule','Wzy'],['O-antigen','LPS'],['teichoic acids','WTA'],['protein glycans','Pgl'],['ECA','ECA']];
   out.forEach((o,i)=>{const a=-Math.PI/2+i*Math.PI/3,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);
     s+=G('a-pop',(.5+i*.3).toFixed(1),`<path d="M${cx+(n?42:48)*Math.cos(a)} ${cy+(n?42:48)*Math.sin(a)} L${x-36*Math.cos(a)} ${y-36*Math.sin(a)}" class="arrow"/>`+`<circle cx="${x}" cy="${y}" r="34" fill="${i===1?CAPC:'#E7DEC9'}" stroke="${INK}"/>`+T(x,y+(Math.sin(a)>.3?52:Math.sin(a)<-.3?-42:4)+(Math.abs(Math.sin(a))<.3?0:0),o[0],'lab mid '+(n?'f12':'f14')).replace(`y="${y+4}"`,`y="${y+4}"`)+Tc(x,y+4,o[1],'#3A2E22',9,'mono mid'));});
-  if(!n){const L=['Nearly every surface polymer is','built on the same lipid carrier,','undecaprenyl phosphate.','','In pneumococcus, most of the','~100 capsule types are made by','the Wzy pathway; the capsule is','then attached to peptidoglycan.','','Bacitracin works by trapping','the carrier.'];
-    s+=G('a-fade',2.4,L.map((l,i)=>T(400,50+i*20,l,'lab start')).join(''));return {vb:wide(386),s};}
-  const L=wrap('Nearly every surface polymer is built on undecaprenyl phosphate. Most of the ~100 pneumococcal capsule types use the Wzy pathway. Bacitracin traps the carrier.',46);
+  if(!n){const L=['Nearly every surface polymer is','built on the same lipid carrier,','undecaprenyl phosphate (C₅₅).','','In S. pneumoniae D39, most of the','≈100 capsule types use Wzx/Wzy;','LCP enzymes (Cps2A, LytR, Psr)','transfer capsule & WTA onto','peptidoglycan MurNAc C6-OH,','releasing Und-P.','','Bacitracin traps Und-PP.'];
+    s+=G('a-fade',2.4,L.map((l,i)=>T(400,46+i*20,l,'lab start')).join(''));return {vb:wide(386),s};}
+  const L=wrap('Nearly every surface polymer is built on undecaprenyl phosphate. In S. pneumoniae D39, most of the ≈100 capsule types use Wzx/Wzy, and LCP phosphotransferases (Cps2A, LytR, Psr) attach capsule and WTA to peptidoglycan MurNAc. Bacitracin traps Und-PP.',46);
   s+=G('a-fade',2.4,L.map((l,i)=>T(14,cy+r+80+i*20,l,'lab start f13')).join(''));
   return {vb:slim(cy+r+80+L.length*20),s};
 }
@@ -630,8 +634,8 @@ const ROUTES=[
  {p:'F₀c',t:'neg',org:'ATP synthase subunit c, a small hairpin',dest:'inner membrane',stops:[['YidC alone','#9C7FB0','im',.45]]},
  {p:'TorA',t:'neg',org:'TMAO reductase with a molybdenum cofactor',dest:'periplasm, folded',stops:[['folds with cofactor','#8FB1CF','cy',.25],['Tat',TATC,'im',.45],['periplasm','#8FB1CF','peri',.62]]},
  {p:'HlyA',t:'neg',org:'E. coli haemolysin',dest:'outside the cell',stops:[['T1SS in one step','#7FA59B','im',.45],['TolC',BAMC,'om',.45],['released','#C17A2C','out',.45]]},
- {p:'Protein A',t:'pos',org:'Staphylococcus aureus',dest:'cell wall surface',stops:[['SecA + SecYEG',SECA,'im',.25],['SrtA cuts LPXTG','#9C7FB0','im',.45],['linked to lipid II → wall','#8FB1CF','pg',.6]]},
- {p:'PspA',t:'pos',org:'pneumococcal surface protein A',dest:'surface, held on choline',stops:[['SecA + SecYEG',SECA,'im',.3],['SPase I','#9C7FB0','im',.48],['grips choline on teichoic acids','#8FB1CF','pg',.66]]}];
+ {p:'Protein A',t:'pos',org:'Staphylococcus aureus (Sortase A)',dest:'cell wall surface',stops:[['SecA + SecYEG',SECA,'im',.25],['SrtA cuts LPXT↓G','#9C7FB0','im',.45],['linked to lipid II pentaglycine → wall','#8FB1CF','pg',.6]]},
+ {p:'PspA',t:'pos',org:'S. pneumoniae D39 surface protein A',dest:'surface, held on choline',stops:[['SecA + SecYEG',SECA,'im',.3],['SPase I (LepB)','#9C7FB0','im',.48],['grips choline on LCP-attached WTA','#8FB1CF','pg',.66]]}];
 let rtSel=0;
 function scRoute(n){
   const m=ROUTES[rtSel], x1=n?66:120, x2=n?350:620, y0=n?40:40, e=envelope(m.t,x1,x2,y0,{labels:x1-6}), w=x2-x1;
@@ -656,7 +660,7 @@ function scCoTrans(n){
   const x1=n?66:110, x2=n?350:620, e=envelope('neg',x1,x2,14,{labels:x1-6}), w=x2-x1, k=n?.34:.42, my=e.Y.bottom+(n?62:76), dock=e.Y.bottom+k*118;
   let s=G('a-fade',0,e.s);
   const a=x1+w*.15, b=x1+w*.47, c=x1+w*.8;
-  s+=G('a-pop',.3,ribosome(a,my,k,{mrna:false})+`<path d="M${a+k*10} ${my-k*104} q ${k*10} ${-k*20} ${k*24} ${-k*30}" stroke="${RED}" stroke-width="3" fill="none"/>`+blob(a+k*44,my-k*136,Math.max(k*30,17),Math.max(k*18,10),SRPC)+Tc(a+k*44,my-k*131,'SRP',"#3A2E22",10,'mono mid','600')+badge(a-k*110,my-k*130,1));
+  s+=G('a-pop',.3,ribosome(a,my,k,{mrna:false})+`<path d="M${a+k*10} ${my-k*104} q ${k*10} ${-k*20} ${k*24} ${-k*30}" stroke="#C99A2E" stroke-width="3" fill="none"/>`+blob(a+k*44,my-k*136,Math.max(k*30,17),Math.max(k*18,10),SRPC)+Tc(a+k*44,my-k*131,'SRP',"#3A2E22",10,'mono mid','600')+badge(a-k*110,my-k*130,1));
   s+=G('a-pop',.9,ribosome(b,dock+k*30,k,{mrna:false})+blob(b+k*30,dock+k*30-k*140,k*28,k*16,SRPC)+blob(b+k*70,e.Y.im+24,Math.max(k*32,20),Math.max(k*18,10),'#9C7FB0')+Tc(b+k*70,e.Y.im+28,'FtsY','#F3EDE0',10,'mono mid','600')+(n?Tc(b-k*30,e.Y.im+12,'GTP','#2F5276',10,'mono mid halo','600'):Tc(b-k*70,e.Y.im+30,'GTP','#2F5276',10,'mono mid','600'))+badge(b-k*110,my-k*130,2));
   s+=G('a-pop',1.5,chan(c,e.Y.im)+`<rect x="${c+18}" y="${e.Y.im-4}" width="14" height="24" rx="4" fill="#9C7FB0" stroke="${INK}" class="tint"/>`+lab(c+25,e.Y.im-10,'YidC','mono mid f10')+lab(c-6,e.Y.im-10,'SecYEG','mono end f10')
     +ribosome(c,dock,k,{mrna:false})+`<path d="M${c} ${dock-k*104} V${e.Y.im-2}" stroke="${CHAIN[1]}" stroke-width="3"/>`+`<rect x="${c-26}" y="${e.Y.im+1}" width="8" height="14" rx="3" fill="#C99A2E" stroke="${INK}"/><rect x="${c-40}" y="${e.Y.im+1}" width="8" height="14" rx="3" fill="#C99A2E" stroke="${INK}"/>`+badge(c+k*110,my-k*130,3));
@@ -669,7 +673,7 @@ function scPostTrans(n){
   const x1=n?66:110, x2=n?350:620, e=envelope('neg',x1,x2,14,{labels:x1-6}), w=x2-x1, my=e.Y.bottom+(n?62:76);
   let s=G('a-fade',0,e.s);
   const a=x1+w*.14, b=x1+w*.42, c=x1+w*.66, d=x1+w*.88;
-  s+=G('a-pop',.3,ribosome(a,my,n?.3:.36,{mrna:false})+blob(a+30,my-(n?52:62),12,8,'#7FA59B')+T(a+46,my-(n?48:58),'TF','mono start f10')+beadChain(a+44,my-(n?30:36),5,8,0)+`<path d="M${a+44} ${my-(n?30:36)} h-8" stroke="${RED}" stroke-width="3"/>`+badge(a-36,my-60,1));
+  s+=G('a-pop',.3,ribosome(a,my,n?.3:.36,{mrna:false})+blob(a+30,my-(n?52:62),12,8,'#7FA59B')+T(a+46,my-(n?48:58),'TF','mono start f10')+beadChain(a+44,my-(n?30:36),5,8,0)+`<path d="M${a+44} ${my-(n?30:36)} h-8" stroke="#C99A2E" stroke-width="3"/>`+badge(a-36,my-60,1));
   s+=G('a-pop',.9,blob(b,e.Y.bottom+40,24,16,'#7FA59B')+Tc(b,e.Y.bottom+44,'SecB','#3A2E22',10,'mono mid','600')+beadChain(b-24,e.Y.bottom+64,6,9,0)+badge(b-34,e.Y.bottom+28,2));
   s+=G('a-pop',1.5,chan(c,e.Y.im)+blob(c,e.Y.im+34,22,14,SECA)+Tc(c,e.Y.im+38,'SecA','#3A2E22',10,'mono mid','600')+Tc(c+30,e.Y.im+56,'ATP','#2F5276',10,'mono mid','600')+`<path d="M${c} ${e.Y.im+20} V${e.Y.peri}" stroke="${CHAIN[1]}" stroke-width="3"/>`+badge(c+30,e.Y.im+30,3)
     +`<rect x="${c+16}" y="${e.Y.im-4}" width="12" height="24" rx="3" fill="#B9A0C8" stroke="${INK}"/>`+lab(c+22,e.Y.im-10,'SecDF','mono mid f10'));
@@ -684,51 +688,51 @@ function scPostTrans(n){
 const NAR='Narrator';
 const S=[
  {p:1,title:'Every protein needs an address',draw:scPlaces,
-  text:"Every protein is made in the cytoplasm, but many work elsewhere. In eukaryotes, proteins bound for secretion pass through the endoplasmic reticulum and Golgi. Bacteria have no such organelles; instead they send proteins into or across their envelope. A Gram-negative cell has two membranes, with a thin peptidoglycan layer in the periplasm between them. A Gram-positive cell has one membrane, a thick wall threaded with teichoic acids, and often a capsule."},
+  text:"Every protein is synthesised in the cytoplasm, yet a quarter to a third of bacterial proteins work in the envelope or beyond. Eukaryotes route secretory proteins through the ER and Golgi; bacteria lack those organelles and instead target proteins across a diderm Gram-negative envelope (<i>E. coli</i>: inner membrane, periplasm with thin peptidoglycan, outer membrane) or a monoderm Gram-positive envelope (<i>B. subtilis</i>, <i>S. pneumoniae</i> D39: single membrane, thick peptidoglycan threaded with teichoic acids, and often a polysaccharide capsule)."},
  {p:1,title:'The signal hypothesis',draw:scSignalHyp,
-  text:"In 1972 César Milstein noticed that a secreted antibody chain was first made slightly longer, with extra amino acids at its N-terminus. Günter Blobel and Bernhard Dobberstein explained why in 1975: the extension is a signal sequence. It emerges from the ribosome, steers the ribosome to the ER membrane and threads the chain through a channel, and then it is cut off. Blobel received the 1999 Nobel Prize. The same logic, it turned out, operates in bacteria."},
+  text:"In 1972 César Milstein discovered that a secreted immunoglobulin light chain is initially translated with an N-terminal extension. In 1975 Günter Blobel and Bernhard Dobberstein proposed the signal hypothesis: that extension directs the ribosome to an ER membrane channel and is cleaved off by signal peptidase in the lumen. Blobel received the 1999 Nobel Prize; the same signal-guided targeting logic proved universal across bacteria and archaea."},
  {p:1,title:'Genetics finds the machine',draw:scSecGenes,
-  text:"Bacterial genetics found the export machinery. Jon Beckwith, Tom Silhavy and colleagues fused β-galactosidase to exported E. coli proteins such as maltose-binding protein. The bulky fusion jammed in the membrane and made cells sick, which let them select mutants. Suppressors that rescued faulty signals mapped to prlA, now secY; screens for export defects found secA and the other sec genes. Randy Schekman's yeast sec mutants did the same for eukaryotes."},
+  text:"Bacterial genetics uncovered the export apparatus. Jon Beckwith, Tom Silhavy and colleagues fused LacZ (β-galactosidase) to exported <i>E. coli</i> proteins such as MalE and LamB; the bulky LacZ folded prematurely, jamming the translocon and killing cells. Suppressors restoring export of defective signal peptides mapped to <i>prlA</i> (now <i>secY</i>), while conditional screens identified <i>secA</i>, <i>secB</i>, <i>secD</i>, <i>secE</i>, <i>secF</i> and <i>secG</i>. Randy Schekman’s yeast <i>sec</i> mutants (1980; 2013 Nobel Prize) mapped the eukaryotic secretory pathway."},
  {p:1,title:'Reading a signal',draw:scSignals,
-  text:"Sec signal peptides share a plan rather than a sequence: a few positive charges, a hydrophobic core, and a cleavage site, often Ala-X-Ala, for signal peptidase I. Lipoprotein signals end in a lipobox around a cysteine that will carry lipid, and are cut by signal peptidase II. Tat signals carry a twin-arginine motif and route proteins that have already folded."},
+  text:"Bacterial signal peptides share a tripartite architecture: a positively charged n-region, a hydrophobic h-region, and a polar c-region. Sec signals end in an Ala-X-Ala cleavage motif cut by signal peptidase I (SPase I / LepB, a Ser–Lys dyad protease). Lipoprotein signals end in a lipobox ([LVI][ASTVI][GAS]C) around an invariant cysteine and are cleaved by SPase II (LspA, an aspartyl protease inhibited by globomycin). Tat signals carry an N-terminal twin-arginine motif (S-R-R-x-F-L-K) with a weaker h-region."},
  {p:2,title:'Two routes to one channel',draw:scRoutes,
-  text:"A new exported protein reaches SecYEG by one of two routes, decided mainly by how hydrophobic its signal is. Membrane proteins, with very hydrophobic signals or transmembrane segments, are caught by the signal recognition particle while still being made. Most secreted proteins, with milder signals, go mainly after synthesis, with SecB and SecA. The two plates that follow take each route step by step."},
+  text:"Unfolded proteins reach SecYEG by two main routes governed by signal hydrophobicity. Inner-membrane proteins with highly hydrophobic transmembrane segments are recognised co-translationally by SRP (Ffh + 4.5S RNA) and docked via FtsY. Most periplasmic and outer-membrane proteins carry milder signals and are routed post-translationally via SecB (in <i>E. coli</i>; absent in Firmicutes such as <i>B. subtilis</i> and <i>S. pneumoniae</i>) and the motor ATPase SecA."},
  {p:2,title:'Co-translational: SRP',draw:scCoTrans,
-  text:"The bacterial signal recognition particle is a single protein, Ffh, bound to 4.5S RNA. It binds strongly hydrophobic segments as soon as they leave the ribosome. Its receptor FtsY sits on the membrane; when the two GTPases meet, the ribosome is brought to SecYEG, GTP is hydrolysed and both let go. The ribosome then feeds the chain straight into the channel, and transmembrane helices pass sideways into the bilayer, helped by YidC. Large periplasmic loops also need SecA."},
+  text:"Bacterial SRP comprises the GTPase Ffh bound to 4.5S RNA in <i>E. coli</i> (or scRNA plus HBsu in <i>B. subtilis</i>). As a strongly hydrophobic transmembrane helix emerges from the 50S exit tunnel, SRP binds it and forms a twinned-GTPase heterodimer with the membrane receptor FtsY. Reciprocal GTP hydrolysis hands the ribosome–nascent chain complex onto SecYEG; transmembrane helices partition sideways through the lateral gate with YidC, while large periplasmic loops also recruit SecA."},
  {p:2,title:'Post-translational: SecB and SecA',draw:scPostTrans,
-  text:"Most periplasmic and outer-membrane proteins have milder signals that SRP ignores. They are largely made first, kept loose by trigger factor and, in E. coli, by the chaperone SecB. SecA, an ATPase bound to SecYEG, takes the signal and pushes the chain through in steps, helped by the proton motive force and SecDF. Signal peptidase I removes the signal and the protein folds in the periplasm. SecA can also start on chains still attached to the ribosome, and many Gram-positive bacteria have no SecB."},
+  text:"Secretory preproteins with milder signal peptides bypass SRP. Trigger factor meets them at the exit tunnel and, in <i>E. coli</i>, the tetrameric chaperone SecB holds them unfolded (Firmicutes lack SecB and rely on SecA, trigger factor and general chaperones). SecA binds SecYEG and drives translocation using ATP, aided by the proton motive force and the periplasmic pulling complex SecDF; SPase I (LepB) then cleaves the signal peptide so the protein folds in the periplasm."},
  {p:2,title:'Inside SecYEG',draw:scSecY,
-  text:"SecYEG is shaped like an hourglass, with a constriction ring and a short plug that seals it when idle. A signal peptide wedges into a lateral gate between two halves of SecY, the plug moves aside, and the chain passes through. In bacteria, SecA pushes the chain through in steps using ATP, and the proton motive force and SecDF help. The first structure, of an archaeal SecY complex, was solved in 2004 by Bert van den Berg, Tom Rapoport and colleagues."},
+  text:"The crystal structure of archaeal SecYEβ (van den Berg, Rapoport and colleagues, 2004) revealed an hourglass channel sealed by a hydrophobic pore ring and a plug helix (TM2a), with a lateral gate (TM2b/TM7) opening into the lipid bilayer. How SecA drives transport remains an active mechanistic debate: single-molecule FRET supports a power-stroke in which SecA’s two-helix finger pushes the chain on ATP binding while a clamp prevents backsliding (Catipovic and Rapoport, 2019), whereas kinetic and allosteric data favour a Brownian ratchet where SecA gates SecYEG to rectify thermal diffusion aided by the PMF (Allen and Collinson, 2016)."},
  {p:2,title:'Lipoproteins',draw:scLipo,
-  text:"Lipoproteins are anchored by lipids. Lgt attaches a diacylglycerol to the lipobox cysteine, LspA (signal peptidase II) cuts just before it, and in E. coli Lnt adds a third fatty acid. LolCDE then lifts those bound for the outer membrane out of the inner membrane, LolA ferries them across the periplasm, and LolB plants them in the outer membrane. In E. coli, an aspartate next to the lipidated cysteine is a Lol-avoidance signal that keeps a lipoprotein in the inner membrane. Gram-positive lipoproteins stay on the outer face of their single membrane."},
+  text:"In all bacteria, Lgt transfers diacylglycerol onto the lipobox cysteine and LspA (SPase II, inhibited by globomycin) cleaves the signal peptide. In <i>E. coli</i>, Lnt adds a third N-acyl chain before LolCDE, LolA and LolB ferry outer-membrane lipoproteins across the periplasm (Braun’s Lpp, 1969, crosslinks the OM to peptidoglycan; +2 Asp retains IM lipoproteins). Firmicutes lack <i>lnt</i> and Lol: many retain diacylated lipoproteins (TLR2/6 agonists), whereas <i>S. aureus</i> uses the two-component LnsAB system to make triacylated lipoproteins (shifting sensing to TLR2/1; Gardiner 2020), and <i>E. faecalis</i>, <i>B. cereus</i> and <i>S. pneumoniae</i> can form lyso-lipoproteins via Lit intramolecular transacylation."},
  {p:2,title:'Tat: folded proteins',draw:scTat,
-  text:"Some proteins must fold in the cytoplasm, for example to pick up a metal or flavin cofactor. They are exported by the twin-arginine translocation system. TatB and TatC recognise the RR signal; TatA molecules then gather and let the folded protein across, powered by the proton motive force alone. Tat is found in bacteria, archaea and chloroplasts."},
+  text:"Proteins that must fold in the cytoplasm to acquire complex metal or flavin cofactors (such as TorA with its molybdenum cofactor) cannot pass through SecYEG. The twin-arginine translocation (Tat) system (Sargent, Berks and Palmer, 1998) recognises the RR motif via TatBC in <i>E. coli</i> (whereas <i>B. subtilis</i> uses a minimal TatAC system lacking TatB), recruits TatA oligomers that locally thin or open the bilayer, and moves the folded cargo using only the proton motive force."},
  {p:2,title:'Inserting membrane proteins',draw:scInsert,
-  text:"As a membrane protein threads through SecYEG, each hydrophobic helix slips out sideways through the lateral gate into the lipid bilayer. YidC helps, and on its own inserts some small proteins. The orientation follows the positive-inside rule, described by Gunnar von Heijne: loops rich in lysine and arginine stay in the cytoplasm. Eukaryotes use Sec61 together with the EMC and GET insertases, and mitochondria use Oxa1, YidC's relative."},
+  text:"During co-translational insertion, hydrophobic transmembrane helices slide sideways out of SecYEG’s lateral gate into the bilayer. The insertase YidC (a member of the universal Oxa1/Alb3/EMC3/Get1 superfamily) cooperates with SecYEG via a hydrophilic membrane groove and can insert small single- or double-spanning proteins such as F₀c independently. Helix orientation follows Gunnar von Heijne’s positive-inside rule (1986), reinforced by the negative-inside membrane potential Δψ."},
  {p:3,title:'Disulfide bonds',draw:scDsb,
-  text:"The cytoplasm is reducing, so disulfide bonds form only after export. In the periplasm, DsbA, found by James Bardwell and Jon Beckwith in 1991, hands its disulfide to new proteins. DsbB re-oxidises DsbA and passes the electrons to quinones in the respiratory chain. Mistakes are fixed by DsbC, which is kept active by DsbD. Eukaryotes do the same job in the ER with protein disulfide isomerase and Ero1."},
+  text:"Because the cytoplasm is kept reducing by thioredoxin and glutaredoxin, structural disulfide bonds form after export. In the <i>E. coli</i> periplasm, DsbA (Bardwell and Beckwith, 1991) donates its disulfide to nascent proteins and is re-oxidised by membrane-bound DsbB, which feeds electrons to respiratory ubiquinone or menaquinone. Non-native disulfides are reshuffled by the isomerase DsbC, kept reduced by DsbD; eukaryotes perform the same chemistry in the ER with PDI and Ero1."},
  {p:3,title:'Building the outer membrane',draw:scOM,
-  text:"Outer-membrane proteins are β-barrels. They cross the inner membrane by Sec, are escorted across the periplasm by chaperones such as SurA, Skp and DegP, and are folded into the outer membrane by the BAM complex, built around BamA. LPS travels separately along the Lpt bridge, and lipoproteins by the Lol route. Mitochondria still use Sam50, a BamA relative, a clue to their bacterial origin."},
+  text:"Gram-negative outer-membrane proteins (OMPs) are β-barrels. After crossing the inner membrane via SecYEG, periplasmic chaperones (SurA, Skp, DegP) escort them to the BAM complex (BamA–E; Voulhoux 2003), where the lateral β1–β16 seam of the BamA barrel templates β-barrel folding into the outer membrane. Lipopolysaccharide (LPS) travels separately along the seven-protein LptA–G trans-envelope bridge. Mitochondria retain the BamA homologue Sam50, echoing their bacterial ancestry."},
  {p:4,title:'Secretion systems',chips:'sys',draw:scSystems,
-  text:"Gram-negative bacteria have evolved a range of machines to get proteins past the outer membrane, some in one step from the cytoplasm, some after Sec or Tat, and some straight into other cells. They are numbered by type. Pick one to see its architecture."},
+  text:"Gram-negative and mycobacterial envelopes require dedicated secretion systems (T1SS–T7SS) to deliver proteins across the outer membrane or directly into target cells—ranging from one-step ABC–TolC tunnels (T1SS) and contractile phage-tail weapons (T6SS) to mycobacterial ESX/T7SS. Pick a system to inspect its architecture and energy source."},
  {p:4,title:'Gram-positive surfaces',draw:scGramPos,
-  text:"With only one membrane, Sec or Tat takes a protein across it into the wall, and from there it can be released. Many stay attached. Sortase A recognises an LPXTG motif near the C-terminus, cuts it and links the protein to peptidoglycan precursors, displaying adhesins such as Staphylococcus aureus protein A. The pneumococcus also grips the surface with choline-binding proteins such as PspA, CbpA and LytA, which bind phosphorylcholine on its teichoic acids. Its glycosylated serine-rich adhesin PsrP leaves by an accessory SecA2–SecY2 system."},
+  text:"Across a single Gram-positive membrane, Sec or Tat exports directly into the cell wall. Sortase A (Schneewind 1999) cleaves LPXTG motifs via a Cys–His–Arg triad and transpeptidates adhesins such as <i>S. aureus</i> protein A onto lipid II. In <i>S. pneumoniae</i> D39, choline-binding proteins (PspA, CbpA, LytA) grip phosphorylcholine on teichoic acids, while the three LCP phosphotransferases (Cps2A, LytR and Psr; Kawai 2011; Eberhardt 2012) covalently attach capsular polysaccharide and wall teichoic acid from Und-PP onto peptidoglycan MurNAc C6-OH. Glycosylated PsrP exits via accessory SecA2–SecY2."},
  {p:5,title:'Eukaryotic N-glycosylation',draw:scEukGly,
-  text:"Eukaryotic cells attach sugar trees to many secreted and membrane proteins. A 14-sugar oligosaccharide is assembled on the lipid carrier dolichol and transferred whole by oligosaccharyltransferase onto asparagine in the motif N-X-S/T as the chain enters the ER. The glycans help folding and quality control, and are trimmed and rebuilt in the Golgi."},
+  text:"Eukaryotes assemble a 14-sugar Glc₃Man₉GlcNAc₂ tree on dolichol pyrophosphate and transfer it <i>en bloc</i> via oligosaccharyltransferase (OST, catalytic subunits STT3A/B) onto asparagine in N-X-S/T sequons as chains enter the ER lumen. Trimming of the terminal glucoses drives calnexin/calreticulin folding quality control before extensive Golgi remodelling."},
  {p:5,title:'Bacteria glycosylate too',draw:scPgl,
-  text:"Bacterial protein glycosylation was long doubted. In 1999 Christine Szymanski found a general N-glycosylation system in Campylobacter jejuni. Its glycan is built on undecaprenyl pyrophosphate in the cytoplasm, flipped by PglK, and transferred by PglB, a relative of eukaryotic OST, to asparagine in an extended motif. In 2002 Michael Wacker, Markus Aebi and colleagues moved the system into E. coli, opening the way to engineered glycoconjugate vaccines."},
+  text:"Once thought exclusive to eukaryotes, general bacterial N-glycosylation was discovered in <i>Campylobacter jejuni</i> (Szymanski 1999). A heptasaccharide starting with bacillosamine is assembled on undecaprenyl pyrophosphate (Und-PP), flipped by the ABC transporter PglK, and transferred onto D/E-X-N-X-S/T by PglB, a bacterial homologue of eukaryotic STT3. Functional transfer of <i>C. jejuni</i> Pgl into <i>E. coli</i> (Wacker and Aebi, 2002) launched recombinant bioconjugate vaccine engineering."},
  {p:5,title:'O-linked glycans',draw:scOGly,
-  text:"Bacteria also attach sugars to serine and threonine. Neisseria O-glycosylates its pilin with PglL, again from an undecaprenyl carrier. Streptococci, including the pneumococcus, glycosylate the long serine-rich repeats of SRR adhesins in the cytoplasm and export them through a dedicated SecA2–SecY2 system. Campylobacter cannot build a flagellum unless its flagellin is decorated with pseudaminic acid."},
+  text:"Bacterial O-glycosylation modifies serine and threonine via two strategies: <i>en bloc</i> transfer from Und-PP in the periplasm (such as <i>Neisseria</i> PglL acting on pilin), or stepwise cytoplasmic glycosylation before export—as in streptococcal GtfA/B modifying serine-rich repeat adhesins (<i>S. gordonii</i> GspB, <i>S. pneumoniae</i> PsrP) ahead of SecA2–SecY2 secretion, and pseudaminic-acid decoration of <i>Campylobacter</i> flagellin."},
  {p:5,title:'One carrier, many sugars',draw:scUndP,
-  text:"In eukaryotes the glycan carrier is dolichol. In bacteria it is undecaprenyl phosphate, a 55-carbon lipid, and nearly every surface polymer is built on it: peptidoglycan through lipid II, capsules, O-antigen, teichoic acids, protein glycans and the enterobacterial common antigen. Most of the roughly 100 pneumococcal capsule types are assembled this way, flipped by Wzx and polymerised by Wzy. The antibiotic bacitracin works by trapping this carrier."},
-{p:5,title:'Folding and the chaperones',draw:scChap,
-  text:"A new chain leaves the ribosome unfolded and sticky. Trigger factor meets it first at the exit tunnel; DnaK with DnaJ and GrpE holds exposed hydrophobic segments through repeated ATP cycles; GroEL and GroES enclose a chain in a cavity where it can fold alone. None of them folds anything — the information is in the sequence, as Anfinsen showed. What chaperones do is keep the chain from aggregating long enough to find its own structure."},
+  text:"Whereas eukaryotes use dolichol, bacteria build almost every surface glycopolymer on the C₅₅ lipid undecaprenyl phosphate (Und-P): peptidoglycan (lipid II), O-antigen, capsules, wall teichoic acids, ECA and protein glycans. In <i>S. pneumoniae</i> D39, most of the ≈100 capsule serotypes are flipped by Wzx, polymerised by Wzy, and transferred together with WTA onto peptidoglycan MurNAc C6-OH by Mg²⁺-dependent LCP phosphotransferases (Cps2A, LytR, Psr), releasing Und-P. Bacitracin traps Und-PP and stalls all these pathways."},
+ {p:5,title:'Folding and the chaperones',draw:scChap,
+  text:"Emerging polypeptides are prone to aggregation. Ribosome-bound trigger factor shields nascent hydrophobic stretches at the exit tunnel; the DnaK–DnaJ–GrpE (Hsp70) ATPase cycle repeatedly binds and releases unfolded segments; and the GroEL–GroES (Hsp60) double-ring cage isolates ≈10% of <i>E. coli</i> cytoplasmic proteins (including obligate substrates) to fold without aggregation. ClpB cooperates with DnaK to thread proteins out of heat-shock aggregates."},
  {p:5,title:'Quality control',draw:scQC,
-  text:"When folding fails, bacteria try again, pull aggregates apart with ClpB, or destroy the protein. The AAA+ proteases — ClpXP, Lon, HslUV, FtsH — unfold substrates and feed them into a sealed chamber, recognising tags such as the ssrA peptide that tmRNA adds to the product of a stalled ribosome. The same machinery sets the half-lives of regulators on purpose, which is what makes timed, irreversible decisions possible."},
+  text:"Irreversibly misfolded proteins are destroyed by compartmentalised AAA+ proteases (ClpXP, ClpAP, Lon, HslUV, membrane-bound FtsH) that recognise degrons such as the 11-residue <i>ssrA</i> tag (delivered by SspB) or Firmicute RqcH poly-alanine tails. Envelope and cytoplasmic folding stresses are sensed by σ³² (via DnaK titration) and σᴱ (via DegS/RseP proteolysis of RseA). Acyldepsipeptides (ADEPs) dysregulate ClpP into killing the cell with its own protease."},
  {p:5,title:'Other finishing touches',draw:scOther,
-  text:"Proteins carry many other modifications. Bacteria signal with two-component systems that phosphorylate histidine and aspartate, and with Ser/Thr kinases such as the pneumococcal division kinase StkP. They cut off propeptides and leader peptides, acetylate lysines, methylate chemoreceptors during chemotaxis, and in mycobacteria tag proteins for destruction with Pup, a functional counterpart of ubiquitin."},
+  text:"Post-translational marks tune bacterial physiology and division: two-component His/Asp phosphorelays and eukaryotic-like Ser/Thr kinases such as pneumococcal StkP (which coordinates septal peptidoglycan synthesis), proteolytic leader cleavage, lysine/N-terminal acetylation, chemotaxis receptor methylation (CheR/CheB), and mycobacterial Pup tagging (by PafA) for proteasomal degradation."},
  {p:6,title:'Where does it go?',chips:'route',draw:scRoute,
-  text:"Pick a protein and follow it from the ribosome to its destination: which machines handle it, and where it ends up."}
+  text:"Pick a bacterial protein to trace its complete targeting pathway from the ribosome through chaperones, translocons, processing enzymes and envelope-assembly machines—from <i>E. coli</i> MalE, OmpA, Lpp, LacY, F₀c, TorA and HlyA to <i>S. aureus</i> Protein A and <i>S. pneumoniae</i> D39 PspA."}
 ];
 const CHIPS={sys:{list:SYS.map(s=>s.k),get:()=>sysSel,set:k=>sysSel=k},route:{list:ROUTES.map(r=>r.p),get:()=>rtSel,set:k=>rtSel=k}};
 /* cover: written by tools/covers.py */
@@ -754,8 +758,8 @@ function render(){
   const out=sc.draw(n);
   stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s;
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
-  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').textContent=sc.text;
-  stage.setAttribute('aria-label',sc.title+'. '+sc.text);
+  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').innerHTML=sc.text;
+  stage.setAttribute('aria-label',sc.title+'. '+sc.text.replace(/<[^>]+>/g,''));
   buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
   [1,2,3,4,5,6].forEach(k=>$('part'+k).setAttribute('aria-current',sc.p===k));
