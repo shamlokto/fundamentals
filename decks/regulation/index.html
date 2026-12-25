@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Regulons and network motifs, the lac operon, two-component systems and sigma factors; quorum sensing, the stringent response and cyclic nucleotides; sporulation and other developmental programmes.">
+<meta name="description" content="Regulons, modulons and network motifs; the lac operon and inducer exclusion; two-component systems and sigma factors; quorum sensing, the pneumococcal competence circuit, the stringent response, cyclic di-GMP and cyclic di-AMP; sporulation and other developmental programmes.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Regulation, Signalling and Development">
-<meta property="og:description" content="Regulons and network motifs, the lac operon, two-component systems and sigma factors; quorum sensing, the stringent response and cyclic nucleotides; sporulation and other developmental programmes.">
+<meta property="og:description" content="Regulons, modulons and network motifs; the lac operon and inducer exclusion; two-component systems and sigma factors; quorum sensing, the pneumococcal competence circuit, the stringent response, cyclic di-GMP and cyclic di-AMP; sporulation and other developmental programmes.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/regulation/">
 <meta name="twitter:card" content="summary">
 <title>Regulation, Signalling and Development</title>
@@ -79,7 +79,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:11px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#F3EDE0}
+#stage .it{font-style:italic}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -167,7 +168,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Regulator names and regulon sizes are examples from well-studied species; the architecture generalises, the details do not.</p>
+  <p class="foot">Research-grade primer (Pass 2). The organism is named wherever mechanisms differ (<i>E. coli</i>, <i>B. subtilis</i>, <i>S. pneumoniae</i> D39); names and years on the plates refer to the primary literature. Expression levels on the <i>lac</i> plate and the points on the scaling plot are schematic.</p>
 </div>
 <script>
 
@@ -175,8 +176,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
-const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
+const IT=s=>String(s).replace(/<i>/g,'<tspan class="it">').replace(/<\/i>/g,'</tspan>');  // <i>…</i> marks species and gene names
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${IT(s)}</text>`;
+const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${IT(s)}</text>`;
 const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>`;
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
 const box=(x,y,w,h,fill,rx=3,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${INK}" stroke-width="1" ${extra}/>`;
@@ -184,7 +186,8 @@ const wide=h=>`0 0 640 ${h||400}`, slim=h=>`0 0 360 ${h}`;
 const ln=(x1,y1,x2,y2,c='#6A5B47',w=1,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
 const blob=(cx,cy,rx,ry,fill,extra='')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="1" class="tint" ${extra}/>`;
 function mark(x,y,ok,r=11){return ok?`<circle cx="${x}" cy="${y}" r="${r}" class="okc"/><path d="M${x-5} ${y} l3.5 3.5 l6.5 -7" class="tick"/>`:`<circle cx="${x}" cy="${y}" r="${r}" class="badc"/><path d="M${x-4.5} ${y-4.5} l9 9 m0 -9 l-9 9" class="tick"/>`;}
-function wrap(text,max){const w=text.split(' ');const L=[''];w.forEach(x=>{if(L[L.length-1]&&(L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
+function wrap(text,max){const w=text.split(' ');const L=[''];const len=s=>s.replace(/<\/?i>/g,'').length;w.forEach(x=>{if(L[L.length-1]&&len((L[L.length-1]+' '+x).trim())>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});
+  let open=false;return L.map(l=>{let r=(open?'<i>':'')+l;open=(r.match(/<i>/g)||[]).length>(r.match(/<\/i>/g)||[]).length;return open?r+'</i>':r;});}  // lengths ignore <i> tags; a tag open at a line break is closed and reopened
 function badge(x,y,num){return `<circle cx="${x}" cy="${y}" r="8.5" fill="#2F5276"/>`+Tc(x,y+3.5,num,'#F3EDE0',10,'mono mid','600');}
 function rungs(x1,x2,y1,y2,step=7){let r='';for(let x=x1+3;x<x2;x+=step)r+=`M${x} ${y1} V${y2}`;return `<path d="${r}" stroke="${INK}" stroke-width=".9" opacity=".4"/>`;}
 function dsDNA(x1,x2,y,col=DNA,gap=8){return rungs(x1,x2,y,y+gap)+`<path d="M${x1} ${y} H${x2} M${x1} ${y+gap} H${x2}" stroke="${col}" stroke-width="2.2" fill="none"/>`;}
@@ -505,9 +508,9 @@ const rLine=(x,w,y,col,sw)=>`<path d="M${x} ${y} h${w}" stroke="${col||'#D6CDB8'
 function scR1(n){
   let s='';const y=n?48:54;
   /* nested levels */
-  const lv=[['operon','genes transcribed from one promoter, as one message',CORE],
-   ['regulon','all the operons controlled by one regulator, wherever they sit',SHELL],
-   ['modulon','everything that responds to one condition, through several regulators',CLOUD]];
+  const lv=[['operon','genes transcribed from one promoter as one message',CORE],
+   ['regulon','every operon that one regulator controls directly, wherever it sits',SHELL],
+   ['modulon','regulons that also share one global regulator, such as CRP or ArcA',CLOUD]];
   if(!n){
     const cx=180, cy=y+78;
     s+=G('a-fade',0,`<ellipse cx="${cx}" cy="${cy}" rx="140" ry="76" fill="${CLOUD}" fill-opacity=".35" stroke="${CLOUD}" stroke-width="1.6"/>`);
@@ -517,7 +520,7 @@ function scR1(n){
       +Tc(cx,cy-38,'regulon','#2F5276',11,'mono mid','600')+Tc(cx,cy-62,'modulon','#5A4632',11,'mono mid','600'));
     lv.forEach((l,i)=>{s+=G('a-fade',(1.3+i*.25).toFixed(2),`<rect x="352" y="${y+16+i*54-10}" width="12" height="11" rx="2" fill="${l[2]}" stroke="${INK}" stroke-width=".6"/>`
       +T(372,y+16+i*54,l[0],'cname start f13')
-      +wrap(l[1],38).map((m,j)=>T(372,y+32+i*54+j*15,m,'note start f11')).join(''));});
+      +wrap(l[1],40).map((m,j)=>T(372,y+32+i*54+j*15,m,'note start f11')).join(''));});
     var yy=y+180;
   } else {
     var yy=y;
@@ -527,43 +530,49 @@ function scR1(n){
         +L.map((m,j)=>T(18,yy+44+j*15,m,'note start f11')).join(''));
       yy+=44+L.length*15+16;});
   }
-  const b=bullets(n?24:30,yy,[['Global regulators sit on top','A handful of proteins control hundreds of genes each: CRP for carbon, Fnr for oxygen, Fur for iron, LexA for DNA damage, and nucleoid-associated proteins such as H-NS, a general silencer. Seven regulators (CRP, FNR, IHF, Fis, ArcA, NarL and Lrp) directly control about half of all E. coli genes.'],
-   ['The architecture is a shallow hierarchy, not a chain','Most genes are two or three steps from a sensor. There is no deep cascade in most responses, because a long chain is slow, and bacteria are optimising for speed.'],
-   ['Motifs recur','Negative autoregulation speeds up the response and holds the level steady. The coherent feed-forward loop requires a signal to persist before the output comes on, filtering transient noise. The incoherent one makes a pulse. The same few motifs appear across unrelated networks because they do useful things.'],
-   ['And regulation is not only transcription','Attenuation, riboswitches, small RNAs, proteolysis, and post-translational modification all act after the promoter. The promoter is simply the easiest layer to measure, which is why it dominates the literature.']],n?44:88,{d0:1.8,gap:24});
+  const b=bullets(n?24:30,yy,[['Stimulon: the unit an experiment sees','A stimulon is every gene that responds to one stimulus, whatever the mechanism (Neidhardt). “Modulon” was coined in 1988 by Iuchi and Lin for regulons that share a pleiotropic regulator. Since 2019, iModulons, found by independent component analysis of RNA-seq compendia, recover such modules from data alone: 92 signals explained 68% of expression variation in <i>E. coli</i> K-12, and 61 of them matched known regulators (Sastry et al., 2019).'],
+   ['Global regulators sit on top','Seven regulators (CRP, FNR, IHF, Fis, ArcA, NarL and Lrp) directly modulate about half (51%) of <i>E. coli</i> genes (Martínez-Antonio and Collado-Vides, 2003). Fur, LexA and the nucleoid protein H-NS, which silences AT-rich horizontally acquired DNA (Navarre et al., 2006), add further layers.'],
+   ['A shallow hierarchy built from recurring motifs','Most genes are two or three steps from a sensor, because long cascades are slow (Shen-Orr et al., 2002). Negative autoregulation shortens the rise to steady state (Rosenfeld, Elowitz and Alon, 2002). A coherent feed-forward loop delays switch-on but not switch-off, so it filters brief signals (Mangan, Zaslaver and Alon, 2003); an incoherent one makes a pulse.'],
+   ['Regulation is not only transcription initiation','Attenuation, riboswitches, Hfq-dependent small RNAs, regulated proteolysis and second messengers (ppGpp, c-di-GMP, c-di-AMP) all act after the promoter. In <i>S. pneumoniae</i> the CiaR regulon alone includes five small RNAs (Halfmann et al., 2007).']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
-// The lac operon, two inputs
+// The lac operon, two inputs (E. coli). Levels are schematic, relative to full induction.
 const LAC=[
- {k:'glucose, no lactose',r:'repressor bound',c:'cAMP low; CAP off',lvl:.01,t:'LacI sits on the operator and, with no inducer, blocks transcription. Expression is almost nil.'},
- {k:'no glucose, no lactose',r:'repressor bound',c:'cAMP high; CAP on',lvl:.03,t:'CAP is ready to help, but the repressor still blocks the promoter. A few transcripts leak, which matters: they make the permease that lets the first lactose in.'},
- {k:'glucose + lactose',r:'repressor released',c:'cAMP low; CAP off',lvl:.1,t:'Allolactose pulls the repressor off, but without CAP the weak lac promoter fires only modestly. Glucose is used first.'},
- {k:'lactose only',r:'repressor released',c:'cAMP high; CAP on',lvl:1,t:'Repressor off and CAP–cAMP recruiting RNA polymerase: full induction, about a thousand-fold over the repressed level.'}];
+ {k:'glucose, no lactose',rep:1,cap:0,r:'LacI bound to the operator',c:'classical model: cAMP low, CAP off',lvl:.0003,
+  t:'LacI, a tetramer, binds operator O1 and loops the DNA to the auxiliary operators O2 or O3. Repression is about 1,000-fold with all three operators but only about 20-fold with O1 alone (Oehler et al., 1990).'},
+ {k:'no glucose, no lactose',rep:1,cap:1,r:'LacI bound to the operator',c:'classical model: cAMP high, CAP on',lvl:.001,
+  t:'CAP–cAMP is in place, but LacI still occupies the operator. The rare escapes matter: when the tetramer lets go of the DNA completely, one burst of transcription can make enough LacY permease to flip a cell into the induced state at intermediate inducer levels (Choi et al., 2008).'},
+ {k:'glucose + lactose',rep:1,cap:0,ex:1,r:'inducer excluded: LacI stays bound in most cells',c:'classical model: cAMP low, CAP off',lvl:.02,
+  t:'Glucose transport leaves EIIA(Glc) unphosphorylated; it binds the LacY permease and keeps lactose out (inducer exclusion). Inada, Kimata and Aiba (1996) showed that this, not a fall in cAMP, accounts for glucose–lactose diauxie: with <i>lacI</i> deleted or IPTG added, glucose no longer represses.'},
+ {k:'lactose only',rep:0,cap:1,r:'LacI released by allolactose',c:'CAP–cAMP bound, centred at −61.5',lvl:1,
+  t:'β-Galactosidase converts some lactose to allolactose, the true inducer, which lowers the affinity of LacI for the operator. CAP–cAMP contacts the α subunit of RNA polymerase and recruits it to the weak <i>lac</i> promoter: full induction, about a thousand-fold over the repressed level.'}];
 let lacSel=3;
-function operonDraw(cx,y,w,on,capOn){
+function operonDraw(cx,y,w,on,capOn,ex){
   /* lacI (own promoter) · CAP site · promoter · operator · lacZ lacY lacA; RNAP drawn under the promoter, mRNA under the genes */
   const x1=cx-w/2;let s=dsDNA(x1,x1+w,y,DNA,8);
-  const seg=(a,b,f,t)=>box(x1+w*a,y-14,w*(b-a),36,f,3)+Tc(x1+w*(a+b)/2,y+8,t,'#3A2E22',12,'mono mid','600');
-  s+=seg(.0,.12,'#D9C6E2','lacI')+seg(.14,.24,'#E0C88A','CAP')+seg(.24,.31,'#EFE6D2','P')+seg(.31,.38,'#C9A9D6','O')+seg(.39,.62,'#A9C4DC','lacZ')+seg(.62,.8,'#A9C4DC','lacY')+seg(.8,.95,'#A9C4DC','lacA');
+  const seg=(a,b,f,t,it)=>box(x1+w*a,y-14,w*(b-a),36,f,3)+Tc(x1+w*(a+b)/2,y+8,t,'#3A2E22',12,'mono mid'+(it?' it':''),'600');
+  s+=seg(.0,.12,'#D9C6E2','lacI',1)+seg(.14,.24,'#E0C88A','CAP')+seg(.24,.31,'#EFE6D2','P')+seg(.31,.38,'#C9A9D6','O')+seg(.39,.62,'#A9C4DC','lacZ',1)+seg(.62,.8,'#A9C4DC','lacY',1)+seg(.8,.95,'#A9C4DC','lacA',1);
   if(!on)s+=blob(x1+w*.345,y-26,18,11,'#7D4A98')+T(x1+w*.345,y-42,'LacI','mono mid f12');
   else s+=T(x1+w*.345,y-26,'LacI + allolactose: off','note start f12');
   if(capOn)s+=blob(x1+w*.19,y-26,17,11,'#C99A2E')+T(x1+w*.16,y-42,'CAP–cAMP','mono mid f12');
-  const px=x1+w*.27, full=on&&capOn, weak=on&&!capOn;
+  const px=x1+w*.27, full=on&&capOn;
   s+=`<ellipse cx="${FX(px)}" cy="${FX(y+36)}" rx="${FX(w*.06)}" ry="12" fill="#9DB4AE" stroke="${INK}" stroke-width="1" ${on?'':'opacity=".55"'} class="tint"/>`+Tc(FX(px),FX(y+40),'RNAP','#3A2E22',12,'mono mid','600');
   if(on){const xe=x1+w*.95;s+=`<g opacity="${full?1:.45}">`+wave(x1+w*.39,xe-8,y+40,'#C17A2C',full?2.6:1.6)+arw(xe-10,y+40,xe+2,y+40,{col:'#C17A2C'})+`</g>`
     +T(x1+w*.67,y+64,full?'lacZYA mRNA: abundant':'lacZYA mRNA: little','note mid f12');}
+  else if(ex)s+=w<400?T(x1+w*.67,y+48,'lactose kept out by EIIA–LacY:','note mid f12')+T(x1+w*.67,y+64,'LacI stays on, little mRNA','note mid f12'):T(x1+w*.67,y+52,'lactose kept out by EIIA–LacY: LacI stays on, little mRNA','note mid f12');
   else s+=w<400?T(x1+w*.67,y+48,'LacI on the operator','note mid f12')+T(x1+w*.67,y+64,'blocks RNAP: no mRNA','note mid f12'):T(x1+w*.67,y+52,'LacI on the operator blocks RNAP: no mRNA','note mid f12');
   return s;}
 function scLac(n){
-  const c=LAC[lacSel], on=c.r==='repressor released', cap=c.c.includes('on');
-  let s=G('a-fade',0,operonDraw(n?180:300,70,n?328:560,on,cap));
+  const c=LAC[lacSel], on=!c.rep, cap=!!c.cap;
+  let s=G('a-fade',0,operonDraw(n?180:300,70,n?328:560,on,cap,c.ex));
   const bx=n?16:24, by=n?168:162;
   s+=G('a-fade',.3,T(bx,by,c.k,'cname start f16')+T(bx,by+22,c.r,'lab start f13')+T(bx,by+40,c.c,'lab start f13'));
-  const bw=n?320:420, lv=Math.max(4,bw*Math.log10(c.lvl*1000)/3);
-  s+=G('a-fade',.5,T(bx,by+70,'β-galactosidase (log scale)','note start f11')+`<rect x="${bx}" y="${by+78}" width="${bw}" height="16" fill="none" stroke="${INK}" stroke-dasharray="3 3"/>`+box(bx,by+78,FX(lv),16,'#A9C4DC',2));
-  const p=para(bx,by+124,c.t,n?50:90,'lab start f13',17,.7);
-  const q=para(bx,p.y+10,'Jacob and Monod’s operon model (1961) came from this system. Catabolite repression by glucose works mainly through cAMP–CAP and through inducer exclusion: the glucose transporter’s EIIA blocks the lactose permease.',n?50:92,'note start f13',17,1);
+  const bw=n?320:420, lv=Math.max(4,bw*Math.log10(c.lvl/1e-4)/4);
+  let tk='';['0.01%','0.1%','1%','10%','100%'].forEach((t,i)=>{const x=bx+bw*i/4;tk+=ln(FX(x),by+94,FX(x),by+99,'#6A5B47',1)+T(FX(x),by+112,t,'mono '+(i===0?'start':i===4?'end':'mid')+' f10');});
+  s+=G('a-fade',.5,T(bx,by+70,n?'β-galactosidase (log scale, schematic)':'β-galactosidase, relative to full induction (log scale, schematic)','note start f11')+`<rect x="${bx}" y="${by+78}" width="${bw}" height="16" fill="none" stroke="${INK}" stroke-dasharray="3 3"/>`+box(bx,by+78,FX(lv),16,'#A9C4DC',2)+tk);
+  const p=para(bx,by+138,c.t,n?50:90,'lab start f13',17,.7);
+  const q=para(bx,p.y+10,'Jacob and Monod proposed the operon model from this system in 1961 and shared the 1965 Nobel Prize with Lwoff. The two-input truth table is the classical model; for the glucose–lactose pair, inducer exclusion by the glucose transporter’s EIIA carries most of the effect. IPTG and TMG are gratuitous inducers: they bind LacI but are not cleaved.',n?50:92,'note start f13',17,1);
   return {vb:n?slim(q.y+6):wide(q.y+8),s:s+p.s+q.s};
 }
 function scR2(n){
@@ -587,44 +596,46 @@ function scR2(n){
   s+=G('a-fade',.9,`<circle cx="${rx-16}" cy="${ry}" r="14" fill="${RECC}" fill-opacity=".55" stroke="${INK}"/>`+Tc(rx-16,ry+4,'D','#3A2E22',12,'mono mid','600')
     +`<rect x="${rx}" y="${ry-11}" width="30" height="22" rx="6" fill="${RECC}" fill-opacity=".3" stroke="${INK}"/>`
     +`<circle cx="${rx-16}" cy="${ry-19}" r="7" fill="${METC}" stroke="${INK}" stroke-width=".7"/>`+Tc(rx-16,ry-15,'P','#3A2E22',10,'mono mid','600')
-    +T(rx+36,ry-16,n?'regulator':'response regulator','note start f12'));
-  s+=G('a-fade',.6,arw(hx+30,my+24,rx-36,ry-6,{blue:1})+T(n?hx+26:(hx+rx)/2+6,my+(n?62:56),'His~P → Asp~P','mono '+(n?'start':'mid')+' f12 acc halo'));
+    +T(rx+36,ry-16,n?'regulator':'response regulator','note start f12')
+    +(n?'':T(rx+36,ry+2,'kinase also removes P','note start f12')));
+  s+=G('a-fade',.6,arw(hx+30,my+24,rx-36,ry-6,{blue:1})+T(n?hx+26:(hx+rx)/2+6,my+(n?62:56),'His-P → Asp-P','mono '+(n?'start':'mid')+' f12 acc halo'));
   /* DNA and target genes: phosphorylated RR binds the promoter */
   const dy=my+(n?98:96);
   s+=G('a-fade',1.3,dsDNA(n?40:150,R-10,dy-4,DNA,8)+`<rect x="${rx-10}" y="${dy-9}" width="26" height="18" rx="3" fill="#EFE6D2" stroke="${INK}" stroke-width=".8"/>`
     +gArrow(rx+22,dy,n?60:150,n?'genes':'target genes',METC,{h:18,fs:12})+arw(rx+3,ry+12,rx+3,dy-10,{blue:1})+T(rx-14,dy+24,'promoter','note mid f12'));
   let yy=my+(n?150:148);
-  const rows=[['CiaRH','cell wall stress and β-lactams','Streptococcus pneumoniae: controls the HtrA protease and small RNAs; mutations in it raise β-lactam resistance and lower competence.'],
-   ['ComDE','the peptide CSP','The competence circuit: ComD is the receptor for CSP, ComE switches on the early competence genes including comX.'],
-   ['WalRK (VicRK)','cell wall metabolism','Essential in most Firmicutes; controls autolysins and wall hydrolases, and so couples division to wall synthesis.'],
-   ['PhoPQ, EnvZ-OmpR','magnesium, osmolarity','The textbook Gram-negative pairs, and the systems in which cross-talk, phosphatase activity and signal integration were first worked out.']];
-  const t=n?wtable(n,['System','What it senses, and does'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,10],[96,41]],{y0:yy,d0:1.8})
+  const rows=[['CiaRH','cell-envelope stress','<i>S. pneumoniae</i>: 15 promoters, among them <i>htrA</i> and five small RNAs (Halfmann et al., 2007). <i>ciaH</i> mutations selected on cefotaxime raise β-lactam resistance and block competence (Guenzi et al., 1994).'],
+   ['ComDE','the peptide CSP','<i>S. pneumoniae</i>: ComD binds CSP; ComE-P activates the early competence transcripts, including <i>comAB</i>, <i>comCDE</i>, <i>comX</i> and <i>comW</i>.'],
+   ['WalRK (VicRK)','cell-wall homeostasis','Controls peptidoglycan hydrolases. Both proteins are essential in <i>B. subtilis</i> and <i>S. aureus</i>; in <i>S. pneumoniae</i> WalR is essential and WalK only conditionally so; constitutive <i>pcsB</i> expression bypasses the need (Ng et al., 2003).'],
+   ['PhoPQ, EnvZ–OmpR','Mg²⁺ and peptides; osmolarity','The enteric models: PhoQ senses low Mg²⁺ and cationic antimicrobial peptides (Bader et al., 2005); EnvZ–OmpR sets the ratio of the OmpF and OmpC porins.']];
+  const t=n?wtable(n,['System','What it senses, and does'],rows.map(r=>[r[0],r[1]+': '+r[2]]),[[10,10],[96,41]],{y0:yy,d0:1.8})
          :wtable(n,['System','Signal','What it controls'],rows,[[24,10],[120,22],[330,44]],{y0:yy,d0:1.8});
-  const b=bullets(n?24:30,t.y+14,[['One protein senses, another acts','The kinase autophosphorylates on a histidine and passes the phosphate to an aspartate on its partner, which then binds DNA. Separating sensing from acting lets the same signalling chemistry be reused: a genome typically carries twenty to seventy of these pairs, and they are mostly encoded as adjacent gene pairs.'],
-   ['Specificity is in the interface, and in the phosphatase','Cross-talk between pairs is rare in vivo, because the kinase–regulator interface has co-evolved and because most kinases also dephosphorylate their own partner, actively draining any phosphate that arrives from elsewhere.'],
-   ['They are drug targets and they are essential','WalRK is essential in Firmicutes, which makes it attractive; but because the output is a phosphorylation state rather than a stable product, inhibiting one is harder than it looks.']],n?44:88,{d0:2.4,gap:24});
+  const b=bullets(n?24:30,t.y+14,[['One protein senses, another acts','A dimeric histidine kinase autophosphorylates on a conserved histidine using ATP; the phosphoryl group then passes to an aspartate in the receiver domain of its partner, which usually binds DNA. The name dates from 1986 (Nixon, Ronson and Ausubel), the year Ninfa and Magasanik showed NtrB phosphorylating NtrC. <i>E. coli</i> K-12 has about 30 kinases; <i>S. pneumoniae</i> has 13 pairs and one orphan regulator, RitR.'],
+   ['Specificity lives in the interface, and in the phosphatase','Cross-talk is rare in vivo. A few co-evolving residues in the kinase and the receiver domain set partner choice, and swapping them rewires a pathway (Skerker et al., 2008). Most kinases are also phosphatases for their own regulator, which drains phosphate arriving from other kinases or from acetyl phosphate.'],
+   ['A kinase-null mutant is not a regulator-null mutant','Without its kinase a regulator can still be phosphorylated by acetyl phosphate or a non-cognate kinase. Pneumococcal WalK is only conditionally required, but losing it together with the capsule ligase CpsA, an LCP protein, is severely harmful (Zik et al., 2026).'],
+   ['Phosphorelays add checkpoints','His–Asp–His–Asp relays, such as Spo0F–Spo0B–Spo0A in sporulation and LuxU–LuxO in <i>Vibrio</i>, insert steps where other inputs can add or remove phosphate. Inhibitors exist, but a transient phosphorylation state is a harder target than an enzyme with a stable product.']],n?44:88,{d0:2.4,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+t.s+b.s};
 }
 
 function scR3(n){
   let s='';const y=n?52:58;
   const x=n?18:40, W=n?324:560;
-  const sig=[['σ70 / σA','housekeeping','the default; most promoters',CORE],
-   ['σS (RpoS)','stationary phase, stress','general stress response in enterics',TNC],
-   ['σ32 (RpoH)','heat','chaperones and proteases',PHG],
-   ['σE','envelope stress','periplasmic quality control',INTC],
-   ['σ54 (RpoN)','nitrogen, and more','needs an activator and ATP: a true enhancer-dependent promoter',PLS],
-   ['ECF sigmas','a specific stress','held by an anti-sigma in the membrane until released',METC]];
+  const sig=[['σ⁷⁰ / σA','housekeeping','reads −35 and −10 hexamers; RpoD in <i>E. coli</i>, SigA in Firmicutes',CORE],
+   ['σS (RpoS)','stationary phase, stress','translation is activated by the small RNAs DsrA, RprA and ArcZ with Hfq; RssB hands the protein to ClpXP',TNC],
+   ['σ³² (RpoH)','heat','an RNA thermometer in <i>rpoH</i> mRNA; DnaK and the FtsH protease hold the protein down',PHG],
+   ['σE (RpoE)','envelope stress','unfolded porins activate DegS, then RseP, to cleave the anti-sigma RseA',INTC],
+   ['σ⁵⁴ (RpoN)','nitrogen, and more','−24/−12 promoters; needs an AAA+ activator such as NtrC and ATP to open the DNA',PLS],
+   ['ECF sigmas','a specific stress','the largest family; each is held by its own anti-sigma, often in the membrane',METC]];
   let yy=y;
   sig.forEach((g,i)=>{const L=wrap(g[2],n?30:44);
     s+=G('a-fade',(i*.22).toFixed(2),`<rect x="${x}" y="${yy-11}" width="${n?14:16}" height="${n?14:16}" rx="3" fill="${g[3]}" fill-opacity=".6" stroke="${INK}" stroke-width=".7"/>`
       +T(x+(n?22:26),yy,g[0],'cname start f13')+T(x+(n?112:130),yy,g[1],'mono acc start f11')
       +L.map((l,j)=>T(x+(n?22:26),yy+16+j*14,l,'note start f11')).join(''));
     yy+=16+L.length*14+(n?12:12);});
-  const b=bullets(n?24:30,yy+8,[['A sigma factor is a promoter-recognition subunit','RNA polymerase core has no sequence specificity of its own. Which promoters are read depends on which sigma is bound, so swapping sigma factors replaces an entire transcriptional programme in one step.'],
-   ['Competition for a limited pool','There is not enough core polymerase for all the sigmas at once, so they compete, and the anti-sigma factors, the alarmone ppGpp and the protein Crl all shift the balance. Induction of one regulon is partly the repression of another.'],
-   ['Anti-sigma factors make the switch fast','Keeping a sigma pre-made but sequestered, and releasing it by proteolysis of its anti-sigma, gives a response in seconds. The extracytoplasmic function sigmas and their regulated intramembrane proteolysis are the clearest case.'],
-   ['And cascades of sigmas make development possible','If one sigma switches on the gene for the next, and that one for the next, the cell gets an ordered sequence of programmes — which is exactly how sporulation works.']],n?44:88,{d0:1.6,gap:24});
+  const b=bullets(n?24:30,yy+8,[['A sigma factor is the promoter-recognition subunit','Core RNA polymerase (α₂ββ′ω) has no promoter specificity of its own. Burgess, Travers, Dunn and Bautz purified σ as the missing factor in 1969. <i>E. coli</i> K-12 has seven sigma factors and <i>Streptomyces coelicolor</i> more than sixty; swapping sigma replaces a whole transcriptional programme in one step.'],
+   ['Competition for a limited pool','Sigmas compete for scarce core enzyme. 6S RNA (which binds the σ⁷⁰ holoenzyme; Wassarman and Storz, 2000), ppGpp with DksA and the protein Crl all tilt the balance towards σS in stationary phase, so inducing one regulon is partly the repression of another.'],
+   ['Anti-sigma factors make the switch fast','A sigma kept ready but sequestered answers within minutes, with no new synthesis. For σE, two proteases cut RseA in sequence (regulated intramembrane proteolysis, triggered by unfolded outer-membrane proteins; Walsh et al., 2003) and ClpXP removes the remnant.'],
+   ['Cascades of sigmas make development possible','In <i>B. subtilis</i> sporulation each sigma switches on the gene for the next, which gives an ordered sequence of programmes. <i>S. pneumoniae</i> sits at the other extreme: competence runs through a single alternative sigma, ComX (σX).']],n?44:88,{d0:1.6,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 /* ===================== Part II · signals ===================== */
@@ -645,19 +656,20 @@ function scR4(n){
   if(n)s+=G('a-fade',1,Tc(16,y+128,'below threshold the signal diffuses away;','#6A5B47',10,'mono start')
     +Tc(16,y+142,'above it, the receptor fires','#6A5B47',10,'mono start'));
   let yy=y+(n?168:148);
-  const rows=[['Gram-negative','acyl-homoserine lactones','Made by a LuxI-type synthase, diffuse freely across the membrane, bind a cytoplasmic LuxR-type regulator. Chain length and substitution give specificity between species.'],
-   ['Gram-positive','short peptides','Made as a precursor, cleaved and exported. Many are detected outside by a membrane histidine kinase (ComDE and AgrCA are the models); others, such as the Phr peptides of Bacillus, are imported by an oligopeptide permease and bind a cytoplasmic receptor.'],
-   ['Between species','AI-2, from LuxS','A furanosyl borate diester made by an enzyme in the activated methyl cycle. Whether it is a genuine interspecies signal or largely a metabolic by-product is still argued.'],
-   ['Within the host','host signals','Many systems also respond to host molecules — catecholamines, bile, mucin — so the circuit integrates “how many of us” with “where are we”.']];
-  const t=n?wtable(n,['Where','Signal, and how it works'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,12],[110,39]],{y0:yy,d0:1.2})
+  const rows=[['Gram-negative','acyl-homoserine lactones','A LuxI-type synthase makes them from S-adenosylmethionine and an acyl-ACP; they cross membranes and bind a cytoplasmic LuxR-type regulator. First seen as autoinduction of light in luminous marine bacteria (Nealson, Platt and Hastings, 1970).'],
+   ['Gram-positive','short peptides','Cut from a precursor and exported, then read outside by a histidine kinase (ComD, AgrC), or imported by an oligopeptide permease to bind a cytoplasmic receptor: Rap–Phr in <i>Bacillus</i>, TprA–PhrA in <i>S. pneumoniae</i> D39 (Hoover et al., 2015).'],
+   ['Many phyla','AI-2, from LuxS','A furanosyl borate diester in <i>Vibrio harveyi</i> (Chen et al., 2002), made from a by-product of the activated methyl cycle. Whether it is a true interspecies signal or largely a metabolic by-product is still argued.'],
+   ['Wired to RNA','Qrr small RNAs','In <i>Vibrio</i> at low density, LuxO-P drives Hfq-dependent Qrr sRNAs that destabilise the mRNA of the master regulator, LuxR in <i>V. harveyi</i> and HapR in <i>V. cholerae</i> (Lenz et al., 2004). In <i>V. cholerae</i> high density switches virulence and biofilm off.']];
+  const t=n?wtable(n,['Where','Signal, and how it works'],rows.map(r=>[r[0],r[1]+': '+r[2]]),[[10,12],[110,39]],{y0:yy,d0:1.2})
          :wtable(n,['Where','Signal','How it works'],rows,[[24,14],[150,22],[330,44]],{y0:yy,d0:1.2});
-  const b=bullets(n?24:30,t.y+14,[['It is not only about counting cells','The same measurement — how much of my own signal comes back — also reports how confined the space is and how fast the medium is flowing. Diffusion sensing and efficiency sensing are alternative readings of exactly the same circuit, and in a biofilm or a host compartment they matter more than cell number.'],
-   [n?'The output is a shared effort':'The output is usually something only worth doing together','Exoenzymes, siderophores, bioluminescence, virulence factors, competence, biofilm matrix. These are public goods: useless from one cell, effective from many — and therefore exploitable by cheats that stop producing and keep responding.']],n?44:88,{d0:2.2,gap:24});
+  const b=bullets(n?24:30,t.y+14,[['The idea dates from 1965, the name from 1994','Tomasz showed in 1965 that pneumococcal competence is controlled by a hormone-like cell product. Fuqua, Winans and Greenberg coined “quorum sensing” in 1994, and Håvarstein, Coomaraswamy and Morrison identified the pneumococcal signal, the 17-residue CSP, in 1995.'],
+   ['It is not only about counting cells','The same read-out reports confinement and flow (diffusion sensing; Redfield, 2002) or both at once (efficiency sensing; Hense et al., 2007). Pneumococcal CSP is largely retained on producer cells and spreads by contact (Prudhomme et al., 2016), and its threshold shifts with pH and antibiotic stress (Moreno-Gámez et al., 2017).'],
+   [n?'The output is a shared effort':'The output is usually something only worth doing together','Exoenzymes, siderophores, light, competence, matrix: useless from one cell, effective from many, and therefore open to cheats. <i>lasR</i> mutants of <i>Pseudomonas aeruginosa</i> stop paying yet still benefit (Diggle et al., 2007). Many circuits also read host cues, so they report where the cells are as well as how many.']],n?44:88,{d0:2.2,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+t.s+b.s};
 }
 
 function scR5(n){
-  /* cell picture: membrane, ComAB exporter, CSP outside, ComD kinase, ComE~P on three promoters (feedback), ComX to late genes */
+  /* cell picture: membrane, ComAB exporter, CSP outside, ComD kinase, ComE-P on three promoters (feedback), ComX to late genes */
   let s='';const X=v=>FX(n?16+(v-30)*0.5655:v,1), my=n?66:70, dy=my+(n?132:128);
   s+=G('a-fade',0,`<rect x="${X(30)}" y="${my-8}" width="${FX((n?328:580))}" height="16" fill="${CELLE}" opacity=".25"/>`+ln(X(30),my-8,X(610),my-8,CELLE,1.4)+ln(X(30),my+8,X(610),my+8,CELLE,1.4)
     +T(X(30),my-30,'outside','note start f12')+T(X(30),my+26,'cytoplasm','note start f12'));
@@ -674,10 +686,10 @@ function scR5(n){
     +`<rect x="${FX(dx-5)}" y="${my-10}" width="10" height="20" fill="${RECC}" fill-opacity=".6" stroke="${INK}" stroke-width=".7"/>`
     +`<rect x="${FX(dx-(n?11:14))}" y="${my+10}" width="${n?22:28}" height="18" rx="4" fill="${RECC}" fill-opacity=".6" stroke="${INK}"/>`
     +arw(+X(296),my-30,dx-(n?14:19),my-24,{})+T(FX(dx+(n?14:20)),my-22,'ComD','note start f12'));
-  /* ComE~P */
+  /* ComE-P */
   const ex=+X(450), ey=my+64;
-  s+=G('a-fade',1.1,arw(dx+(n?12:15),my+22,ex-(n?20:26),ey-6,{blue:1})+T(FX((dx+ex)/2+(n?14:22)),my+30,'~P','mono mid f12 acc')
-    +blob(ex,ey,n?31:36,12,RECC)+Tc(ex,ey+4,'ComE~P','#3A2E22',12,'mono mid','600'));
+  s+=G('a-fade',1.1,arw(dx+(n?12:15),my+22,ex-(n?20:26),ey-6,{blue:1})+T(FX((dx+ex)/2+(n?14:22)),my+30,'+P','mono mid f12 acc')
+    +blob(ex,ey,n?31:36,12,RECC)+Tc(ex,ey+4,'ComE-P','#3A2E22',12,'mono mid','600'));
   /* chromosome with three ComE-activated loci */
   const g=[[60,'comAB',INTC],[220,'comCDE',RECC],[420,'comX',PHG]], gw=n?54:100;
   let dna=dsDNA(+X(40),+X(600),dy-4,DNA,8);
@@ -685,17 +697,19 @@ function scR5(n){
   s+=G('a-fade',1.4,dna+T(X(600),dy-18,'chromosome','note end f12'));
   let fb='';g.forEach(([gx])=>fb+=arw(ex,ey+12,+X(gx)+4,dy-12,{blue:1}));
   s+=G('a-fade',1.7,fb+T(FX(ex+(n?8:39)),FX(ey+(n?-16:5)),n?'feedback':'positive feedback','mono start f12 acc halo'));
-  /* comC product goes to ComAB; comX to late genes */
+  /* comC product goes to ComAB; comX to late genes; DprA shut-off (inhibition, red) */
   s+=G('a-fade',2.0,`<path d="M${FX(+X(220)+gw*.6)} ${dy-12} Q${FX(+X(190))} ${my+62} ${FX(+X(140)+(n?8:13))} ${my+30}" stroke="${AXC}" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#ahp)"/>`
     +T(FX(+X(140)-4),my+(n?62:64),'pre-CSP','note end f12 halo')
-    +T(n?16:30,dy+62,n?'ComX (σX) → about 80 late genes:':'ComX (σX) → about 80 late genes: DNA uptake, RecA, DprA, and CbpD for fratricide','note start f12')
-    +(n?T(16,dy+78,'DNA uptake, RecA, DprA, CbpD','note start f12'):''));
-  const chain=[];
-  let yy=dy+(n?96:84);
-  const b=bullets(n?24:30,yy,[['A positive feedback loop with a twenty-minute window','ComE~P switches on comAB and comC as well as comX, so the signal amplifies itself and the whole population becomes competent almost at once. ComX is then degraded and the window closes; the cells cannot be induced again for a while.'],
-   ['Competence is a general stress response as well','Antibiotics that damage DNA or inhibit replication induce competence, and the CiaRH system holds it down. Calling it “a system for taking up DNA” understates it: the ComX regulon includes stress genes, and competent cells are physiologically distinct.'],
-   ['Fratricide supplies the substrate','Competent cells release CbpD, which with LytA and LytC lyses the non-competent members of the population. The DNA released is homologous, which is exactly what transformation needs — and the released cell contents include virulence factors.'],
-   ['The same architecture runs the bacteriocins','The blp locus uses a near-identical peptide–kinase–regulator circuit to control bacteriocin production, and is partly induced by CSP. Signal and response have been duplicated and re-used.']],n?44:88,{d0:2,gap:24});
+    +T(n?16:30,dy+62,n?'ComX (σX) with ComW → 19 late operons:':'ComX (σX) with ComW → 19 late operons (55 genes): DNA uptake, RecA, DprA, CbpD','note start f12')
+    +(n?T(16,dy+78,'DNA uptake, RecA, DprA, CbpD (55 genes)','note start f12'):''));
+  const sy=dy+(n?96:82);
+  s+=G('a-fade',2.3,n?Tc(16,sy,'shut-off: late protein DprA ⊣ ComE-P;',RED,12,'note start')+Tc(16,sy+16,'unphosphorylated ComE competes',RED,12,'note start')
+    :Tc(30,sy,'shut-off: the late protein DprA ⊣ ComE-P; unphosphorylated ComE competes for the same promoters',RED,12,'note start'));
+  let yy=sy+(n?40:26);
+  const b=bullets(n?24:30,yy,[['Positive feedback, then a programmed shut-off','ComE-P activates <i>comAB</i> and <i>comCDE</i> as well as <i>comX</i> and <i>comW</i>, so the signal amplifies itself and a culture switches on within minutes; competence peaks about 20 minutes after CSP. DprA, a late protein, then binds ComE-P and blocks its promoters (Mirouze et al., 2013), while unphosphorylated ComE competes for the same sites (Martin et al., 2013). The window does not close by proteolysis of σX or ComW (Piotrowski et al., 2009).'],
+   ['A stress response as much as a DNA-uptake system','<i>S. pneumoniae</i> lacks an SOS-like system. Mitomycin C, fluoroquinolones and aminoglycosides induce competence instead (Prudhomme et al., 2006), and drugs that stall replication raise the copy number of origin-proximal <i>comCDE</i> (Slager et al., 2014). In strain D39V, ComE directly controls 40 genes and ComX 55, and up to 17% of all genes change expression (Slager et al., 2019).'],
+   ['Fratricide supplies the DNA','Competent cells make the murein hydrolase CbpD and the two-peptide bacteriocin CibAB and protect themselves with ComM. Non-competent siblings are lysed with the help of LytA and LytC, releasing homologous DNA and virulence factors such as pneumolysin (Guiral et al., 2005).'],
+   ['The same architecture runs the bacteriocins','The <i>blp</i> locus uses a parallel peptide–kinase–regulator circuit (BlpC, BlpH, BlpR). ComE-P directly drives four <i>blp</i> transcripts, ten genes in all (Slager et al., 2019), so competence and bacteriocin attack are launched together.']],n?44:88,{d0:2,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
@@ -712,16 +726,17 @@ function scR6(n){
     +Tc(P.pp,yc+2,'ppGpp','#3A2E22',12,'mono mid','600')+T(P.pp,yc+(n?34:38),'the alarmone','note mid f12'));
   s+=G('a-fade',1.3,ln(P.pp+(n?23:25),yc-2,P.rr-(n?34:58),yc-2,'#A4473A',2)+ln(P.rr-(n?34:58),yc-11,P.rr-(n?34:58),yc+7,'#A4473A',2.4)
     +box(P.rr-(n?30:54),yc-16,n?60:122,28,'#EFE6D2',4)+Tc(P.rr+(n?0:7),yc+3,n?'rRNA':'rRNA promoters','#3A2E22',12,'mono mid','600')
-    +T((P.pp+P.rr)/2-(n?6:17),yc-12,n?'+ DksA':'with DksA, on RNAP','note mid f12'));
+    +T((P.pp+P.rr)/2-(n?6:17),yc-12,n?'+ DksA':'with DksA, on RNAP','note mid f12')
+    +T(P.rr+(n?0:7),yc+(n?34:38),'in <i>E. coli</i>','note mid f12'));
   let yy=y+(n?98:104);
-  const rows=[['Down','rRNA and tRNA synthesis','ppGpp with DksA binds RNA polymerase and destabilises open complexes at promoters with a GC-rich discriminator — which is exactly what ribosomal RNA promoters have. Ribosome synthesis stops within seconds.'],
-   ['Down','replication initiation, and elongation','In E. coli ppGpp blocks new rounds of initiation at oriC; in Bacillus (p)ppGpp inhibits the primase DnaG, which stalls replication forks.'],
-   ['Up','amino-acid biosynthesis, stress regulons','Sigma factor competition shifts towards σS and the alternative sigmas as σ70 holdings are released, so the general stress response comes on.'],
-   ['Up','tolerance and persistence','Slow growth makes most antibiotics less effective. ppGpp is central to antibiotic tolerance and to persister formation, though the simple story that it alone makes persisters has not survived scrutiny.']];
-  const t=n?wtable(n,['','What changes'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,5],[52,45]],{y0:yy,d0:1.6})
+  const rows=[['Down','rRNA and tRNA synthesis','<i>E. coli</i>: ppGpp binds two sites on RNA polymerase, one of them shared with DksA (Ross et al., 2016), and destabilises open complexes at promoters with a GC-rich discriminator. <i>B. subtilis</i>: (p)ppGpp does not act on RNA polymerase; it lowers GTP by inhibiting its synthesis (Kriel et al., 2012), and rRNA promoters that initiate with GTP fall silent (Krásný and Gourse, 2004).'],
+   ['Down','replication','<i>E. coli</i>: new rounds of initiation at <i>oriC</i> stop. <i>B. subtilis</i>: (p)ppGpp inhibits the primase DnaG and forks pause within minutes (Wang, Sanders and Grossman, 2007).'],
+   ['Up','amino-acid biosynthesis, stress regulons','With DksA, ppGpp directly activates amino-acid promoters (Paul, Berkmen and Gourse, 2005), and polymerase freed from rRNA operons is captured by σS and the other alternative sigmas.'],
+   ['Up','tolerance','Slow growth blunts most antibiotics, and ppGpp contributes to tolerance. The model in which ppGpp makes persisters through Lon and toxin–antitoxin modules (Maisonneuve et al., 2013) was retracted in 2018.']];
+  const t=n?wtable(n,['','What changes'],rows.map(r=>[r[0],r[1]+': '+r[2]]),[[10,5],[52,45]],{y0:yy,d0:1.6})
          :wtable(n,['','What changes','How'],rows,[[24,6],[80,22],[290,48]],{y0:yy,d0:1.6});
-  const b=bullets(n?24:30,t.y+14,[['One molecule, the whole physiology','RelA on the ribosome makes ppGpp when an uncharged tRNA enters the A site — the direct signal of amino-acid starvation. SpoT, and the single bifunctional Rel of Firmicutes, add and remove it in response to other limitations. The alarmone then reaches polymerase, replication, translation and the sigma pool at once.'],
-   ['It is the switch between growth and survival','Everything about fast growth — ribosomes, nucleotides, flagella — is expensive and useless under starvation. The stringent response is the one decision that reconfigures all of it, which is why it sits upstream of sporulation, competence, virulence and persistence in different species.']],n?44:88,{d0:2.4,gap:24});
+  const b=bullets(n?24:30,t.y+14,[['One alarmone, several synthetases','Cashel and Gallant found the “magic spots” in 1969. RelA, bound to a ribosome with an uncharged tRNA in the A site, makes pppGpp and ppGpp from GTP or GDP plus ATP. SpoT, a hydrolase and weak synthetase, answers other limitations. Firmicutes carry one bifunctional Rel plus small synthetases; in <i>S. pneumoniae</i> D39 Rel is the main source, and a <i>rel</i> deletion is severely attenuated in mice (Kazmierczak et al., 2009).'],
+   ['It is the switch between growth and survival','Ribosomes, nucleotides and flagella are expensive and useless under starvation. The alarmone reaches RNA polymerase or the GTP pool, replication, translation GTPases and the sigma pool at once, which is why it sits upstream of sporulation, competence, virulence and antibiotic tolerance in different species.']],n?44:88,{d0:2.4,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+t.s+b.s};
 }
 
@@ -736,12 +751,50 @@ function scR7(n){
   s+=G('a-fade',1,[[0,0],[1,0],[0,1],[1,1],[2,0]].map((g,i)=>cellRod(cx+(n?64:110)+g[0]*(n?26:34),y+26+g[1]*(n?16:20),n?22:28,n?6:7,{})).join('')
     +`<path d="M${cx+(n?48:92)} ${y+52} q${n?40:60} 10 ${n?80:120} 0" stroke="${METC}" stroke-width="4" fill="none" opacity=".6"/>`
     +T(cx+(n?84:130),y+(n?70:76),'sessile, matrix, biofilm','note mid f11'));
-  let yy=y+(n?96:104);
-  const b=bullets(n?24:30,yy,[['A second messenger with one job','Cyclic di-GMP is made by GGDEF-domain diguanylate cyclases and destroyed by EAL or HD-GYP phosphodiesterases. High levels favour attachment, matrix production and biofilm; low levels favour motility and dispersal. The system is found across most bacterial phyla.'],
-   ['Dozens of enzymes, local pools','A single genome may encode fifty GGDEF and EAL proteins. They are not redundant: many act locally, delivering or removing c-di-GMP at a specific effector, so the cell runs several private pools rather than one global concentration. This is why deleting one enzyme often does nothing.'],
-   ['Effectors are everywhere','PilZ domains, degenerate GGDEF proteins that have lost catalysis and become receptors, transcription factors, and riboswitches in the 5′ leaders of target messages. The same messenger is read at the level of protein activity and of transcription.'],
-   ['The Firmicute picture is different','Many Gram-positives, the pneumococcus among them, have little or no c-di-GMP signalling. Cyclic di-AMP matters more: it reports potassium and osmotic state and is essential in many species. The chemistry is similar; the question being answered is not.']],n?44:88,{d0:1.6,gap:24});
+  /* the enzymes that set the level */
+  s+=G('a-fade',1.3,n?T(cx,y+100,'2 GTP → c-di-GMP (GGDEF cyclases)','mono mid f10')+T(cx,y+116,'→ pGpG (EAL) or 2 GMP (HD-GYP)','mono mid f10')
+    :T(cx,y+108,'2 GTP → c-di-GMP (GGDEF cyclases) → pGpG (EAL) or 2 GMP (HD-GYP)','mono mid f11'));
+  let yy=y+(n?146:138);
+  const b=bullets(n?24:30,yy,[['A second messenger for lifestyle','Found in 1987 as the activator of cellulose synthase in <i>Acetobacter xylinum</i> (Ross et al., Benziman laboratory). GGDEF-domain diguanylate cyclases make it from two GTP; EAL phosphodiesterases open it to linear pGpG and HD-GYP enzymes take it to GMP. High levels favour adhesins, matrix and biofilm; low levels favour motility and dispersal.'],
+   ['Dozens of enzymes, local pools','<i>E. coli</i> K-12 has 29 GGDEF or EAL proteins, yet single deletions often give specific phenotypes: many cyclases and phosphodiesterases sit in complexes with their own effector and act locally (Sarenko et al., 2017). The cell runs several private pools as well as a global concentration.'],
+   ['Effectors at every level','PilZ domains (YcgR binds the flagellar motor and slows it; Boehm et al., 2010), degenerate GGDEF and EAL proteins that have become receptors, transcription factors, and riboswitches in mRNA leaders (Sudarsan et al., 2008). In <i>Streptomyces</i>, a tetramer of c-di-GMP dimerises the repressor BldD and holds back sporulation (Tschowri et al., 2014).'],
+   ['Not universal','Many Firmicutes, the pneumococcus among them, have little or no c-di-GMP signalling. There cyclic di-AMP carries more weight: see the next plate.']],n?44:88,{d0:1.6,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+}
+
+function scR7b(n){
+  /* c-di-AMP: made by CdaA, broken by GdpP/PgpH, closes K+ uptake (inhibition in red) */
+  let s='';const my=n?92:90, L=n?12:30, R=n?348:610, kx=n?190:292, yc=my+(n?66:62);
+  s+=G('a-fade',0,`<rect x="${L}" y="${my-8}" width="${R-L}" height="16" fill="#EDE0B8"/><path d="M${L+3} ${my-5} H${R} M${L+3} ${my+5} H${R}" stroke="#B89A5E" stroke-width="4.5" stroke-dasharray="0.1 7" stroke-linecap="round"/>`
+    +T(L,my-46,'outside','note start f12')+T(L,my+26,'cytoplasm','note start f12'));
+  /* K+ importer spanning the membrane */
+  s+=G('a-fade',.3,`<rect x="${kx-17}" y="${my-13}" width="34" height="26" rx="4" fill="${INTC}" fill-opacity=".6" stroke="${INK}"/>`
+    +arw(kx,my-46,kx,my-16,{})+T(kx,my-52,'K⁺','mono mid f12')
+    +(n?T(kx+24,my-34,'K⁺ importers','note start f12')+T(kx+24,my-19,'(TrkH–CabP, KimA)','note start f12')
+       :T(kx+24,my-24,'K⁺ importers: TrkH with CabP, KimA','note start f12')));
+  /* synthesis and breakdown */
+  const ax=n?34:52, cdx=n?86:150, px=n?292:363;
+  s+=G('a-fade',.7,T(ax,yc+4,n?'ATP':'2 ATP','mono mid f12')+arw(ax+(n?16:24),yc,cdx-(n?26:34),yc,{})
+    +prot(cdx,yc,n?24:30,13,RECC,'CdaA',{fs:12})+T(cdx,yc+(n?30:30),n?'cyclase':'diadenylate cyclase','note mid f12')
+    +arw(cdx+(n?26:32),yc,kx-(n?40:44),yc,{blue:1}));
+  s+=G('a-fade',1.1,`<ellipse cx="${kx}" cy="${yc}" rx="${n?38:40}" ry="17" fill="${METC}" fill-opacity=".7" stroke="${INK}"/>`
+    +Tc(kx,yc+4,'c-di-AMP','#3A2E22',12,'mono mid','600'));
+  s+=G('a-fade',1.4,arw(kx+(n?40:44),yc,px+(n?14:30),yc,{})+T(px-(n?12:0),yc-10,'GdpP, PgpH','note mid f12')
+    +(n?T(px+18,yc+4,'pApA','mono start f12'):T(px+38,yc+4,'pApA → 2 AMP','mono start f12'))
+    +T(px-(n?12:0),yc+30,n?'breakdown':'phosphodiesterases','note mid f12'));
+  /* inhibition of K+ uptake */
+  s+=G('a-fade',1.8,ln(kx,yc-18,kx,my+19,'#A4473A',2)+ln(kx-9,my+19,kx+9,my+19,'#A4473A',2.4)
+    +Tc(kx+12,(yc-18+my+19)/2+5,'closes uptake',RED,12,'note start'));
+  let yy=yc+(n?62:60);
+  const rows=[['Make','DAC domain: CdaA, DisA','Two ATP are joined. DisA, the first cyclase found (Witte et al., 2008), is a DNA-integrity checkpoint protein of <i>B. subtilis</i>. <i>S. pneumoniae</i> D39 has a single cyclase, CdaA (DacA, SPD_1392).'],
+   ['Break','GdpP (DHH–DHHA1), PgpH (HD)','Cut to linear pApA and on to AMP; PgpH was added in 2015 (Huynh et al.). The pneumococcus has two DHH-family enzymes: Pde1 makes pApA, while Pde2 takes c-di-AMP or pApA to AMP (Bai et al., 2013).'],
+   ['Read','K⁺ transporter gates, a riboswitch','Binding closes K⁺ uptake. Pneumococcal CabP binds c-di-AMP, and potassium uptake through CabP and TrkH is then impaired (Bai et al., 2014). In <i>B. subtilis</i> a riboswitch in the leader of <i>kimA</i> (<i>ydaO</i>) turns the importer gene off (Gundlach et al., 2017).']];
+  const t=n?wtable(n,['Step','Proteins, and what is known'],rows.map(r=>[r[0],r[1]+': '+r[2]]),[[10,6],[60,45]],{y0:yy,d0:2})
+         :wtable(n,['Step','Proteins','What is known'],rows,[[24,6],[84,26],[300,47]],{y0:yy,d0:2});
+  const b=bullets(n?24:30,t.y+14,[['Essential, and toxic in excess','Cyclic di-AMP, recognised as a bacterial messenger in 2008, is essential on rich media in many Firmicutes, yet too much is also harmful. A <i>B. subtilis</i> strain that makes none grows only when potassium is kept low, which identified control of K⁺ homeostasis as the essential function (Gundlach et al., 2017).'],
+   ['Turgor and the cell wall','By closing uptake of K⁺ and compatible solutes the messenger sets turgor, and turgor must match the strength of the wall. In <i>S. aureus</i>, <i>gdpP</i> mutations that raise c-di-AMP alter cell size and tolerance of envelope stress (Corrigan et al., 2011).'],
+   ['The host listens too','c-di-AMP secreted by intracellular <i>Listeria monocytogenes</i> triggers a type I interferon response in the infected cell (Woodward, Iavarone and Portnoy, 2010). The same nucleotide is thus a bacterial signal and a pattern recognised by innate immunity.']],n?44:88,{d0:2.6,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+t.s+b.s};
 }
 /* ===================== Part III · development ===================== */
 function scR8(n){
@@ -769,25 +822,25 @@ function scR8(n){
     s+=G('a-fade',(k*.5).toFixed(1),cell(110,oy,k)+T(240,oy+4,labs[k],'note start f12'));});
     var yy=y+30+4*66-6;
     s+=G('a-fade',2,T(16,yy,'blue: mother-cell sigma · dark: forespore sigma','note start f12'));yy+=14;}
-  const stages=[['Spo0A~P','A phosphorelay — KinA–E, Spo0F, Spo0B — integrates starvation, cell density and the state of the chromosome. Only when Spo0A phosphorylation passes a threshold does the cell commit. Up to that point the decision is reversible.'],
-   ['σH, then σF and σE','σH prepares the cell; the asymmetric septum then separates a small forespore from a large mother cell. σF becomes active only in the forespore, σE only in the mother cell — compartment-specific from the first division.'],
-   ['σG and σK','σF switches on the signal that activates σE; σE switches on the signal that activates σG; σG switches on the signal that activates σK. Each compartment licenses the next step in the other — criss-cross regulation, and the reason the sequence cannot run out of order.'],
-   ['Coat, cortex, lysis','The mother cell engulfs the forespore, builds the cortex and deposits the coat, then lyses to release a dormant spore that can survive heat, desiccation and years of starvation.']];
+  const stages=[['Spo0A-P','A phosphorelay (kinases KinA to KinE, then Spo0F and Spo0B; Burbulys, Trach and Hoch, 1991) integrates starvation, cell density and the state of the chromosome. Spo0A-P rises gradually: low levels switch on biofilm matrix and the cannibalism toxins that delay sporulation (González-Pastor, Hobbs and Losick, 2003); high levels start it.'],
+   ['σH, then σF and σE','σH prepares the cell; the asymmetric septum then separates a small forespore from a large mother cell. σF becomes active only in the forespore, when the septum-bound phosphatase SpoIIE triggers its release from the anti-sigma SpoIIAB; σE becomes active only in the mother cell.'],
+   ['σG and σK','Each step is licensed from across the septum. σF makes SpoIIR, which triggers processing of pro-σE; σE builds the channel that sustains σG in the forespore; σG makes SpoIVB, which triggers processing of pro-σK. This is criss-cross regulation (Losick and Stragier, 1992), and it is why the sequence cannot run out of order.'],
+   ['Coat, cortex, lysis','The mother cell engulfs the forespore, lays down the peptidoglycan cortex and the protein coat, then lyses. Commitment comes only after the asymmetric division: before it, added nutrients let the cell resume growth (Dworkin and Losick, 2005).']];
   if(n){stages.forEach((st,i)=>{const b=boxItem(16,yy,332,st[0],st[1],{num:i+1,cw:6.1});s+=G('a-fade',(2+i*.3).toFixed(1),b.s);yy+=b.h+9;});}
   else{stages.forEach((st,i)=>{const b=boxItem(24,yy,592,st[0],st[1],{num:i+1,cw:6.3});s+=G('a-fade',(2+i*.3).toFixed(1),b.s);yy+=b.h+10;});}
-  const p=para(n?16:24,yy+8,'Sporulation is the clearest developmental programme in bacteria: an irreversible commitment, an asymmetric division, two cell types with different transcriptional programmes, and a signalling exchange that enforces the order of events. Everything in it is built from the regulatory parts in the first part of this deck.',n?50:92,'note start f13',17,3.2);
+  const p=para(n?16:24,yy+8,'Sporulation in <i>Bacillus subtilis</i> is the clearest developmental programme in bacteria: a commitment point, an asymmetric division, two cell types with different transcriptional programmes, and a signalling exchange that enforces the order of events. Clostridia sporulate without the phosphorelay: orphan kinases phosphorylate Spo0A directly.',n?50:92,'note start f13',17,3.2);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
 function scR9(n){
-  const rows=[['Caulobacter crescentus','an asymmetric cell cycle','Every division makes a stalked cell and a motile swarmer. Three master regulators — CtrA, GcrA and DnaA — are made and destroyed in sequence, and CtrA is both a transcription factor and a block on replication initiation. The cycle is driven by regulated proteolysis as much as by transcription.'],
-   ['Myxococcus xanthus','multicellular fruiting bodies','On starvation, about a hundred thousand cells move together, mound up, and a fraction differentiate into myxospores while the rest lyse. Coordination uses contact-dependent C-signalling and a travelling wave of motility reversals.'],
-   ['Streptomyces','hyphae, aerial growth, spore chains','A mycelium grows, then raises aerial hyphae that septate into chains of spores; antibiotics are made as part of the same programme, under bld and whi gene control. Development and secondary metabolism are one regulatory problem.'],
-   ['Biofilms','a structured community','Matrix production, channels, and distinct subpopulations with different expression. Not a programme in the sporulation sense, but it is coordinated, spatially organised and developmentally staged, with dispersal as a regulated final step.']];
-  const t=n?wtable(n,['Organism','The programme'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,13],[118,38]],{y0:30})
+  const rows=[['<i>Caulobacter crescentus</i>','an asymmetric cell cycle','Every division yields a stalked cell and a motile swarmer. CtrA, GcrA, DnaA and the methyltransferase CcrM act in sequence; CtrA-P both drives transcription and blocks the origin of replication, and ClpXP clears it at the stalked pole. A rise in c-di-GMP marks the swarmer-to-stalked transition.'],
+   ['<i>Myxococcus xanthus</i>','multicellular fruiting bodies','On starvation about a hundred thousand cells move together and mound up; a fraction differentiate into myxospores while many of the rest lyse. Coordination uses the diffusible A-signal, contact-dependent C-signalling and travelling waves of motility reversals.'],
+   ['<i>Streptomyces</i>','hyphae, aerial growth, spore chains','A mycelium raises aerial hyphae that septate into chains of spores, with antibiotics made alongside, under <i>bld</i> and <i>whi</i> genes. BldD bound to tetrameric c-di-GMP represses sporulation genes during vegetative growth (Tschowri et al., 2014).'],
+   ['Biofilms','a structured community','Matrix producers, motile cells and spore formers coexist in a <i>B. subtilis</i> biofilm, set by the level of Spo0A-P. Not a programme in the sporulation sense, but spatially organised and staged, with dispersal as a regulated last step.']];
+  const t=n?wtable(n,['Organism','The programme'],rows.map(r=>[r[0],r[1]+': '+r[2]]),[[10,13],[118,38]],{y0:30})
          :wtable(n,['Organism','Programme','What is interesting about it'],rows,[[24,16],[190,20],[370,39]],{y0:30});
-  const b=bullets(n?24:30,t.y+14,[['Development is not a eukaryotic invention','Cell-type differentiation, irreversible commitment, spatial patterning and programmed lysis are all present in bacteria, and in several unrelated lineages. What is absent is a germ line and the long developmental cascades of animals.'],
-   ['Proteolysis is as important as transcription','ClpXP and its adaptors set the timing in Caulobacter, in sporulation, and in the heat-shock response. A programme that must be fast and irreversible usually ends in regulated destruction of a protein rather than in a change of promoter activity.']],n?44:88,{d0:1.8,gap:24});
+  const b=bullets(n?24:30,t.y+14,[['Development is not a eukaryotic invention','Cell-type differentiation, commitment, spatial patterning and programmed lysis are all present in bacteria, and in several unrelated lineages. What is absent is a germ line and the long developmental cascades of animals.'],
+   ['Proteolysis and second messengers matter as much as transcription','ClpXP and its adaptors set the timing in <i>Caulobacter</i>, and regulated proteolysis releases or removes sigma factors in sporulation and in the stress responses. c-di-GMP recurs as the developmental signal in <i>Caulobacter</i> and <i>Streptomyces</i>. A step that must be fast and irreversible usually ends in the destruction of a protein.']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:t.s+b.s};
 }
 
@@ -799,24 +852,26 @@ function scR10(n){
   s+=G('a-fade',.4,xyCurve(P,t=>t*t*1.05,{col:CORE,n:120}));
   s+=G('a-fade',.9,xyCurve(P,t=>t*10.5,{col:CLOUD,n:60,dash:'6 4'}));
   s+=G('a-fade',1.3,xyPts(P,[[0.6,0.4],[2.1,4.6],[4.6,22],[6.3,42],[9.1,88]],{col:PHG,r:3.6}));
-  s+=G('a-fade',1.6,keyRow(n?22:P.x+8,P.y+P.h+(n?44:46),[['observed: roughly the square of genome size',CORE],['linear, for comparison',CLOUD]],{rh:16,fs:'f11'}));
-  let y=P.y+P.h+(n?94:96);
-  const b=bullets(n?24:30,y,[['Regulation scales faster than gene number','Across sequenced bacteria the number of transcription factors rises roughly as the square of genome size. A genome twice as large has about four times as many regulators — because each new function has to be coordinated with everything already there.'],
-   ['Which puts a ceiling on genome size','Extrapolating the relationship, beyond about 20,000 genes (roughly 20 megabases) every new gene would need more than one new regulator, which is within a factor of two of the largest bacterial genomes observed. Whether this is a genuine limit or a coincidence of sampling is still argued, but the scaling itself is robust.'],
-   ['Regulation is also expensive to run','Transcription factors must be made, and promoters must be bound. Unused regulatory capacity is lost quickly: reduced genomes lose regulators faster than they lose metabolic genes, because a small, constant environment needs few decisions.'],
+  s+=G('a-fade',1.6,keyRow(n?22:P.x+8,P.y+P.h+(n?44:46),[['trend: roughly the square of genome size',CORE],['linear, for comparison',CLOUD],['points: schematic genomes on the trend',PHG]],{rh:16,fs:'f11'}));
+  let y=P.y+P.h+(n?110:112);
+  const b=bullets(n?24:30,y,[['Regulation scales faster than gene number','Across sequenced bacteria the number of transcription regulators rises roughly as the square of gene number (van Nimwegen, 2003; Croft et al., 2003), a scaling that holds across clades and lifestyles (Molina and van Nimwegen, 2009). A genome twice as large has about four times as many regulators, because each new function has to be coordinated with what is already there.'],
+   ['Which may put a ceiling on genome size','Extrapolated, beyond about 20,000 genes every new gene would need more than one new regulator (Croft et al., 2003). The largest complete bacterial genome reported so far, <i>Minicystis rosea</i> at 16.04 Mb (2021), lies below that. Whether this is a true limit or a coincidence of sampling is still argued; the scaling itself is robust.'],
+   ['Regulation is also expensive to run','Transcription factors must be made and promoters must be bound. Unused regulatory capacity is lost quickly: reduced genomes lose regulators faster than they lose metabolic genes, because a small, constant environment needs few decisions.'],
    ['And this is why specialists look simple','An obligate intracellular pathogen in a constant environment can run most of its genome constitutively. Complexity of regulation is a statement about the variability of the environment, not about the sophistication of the organism.']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 const REGQ=[
- {q:'A response comes on only if the inducing signal is present for more than about twenty minutes, and switches off immediately when it goes.',a:'A coherent feed-forward loop',t:'The regulator acts both directly and through a slow intermediate, and the target needs both. Persistence is required to turn on, because the intermediate has to accumulate; removal is immediate, because the direct input disappears at once. It is a noise filter.'},
- {q:'A gene is induced by a peptide that cannot cross the membrane.',a:'A two-component system',t:'If the signal stays outside, the sensing must happen outside. A membrane histidine kinase detects it and passes a phosphate to a cytoplasmic response regulator. This is why peptide signals such as CSP and AIP are read by two-component systems, while AHLs, which cross the membrane, are read by cytoplasmic receptors.'},
- {q:'An entire transcriptional programme is replaced within a minute of the stress, with no new protein synthesis needed.',a:'An anti-sigma factor released',t:'The sigma factor was already made and held inactive. Proteolysis of its anti-sigma releases it, and it competes for core polymerase immediately. Requiring new synthesis would take far longer.'},
- {q:'Ribosomal RNA synthesis stops within seconds of amino-acid starvation.',a:'The stringent response',t:'An uncharged tRNA in the ribosomal A site activates RelA, which makes ppGpp. With DksA it destabilises open complexes at rRNA promoters, which have a GC-rich discriminator. Nothing else acts that fast on that specific promoter class.'},
- {q:'Deleting one of fifty diguanylate cyclases in a genome produces a clear and specific biofilm defect.',a:'Local signalling',t:'If c-di-GMP were a single global pool, one of fifty enzymes would barely matter. Specific phenotypes from single deletions are evidence that the enzyme acts locally, delivering the messenger to a particular effector.'},
+ {q:'A response comes on only if the inducing signal persists for many minutes, and switches off immediately when it goes.',a:'A coherent feed-forward loop',t:'The regulator acts both directly and through a slow intermediate, and the target needs both. Persistence is required to turn on, because the intermediate has to accumulate; removal is immediate, because the direct input disappears at once. It is a sign-sensitive delay, and so a noise filter (Mangan, Zaslaver and Alon, 2003).'},
+ {q:'A gene is induced by a peptide that cannot cross the membrane.',a:'A two-component system',t:'If the signal stays outside, the sensing must happen outside. A membrane histidine kinase detects it and passes a phosphate to a cytoplasmic response regulator. This is why peptide signals such as CSP and AIP are read by two-component systems, while acyl-homoserine lactones, which cross the membrane, are read by cytoplasmic receptors.'},
+ {q:'An entire transcriptional programme is replaced within minutes of the stress, with no new protein synthesis needed.',a:'An anti-sigma factor released',t:'The sigma factor was already made and held inactive. Proteolysis of its anti-sigma releases it, and it competes for core polymerase immediately. Requiring new synthesis would take far longer.'},
+ {q:'Ribosomal RNA synthesis stops within seconds of amino-acid starvation.',a:'The stringent response',t:'An uncharged tRNA in the ribosomal A site activates RelA, which makes ppGpp. In <i>E. coli</i>, ppGpp with DksA destabilises open complexes at rRNA promoters, which have a GC-rich discriminator; in <i>B. subtilis</i> the same alarmone lowers GTP, the initiating nucleotide of rRNA promoters.'},
+ {q:'Deleting one of 29 GGDEF or EAL genes in a genome produces a clear and specific biofilm defect.',a:'Local signalling',t:'If c-di-GMP were a single global pool, one enzyme among many would barely matter. Specific phenotypes from single deletions are evidence that the enzyme acts locally, delivering the messenger to a particular effector.'},
  {q:'A developmental step in one compartment cannot begin until a step in the other compartment has finished.',a:'Criss-cross regulation',t:'Sporulation enforces order by making each compartment produce the signal that activates the next sigma factor in the other. The sequence cannot run ahead of itself because the licence to proceed comes from the other cell.'},
- {q:'Competence appears in almost the whole population at once, then disappears, and cannot be re-induced for some time.',a:'Positive feedback with a built-in shut-off',t:'The peptide signal induces its own synthesis and export, so once the threshold is crossed the whole population is recruited within minutes. ComX is then degraded and the window closes — a pulse, not a steady state.'},
- {q:'A reduced, host-restricted genome has lost a far higher proportion of its regulators than of its metabolic genes.',a:'Regulation is for variable environments',t:'In a constant environment most genes can be expressed constitutively, so regulatory capacity is the first thing to become dispensable. The same scaling in reverse explains why large soil genomes are so regulator-rich.'}];
+ {q:'Competence appears in almost the whole population at once, then disappears, and cannot be re-induced for some time.',a:'Positive feedback with a built-in shut-off',t:'The peptide signal induces its own synthesis and export, so once the threshold is crossed the whole population is recruited within minutes. A late protein, DprA, then inactivates ComE-P and the window closes: a pulse, not a steady state.'},
+ {q:'A reduced, host-restricted genome has lost a far higher proportion of its regulators than of its metabolic genes.',a:'Regulation is for variable environments',t:'In a constant environment most genes can be expressed constitutively, so regulatory capacity is the first thing to become dispensable. The same scaling in reverse explains why large soil genomes are so regulator-rich.'},
+ {q:'Deleting a sensor kinase turns its regulon on constitutively, instead of off.',a:'The kinase is also the phosphatase',t:'Many histidine kinases dephosphorylate their own regulator when the signal is absent. Without the kinase, phosphate from acetyl phosphate or a non-cognate kinase accumulates on the regulator and nothing removes it. Kinase-null and regulator-null mutants need not look alike.'},
+ {q:'A nucleotide cyclase cannot be deleted on rich medium, but the deletion is viable when potassium is kept low.',a:'An essential second messenger: c-di-AMP',t:'Cyclic di-AMP closes potassium uptake. Without it the importers run unchecked and potassium becomes toxic; limiting external K⁺ removes the need for the brake. This was shown in <i>B. subtilis</i> (Gundlach et al., 2017).'}];
 let rSel2=0;
 function scR11(n){
   const q=REGQ[rSel2];let s='',y=34;
@@ -840,18 +895,19 @@ function scR11(n){
 
 const NAR='Narrator';
 const S=[
- {p:1,title:'Operons, regulons, modulons',draw:scR1,text:"Regulation in bacteria is organised in nested layers: an operon is one message, a regulon is everything one regulator controls, and a modulon is everything that responds to one condition. A handful of global regulators account for half of all transcriptional control, and the hierarchy is shallow, because a long cascade is slow."},
- {p:1,title:'The lac operon',chips:'lac',draw:scLac,text:"The lac operon reads two inputs. The repressor LacI reports whether lactose is present; CAP bound to cAMP reports whether glucose is scarce. Pick a condition to see how the two combine. Only lactose without glucose gives full expression."},
- {p:1,title:'Two-component systems',draw:scR2,text:"The standard bacterial sensor is a pair: a membrane kinase that autophosphorylates on a histidine, and a response regulator that receives the phosphate on an aspartate and binds DNA. Separating sensing from acting lets the same chemistry be reused for dozens of signals in one genome, with specificity enforced at the interface and by the kinase's own phosphatase activity."},
- {p:1,title:'Sigma factors',draw:scR3,text:"RNA polymerase core cannot recognise a promoter by itself. The sigma factor does that, so exchanging sigma factors replaces an entire programme in a single step. Sigmas compete for a limited pool of core enzyme, are held inactive by anti-sigma factors until needed, and can be arranged in cascades — which is what makes development possible."},
- {p:2,title:'Quorum sensing',draw:scR4,text:"A cell makes a small signal, releases it, and measures how much comes back. Gram-negatives use diffusible acyl-homoserine lactones and a cytoplasmic receptor; Gram-positives use peptides, most often read by a membrane kinase. The measurement reports cell density, but equally reports confinement and flow — which is why it is better thought of as asking whether a shared effort is worth starting."},
- {p:2,title:'The pneumococcal competence circuit',draw:scR5,text:"Competence in Streptococcus pneumoniae is a quorum circuit with positive feedback and a timer. The peptide CSP accumulates, ComD and ComE switch on the early genes including the alternative sigma factor ComX, about eighty late genes follow, and the window closes after twenty minutes. The same circuit also triggers fratricide, which supplies the DNA."},
- {p:2,title:'The stringent response',draw:scR6,text:"When an uncharged tRNA enters the ribosomal A site, RelA makes ppGpp. That one molecule stops ribosomal RNA synthesis within seconds, slows replication, shifts the sigma factor balance towards stress regulons, and shifts the cell from growth to survival. It sits upstream of sporulation, virulence, competence and antibiotic tolerance in different species."},
- {p:2,title:'Cyclic nucleotide messengers',draw:scR7,text:"Cyclic di-GMP controls the choice between swimming and settling: high levels mean attachment, matrix and biofilm, low levels mean motility. A genome may encode fifty enzymes that make or destroy it, acting in local pools delivered to specific effectors. In many Gram-positives cyclic di-AMP matters more, reporting potassium and osmotic state."},
- {p:3,title:'Sporulation',draw:scR8,text:"Sporulation is the clearest developmental programme in bacteria. A phosphorelay integrates several inputs until the cell commits; an asymmetric septum creates two cells with different fates; and four sigma factors act in sequence, each compartment producing the signal that licenses the next step in the other. The order cannot be broken."},
- {p:3,title:'Other developmental programmes',draw:scR9,text:"Caulobacter divides asymmetrically every cycle under three master regulators; Myxococcus builds multicellular fruiting bodies on starvation; Streptomyces raises aerial hyphae and spore chains alongside antibiotic production; biofilms are spatially organised communities with regulated dispersal. Differentiation and commitment are not eukaryotic inventions."},
- {p:3,title:'What regulation costs',draw:scR10,text:"The number of transcription factors rises roughly as the square of genome size, because every new function must be coordinated with everything already present. That scaling is thought to set a practical ceiling on bacterial genome size, and in reverse it explains why reduced, host-restricted genomes shed regulators fastest."},
- {p:3,title:'Reading a regulatory phenotype',chips:'reg',draw:scR11,text:"The architecture of a circuit usually leaves a recognisable signature in its behaviour: how fast it responds, whether it filters transients, whether it is reversible, and whether new protein synthesis is required. Pick an observation to see what it points to."}];
+ {p:1,title:'Operons, regulons, modulons',draw:scR1,text:"Regulation in bacteria is organised in nested layers. An operon is one message; a regulon is every operon that one regulator controls directly; a modulon is a set of regulons that also share a global regulator such as CRP. A stimulon, by contrast, is defined by the experiment: every gene that answers one stimulus. In <i>E. coli</i> seven global regulators directly modulate about half of all genes, the hierarchy is shallow because long cascades are slow, and a few network motifs recur because they do useful things."},
+ {p:1,title:'The lac operon',chips:'lac',draw:scLac,text:"The <i>lac</i> operon of <i>E. coli</i> reads two inputs. The repressor LacI reports whether inducer is present inside the cell; CAP bound to cAMP helps RNA polymerase at a weak promoter. Pick a condition to see how the two combine. Only lactose without glucose gives full expression, and for the glucose plus lactose case the decisive step is inducer exclusion: glucose transport keeps lactose out, so the repressor stays on."},
+ {p:1,title:'Two-component systems',draw:scR2,text:"The standard bacterial sensor is a pair: a membrane kinase that autophosphorylates on a histidine, and a response regulator that receives the phosphoryl group on an aspartate and binds DNA. Specificity is enforced at the kinase–regulator interface and by the kinase’s own phosphatase activity. The details differ by organism: WalRK is essential as a pair in <i>B. subtilis</i>, while in <i>S. pneumoniae</i> WalR is essential and WalK only conditionally so."},
+ {p:1,title:'Sigma factors',draw:scR3,text:"RNA polymerase core cannot recognise a promoter by itself. The sigma factor does that, so exchanging sigma factors replaces an entire programme in a single step. Sigmas compete for a limited pool of core enzyme and are controlled at every level: by small RNAs and an RNA thermometer, by anti-sigma factors released through proteolysis, and by adaptors that deliver them to proteases. Arranged in cascades, they make development possible."},
+ {p:2,title:'Quorum sensing',draw:scR4,text:"A cell makes a small signal, releases it, and measures how much comes back. Gram-negatives typically use diffusible acyl-homoserine lactones and a cytoplasmic receptor; Gram-positives use peptides, read by a membrane kinase or imported to a cytoplasmic receptor. In <i>Vibrio</i> the output is wired through small RNAs. The measurement reports cell density, but equally confinement, flow and stress, so it is better thought of as asking whether a shared effort is worth starting."},
+ {p:2,title:'The pneumococcal competence circuit',draw:scR5,text:"Competence in <i>Streptococcus pneumoniae</i> is a peptide circuit with positive feedback and a programmed shut-off. CSP accumulates; ComD phosphorylates ComE; ComE-P switches on the early genes, including those for the alternative sigma factor ComX and its helper ComW; ComX then drives 19 late operons. One late protein, DprA, binds ComE-P and closes the window. The pneumococcus has no SOS response, and competence, induced by antibiotic stress, takes its place."},
+ {p:2,title:'The stringent response',draw:scR6,text:"When an uncharged tRNA enters the ribosomal A site, RelA makes the alarmone ppGpp. In <i>E. coli</i> it binds RNA polymerase with DksA and shuts down ribosomal RNA promoters within seconds; in <i>B. subtilis</i> it reaches the same end by lowering GTP. It also slows replication and shifts the sigma balance towards stress regulons. The alarmone contributes to antibiotic tolerance, but the best-known persister model built on it was retracted in 2018."},
+ {p:2,title:'Cyclic di-GMP: swim or settle',draw:scR7,text:"Cyclic di-GMP controls the choice between swimming and settling: high levels mean attachment, matrix and biofilm, low levels mean motility and dispersal. GGDEF cyclases make it and EAL or HD-GYP phosphodiesterases destroy it. <i>E. coli</i> K-12 has 29 such proteins, many acting in local pools delivered to specific effectors, from the flagellar motor brake YcgR to riboswitches."},
+ {p:2,title:'Cyclic di-AMP: potassium and turgor',draw:scR7b,text:"In many Firmicutes, the pneumococcus among them, cyclic di-AMP matters more than cyclic di-GMP. A single cyclase, CdaA, makes it; phosphodiesterases break it down. Its main job is to close potassium uptake, shown here as the red bar on the importer, and so to set turgor. It is essential on rich media and harmful in excess, and the host’s innate immune system recognises it."},
+ {p:3,title:'Sporulation',draw:scR8,text:"Sporulation in <i>Bacillus subtilis</i> is the clearest developmental programme in bacteria. A phosphorelay integrates several inputs and raises Spo0A-P gradually; an asymmetric septum creates two cells with different fates; and four sigma factors act in sequence, each compartment producing the signal that licenses the next step in the other. Commitment comes only after the asymmetric division."},
+ {p:3,title:'Other developmental programmes',draw:scR9,text:"<i>Caulobacter</i> divides asymmetrically every cycle under a small set of master regulators; <i>Myxococcus</i> builds multicellular fruiting bodies on starvation; <i>Streptomyces</i> raises aerial hyphae and spore chains alongside antibiotic production, with c-di-GMP holding the programme back; biofilms are spatially organised communities with regulated dispersal. Differentiation and commitment are not eukaryotic inventions."},
+ {p:3,title:'What regulation costs',draw:scR10,text:"The number of transcription regulators rises roughly as the square of genome size, because every new function must be coordinated with everything already present. Extrapolated, that scaling would exhaust itself at about 20,000 genes, above the largest bacterial genome sequenced so far. In reverse it explains why reduced, host-restricted genomes shed regulators fastest. The points on the plot are schematic."},
+ {p:3,title:'Reading a regulatory phenotype',chips:'reg',draw:scR11,text:"The architecture of a circuit usually leaves a recognisable signature in its behaviour: how fast it responds, whether it filters transients, whether it is reversible, whether new protein synthesis is required, and what happens when one part is deleted. Pick an observation to see what it points to."}];
 const CHIPS={lac:{list:LAC.map(l=>l.k),get:()=>lacSel,set:k=>lacSel=k},reg:{list:REGQ.map((q,i)=>String(i+1)),get:()=>rSel2,set:k=>rSel2=k}};
 /* cover: written by tools/covers.py */
 const COVER={"src": "cover.webp", "w": 900, "h": 346};
@@ -877,8 +933,8 @@ function render(){
   const out=sc.draw(n);
   stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s;
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
-  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').textContent=sc.text;
-  stage.setAttribute('aria-label',sc.title+'. '+sc.text);
+  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').innerHTML=sc.text;
+  stage.setAttribute('aria-label',(sc.title+'. '+sc.text).replace(/<[^>]+>/g,''));
   buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
   for(let k=1;k<=NPARTS;k++)$('part'+k).setAttribute('aria-current',sc.p===k);
