@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Bacterial DNA methylation (Dam, Dcm, CcrM), single-molecule methylomics, phase-variable Type I R–M ivr and tvr loci (phasevarions), pneumococcal opacity, bistability vs excitability, antibiotic persistence, tolerance, heteroresistance and bet-hedging.">
+<meta name="description" content="Bacterial DNA methylation (Dam, Dcm, CcrM and other orphan methyltransferases), the pap switch, phase-variable ivr and tvr loci and pneumococcal opacity, bistability, persistence, heteroresistance and bet-hedging.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Epigenetics and Heterogeneity">
-<meta property="og:description" content="Bacterial DNA methylation (Dam, Dcm, CcrM), single-molecule methylomics, phase-variable Type I R–M ivr and tvr loci (phasevarions), pneumococcal opacity, bistability vs excitability, antibiotic persistence, tolerance, heteroresistance and bet-hedging.">
+<meta property="og:description" content="Bacterial DNA methylation (Dam, Dcm, CcrM and other orphan methyltransferases), the pap switch, phase-variable ivr and tvr loci and pneumococcal opacity, bistability, persistence, heteroresistance and bet-hedging.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/epigenetics/">
 <meta name="twitter:card" content="summary">
 <title>Epigenetics and Heterogeneity</title>
@@ -149,7 +149,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <a class="hubback" href="../../">← All primers</a>
   <header>
     <p class="eyebrow">Epigenetics and heterogeneity · an animated primer</p>
-    <h1>Why clonal bacteria behave differently: methylation, phasevarions and bet-hedging</h1>
+    <h1>Why identical cells behave differently</h1>
   </header>
   <nav class="parts" aria-label="Parts">
     <button id="part1" type="button">I · Methylation</button>
@@ -168,7 +168,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Research-grade primer (Pass 2: primary literature). Motif counts, switching rates and subpopulation frequencies depend on strain, locus and growth state.</p>
+  <p class="foot">Pass 2: checked against the primary literature named on each plate. Kill curves and the bistability plot are schematic, and the hedging curves come from a toy model. Rates and fractions depend on strain, locus and growth condition.</p>
 </div>
 <script>
 
@@ -176,7 +176,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const ITAL=/((?:[EBSNHC]\.[ \u00a0](?:coli|subtilis|pneumoniae|gonorrhoeae|meningitidis|influenzae|crescentus|difficile))|Bacillus subtilis|Caulobacter crescentus|Caulobacter|Clostridioides difficile|Streptococcus pneumoniae|Haemophilus influenzae|Helicobacter pylori|\b(?:oriC|hsdS|hsdM|hsdR|creX|papBA|papI|pap|fimS|lac|ivr|tvr|hipA7|hipA|modA|agn43)\b)/g;
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${/note|mono/.test(c)?s:String(s).replace(ITAL,'<tspan font-style="italic">$1</tspan>')}</text>`;
 const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
 const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>`;
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
@@ -185,7 +186,7 @@ const wide=h=>`0 0 640 ${h||400}`, slim=h=>`0 0 360 ${h}`;
 const ln=(x1,y1,x2,y2,c='#6A5B47',w=1,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
 const blob=(cx,cy,rx,ry,fill,extra='')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="1" class="tint" ${extra}/>`;
 function mark(x,y,ok,r=11){return ok?`<circle cx="${x}" cy="${y}" r="${r}" class="okc"/><path d="M${x-5} ${y} l3.5 3.5 l6.5 -7" class="tick"/>`:`<circle cx="${x}" cy="${y}" r="${r}" class="badc"/><path d="M${x-4.5} ${y-4.5} l9 9 m0 -9 l-9 9" class="tick"/>`;}
-function wrap(text,max){const w=text.split(' ');const L=[''];w.forEach(x=>{if(L[L.length-1]&&(L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
+function wrap(text,max){const w=text.replace(/\b([A-Z])\. ([a-z]{4,})/g,'$1.\u00a0$2').split(' ');const L=[''];w.forEach(x=>{if(L[L.length-1]&&(L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
 function badge(x,y,num){return `<circle cx="${x}" cy="${y}" r="8.5" fill="#2F5276"/>`+Tc(x,y+3.5,num,'#F3EDE0',10,'mono mid','600');}
 function rungs(x1,x2,y1,y2,step=7){let r='';for(let x=x1+3;x<x2;x+=step)r+=`M${x} ${y1} V${y2}`;return `<path d="${r}" stroke="${INK}" stroke-width=".9" opacity=".4"/>`;}
 function dsDNA(x1,x2,y,col=DNA,gap=8){return rungs(x1,x2,y,y+gap)+`<path d="M${x1} ${y} H${x2} M${x1} ${y+gap} H${x2}" stroke="${col}" stroke-width="2.2" fill="none"/>`;}
@@ -503,6 +504,13 @@ function keyRow(x,y,items,o={}){
 /* ===================== Part I · methylation ===================== */
 const eLine=(x,w,y,col,sw)=>`<path d="M${x} ${y} h${w}" stroke="${col||'#D6CDB8'}" stroke-width="${sw||5}" stroke-linecap="round"/>`;
 
+/* inhibition: red line ending in a perpendicular bar at (x2,y2) */
+function inhb(x1,y1,x2,y2){const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+  return `<path d="M${FX(x1)} ${FX(y1)} L${FX(x2)} ${FX(y2)} M${FX(x2-uy*7)} ${FX(y2+ux*7)} L${FX(x2+uy*7)} ${FX(y2-ux*7)}" stroke="${RED}" stroke-width="2" fill="none"/>`;}
+/* ticks for xyPlot: [[value,label],...] */
+function xyTix(P,xs,ys){return xs.map(t=>ln(FX(P.px(t[0])),P.y+P.h,FX(P.px(t[0])),P.y+P.h+4,AXC,1.1)+T(FX(P.px(t[0])),P.y+P.h+16,t[1],'note mid f10')).join('')
+  +ys.map(t=>ln(P.x-4,FX(P.py(t[0])),P.x,FX(P.py(t[0])),AXC,1.1)+T(P.x-7,FX(P.py(t[0])+4),t[1],'note end f10')).join('');}
+
 function scE1(n){
   let s='';const y=n?46:52;
   const marks=[['N6-methyladenine','6mA','dominant bacterial mark; written by Dam (GATC), CcrM (GANTC) and most R–M systems',METC],
@@ -520,10 +528,10 @@ function scE1(n){
       +T(60,yy+8,m[0],'cname start f13')
       +L.map((l,j)=>T(18,yy+30+j*15,l,'note start f11')).join(''));
     yy+=34+L.length*15+14;});}
-  const b=bullets(n?24:30,yy,[['Bacteria carry dense, heritable methylomes','DNA methyltransferases modify short sequence motifs across the chromosome — ≈19,120 Dam (5′-GATC-3′) and ≈12,045 Dcm (5′-CCWGG-3′) sites in E. coli K-12, and ≈4,540 CcrM (5′-GANTC-3′) sites in Caulobacter crescentus. Maintenance methylation copies the pattern onto the nascent strand after replication without altering sequence.'],
-   ['Three functional classes of methyltransferases','Self-marking restriction–modification (R–M) enzymes (including competence-induced ssDNA methylases such as pneumococcal DpnA); orphan regulatory methyltransferases with no partner nuclease (Dam and Dcm in enterics, CcrM in alphaproteobacteria); and phase-variable methyltransferases (ivr/tvr in S. pneumoniae, modA in Haemophilus and Neisseria).'],
+  const b=bullets(n?24:30,yy,[['Bacteria carry dense, heritable methylomes','DNA methyltransferases modify short sequence motifs across the chromosome — 19,120 Dam (5′-GATC-3′) and 12,045 Dcm (5′-CCWGG-3′) sites in E. coli K-12, and 4,542 CcrM (5′-GANTC-3′) sites in Caulobacter crescentus. Maintenance methylation copies the pattern onto the nascent strand after replication without altering sequence.'],
+   ['Three functional classes of methyltransferases','Self-marking restriction–modification (R–M) enzymes (in DpnII strains of S. pneumoniae these include DpnA, which protects incoming single-stranded DNA during transformation); orphan regulatory methyltransferases with no partner nuclease (Dam and Dcm in enterics, CcrM in alphaproteobacteria); and phase-variable methyltransferases (ivr/tvr in S. pneumoniae, modA in Haemophilus and Neisseria).'],
    ['Proteins read the major groove — and 5mC carries a mutational cost','Adding a methyl group to N6 of adenine alters major-groove shape and hydrogen bonding without disturbing Watson–Crick pairing, shifting affinity for regulators, polymerases and repair enzymes. By contrast, spontaneous deamination of 5mC yields thymine (T·G mismatches), creating C→T hotspots countered in E. coli by Very Short Patch (VSP) repair via Vsr endonuclease.'],
-   ['Post-replicative hemimethylation acts as a molecular clock','Immediately behind the replication fork the parental strand is methylated while the newly synthesised strand is not. That transient hemimethylated window — seconds to minutes for Dam, nearly the whole S-phase for CcrM — is read directly by mismatch repair, origin sequestration and cell-cycle promoters.']],n?44:88,{d0:1.6,gap:24});
+   ['Post-replicative hemimethylation acts as a molecular clock','Immediately behind the replication fork the parental strand is methylated while the newly synthesised strand is not. That transient hemimethylated window — seconds to minutes at most Dam sites, and much of S phase at CcrM sites near the origin — is read directly by mismatch repair, origin sequestration and cell-cycle promoters.']],n?44:88,{d0:1.6,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
@@ -554,20 +562,20 @@ function scE2(n){
     +`<path d="M${FX(hx+3)} ${y2+14} H${FX(sx2+8)}" stroke="${RED}" stroke-width="3.4" stroke-dasharray="4 3"/>`+p0.s);
   let yy=p0.y+26;
   const rows=[['Mismatch repair (E. coli Dam)','parental vs nascent strand','MutS detects the mismatch, MutL activates MutH, and MutH nicks the unmethylated new strand at the nearest GATC (usually within 2 kb). Without Dam, strand discrimination fails and dam mutants become strong mutators.'],
-   ['Origin timing (E. coli oriC)','refractory period after firing','oriC contains 11 GATC sites that remain hemimethylated for ≈1/3 of a generation, sequestered by SeqA to block DnaA re-binding and prevent premature re-initiation.'],
-   ['Promoter switches & Dcm/Vsr','competition & 5mC repair','At the uropathogenic E. coli pap pilus operon, Lrp and PapI compete with Dam at GATCprox and GATCdist to lock heritable ON or OFF states. Separately, Dcm (5′-CCWGG-3′) modulates stationary-phase expression (rpoS/sugE) and relies on co-transcribed Vsr endonuclease to repair 5mC→T deamination.'],
-   ['Cell-cycle clock (Caulobacter CcrM)','S-phase fork progression','CcrM methylates 5′-GANTC-3′ only in predivisional cells and is rapidly degraded by Lon protease (half-life ≈10 min). Hemimethylation across S-phase synchronises GcrA/SciP-regulated promoters (dnaA, ctrA P1, ftsZ, mipZ) with chromosome replication.']];
+   ['Origin timing (E. coli oriC)','refractory period after firing','oriC contains 11 GATC sites that remain hemimethylated for ≈1/3 of a generation, sequestered by SeqA. That blocks remethylation and prevents premature re-initiation (Campbell and Kleckner 1990).'],
+   ['Promoter switch (pap of uropathogenic E. coli)','which of two GATC sites is protected','Lrp, helped by PapI, competes with Dam for two GATC sites upstream of papBA. The site Lrp covers stays unmethylated and the other is methylated, so the state is copied through each round of replication.'],
+   ['Cell-cycle clock (Caulobacter CcrM)','time since the fork passed','CcrM is made only at the end of the cycle and then destroyed by Lon. In between, dnaA is transcribed best from fully methylated DNA and ctrA P1 from hemimethylated DNA (Collier et al. 2007). More than 10% of genes are misexpressed when CcrM is absent or always present (Gonzalez et al. 2014).']];
   const t=n?wtable(n,['System','How it reads methylation'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,13],[118,38]],{y0:yy,d0:1.2})
          :wtable(n,['System','What it reads','Mechanism'],rows,[[24,15],[156,19],[324,44]],{y0:yy,d0:1.2});
-  const p=para(n?16:24,t.y+14,'Notice the organism specificity: E. coli relies on Dam/MutH for methyl-directed mismatch repair, whereas Gram-positives such as Bacillus subtilis and Streptococcus pneumoniae lack Dam and MutH altogether and instead couple MutL endonuclease directly to replication-fork beta-clamp (DnaN) nicks.',n?50:92,'note start f13',17,2.4);
+  const p=para(n?16:24,t.y+14,'This reading of methylation is not universal. Bacillus subtilis and Streptococcus pneumoniae have no MutH, and their mismatch repair does not use GATC methylation to find the new strand. In B. subtilis MutL is itself the endonuclease and is stimulated by the sliding β clamp; the pneumococcal system is HexA–HexB.',n?50:92,'note start f13',17,2.4);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 
 function scE3(n){
-  const rows=[['PacBio SMRT','polymerase kinetics (IPD)','A methylated base slows DNA polymerase as it synthesises the complementary strand, raising the inter-pulse duration (IPD) ratio. Detects 6mA and 4mC directly at high sensitivity; 5mC gives a weaker kinetic signal and benefits from Tet1 oxidation or deep-learning kinetic callers.'],
-   ['Oxford Nanopore','raw ionic current','Modified bases shift the electrical current squiggle as native DNA threads through the pore. Modern R10.4.1 chemistry and Dorado models call 6mA, 4mC and 5mC simultaneously on single unamplified reads without extra library preparation.'],
+  const rows=[['PacBio SMRT','polymerase kinetics (IPD)','A methylated base slows DNA polymerase as it synthesises the complementary strand, raising the inter-pulse duration (IPD). Detects 6mA and 4mC directly at high sensitivity; 5mC gives a weaker kinetic signal and benefits from Tet1 oxidation or deep-learning kinetic callers.'],
+   ['Oxford Nanopore','raw ionic current','Modified bases shift the electrical current squiggle as native DNA threads through the pore. Current basecalling models call 6mA, 4mC and 5mC on single native reads, so a methylome comes with ordinary sequencing. Accuracy still varies with the motif, so check calls against a methyltransferase knockout.'],
    ['Bisulfite / EM-seq','chemical or enzymatic C→U','Converts unmethylated cytosine to uracil while sparing 5mC. Standard in mammalian epigenetics, but completely blind to 6mA and 4mC — the dominant marks in bacteria — so rarely sufficient on its own for bacterial methylomes.'],
-   ['Methylation-sensitive digest','isoschizomer cleavage','Compare digestion by enzymes with opposite methylation sensitivity at the same motif — for example DpnI (cuts methylated GATC), DpnII (cuts unmethylated GATC) and Sau3AI (cuts both). Fast, cheap confirmation at a single locus.']];
+   ['Restriction digest','paired isoschizomers','Compare digestion by enzymes with opposite methylation sensitivity at the same motif — for example DpnI (cuts methylated GATC), DpnII (cuts unmethylated GATC) and Sau3AI (cuts both). Fast, cheap confirmation at a single locus.']];
   const t=n?wtable(n,['Method','What it measures'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,13],[118,38]],{y0:30})
          :wtable(n,['Method','What it measures','Notes'],rows,[[24,16],[180,20],[350,44]],{y0:30});
   const b=bullets(n?24:30,t.y+14,[['A methylome is a list of motifs linked to REBASE','Single-molecule pipelines output enriched recognition motifs and the fraction of sites modified across the genome. Cross-referencing REBASE matches each motif to its cognate methyltransferase gene — though orphan and phase-variable loci still need genetic knockout or locked-variant confirmation.'],
@@ -598,13 +606,14 @@ function scE4(n){
         +gArrow(px+pw*.44,yy,pw*.26,'fimA',dir>0?'#A9C4DC':'#E3DCCD',{h:16,fs:12,it:1})+lab(px+pw*.72+8,yy+4,dir>0?'ON':'OFF',dir>0);});
     return t+T(px,py+72,n?'FimB/FimE flip the 314 bp fimS promoter':'FimB/FimE invert the 314 bp fimS segment','note start f12');},'site-specific inversion (E. coli fim switch)',.8);
   /* 3 methylation: a regulator that binds only unmethylated DNA competes with Dam for the same GATC sites */
-  panel(2,(px,py,pw)=>{let t='';const sx=px+pw*.18;
-    [[true,py+8],[false,py+44]].forEach(([me,yy])=>{t+=dna(px,yy,pw*.62)+`<rect x="${FX(sx-14)}" y="${yy-6}" width="28" height="12" rx="2" fill="#EFE6D2" stroke="${INK}" stroke-width=".6"/>`
-        +gArrow(px+pw*.32,yy,pw*.28,'pap',me?'#E3DCCD':'#A9C4DC',{h:16,fs:12,it:1});
-      if(me)t+=`<circle cx="${FX(sx-6)}" cy="${yy-11}" r="4" fill="${METC}" stroke="${INK}" stroke-width=".6"/><circle cx="${FX(sx+6)}" cy="${yy-11}" r="4" fill="${METC}" stroke="${INK}" stroke-width=".6"/>`;
-      else t+=blob(FX(sx),yy-13,19,8,RECC)+Tc(FX(sx),yy-10,'Lrp','#3A2E22',12,'mono mid','600');
-      t+=lab(px+pw*.62+8,yy+4,me?(n?'methylated: no Lrp':'GATC methylated: Lrp excluded'):'unmethylated: Lrp bound',!me);});
-    return t+T(px,py+72,'Lrp + PapI compete with Dam after the fork','note start f12');},'methylation-dependent switching (UPEC pap)',1.3);
+  panel(2,(px,py,pw)=>{let t='';const D=px+pw*.10, Q=px+pw*.26;
+    [[true,py+8],[false,py+44]].forEach(([on,yy])=>{t+=dna(px,yy,pw*.62)+gArrow(px+pw*.36,yy,pw*.25,'papBA',on?'#A9C4DC':'#E3DCCD',{h:16,fs:n?11:10,it:1});
+      const L=on?D:Q, M=on?Q:D;
+      t+=[D,Q].map(c=>`<rect x="${FX(c-9)}" y="${yy-6}" width="18" height="12" rx="2" fill="#EFE6D2" stroke="${INK}" stroke-width=".6"/>`).join('')
+        +blob(FX(L),yy-12,17,8,RECC,'fill-opacity=".55"')+Tc(FX(L),yy-8,'Lrp','#3A2E22',10,'mono mid','600')
+        +[-5,5].map(e=>`<circle cx="${FX(M+e)}" cy="${yy-11}" r="4" fill="${METC}" stroke="${INK}" stroke-width=".6"/>`).join('')
+        +lab(px+pw*.62+8,yy+4,on?'ON: Lrp at distal sites':'OFF: Lrp at proximal sites',on);});
+    return t+T(px,py+72,n?'dots: methylated GATC, closed to Lrp':'dots: methylated GATC, closed to Lrp','note start f12');},'methylation-dependent switching (UPEC pap)',1.3);
   /* 4 gene conversion from silent cassettes */
   panel(3,(px,py,pw)=>{let t=dna(px,py+30,pw*.9)+gArrow(px+4,py+30,pw*.3,'pilE',PHG,{h:16,fs:12,it:1});
     [0,1,2].forEach(i=>t+=`<rect x="${FX(px+pw*.4+i*pw*.17)}" y="${py+24}" width="${FX(pw*.13)}" height="12" fill="${CLOUD}" stroke="${INK}" stroke-width=".5"/>`);
@@ -612,7 +621,7 @@ function scE4(n){
       +T(FX(px+pw*.4),py+56,'silent pilS cassettes','note start f12')+T(px,py+72,'RecA copies a silent segment into pilE','note start f12');
     return t;},'unidirectional gene conversion (N. gonorrhoeae)',1.8);
   var yy=n?70+4*PH-10:64+2*PH-6;
-  const b=bullets(n?24:30,yy+8,[['Reversible, heritable switching far above mutation rates','Phase variation switches expression ON and OFF at ≈1 in 100 to 1 in 100,000 per cell per generation — three to seven orders of magnitude faster than point mutation — and reverts at a comparable rate.'],
+  const b=bullets(n?24:30,yy+8,[['Reversible, heritable switching far above mutation rates','Phase variation switches expression ON and OFF at ≈1 in 100 to 1 in 100,000 per cell per generation for many loci, far above the point-mutation rate, and it reverts. Forward and reverse rates often differ.'],
    ['Contingency loci encode their own mutability','Moxon and colleagues (1994) termed hypermutable repeat-bearing genes contingency loci: longer homopolymeric or tetranucleotide tracts slip more frequently during replication, so tract length itself evolves to tune the switching rate to host turnover.'],
    ['Surface structures and phage defences are the main targets','Capsules, fimbriae (E. coli fim, pap), pilins (N. gonorrhoeae pilE/pilS), lipopolysaccharide modifications (H. influenzae lic loci) and restriction–modification systems sit directly under antibody, complement or phage selection.'],
    ['Blind diversification, not directed sensing','Switching occurs continuously without waiting for an environmental cue; selection then amplifies whichever variant survives. When an immune effector or phage strikes faster than transcription can respond, pre-existing diversity wins.']],n?44:88,{d0:2.4,gap:24});
@@ -621,7 +630,7 @@ function scE4(n){
 
 function scE5(n){
   let s='';const x=n?20:44, W=n?318:552, y=n?62:68;
-  s+=G('a-fade',0,T(n?16:24,28,'Phase-variable Type I R–M loci (ivr and tvr) rewire whole regulons','cname start '+(n?'f12':'f14')));
+  s+=G('a-fade',0,T(n?16:24,28,n?'Phase-variable Type I R–M loci: the ivr locus':'The ivr locus of S. pneumoniae D39: one expressed hsdS, two silent copies','cname start '+(n?'f12':'f14')));
   s+=G('a-fade',.3,eLine(x,W,y,'#D6CDB8',5)
     +gArrow(x+4,y,W*.20,'hsdR',RECC,{h:16,fs:n?9:10,it:1})
     +gArrow(x+6+W*.20,y,W*.16,'hsdM',INTC,{h:16,fs:n?9:10,it:1})
@@ -633,10 +642,10 @@ function scE5(n){
     +Tc(x,n?y+48:y+46,n?'inversions at 15, 85 & 333 bp IRs':'inversions across 15, 85 and 333 bp IRs swap TRDs (alleles A–F)','#6A5B47',10,'mono start')
     +(n?Tc(x,y+62,'swap TRDs → 6 alleles (A–F)','#6A5B47',10,'mono start'):''));
   let yy=y+(n?86:72);
-  const b=bullets(n?24:30,yy,[['The ivr locus (SpnD39III in S. pneumoniae D39)','One expressed hsdS gene and two silent truncated copies (hsdS′, hsdS″) share three pairs of inverted repeats (15 bp, 85 bp and 333 bp), assembling six bipartite 6mA specificities (alleles A–F; Manso et al. 2014). The locus-encoded tyrosine recombinase CreX (IvrR) drives all switching at the 15 bp IR, whereas inversions at the 85 bp and 333 bp IRs also proceed independently of CreX.'],
-   ['The tvr locus (SpnIV across clinical pneumococci)','Nearly all clinical S. pneumoniae isolates carry a second phase-variable Type I R–M locus, tvr (truncated in D39/R6, active in TIGR4 and most lineages). All coding sequences lie on one strand; the recombinase TvrR shuffles hsdS target-recognition domains by excision–reintegration via circular intermediates at direct repeats (Croucher et al. 2014; Kwun et al. 2018), modulating transformation efficiency and blocking phage and genomic islands.'],
-   ['One specificity switch moves thousands of methyl marks','Because each HsdS allele writes 6mA at a distinct bipartite motif across the chromosome, a single inversion alters transcription genome-wide — a phasevarion. In D39, locked allele A favours opaque colonies and bacteraemia, whereas locked allele B represses the cps capsule operon, yields transparent colonies and enhances nasopharyngeal carriage (Manso et al. 2014).'],
-   ['Convergent phasevarions across human pathogens','Type III methyltransferases switched by repeat-tract slippage evolved independently in Haemophilus influenzae, Neisseria meningitidis and N. gonorrhoeae (modA/modB), and in Helicobacter pylori (modH). Phase-variable epigenomes are a recurrent solution to fluctuating host niches.']],n?44:88,{d0:1.6,gap:24});
+  const b=bullets(n?24:30,yy,[['ivr switches by inversion (SpnD39III in D39)','Three pairs of inverted repeats (15, 85 and 333 bp) let five target-recognition domains recombine into six specificities, alleles A to F (Manso et al. 2014). The recombinase CreX (also called IvrR or PsrA) is needed for inversion at the 15 bp repeat only. The longer repeats still invert without CreX and without RecA, by a mechanism not yet identified (De Ste Croix et al. 2019).'],
+   ['tvr switches by excision and reintegration (SpnIV)','The second locus also encodes a Type I system. The recombinase TvrR cuts out a circle carrying hsdS segments and puts it back at a different direct repeat (Croucher et al. 2014; Kwun et al. 2018). An attenuator and the TvrAT proteins hold TvrR down, so tvr switches more slowly. Native SpnIV limits the uptake of genomic islands by transformation. In D39 this second system is inactive.'],
+   ['The marks move everywhere, but the link to expression is unsolved','Each allele methylates its own motif, at 428 to 1,029 sites in the D39 genome. Locked strains differ in expression, so the locus controls a phasevarion. Yet Manso et al. found no SpnD39III site in the promoter of any affected gene. How methylation changes those genes is still an open question.'],
+   ['The same idea in other pathogens','The first phasevarion was described in Haemophilus influenzae, where a tetranucleotide repeat in the Type III methyltransferase gene modA switches it ON or OFF (Srikhanta et al. 2005). Neisseria (modA, modB), Helicobacter pylori (modH) and Moraxella catarrhalis (modM) do the same. Those are ON/OFF switches; the pneumococcal loci switch between specificities instead.']],n?44:88,{d0:1.6,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
@@ -647,14 +656,14 @@ function scE6(n){
   s+=G('a-fade',.6,dish(cx+(n?82:128),y+R,R,colonySet(14,9,R).map(c=>[c[0],c[1],c[2],'#CBB98C']),{label:'opaque'}));
   s+=G('a-fade',1.1,arw(cx-(n?18:44),y+R-6,cx+(n?18:44),y+R-6,{blue:1})+arw(cx+(n?18:44),y+R+10,cx-(n?18:44),y+R+10,{blue:1}));
   let yy=y+2*R+(n?46:50);
-  const rows=[['Transparent','thinner capsule, higher phosphorylcholine / teichoic acid and exposed adhesin CbpA (PspC)','Binds nasopharyngeal epithelial pIgR and PAFR receptors; dominates asymptomatic mucosal carriage.'],
-   ['Opaque','thick capsular polysaccharide, lower teichoic acid and masked surface proteins','Blocks C3b complement deposition and opsonophagocytosis; dominates bloodstream invasive disease.']];
+  const rows=[['Transparent','2.1–3.8× more teichoic acid, less capsule, more of the adhesin CbpA','Colonises the infant-rat nasopharynx stably; opaque variants of the same strains did not (Weiser et al. 1994).'],
+   ['Opaque','1.2–5.6× more capsular polysaccharide, less teichoic acid','More virulent after intraperitoneal infection of mice, in three strains out of three (Kim and Weiser 1998).']];
   const t=n?wtable(n,['Variant','Surface state and niche'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,12],[110,40]],{y0:yy,d0:1.4})
          :wtable(n,['Variant','Surface remodelling','Where it wins'],rows,[[24,13],[140,28],[390,36]],{y0:yy,d0:1.4});
-  const b=bullets(n?24:30,t.y+14,[['An unavoidable surface trade-off','In Streptococcus pneumoniae, adhering to the nasopharynx requires exposed surface ligands (CbpA, phosphorylcholine), whereas surviving in blood requires burying those same ligands under a thick capsule. Keeping both variants in the clonal population hedges across the mucosal-to-invasive transition.'],
-   ['Multi-causal regulation, not one switch','Weiser and colleagues (1994) discovered opacity variation under oblique transmitted light long before its molecular basis was mapped. Today we know it integrates the SpnD39III (ivr) phasevarion with metabolic regulators (pyruvate oxidase SpxB, fatty-acid synthesis) and two-component systems — single-gene explanations are almost always incomplete.'],
+  const b=bullets(n?24:30,t.y+14,[['An unavoidable surface trade-off','In Streptococcus pneumoniae, adhering to the nasopharynx requires exposed surface ligands (CbpA, phosphorylcholine), whereas surviving in blood favours a thicker capsule that hides them. Weiser et al. (1994) measured switching at about 1 in 1,000 to 1 in a million, so a clone usually holds both variants.'],
+   ['Multi-causal regulation, not one switch','Weiser and colleagues (1994) discovered opacity variation under oblique transmitted light long before its molecular basis was mapped. Two groups later tied it to the ivr locus (Manso et al. 2014; Li et al. 2016). But locked D39 strains range from 7% to 100% opaque colonies and are rarely pure, so other loci must contribute too.'],
    ['Silent drift during laboratory passage','Single-colony streaking imposes a bottleneck that fixes whichever opacity state grows faster on agar, so two laboratories working on “identical” D39 or TIGR4 stocks can unknowingly test opposite phenotypes.'],
-   ['Experimental best practice','Recording colony opacity under oblique light and working with recombinase-deleted locked ivr/tvr strains (e.g. ΔcreX locked alleles) prevents hidden phase drift from confounding virulence and transcriptomic assays.']],n?44:88,{d0:2.2,gap:24});
+   ['Lock the locus, and check that it is locked','Score opacity under oblique transmitted light on clear, catalase-supplemented agar. To lock ivr, delete the silent hsdS copies, as Manso et al. did. Deleting creX alone is not enough, because the 85 and 333 bp repeats still invert.']],n?44:88,{d0:2.2,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+t.s+b.s};
 }
 /* ===================== Part III · heterogeneity ===================== */
@@ -672,33 +681,33 @@ function scE7(n){
     +T(FX((P.px(dn)+P.px(up))/2),P.y+12,'bistable','note mid f12'));
   s+=G('a-fade',.5,xyCurve(P,t=>9.6*t/(2+t)*1.1,{col:CLOUD,n:140,dash:'6 4'}));
   s+=G('a-fade',.9,xyLine(P,br(0,3.66),{col:CORE})+xyLine(P,br(6.27,12.6),{col:CORE})+xyLine(P,br(3.66,6.27),{col:CORE,w:1.4,dash:'3 3'}));
-  s+=G('a-fade',1.3,arw(FX(P.px(up)),FX(P.py(3.9)),FX(P.px(up)),FX(P.py(11.6)),{blue:1})
+  s+=G('a-fade',1.3,arw(FX(P.px(up)),FX(P.py(3.9)),FX(P.px(up)),FX(P.py(9.5)),{blue:1})
     +arw(FX(P.px(dn)),FX(P.py(6.6)),FX(P.px(dn)),FX(P.py(.9)),{blue:1})
     +T(FX(P.px(up)+6),FX(P.py(8.0)),'switches on','note start f12 halo')+T(FX(P.px(dn)+6),FX(P.py(10.2)),n?'off':'switches off','note start f12 halo'));
   s+=G('a-fade',1.5,keyRow(n?22:P.x+6,P.y+P.h+(n?44:46),[['graded response, no feedback',CLOUD],['positive feedback: two stable states (dashed: unstable)',CORE]],{rh:16,fs:'f12'}));
   let yy=P.y+P.h+(n?92:94);
   const b=bullets(n?24:30,yy,[['Bistability requires positive feedback and nonlinearity','A self-activating regulator (or mutual-repression toggle) with cooperative ultrasensitivity (Hill coefficient >1) creates two stable steady states separated by an unstable saddle. Gene-expression noise occasionally flips a cell across the barrier, splitting a clone into a bimodal distribution whose population mean is occupied by no single cell.'],
    ['Hysteresis distinguishes bistability from a steep switch','If cells remain ON as the input signal drops well below the threshold that originally switched them ON, the circuit retains memory of its history — true hysteresis. Proving hysteresis requires single-cell tracking under controlled signal ramps, which microfluidic chambers made routine.'],
-   ['Competence in Bacillus subtilis is excitable, not bistable','Süel and colleagues (2006) showed that ComK activates its own promoter while indirectly repressing ComS, which allows MecA–ClpCP to degrade ComK after a delay. That delayed negative feedback turns the circuit into an excitable pulse generator — only ≈10–20% of cells enter competence at a time and each exits spontaneously after a few hours.'],
+   ['Competence in Bacillus subtilis is excitable, not bistable','Süel and colleagues (2006) showed that ComK activates its own promoter while indirectly repressing ComS, which allows MecA–ClpCP to degrade ComK after a delay. That delayed negative feedback turns the circuit into an excitable pulse generator — a minority of cells enter competence, and each leaves it again on its own. S. pneumoniae is different: its competence is induced by a secreted peptide, CSP, and spreads through most of the culture.'],
    ['The E. coli lac operon was the founding case','Novick and Weiner (1957) showed that at intermediate concentrations of the non-metabolisable inducer TMG, individual E. coli cells are either fully induced or fully uninduced, locked by positive feedback from LacY permease importing its own inducer — all-or-none epigenetic memory decades before fluorescent reporters.']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 function scE8(n){
-  const P=n?xyPlot(50,46,272,130,[0,8],[0,6],{xlab:'hours of antibiotic (h)',ylab:'log₁₀ survivors',xdy:24,ydx:18})
-          :xyPlot(72,52,290,150,[0,8],[0,6],{xlab:'hours of antibiotic (h)',ylab:'log₁₀ surviving cells',xdy:24,ydx:20});
-  let s=G('a-fade',0,P.s);
-  s+=G('a-fade',.4,xyCurve(P,t=>Math.max(0,6-1.6*t),{col:CLOUD,n:80,dash:'6 4'}));
+  const P=n?xyPlot(50,46,272,130,[0,8],[0,6],{xlab:'time in antibiotic (h)',ylab:'survivors (log₁₀)',xdy:32,ydx:26})
+          :xyPlot(72,52,290,150,[0,8],[0,6],{xlab:'time in antibiotic (h)',ylab:'surviving cells (log₁₀)',xdy:32,ydx:28});
+  let s=G('a-fade',0,P.s+xyTix(P,[[0,'0'],[2,'2'],[4,'4'],[6,'6'],[8,'8']],[[0,'0'],[2,'2'],[4,'4'],[6,'6']]));
+  s+=G('a-fade',.4,xyCurve(P,t=>Math.max(0,6-2.4*t),{col:CLOUD,n:80,dash:'6 4'}));
   s+=G('a-fade',.9,xyCurve(P,t=>Math.max(0,Math.log10(Math.pow(10,6-2.4*t)+Math.pow(10,2.4-0.14*t))),{col:CORE,n:160}));
-  s+=G('a-fade',1.3,keyRow(n?22:P.x+6,P.y+P.h+(n?44:46),[['susceptible uniform population (monophasic)',CLOUD],['persister subpopulation (biphasic; high MDK₉₉.₉₉)',CORE]],{rh:16,fs:'f11'}));
-  let y=P.y+P.h+(n?92:94);
+  s+=G('a-fade',1.3,keyRow(n?22:P.x+6,P.y+P.h+(n?54:56),[['susceptible uniform population (monophasic)',CLOUD],['persister subpopulation (biphasic; high MDK₉₉.₉₉)',CORE]],{rh:16,fs:'f11'}));
+  let y=P.y+P.h+(n?104:106);
   const rows=[['Resistance','MIC rises','A heritable genetic change lets every cell in the clone grow at higher drug concentrations. Quantified by the minimum inhibitory concentration (MIC).'],
    ['Tolerance','MDK₉₉ rises; MIC unchanged','The entire clonal population dies more slowly (for example via slow growth or an extended lag phase). Quantified by the minimum duration for killing 99% of cells (MDK₉₉); the kill curve is shifted, not biphasic (Balaban et al. 2019).'],
-   ['Persistence','MDK₉₉.₉₉ rises; MIC & MDK₉₉ unchanged','A small dormant subpopulation (often <0.1%) survives prolonged bactericidal exposure, producing a biphasic kill curve (Bigger 1944). Regrown survivors reproduce the original susceptibility and small persister fraction. Balaban et al. (2004) separated triggered (stationary-phase, Type I) from spontaneous (growing, Type II) persisters; mechanisms include ATP depletion, (p)ppGpp stringent response and toxin–antitoxin modules such as E. coli HipA–HipB.'],
-   ['Heteroresistance','minority subpopulation has higher MIC','A rare fraction (often 1 in 10⁷ to 1 in 10²) genuinely grows well above the bulk MIC, commonly via unstable tandem gene amplification that reverts without drug (Nicoloff et al. 2019). Missed by routine MIC assays yet clinically important.']];
+   ['Persistence','MDK₉₉.₉₉ rises; MIC & MDK₉₉ unchanged','A small subpopulation (often <0.1%), usually slow-growing or non-growing, survives prolonged bactericidal exposure, producing a biphasic kill curve (Bigger 1944). Regrown survivors reproduce the original susceptibility and small persister fraction. Balaban et al. (2004) separated triggered (stationary-phase, Type I) from spontaneous (growing, Type II) persisters.'],
+   ['Heteroresistance','minority subpopulation has higher MIC','A minority genuinely grows well above the bulk MIC, commonly via unstable tandem gene amplification that reverts without drug (Nicoloff et al. 2019). Missed by routine MIC assays yet clinically important.']];
   const t=n?wtable(n,['Phenomenon','Signature and mechanism'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,16],[118,38]],{y0:y,d0:1.6})
          :wtable(n,['Phenomenon','Consensus signature','What is happening'],rows,[[24,18],[150,22],[330,44]],{y0:y,d0:1.6});
-  const p=para(n?16:24,t.y+14,'Under the Balaban et al. (2019) consensus framework, these four failure modes are separated operationally by pairing MIC with time-kill kinetics (MDK₉₉ and MDK₉₉.₉₉). Raising antibiotic concentration cannot overcome tolerance or persistence; treatment duration, metabolic re-awakening or combination regimens are required.',n?50:92,'note start f13',17,2.4);
+  const p=para(n?16:24,t.y+14,'Under the Balaban et al. (2019) consensus framework, these four failure modes are separated operationally by pairing MIC with time-kill kinetics (MDK₉₉ and MDK₉₉.₉₉). Curves are schematic. Raising the dose does little against tolerance or persistence; what matters is how long killing concentrations last, or a second drug that kills non-growing cells.',n?50:92,'note start f13',17,2.4);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 
@@ -715,30 +724,130 @@ function scE9(n){
 }
 
 function scE10(n){
-  let s='';const y=n?48:54;
-  const P=n?xyPlot(50,y,272,118,[0,10],[0,10],{xlab:'rate of environmental change',ylab:'long-run fitness',xdy:24,ydx:16})
-          :xyPlot(74,y,290,138,[0,10],[0,10],{xlab:'rate of environmental change',ylab:'long-run fitness',xdy:24,ydx:18});
-  s+=G('a-fade',0,P.s);
-  s+=G('a-fade',.4,xyCurve(P,t=>9.2*Math.exp(-t/2.4),{col:CORE,n:120}));
-  s+=G('a-fade',.8,xyCurve(P,t=>2+6.4/(1+Math.exp(-(t-5))),{col:INTC,n:120}));
-  s+=G('a-fade',1.2,keyRow(n?22:P.x+6,P.y+P.h+(n?44:46),[['commit to one state / sense and respond',CORE],['stochastic bet-hedging: maintain both states',INTC]],{rh:16,fs:'f11'}));
-  let yy=P.y+P.h+(n?92:94);
-  const b=bullets(n?24:30,yy,[['Why sensing does not always beat blind switching','Dedicated sensing machinery costs energy to maintain, introduces a transcriptional lag, and fails when no reliable precursor cue exists. Against sudden catastrophes — complement lysis, phage attack, or a bactericidal antibiotic — pre-existing phenotypic diversity outperforms delayed induction.'],
-   ['Bet-hedging maximises geometric mean fitness','Kussell and Leibler (2005) showed mathematically that long-term growth across fluctuating environments is governed by the geometric mean, not the arithmetic mean. A clone that sacrifices peak growth in any single niche can still dominate over time because it avoids extinction, and its optimal switching rate matches the rate of environmental change (confirmed experimentally by Acar et al. 2008).'],
-   ['The insurance premium is paid every generation','A fraction of the clone is always maladapted to the current environment. Stochastic hedging therefore evolves where the cost of uniform failure is death or clearance rather than modest growth slowing.'],
-   ['One unifying evolutionary logic','Dam/CcrM epigenetics, contingency loci, pneumococcal ivr/tvr phasevarions, bistable and excitable switches, and antibiotic persisters are distinct molecular architectures solving the same problem: how a clonal genome survives an unpredictable future.']],n?44:88,{d0:1.6,gap:24});
+  let s='';const y=n?34:36;
+  /* Toy model. Each generation a fraction f is dormant. No stress (probability 1−p): growers double, dormant cells hold. Stress (probability p):
+     1 in 10,000 growers survive, all dormant cells do. Long-run growth G(f) = (1−p)·log2(2−f) + p·log2(f + (1−f)/10,000), in doublings per generation. */
+  const Gf=(p,l)=>{const f=Math.pow(10,l);return (1-p)*Math.log2(2-f)+p*Math.log2(f+(1-f)*1e-4);};
+  const P=n?xyPlot(52,y,268,150,[-5,0],[-.4,1.1],{xlab:'dormant fraction (log scale)',ylab:'doublings per generation',xdy:34,ydx:32})
+          :xyPlot(76,y,330,170,[-5,0],[-.4,1.1],{xlab:'dormant fraction of the clone (log scale)',ylab:'doublings per generation',xdy:34,ydx:36});
+  s+=G('a-fade',0,P.s+xyTix(P,[[-5,'0.001%'],[-4,'0.01%'],[-3,'0.1%'],[-2,'1%'],[-1,'10%'],[0,'100%']],[[0,'0'],[.5,'0.5'],[1,'1']])
+    +ln(P.x,FX(P.py(0)),P.x+P.w,FX(P.py(0)),AXC,.8,'3 3'));
+  [[0,CLOUD,'6 4'],[.01,INTC,''],[.1,CORE,'']].forEach(([p,col,dash],k)=>{
+    s+=G('a-fade',(.4+k*.4).toFixed(1),xyCurve(P,l=>Gf(p,l),{col,dash,n:160,w:k?2.2:1.8}));
+    if(p){let b=-5;for(let l=-5;l<=0;l+=.01)if(Gf(p,l)>Gf(p,b))b=l;s+=G('a-pop',(.8+k*.4).toFixed(1),xyPts(P,[[b,Gf(p,b)]],{r:4.5,col}));}});
+  s+=G('a-fade',1.7,keyRow(n?22:P.x+P.w+24,n?P.y+P.h+58:P.y+22,[['no stress: dormancy only costs',CLOUD],['stress in 1% of generations',INTC],['stress in 10% of generations',CORE]],{rh:18,fs:'f12'})
+    +(n?'':para(P.x+P.w+24,P.y+90,'Dots: best dormant fraction, about 2% and 20%. More frequent stress favours more dormancy.',28,'note start f12',16).s));
+  let yy=P.y+P.h+(n?126:66);
+  const b=bullets(n?24:30,yy,[['When blind switching beats sensing','A sensor costs something to run, takes time to respond and needs a reliable cue. Kussell and Leibler (2005) showed that blind switching can be favoured over sensing when the environment changes infrequently, because the sensor is then paid for long before it is used. Switching also wins when the change kills before the cell can respond.'],
+   ['Long-run growth is a geometric mean','One generation with no survivors ends the clone, however well it did before. So the plot adds up logarithms of growth, not growth itself. The best strategy matches the statistics of the environment: engineered yeast that switched fast won in fast-changing conditions, and slow switchers won when change was rare (Acar et al. 2008).'],
+   ['The premium is paid every generation','With no stress, the dashed curve only falls as dormancy rises: some cells are always in the wrong state. Hedging can evolve in the laboratory. Pseudomonas fluorescens evolved rapid switching in two of 12 replicate populations when each round favoured a new phenotype (Beaumont et al. 2009).'],
+   ['Similar outcome, different machinery','Contingency loci, phasevarions, bistable circuits and persisters all split a clone into different states. That does not prove each evolved as a hedge. The claim needs evidence that the switching itself raises long-run fitness.']],n?44:88,{d0:1.6,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+}
+
+/* ===================== Pass 2 plates ===================== */
+function scOrph(n){
+  const rows=[['Dam','E. coli','GATC (6mA)','Mismatch repair, oriC sequestration, pap and agn43 switching. Not essential in E. coli K-12, but dam mutants are mutators.'],
+   ['Dcm','E. coli','CCWGG (5mC)','No partner nuclease. Without it, RpoS and many of its targets rise in stationary phase (Kahramanoglou et al. 2012).'],
+   ['CcrM','Caulobacter crescentus','GANTC (6mA)','Cell-cycle timing of transcription. Not needed for mismatch repair or for control of initiation (Gonzalez et al. 2014).'],
+   ['DnmA','Bacillus subtilis','GACGAG (6mA)','Loss lowers expression from promoters that carry the motif; does not restrict transformation (Nye et al. 2020).'],
+   ['CamA','Clostridioides difficile','CAAAAA (6mA)','Present in all of about 300 genomes examined; needed for normal sporulation and colonisation (Oliveira et al. 2020).']];
+  const t=n?wtable(n,['Enzyme','Motif and role'],rows.map(r=>[r[0],r[1]+', '+r[2]+'. '+r[3]]),[[14,8],[84,42]],{y0:30,R:350})
+    :wtable(n,['Enzyme','Organism','Motif','What it does'],rows,[[24,8],[88,15],[196,14],[312,46]],{y0:30});
+  const b=bullets(n?24:30,t.y+16,[['How common they are','Blow et al. (2016) sequenced 230 bacteria and archaea with SMRT. DNA methylation was found in 93% of them, and 48% carried an active Type II methyltransferase with no apparent partner nuclease.'],
+   ['The pneumococcus reads GATC the other way round','D39 makes DpnI, which cuts methylated GATC, so its own GATC sites must stay unmethylated. DpnII strains methylate GATC and cut the unmethylated site. The two enzymes, both discovered in S. pneumoniae, are now standard laboratory tests for Dam methylation.'],
+   ['Do not carry a function across species','Dam, CcrM, DnmA and CamA all make 6mA, but they control different processes. A role shown in E. coli is a hypothesis, not a fact, for any other organism.']],n?44:88,{d0:.8,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:t.s+b.s};
+}
+const PAPST=[
+ {k:'Phase OFF',dist:[1,1],prox:[0,0],lrp:'prox',h:'OFF: Lrp sits on the proximal sites',t:'Lrp covers GATCprox, next to the papBA promoter, and blocks transcription. It also keeps Dam away, so GATCprox stays unmethylated. GATCdist is exposed and methylated, which lowers Lrp binding there. Each state protects itself.'},
+ {k:'Fork passes',dist:[1,0],prox:[0,0],lrp:'',h:'After the fork: a short window for change',t:'Replication displaces Lrp and leaves GATCdist hemimethylated. PapI raises the affinity of Lrp for the sequence ACGATC. Binding of PapI–Lrp to hemimethylated GATCdist is thought to be the key step towards ON (Hernday et al. 2003).'},
+ {k:'Phase ON',dist:[0,0],prox:[1,1],lrp:'dist',h:'ON: Lrp and PapI sit on the distal sites',t:'Dam methylates the exposed GATCprox, and that blocks PapI-dependent binding of Lrp near the promoter. papBA is transcribed. PapB, made from the same operon, activates papI, so the ON state sustains itself.'}];
+let papSel=0;
+function scPap(n){
+  const c=PAPST[papSel], x=n?24:50, W=n?312:540, y=n?120:126, D=x+W*.34, Q=x+W*.56, k=n?40:62;
+  let s=T(n?16:24,28,c.h,'cname start '+(n?'f13':'f15'));
+  s+=rungs(x,x+W,y,y+14)+eLine(x,W,y,DNA,2.6)+eLine(x,W,y+14,papSel===1?NEW:DNA,2.6)
+    +T(x-5,y+4,'5′','mono end f12')+T(x-5,y+19,'3′','mono end f12')+T(x+W+5,y+4,'3′','mono start f12')+T(x+W+5,y+19,'5′','mono start f12');
+  [[D,c.dist],[Q,c.prox]].forEach(([cx,m])=>{s+=`<rect x="${FX(cx-15)}" y="${y-4}" width="30" height="22" rx="3" fill="#EFE6D2" stroke="${INK}" stroke-width=".9"/>`+Tc(FX(cx),y+11,n?'':'','#3A2E22',12);
+    if(m[0])s+=`<circle cx="${FX(cx)}" cy="${y-10}" r="5" fill="${METC}" stroke="${INK}" stroke-width=".7"/>`;
+    if(m[1])s+=`<circle cx="${FX(cx)}" cy="${y+24}" r="5" fill="${METC}" stroke="${INK}" stroke-width=".7"/>`;});
+  s+=T(FX(D),y+48,'GATCdist','note mid f12')+T(FX(Q),y+48,'GATCprox','note mid f12');
+  if(!n)s+=T(FX(D),y+64,'Lrp sites 4–6','note mid f12')+T(FX(Q),y+64,'Lrp sites 1–3','note mid f12');
+  /* genes: papI is transcribed leftwards, papBA rightwards */
+  const gw=W*.2, gx=x+W*.76;
+  s+=`<path d="M${FX(x+W*.2)} ${y-1} h${FX(-(W*.16-8))} l-8 8 l8 8 h${FX(W*.16-8)}z" fill="#E7DEC9" stroke="${INK}" stroke-width=".9"/>`+Tc(FX(x+W*.13),y+11,'papI','#3A2E22',11,'mono mid it','600')
+    +gArrow(+FX(gx),y+7,gw,'papBA',papSel===2?'#A9C4DC':'#E3DCCD',{h:18,fs:11,it:1});
+  if(c.lrp){const cx=c.lrp==='prox'?Q:D;s+=G('a-pop',.3,blob(FX(cx),y-30,k*.62+(c.lrp==='dist'&&!n?9:0),14,'#A9C4DC')+Tc(FX(cx),y-26,c.lrp==='dist'&&!n?'Lrp + PapI':'Lrp','#3A2E22',11,'mono mid','600')+ln(FX(cx),y-16,FX(cx),y-5,INK,.8));
+    if(c.lrp==='prox')s+=G('a-fade',.6,inhb(Q+k*.62+3,y-30,gx+6,y-30)+T(FX(gx+14),y-26,n?'OFF':'papBA off','note start f12'));
+    else s+=G('a-fade',.6,`<path d="M${FX(gx)} ${y-3} V${y-26} H${FX(gx+30)}" stroke="#2F5276" stroke-width="2" fill="none" marker-end="url(#ahb)"/>`+T(FX(gx+38),y-22,'ON','note start f12'));}
+  else s+=G('a-pop',.3,blob(FX((D+Q)/2),y-52,k*.62,14,'#A9C4DC')+Tc(FX((D+Q)/2),y-48,'Lrp','#3A2E22',11,'mono mid','600'))+G('a-fade',.7,arw((D+Q)/2-14,y-36,D+8,y-18,{blue:1,dash:'4 3'})+arw((D+Q)/2+14,y-36,Q-8,y-10,{dash:'4 3'}));
+  let yy=y+(n?72:92);
+  s+=`<circle cx="${n?22:30}" cy="${yy-4}" r="5" fill="${METC}" stroke="${INK}" stroke-width=".7"/>`+T(n?34:42,yy,n?'methylated A on that strand (6mA)':'methylated A on that strand (6mA); strands without a dot are unmethylated','note start f12');
+  const p=para(n?16:24,yy+28,c.t,n?50:90,'note start f13',17,.3);
+  const b=bullets(n?24:30,p.y+18,[['Why it is epigenetic','ON and OFF cells have the same sequence. What is inherited is which GATC site is methylated, and that is re-established after every fork.'],
+   ['agn43 uses the opposite logic','At agn43 in E. coli the repressor OxyR binds three GATC sites only when they are unmethylated. There methylation means ON, dam mutants are locked OFF and oxyR mutants are locked ON.']],n?44:88,{d0:.5,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+p.s+b.s};
+}
+/* SpnD39III alleles: Manso et al. 2014, Table 1 and text. m = methylated A in brackets; F inferred, not measured */
+const IVR=[
+ {k:'A',t1:'1.1',t2:'2.1',top:['CRA','A','N₈CTG'],bot:['GYTTN₈G','A','C'],sites:720,op:100,note:'Could not stably colonise the mouse nasopharynx. In blood the wild type shifted from mostly E to mostly A within 4 h of intravenous challenge.'},
+ {k:'B',t1:'1.1',t2:'2.2',top:['CRA','A','N₉TTC'],bot:['GYTTN₉','A','AG'],sites:1029,op:7,note:'Capsule operon and luxS turned down. Lower counts in blood, and taken up more readily by macrophages.'},
+ {k:'C',t1:'1.2',t2:'2.2',top:['C','A','CN₈TTC'],bot:['GTGN₈','A','AG'],sites:641,op:25,note:'No genes significantly different from the other variants in the conditions tested.'},
+ {k:'D',t1:'1.2',t2:'2.1',top:['C','A','CN₇CTG'],bot:['GTGN₇G','A','C'],sites:428,op:59,note:'Fewest target sites. No genes significantly different from the other variants in the conditions tested.'},
+ {k:'E',t1:'1.1',t2:'2.3',top:['CRA','A','N₈CTT'],bot:['GYTTN₈G','A','A'],sites:1028,op:100,note:'71% of the wild-type D39 inoculum. The locked strain was less virulent at the late time point only.'},
+ {k:'F',t1:'1.2',t2:'2.3',top:['C','A','CN₇CTT'],bot:['GTGN₇G','A','A'],sites:796,op:96,note:'Motif inferred from its two domains, not measured. Less virulent at the late time point only.'}];
+let ivrSel=0;
+function scIvr(n){
+  const c=IVR[ivrSel], TR={'1.1':'#A9C4DC','1.2':'#E0C88A','2.1':'#A9C49A','2.2':'#C9A9D6','2.3':'#9DB4AE'}, cx=n?180:176, y=74;
+  const w=n?92:86;
+  let s=T(n?16:24,28,`Allele ${c.k}: TRD ${c.t1} joined to TRD ${c.t2}`,'cname start f15');
+  s+=G('a-pop',0,box(cx-w,y-20,w,40,TR[c.t1],14)+box(cx,y-20,w,40,TR[c.t2],14)+Tc(cx-w/2,y+5,'TRD '+c.t1,'#3A2E22',12,'mono mid','600')+Tc(cx+w/2,y+5,'TRD '+c.t2,'#3A2E22',12,'mono mid','600')
+    +T(cx-w-8,y+4,'N','mono end f12')+T(cx+w+8,y+4,'C','mono start f12'));
+  const sq=(a,yy,e1,e2)=>`<text x="${cx}" y="${yy}" class="mono mid" style="font-size:16px">${e1}-${a[0]}<tspan style="fill:#C17A2C;font-weight:700;text-decoration:underline">${a[1]}</tspan>${a[2]}-${e2}</text>`;
+  s+=G('a-fade',.3,sq(c.top,y+50,'5′','3′')+sq(c.bot,y+72,'3′','5′')+T(cx,y+94,'underlined A: 6mA. R = A/G, Y = C/T, N = any base','note mid f12'));
+  /* opacity bars, real data */
+  const bx=n?16:366, by=n?y+130:46, bw=n?200:150;
+  s+=G('a-fade',.4,T(bx,by,'opaque colonies, locked D39 strains (%)','note start f12'));
+  IVR.forEach((a,i)=>{const yy=by+22+i*20;s+=G('a-fade',(.4+i*.05).toFixed(2),T(bx,yy,a.k,'mono start f13')+`<rect x="${bx+20}" y="${yy-11}" width="${FX(Math.max(1,a.op/100*bw))}" height="13" rx="2" fill="${i===ivrSel?'#2F5276':'#D8D2C2'}" stroke="${INK}" stroke-width=".7"/>`+T(FX(bx+26+a.op/100*bw),yy,a.op,'mono start f12'));});
+  let yy=n?by+158:200;
+  s+=T(n?16:24,yy,`${c.sites.toLocaleString('en-GB')} target sites in the D39 genome`,'lab start f14');
+  const p=para(n?16:24,yy+21,c.note,n?50:90,'note start f13',17,.3);
+  const b=bullets(n?24:30,p.y+18,[['Two domains, five parts, six enzymes','Each half of HsdS recognises one half of the motif. Two N-terminal domains and three C-terminal domains give 2 × 3 = 6 combinations.'],
+   ['What the data do and do not show','Locked strains differ, and the A allele is selected in mouse blood. Allele proportions did not shift in nasal samples in the same study, so there was no matching selection for another allele during carriage.']],n?44:88,{d0:.5,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+p.s+b.s};
+}
+function scPers(n){
+  let s='';const nb=[['HipA (kinase)','#E0B84A'],['GltX','#A9C4DC'],['uncharged tRNA-Glu','#E7DEC9'],['RelA: (p)ppGpp rises','#E7DEC9'],['growth stops','#D8D2C2']];
+  const bw=n?200:[96,60,142,154,104], P=[];
+  if(n){nb.forEach((b,i)=>P.push([80,34+i*52,200,30]));}
+  else{let x=16;nb.forEach((b,i)=>{P.push([x,56,bw[i],34]);x+=bw[i]+13;});}
+  s+=T(n?16:24,n?22:30,'The best-supported route: HipA in E. coli','cname start '+(n?'f13':'f15'));
+  if(!n){P.length=0;const xs=[24,186,24,238,452],ys=[56,56,136,136,136],ws=[118,72,176,176,120];nb.forEach((b,i)=>P.push([xs[i],ys[i],ws[i],34]));}
+  nb.forEach((b,i)=>{const q=P[i];s+=G('a-fade',(i*.25).toFixed(2),box(q[0],q[1]+(n?6:0),q[2],q[3],b[1],5)+Tc(q[0]+q[2]/2,q[1]+(n?26:22),b[0],'#3A2E22',12,'mono mid','600'));});
+  if(n){s+=G('a-fade',.4,inhb(180,71,180,89))+[1,2,3].map(i=>G('a-fade',(.4+i*.2).toFixed(1),arw(180,P[i][1]+37,180,P[i+1][1]+5))).join('')+T(192,84,'phosphorylates Ser239','note start f12')+T(192,136,'when GltX is off','note start f12');}
+  else{s+=G('a-fade',.4,inhb(144,73,182,73)+T(272,68,'HipA phosphorylates Ser239 of glutamyl-tRNA','note start f12')+T(272,85,'synthetase and switches it off (2013)','note start f12'))
+    +G('a-fade',.6,arw(222,91,140,134))+T(196,122,'with GltX off, tRNA is not charged','note start f12')+G('a-fade',.8,arw(202,153,236,153))+G('a-fade',1,arw(416,153,450,153));}
+  const rows=[['1944','Bigger','Penicillin leaves a few staphylococci alive; their descendants are as sensitive as before. He names them persisters.'],
+   ['1983','Moyed and Bertrand','hipA7, the first high-persistence allele, in E. coli K-12.'],
+   ['2004','Balaban et al.','Microfluidics: slow-growing cells exist before the drug is added, and cells switch between the two states.'],
+   ['2011–13','Maisonneuve et al.','Ten mRNA-cutting toxin–antitoxin systems proposed as the general cause. Both papers were retracted in 2018: strains carried phage φ80.'],
+   ['2018','Goormaghtigh et al.','Independently built strains lacking ten toxin–antitoxin systems form persisters normally.']];
+  const y0=n?310:204;
+  const t=n?wtable(n,['Year','Who and what'],rows.map(r=>[r[0],r[1]+'. '+r[2]]),[[14,8],[84,42]],{y0,d0:.8,R:350}):wtable(n,['Year','Who','What was found'],rows,[[24,9],[104,20],[262,54]],{y0,d0:.8});
+  const p=para(n?16:24,t.y+14,'HipA is itself a toxin, so one toxin–antitoxin pair does matter, when mutated or overproduced. What failed was the general model. There is probably no single persister pathway: anything that slows a cell’s growth or drains its energy can let it outlast the drug.',n?50:92,'note start f13',17,1.4);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 
 const EPIQ=[
  {q:'A clonal culture gives a bimodal fluorescence distribution; the bulk mean is intermediate and no single cell sits at the mean.',a:'Bistability (test for hysteresis)',t:'A bulk measurement cannot separate a uniform intermediate from a mixture of extremes. Bimodality in a clone points to positive feedback with cooperativity (Hill coefficient >1); demonstrating hysteresis under rising vs falling signal ramps confirms genuine bistability.'},
  {q:'A time-kill curve is biphasic: MIC and MDK₉₉ are unchanged, MDK₉₉.₉₉ is vastly prolonged, and regrown survivors show the original MIC.',a:'Antibiotic persistence (Balaban et al. 2019)',t:'Most cells die at the normal rate while a small dormant subpopulation survives prolonged drug exposure. Because regrown survivors reproduce the original susceptibility and small persister fraction, they are phenotypic variants rather than resistant mutants.'},
- {q:'An adhesin switches ON/OFF at ≈1 in 100 per generation, and lengthening a short repeat tract increases the switching rate.',a:'Slipped-strand mispairing at a contingency locus',t:'Polymerase slippage frequency scales directly with homopolymeric or short tandem repeat length. Tract length is itself an evolvable parameter tuning switching rate to host immune turnover (Moxon et al. 1994).'},
+ {q:'An adhesin switches ON/OFF at ≈1 in 100 per generation, and lengthening a short repeat tract increases the switching rate.',a:'Slipped-strand mispairing at a contingency locus',t:'Polymerase slippage becomes more frequent with homopolymeric or short tandem repeat length. Tract length is itself an evolvable parameter tuning switching rate to host immune turnover (Moxon et al. 1994).'},
  {q:'A Nanopore methylome shows 5′-GATC-3′ methylated at 99.8% of sites, while a bipartite Type I motif is methylated at 55% across the genome.',a:'Housekeeping MTase vs phase-variable MTase',t:'Housekeeping methyltransferases such as Dam leave only a handful of protein-occluded sites unmethylated (≈36 in E. coli K-12). Genome-wide intermediate methylation (≈55%) indicates a phase-variable methyltransferase active in only part of the culture — check per-read single-molecule calls to separate the subpopulations.'},
- {q:'Hundreds of unlinked genes change expression, yet whole-genome sequencing finds only an inversion or excision–reintegration in a Type I R–M locus.',a:'A phasevarion (e.g. pneumococcal ivr or tvr)',t:'Swapping target-recognition domains in hsdS redirects thousands of 6mA marks to a new bipartite motif across the chromosome, altering promoter activity genome-wide without changing coding sequence — exemplified by S. pneumoniae SpnD39III (ivr) and SpnIV (tvr).'},
- {q:'Your D39 stock shows weaker bacteraemia virulence than a collaborator’s stock despite identical core genome sequence.',a:'Passage-driven drift between opacity / phasevarion states',t:'Single-colony streaking imposes bottlenecks that silently fix transparent vs opaque variants or specific ivr alleles. Inspect colony opacity under oblique light and use recombinase-locked mutants (e.g. ΔcreX) for reproducible virulence comparisons.'},
- {q:'About 10–20% of cells enter a distinct state, remain in it for a few hours, and exit spontaneously without external signal removal.',a:'An excitable pulse generator, not bistability',t:'A bistable cell remains locked until noise or signal change pushes it out. A transient state with a characteristic lifetime indicates positive feedback coupled to delayed negative feedback — the ComK/ComS/MecA–ClpCP competence circuit in Bacillus subtilis (Süel et al. 2006).'},
- {q:'A rare subpopulation (1 in 10⁵) grows well above the bulk MIC, and the elevated MIC disappears after drug-free passage.',a:'Unstable monoclonal heteroresistance',t:'Unlike persistence, this minority genuinely has a higher MIC, most commonly caused by unstable tandem amplification of a resistance gene (Nicoloff et al. 2019). Without antibiotic selection, homologous recombination collapses the tandem array back to single copy.'}];
+ {q:'Hundreds of unlinked genes change expression, yet whole-genome sequencing finds only an inversion or excision–reintegration in a Type I R–M locus.',a:'A phasevarion (e.g. pneumococcal ivr or tvr)',t:'Swapping target-recognition domains in hsdS redirects hundreds to thousands of 6mA marks to a new bipartite motif across the chromosome, and expression changes across the genome although the affected genes are unaltered — exemplified by S. pneumoniae SpnD39III (ivr) and SpnIV (tvr).'},
+ {q:'Your D39 stock shows weaker bacteraemia virulence than a collaborator’s stock despite identical core genome sequence.',a:'Passage-driven drift between opacity / phasevarion states',t:'Single-colony streaking imposes bottlenecks that silently fix transparent vs opaque variants or specific ivr alleles. Score opacity under oblique light, quantify the ivr alleles, and compare locked strains that lack the silent hsdS copies. Short-read assemblies can miss the inversion, so “identical” sequence is weak evidence here.'},
+ {q:'A minority of cells enter a distinct state, remain in it for a few hours, and exit spontaneously without external signal removal.',a:'An excitable pulse generator, not bistability',t:'A bistable cell remains locked until noise or signal change pushes it out. A transient state with a characteristic lifetime indicates positive feedback coupled to delayed negative feedback — the ComK/ComS/MecA–ClpCP competence circuit in Bacillus subtilis (Süel et al. 2006).'},
+ {q:'A rare subpopulation (1 in 10⁵) grows well above the bulk MIC, and the elevated MIC disappears after drug-free passage.',a:'Unstable heteroresistance',t:'Unlike persistence, this minority genuinely has a higher MIC, most commonly caused by unstable tandem amplification of a resistance gene (Nicoloff et al. 2019). Without antibiotic selection, homologous recombination collapses the tandem array back to single copy.'}];
 let eSel=0;
 function scE11(n){
   const q=EPIQ[eSel];let s='',y=34;
@@ -762,18 +871,22 @@ function scE11(n){
 
 const NAR='Narrator';
 const S=[
- {p:1,title:'Bacteria have an epigenome',draw:scE1,text:"Bacterial chromosomes carry thousands of heritable methyl marks — predominantly 6mA rather than eukaryotic 5mC — written at short motifs by R–M, orphan (<i>E. coli</i> Dam and Dcm, <i>Caulobacter</i> CcrM) and phase-variable methyltransferases. Proteins read these major-groove marks directly, while 5mC deamination requires Vsr repair."},
- {p:1,title:'Dam, Dcm and CcrM in action',draw:scE2,text:"Transient hemimethylation behind the replication fork serves as a molecular clock: <i>E. coli</i> Dam directs MutH mismatch repair, SeqA origin sequestration and <i>pap</i> promoter switching, Dcm/Vsr couples 5mC to VSP repair, and <i>Caulobacter</i> CcrM/Lon synchronises <i>dnaA</i> and <i>ctrA</i> transcription with S-phase. Gram-positives such as <i>B. subtilis</i> and <i>S. pneumoniae</i> lack Dam/MutH and instead couple MutL to DnaN."},
- {p:1,title:'Reading a methylome',draw:scE3,text:"Single-molecule PacBio SMRT (polymerase IPD kinetics) and Oxford Nanopore (raw ionic current) call 6mA, 4mC and 5mC directly on native DNA. Linking motifs to REBASE and analysing per-read single-molecule states distinguishes protein-blocked sites from phase-variable subpopulations hidden by bulk averages."},
- {p:2,title:'Phase variation',draw:scE4,text:"Phase variation switches expression reversibly at ≈1 in 100 to 1 in 100,000 per generation through four main mechanisms: repeat-tract slipped-strand mispairing, site-specific inversion (<i>E. coli fimS</i>), Dam-competing methylation switches (<i>pap</i>) and RecA-mediated gene conversion (<i>N. gonorrhoeae pilE</i>/<i>pilS</i>)."},
- {p:2,title:'Phasevarions: ivr and tvr loci',draw:scE5,text:"When a methyltransferase itself phase-varies, one rearrangement rewires transcription genome-wide. <i>Streptococcus pneumoniae</i> carries two phase-variable Type I R–M systems: <i>ivr</i> (SpnD39III in D39, six alleles A–F via 15, 85 and 333 bp IRs and CreX) and <i>tvr</i> (SpnIV in clinical isolates, TvrR-driven excision–reintegration via circular intermediates)."},
- {p:2,title:'Pneumococcal opacity variation',draw:scE6,text:"<i>S. pneumoniae</i> switches between transparent colonies (thinner capsule, high phosphorylcholine and CbpA, suited to nasopharyngeal carriage) and opaque colonies (thick capsule resisting complement in blood). Because single-colony passage silently fixes one state, locked <i>ivr</i>/<i>tvr</i> variants are essential for reproducible experiments."},
- {p:3,title:'Bistability and excitability',draw:scE7,text:"Cooperative positive feedback creates two stable states separated by an unstable saddle, proven operationally by hysteresis — from the 1957 <i>E. coli lac</i> operon to synthetic toggles. By contrast, <i>Bacillus subtilis</i> ComK/ComS competence adds delayed negative feedback, generating transient excitable pulses rather than permanent locking."},
- {p:3,title:'Persistence, tolerance and resistance',draw:scE8,text:"Following the Balaban et al. (2019) consensus, resistance raises MIC, tolerance raises MDK₉₉ across the whole clone, persistence leaves MIC and MDK₉₉ unchanged while prolonging MDK₉₉.₉₉ in a biphasic tail, and heteroresistance reflects a minority with a genuinely higher MIC — often from unstable tandem gene amplification."},
- {p:3,title:'Measuring heterogeneity',draw:scE9,text:"Distributions cannot be inferred from bulk means. Destabilised reporters, flow cytometry, time-lapse microscopy, the microfluidic mother machine and bacterial scRNA-seq (PETRI-seq, microSPLiT, ProBac-seq) resolve lineages, switching rates and single-cell transcriptional states directly."},
- {p:3,title:'Why hedge at all',draw:scE10,text:"When environmental shifts are fast, lethal or lack a reliable cue, maintaining both phenotypes beats delayed sensing. Bet-hedging maximises geometric mean fitness across fluctuating environments, with the optimal switching rate matching the rate of environmental catastrophe."},
- {p:3,title:'Telling them apart',chips:'epi',draw:scE11,text:"Epigenetic and stochastic mechanisms are diagnosed by the shape of single-cell and kinetic data: bimodal vs unimodal, hysteresis vs pulse lifetime, MDK₉₉ vs MDK₉₉.₉₉, and per-read vs bulk methylation. Select an observation to inspect the diagnosis and decisive test."}];
-const CHIPS={epi:{list:EPIQ.map((q,i)=>String(i+1)),get:()=>eSel,set:k=>eSel=k}};
+ {p:1,title:"Bacteria have an epigenome",draw:scE1,text:"Bacterial DNA carries thousands of methyl marks, mostly on adenine, written at short motifs. The marks do not change the sequence or the base pairing. They change which proteins bind, and they are copied after each round of replication, so daughter cells inherit them."},
+ {p:1,title:"What methylation is used for",draw:scE2,text:"Just behind the replication fork the old strand is methylated and the new one is not. <i>E. coli</i> uses that gap to find replication errors, to stop <i>oriC</i> firing twice and to set the <i>pap</i> switch. <i>Caulobacter</i> uses it to time its cell cycle. <i>B. subtilis</i> and <i>S. pneumoniae</i> repair mismatches without it."},
+ {p:1,title:"Orphan methyltransferases",draw:scOrph,text:"Some methyltransferases have no partner nuclease. About half of the prokaryotes surveyed carry at least one. They do different jobs in different species, from mismatch repair in <i>E. coli</i> to sporulation in <i>C. difficile</i>, so a function shown in one organism should not be assumed in another."},
+ {p:1,title:"Reading a methylome",draw:scE3,text:"SMRT sequencing detects methylated bases from the timing of the polymerase, and nanopore sequencing detects them from the current. Both give a list of motifs and the fraction of sites methylated. A half-methylated motif may mean a mixed population, and only calls on single reads can show that."},
+ {p:2,title:"Phase variation",draw:scE4,text:"Phase variation is reversible, heritable switching at rates far above ordinary mutation. Four mechanisms explain most cases: slippage in repeats, inversion of a DNA segment, competition between Dam and a DNA-binding protein, and copying from silent cassettes. The targets are mostly surface structures and phage defences."},
+ {p:2,title:"Inside the pap switch",chips:'pap',draw:scPap,text:"The <i>pap</i> operon has two GATC sites that matter. Lrp can sit near the promoter, which turns the pilus genes off, or further away, which lets them run. Dam methylates whichever site Lrp leaves open, and that holds the choice in place. Step through the three states."},
+ {p:2,title:"Phasevarions: ivr and tvr",draw:scE5,text:"When the gene that switches encodes a methyltransferase, methylation changes across the whole genome. The pneumococcus has two such loci. <i>ivr</i> switches by inversion and <i>tvr</i> by cutting out a circle and putting it back elsewhere. How the new methylation pattern alters expression is still not known."},
+ {p:2,title:"Six alleles, six methylomes",chips:'ivr',draw:scIvr,text:"Choose an allele of SpnD39III to see its two recognition domains, the motif it methylates and what the locked strain does. The bars show measured colony opacity: allele B gives 7% opaque colonies, and alleles A and E give 100%. Data are from Manso et al. (2014), in strain D39."},
+ {p:2,title:"Opacity variation",draw:scE6,text:"Pneumococcal colonies can be transparent or opaque. Transparent variants colonise the nasopharynx better in animal models; opaque variants carry more capsule and are more virulent in systemic infection. The <i>ivr</i> locus contributes, but it is not the whole explanation."},
+ {p:3,title:"Bistability and excitability",draw:scE7,text:"Steep positive feedback can give a circuit two stable states, so a clone splits in two and the mean describes no cell. Hysteresis is the test. Competence in <i>B. subtilis</i> looks similar but is different: cells enter the state in a pulse and leave it on their own."},
+ {p:3,title:"Persistence, tolerance and resistance",draw:scE8,text:"Four different things can make an antibiotic fail. Resistance raises the MIC. Tolerance slows killing of the whole population. Persistence leaves a small surviving fraction and a two-phase curve. Heteroresistance is a minority with a truly higher MIC. MIC and killing over time have to be measured together."},
+ {p:3,title:"What makes a persister",draw:scPers,text:"In <i>E. coli</i>, the kinase HipA switches off glutamyl-tRNA synthetase, which triggers the stringent response and stops growth. A broader model, in which ten toxin–antitoxin systems caused persistence, was retracted after the strains were found to carry a phage. The table shows how the evidence changed."},
+ {p:3,title:"Measuring heterogeneity",draw:scE9,text:"A bulk average cannot tell a uniform population from a mixture. Reporters and flow cytometry show the distribution, time-lapse microscopy shows inheritance and switching rates, and single-cell RNA sequencing is starting to show whole expression states in bacteria."},
+ {p:3,title:"Why hedge at all",draw:scE10,text:"The curves come from a simple model in which some generations bring a lethal stress. With no stress, dormant cells are only a cost. When stress strikes in 1% of generations, the best dormant fraction is about 2%; at 10%, it is about 20%. The best strategy matches how often the environment changes."},
+ {p:3,title:"Telling them apart",chips:'epi',draw:scE11,text:"The shape of the data separates these mechanisms: one peak or two, a pulse or a stable state, a changed MIC or only slower killing. Pick an observation to see what it points to and which test would settle it."}];
+const CHIPS={pap:{list:PAPST.map(q=>q.k),get:()=>papSel,set:k=>papSel=k},ivr:{list:IVR.map(q=>'Allele '+q.k),get:()=>ivrSel,set:k=>ivrSel=k},epi:{list:EPIQ.map((q,i)=>String(i+1)),get:()=>eSel,set:k=>eSel=k}};
 /* cover: written by tools/covers.py */
 const COVER=null;
 if(COVER)S.unshift({p:S[0].p, title:document.title||'Plate', text:(document.querySelector('meta[name="description"]')||{}).content||'',

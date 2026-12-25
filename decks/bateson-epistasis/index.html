@@ -155,26 +155,26 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <pattern id="hatch" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="3.6" height="3.6" fill="#E3D9C3"/><line x1="0" y1="0" x2="0" y2="3.6" stroke="#3A2E22" stroke-width="1.4"/></pattern>
   <pattern id="hatchX" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="#3A2E22" stroke-width="1.1"/></pattern>
   <symbol id="head" viewBox="0 0 60 60">
-    <ellipse cx="42" cy="50" rx="3.6" ry="6" fill="#B4473A"/>
+    <ellipse cx="42" cy="50" rx="3.6" ry="6" fill="#B4766E"/>
     <circle cx="30" cy="38" r="15" fill="#F3ECDF" stroke="var(--icon-stroke)" stroke-width="1.2"/>
     <path d="M44 34 L55 38 L44 42 Z" fill="#E1A53A"/>
     <circle cx="36" cy="34" r="2.2" fill="#222"/>
   </symbol>
   <symbol id="chick-single" viewBox="0 0 60 60">
-    <path d="M16 28 L18 13 L22 22 L25 8 L29 20 L32 7 L35 20 L38 11 L40 22 L43 18 L42 28 Z" fill="#B4473A" stroke="var(--icon-stroke)" stroke-width=".8"/>
+    <path d="M16 28 L18 13 L22 22 L25 8 L29 20 L32 7 L35 20 L38 11 L40 22 L43 18 L42 28 Z" fill="#B4766E" stroke="var(--icon-stroke)" stroke-width=".8"/>
     <use href="#head" width="60" height="60"/>
   </symbol>
   <symbol id="chick-rose" viewBox="0 0 60 60">
-    <path d="M7 16 L19 23 Q18 18 23 18 Q24 14 28 17 Q30 13 33 17 Q37 15 38 19 Q42 19 42 24 L42 28 L17 28 Z" fill="#B4473A" stroke="var(--icon-stroke)" stroke-width=".8"/>
+    <path d="M7 16 L19 23 Q18 18 23 18 Q24 14 28 17 Q30 13 33 17 Q37 15 38 19 Q42 19 42 24 L42 28 L17 28 Z" fill="#B4766E" stroke="var(--icon-stroke)" stroke-width=".8"/>
     <use href="#head" width="60" height="60"/>
   </symbol>
   <symbol id="chick-pea" viewBox="0 0 60 60">
-    <path d="M19 28 Q19 22 23 22 Q25 16 30 18 Q35 16 36 22 Q40 22 40 28 Z" fill="#B4473A" stroke="var(--icon-stroke)" stroke-width=".8"/>
+    <path d="M19 28 Q19 22 23 22 Q25 16 30 18 Q35 16 36 22 Q40 22 40 28 Z" fill="#B4766E" stroke="var(--icon-stroke)" stroke-width=".8"/>
     <path d="M24 25 L24 21 M30 25 L30 19 M35 25 L35 21" stroke="#7A2A20" stroke-width="1.2" fill="none"/>
     <use href="#head" width="60" height="60"/>
   </symbol>
   <symbol id="chick-walnut" viewBox="0 0 60 60">
-    <path d="M17 28 Q15 19 24 17 Q30 14 36 17 Q44 19 43 28 Z" fill="#B4473A" stroke="var(--icon-stroke)" stroke-width=".8"/>
+    <path d="M17 28 Q15 19 24 17 Q30 14 36 17 Q44 19 43 28 Z" fill="#B4766E" stroke="var(--icon-stroke)" stroke-width=".8"/>
     <path d="M21 24 q3 -3 6 0 q3 3 6 0 q3 -3 6 0 M24 20 q3 2 6 0 q3 -2 6 0" stroke="#7A2A20" stroke-width="1.1" fill="none"/>
     <use href="#head" width="60" height="60"/>
   </symbol>
@@ -250,7 +250,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </div>
 
 <script>
-const WHITE='#F7F3EE', PURPLE='#7D4A98', RED='#A4473A', INK='#3A2E22', BLUE='#2F5276', GREEN='#4F7A3F', COMB_BAR='#B8762A';
+const WHITE='#F7F3EE', PURPLE='#7D4A98', RED='#A4473A', INK='#3A2E22', BLUE='#2F5276', GREEN='#4F7A3F', COMB_BAR='#B4766E';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
 const MODES={
   seeds:{letters:['R','Y'],pheno:(a,b)=>a&&b?0:a?1:b?2:3,classes:[
@@ -259,13 +259,13 @@ const MODES={
     {sym:'seed-wrinkled',fill:'#E2C13B',name:'Wrinkled, yellow',rule:'rr Y_'},
     {sym:'seed-wrinkled',fill:'#86A84E',name:'Wrinkled, green',rule:'rr yy'}]},
   comb:{letters:['R','P'],pheno:(a,b)=>a&&b?0:a?1:b?2:3,chip:'Chicken comb · 9:3:3:1',
-    desc:'Chicken comb: no class is hidden, so all four show (9:3:3:1); ectopic <i>MNR2</i> and <i>SOX5</i> co-expression creates walnut.',classes:[
+    desc:'Chicken comb: no class is hidden, so all four show (9:3:3:1); ectopic <i>MNR2</i> (rose) plus ectopic <i>SOX5</i> (pea) gives walnut.',classes:[
     {sym:'chick-walnut',fill:COMB_BAR,name:'Walnut',rule:'R_ P_'},
     {sym:'chick-rose',fill:COMB_BAR,name:'Rose',rule:'R_ pp'},
     {sym:'chick-pea',fill:COMB_BAR,name:'Pea',rule:'rr P_'},
     {sym:'chick-single',fill:COMB_BAR,name:'Single',rule:'rr pp'}]},
   sweetpea:{letters:['C','P'],pheno:(a,b)=>a&&b?0:1,chip:'Sweet pea · 9:7',
-    desc:'Sweet pea: both sequential anthocyanin steps are needed for purple pigment, so three classes look white (9:7).',classes:[
+    desc:'Sweet pea: both genes are needed for purple pigment, so three classes look white (9:7).',classes:[
     {sym:'flower',fill:PURPLE,name:'Purple',rule:'C_ P_'},
     {sym:'flower',fill:WHITE,name:'White',rule:'cc or pp'}]},
   lab:{letters:['B','E'],pheno:(a,b)=>!b?2:a?0:1,chip:'Labrador · 9:3:4',
@@ -284,7 +284,8 @@ const MODES={
     {sym:'pod-oval',fill:'#7FA35A',name:'Oval',rule:'aa bb'}]}
 };
 
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const ITAL=/((?:[EBS]\.[ \u00a0](?:coli|subtilis|pneumoniae|aureus))|Streptococcus pneumoniae|Science(?= 2025)|\b(?:pbp1a|pbp1b|pbp2a|murA|murZ|yjbK|pyrJ|pyrG|cps2[EHJK]|lox(?:66|71|72)?|cre)\b)/g;
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${/note|mono/.test(c)?s:String(s).replace(ITAL,'<tspan font-style="italic">$1</tspan>')}</text>`;
 const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
 const G=(c,d,inner)=>`<g class="${c}" style="--d:${d}s">${inner}</g>`;
 const U=(id,x,y,s,f)=>`<use href="#${id}" x="${x}" y="${y}" width="${s}" height="${s}" style="--f:${f||'#888'}"/>`;
@@ -293,7 +294,7 @@ const box=(x,y,w,h,fill,rx=4,extra='')=>`<rect x="${x}" y="${y}" width="${w}" he
 const ln=(x1,y1,x2,y2,c='#6A5B47',w=1,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
 const arw=(x1,y1,x2,y2,o={})=>{const m=o.red?'ahr':o.green?'ahg':o.blue?'ahb':'ah', c=o.red?RED:o.green?GREEN:o.blue?BLUE:(o.col||'#6A5B47');
   return `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="${o.w||1.8}" fill="none" marker-end="url(#${m})"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;};
-function wrap(text,max){const w=text.split(' ');const L=[''];w.forEach(x=>{if(L[L.length-1]&&(L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
+function wrap(text,max){const w=text.replace(/\b([A-Z])\. ([a-z]{4,})/g,'$1.\u00a0$2').split(' ');const L=[''];w.forEach(x=>{if(L[L.length-1]&&(L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
 function badge(x,y,num){return `<circle cx="${x}" cy="${y}" r="8.5" fill="${BLUE}"/>`+Tc(x,y+3.5,num,'#F3EDE0',10,'mono mid','600');}
 function para(x,y,text,wn,cls='note start f13',lh=17,d=0){const L=wrap(text,wn);return {s:G('a-fade',d,L.map((l,j)=>T(x,y+j*lh,l,cls)).join('')),y:y+L.length*lh};}
 function bullets(x,y,items,wrapN,o={}){
@@ -452,14 +453,14 @@ function scName(n){
     return {vb:wide(),s:G('a-fade',0,T(150,62,'epi + stasis','big mid')+T(150,88,'Greek for “standing upon”','note mid'))
       +G('a-fade',.4,R(60,192,180,64,'cellf')+T(150,220,'Hypostatic gene','cname mid')+T(150,240,'is masked','note mid'))
       +G('a-drop',.9,R(60,122,180,64,'accentfill tint')+T(150,150,'Epistatic gene','cname onaccent mid')+T(150,170,'does the masking','note onaccent mid'))
-      +G('a-fade',1.5,T(150,292,'ee masks both B and b','mono note mid')+T(150,330,'Bateson, 1909','note mid'))
+      +G('a-fade',1.5,T(150,292,'ee masks both B and b','mono note mid')+T(150,330,'Bateson, 1907 and 1909','note mid'))
       +G('a-fade',2.0,card(300,56,320,120,'Dominance','Between versions of one gene','B masks b → black, not brown'))
       +G('a-fade',2.6,card(300,196,320,120,'Epistasis','Between different genes','ee masks B → yellow, not black'))};
   }
   return {vb:slim(500),s:G('a-fade',0,T(180,40,'epi + stasis','big mid')+T(180,74,'Greek for “standing upon”','note mid'))
     +G('a-fade',.4,R(90,146,180,58,'cellf')+T(180,172,'Hypostatic gene','cname mid')+T(180,190,'is masked','note mid'))
     +G('a-drop',.9,R(90,82,180,58,'accentfill tint')+T(180,108,'Epistatic gene','cname onaccent mid')+T(180,126,'does the masking','note onaccent mid'))
-    +G('a-fade',1.5,T(180,230,'ee masks both B and b · Bateson, 1909','mono note mid'))
+    +G('a-fade',1.5,T(180,230,'ee masks B and b · Bateson, 1907–09','mono note mid'))
     +G('a-fade',2.0,card(16,248,328,112,'Dominance','Between versions of one gene','B masks b → black'))
     +G('a-fade',2.6,card(16,374,328,112,'Epistasis','Between different genes','ee masks B → yellow'))};
 }
@@ -513,16 +514,72 @@ function scQuant(n){
   });
   const yy=n?46+3*(ch+gap)+16:226;
   const b=bullets(n?24:30,yy,[
-    ['From Bateson’s ratios to Fisher’s quantitative score','In haploid microbes and quantitative traits, epistasis is measured as deviation from multiplicative independence: ε = W(AB) − W(A)·W(B). Zero means independent genes; negative or positive deviations expose functional wiring.'],
-    ['Negative epistasis (ε < 0): synthetic sickness and synthetic lethality','When two individually viable deletions kill the cell together (W(AB) ≈ 0), the genes typically act in parallel redundant pathways or as buffering paralogs — for example Streptococcus pneumoniae penicillin-binding proteins pbp1a and pbp2a, or duplicated yeast genes.'],
-    ['Positive epistasis (ε > 0): linear-pathway buffering and suppression','When a double mutant is healthier than expected (W(AB) ≈ W(A)), both mutations often hit sequential steps in one linear pathway or subunits of one protein complex, so breaking a second step adds little extra cost.'],
+    ['Epistasis as a departure from expectation','For microbial growth the usual null model is multiplicative: two unrelated defects multiply, so ε = W(AB) − W(A)·W(B) is zero. The null model is a choice. An additive or log scale can change the size of ε, and sometimes its sign, for the same data.'],
+    ['Negative epistasis (ε < 0): synthetic sickness and synthetic lethality','When two individually viable deletions kill the cell together (W(AB) ≈ 0), each gene was buffering loss of the other. They often sit in parallel routes to one essential product, such as pbp1a and pbp2a in Streptococcus pneumoniae. In E. coli the lethal pair is a different one, PBP1a with PBP1b.'],
+    ['Positive epistasis (ε > 0): linear-pathway buffering and suppression','When a double mutant is healthier than expected, both mutations often hit one linear pathway or one protein complex, so the second adds little cost. If the double is healthier than the sicker single mutant, the second mutation is a suppressor.'],
     ['Global wiring diagrams from interaction profiles','In budding yeast, Costanzo et al. (2016) scored >23 million double mutants (≈550,000 negative and ≈350,000 positive interactions): genes with correlated interaction profiles cluster hierarchically into protein complexes, pathways and organelles.']
   ],n?44:88,{d0:1.1,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
+const EPS=[
+  ['None',.56,'ε = 0. The two defects simply multiply, so these genes give no sign of working together in this condition.','No interaction'],
+  ['Synthetic sick',.25,'ε < 0. The double mutant grows, but worse than expected. Each gene partly covers for loss of the other.','Negative'],
+  ['Synthetic lethal',0,'ε < 0, at its limit. Either mutant lives and the double dies. With small single-mutant defects, this is the clearest sign of a shared essential function.','Negative'],
+  ['Masking',.7,'ε > 0. The double is no worse than the sicker single mutant. Once B is lost, losing A costs nothing more, as expected for one pathway.','Positive'],
+  ['Suppression',.9,'ε > 0. The double is healthier than the sicker single mutant. Losing A relieves the harm done by losing B.','Positive']];
+let epsK=0;
+function scEps(n){
+  const e=EPS[epsK], base=250, H=180, bw=n?46:64, xs=n?[50,122,194,280]:[90,200,310,450], exp=.56, d=e[1]-exp;
+  const col=d<-.001?RED:d>.001?GREEN:BLUE, x0=n?38:70, x1=n?340:540;
+  let s=G('a-fade',0,T(n?16:24,28,'Pick a double mutant, read ε','cname start '+(n?'f13':'f15'))+ln(x0,base,x1,base,'#6A5B47',1.4)
+    +[0,.5,1].map(v=>ln(x0-5,base-v*H,x0,base-v*H)+T(x0-8,base-v*H+4,v.toFixed(1),'note end f11')).join(''));
+  [['WT',1,'#C9BFAB'],['ΔA',.8,'#A9C4DC'],['ΔB',.7,'#A9C4DC'],['ΔAΔB',e[1],col]].forEach((b,i)=>{
+    s+=G('a-fade',(.1*i).toFixed(1),(b[1]?`<rect x="${xs[i]}" y="${base-b[1]*H}" width="${bw}" height="${b[1]*H}" rx="2" fill="${b[2]}" stroke="${INK}" stroke-width=".8"/>`:T(xs[i]+bw/2,base-12,'no growth','lab strong mid f12'))
+      +T(xs[i]+bw/2,base+20,b[0],'lab strong mid f13')+(b[1]?T(xs[i]+bw/2,base-b[1]*H-7,b[1].toFixed(2),'note mid f12'):''));});
+  const yE=base-exp*H;
+  s+=G('a-fade',.5,ln(xs[3]-12,yE,xs[3]+bw+(n?10:14),yE,INK,2,'5 4')+(n?T(xs[3]+bw+8,base-Math.max(.88,e[1]+.13)*H,'dashed: expected 0.56','note end f11'):T(xs[3]+bw+20,yE-4,'expected','note start f12')+T(xs[3]+bw+20,yE+13,'0.8 × 0.7 = 0.56','note start f12')));
+  s+=G('a-fade',.7,T(n?16:24,base+54,`ε = ${e[1].toFixed(2)} − 0.56 = ${d<-.001?'−':d>.001?'+':''}${Math.abs(d).toFixed(2)} · ${e[3]}`,'cname start '+(n?'f13':'f14')));
+  const q=para(n?16:24,base+78,e[2],n?50:92,'note start f13',17,.8);
+  const r=para(n?16:24,q.y+10,'Illustrative fitness values, relative to wild type. Real screens also need replicate error: a small ε can be noise.',n?50:92,'note start f12',16,.9);
+  return {vb:n?slim(r.y+4):wide(r.y+4),s:s+q.s+r.s};
+}
+const PW=[
+  {c:'Two routes',h:'Parallel routes to one essential product',bars:[1,.95,.95,0],
+   t:'Each route covers for the other, so single mutants look nearly normal and only the double fails. In S. pneumoniae, MurA and MurZ catalyse the same first step of peptidoglycan synthesis, and cells lacking both are nonviable. The same logic applies to pbp1a and pbp2a.',
+   w:'Synthetic lethality does not prove that two enzymes are paralogues. YjbK is not a MurA-type enzyme, yet its loss is lethal without murZ because MurA then appears to work poorly.'},
+  {c:'One route',h:'Two steps of one pathway',bars:[1,.6,.6,.6],
+   t:'Either mutation stops the product, so adding the second changes nothing. Expected fitness is 0.6 × 0.6 = 0.36, observed fitness is 0.6, and ε is positive. This is the growth-rate version of Bateson’s masking.',
+   w:'Equal phenotypes cannot tell you which gene acts first. To order a pathway, the two mutants must differ, for example by building up different intermediates.'},
+  {c:'Toxic block',h:'A late block that an early block relieves',bars:[1,.95,0,.9],
+   t:'In the serotype 2 capsule pathway of S. pneumoniae, cps2E starts each repeat unit on undecaprenyl phosphate. Deleting cps2K, cps2J or cps2H was possible only with suppressor mutations, most of them in cps2E (Xayarath and Yother 2007). Stalled intermediates probably tie up the lipid carrier.',
+   w:'Here gene A is cps2E and gene B is a late step such as cps2J. The double mutant is healthier than the late mutant alone, and it behaves like the cps2E mutant. In a biosynthetic pathway, that places gene A before gene B.'}];
+let pwK=0;
+function scPw(n){
+  const m=PW[pwK], X=n?16:24, W=n?328:592; let s=G('a-fade',0,T(X,28,m.h,'cname start '+(n?'f13':'f15')));
+  const node=(cx,cy,t,f,w)=>box(cx-w/2,cy-16,w,32,f||'#F3EEE2',6)+T(cx,cy+5,t,'lab mid f12');
+  const L=X+(n?38:60), Rr=X+W-(n?38:60), M=X+W/2, y=96, nw=n?76:112;
+  if(pwK===0){
+    s+=G('a-fade',.2,node(L,y,'Substrate','',nw)+node(Rr,y,'Product','#A9C49A',nw)
+      +[[-1,'Gene A'],[1,'Gene B']].map(([k,t])=>`<path d="M${L+nw/2+3} ${y+k*6} C${L+nw/2+40} ${y+k*44} ${Rr-nw/2-40} ${y+k*44} ${Rr-nw/2-5} ${y+k*6}" stroke="${BLUE}" stroke-width="2.4" fill="none" marker-end="url(#ahb)"/>`+T(M,y+(k<0?-42:52),t,'lab strong mid f13')).join(''));
+  }else{
+    const mid=pwK===2?(n?'Lipid-linked':'Lipid-linked unit'):'Intermediate', mw=n?90:124;
+    s+=G('a-fade',.2,node(L,y,pwK===2?(n?'Carrier':'Lipid carrier'):'Substrate','',nw)+node(M,y,mid,pwK===2?'#E0C88A':'',mw)+node(Rr,y,pwK===2?'Capsule':'Product','#A9C49A',nw)
+      +arw(L+nw/2+3,y,M-mw/2-4,y,{blue:1,w:2.4})+arw(M+mw/2+3,y,Rr-nw/2-4,y,{blue:1,w:2.4})
+      +T((L+nw/2+M-mw/2)/2,y-26,'Gene A','lab strong mid f13')+T((M+mw/2+Rr-nw/2)/2,y-26,'Gene B','lab strong mid f13'));
+    if(pwK===2)s+=G('a-fade',.6,T(M,y+38,n?'builds up if B is lost':'builds up if B is lost, trapping the carrier','note mid f12'));
+  }
+  const base=286,H=96,bw=n?46:64,gx=n?80:120,x0=n?34:104;
+  s+=G('a-fade',.5,T(X,172,'Growth of each strain','lab strong start f13')+ln(x0-12,base,x0+3*gx+bw+12,base,'#6A5B47',1.4));
+  m.bars.forEach((v,i)=>{const x=x0+i*gx;
+    s+=G('a-fade',(.6+.12*i).toFixed(2),(v?`<rect x="${x}" y="${base-v*H}" width="${bw}" height="${v*H}" rx="2" fill="${i===3?'#A9C49A':i?'#A9C4DC':'#C9BFAB'}" stroke="${INK}" stroke-width=".8"/>`:Tc(x+bw/2,base-8,'✕',RED,17,'mono mid','600'))+T(x+bw/2,base+20,['WT','ΔA','ΔB','ΔAΔB'][i],'lab strong mid f13'));});
+  const q=para(X,base+50,m.t,n?50:92,'note start f13',17,1), r=para(X,q.y+10,m.w,n?50:92,'note start f13',17,1.2);
+  const z=para(X,r.y+10,'Bar heights are schematic.',n?50:92,'note start f12',16,1.3);
+  return {vb:n?slim(z.y+2):wide(z.y+2),s:s+q.s+r.s+z.s};
+}
+
 function scSign(n){
-  let s=G('a-fade',0,T(n?16:24,28,'Sign and reciprocal sign epistasis sculpt fitness landscapes','cname start '+(n?'f13':'f15')));
+  let s=G('a-fade',0,T(n?16:24,28,'Which steps can selection take?','cname start '+(n?'f13':'f15')));
   const panels=[
     {t:'Magnitude epistasis',sub:'all paths uphill',nodes:{ab:'1.0',Ab:'1.4',aB:'1.3',AB:'2.2'},
      edges:[['ab','Ab',1],['ab','aB',1],['Ab','AB',1],['aB','AB',1]]},
@@ -553,7 +610,7 @@ function scSign(n){
   const b=bullets(n?24:30,yy,[
     ['Magnitude vs sign epistasis','In magnitude epistasis, a mutation changes the size of another mutation’s effect but never its direction. In sign epistasis, the same mutation flips from deleterious (red arrow) to beneficial (green arrow) depending on the genetic background.'],
     ['TEM-1 β-lactamase: 18 accessible paths out of 120','Weinreich et al. (2006) built all 2⁵ = 32 combinations of five mutations in plasmid-borne E. coli TEM-1 β-lactamase that together raise cefotaxime MIC ≈100,000-fold. Because stabilising substitutions such as M182T help only after active-site changes like G238S, sign epistasis blocks 102 of the 5! = 120 mutational orders, leaving just 18 selectively uphill paths.'],
-    ['Reciprocal sign epistasis creates fitness valleys','When each single mutation lowers fitness on the ancestral background yet their combination is superior, natural selection cannot cross the valley one step at a time without drift, high mutation rates or environmental shifts — creating multiple local peaks on a rugged adaptive landscape (Poelwijk et al. 2007).']
+    ['Reciprocal sign epistasis creates fitness valleys','When each single mutation lowers fitness on the ancestral background yet their combination is superior, natural selection cannot cross the valley one step at a time without drift, high mutation rates or environmental shifts — the wild type and the double mutant are then separate local peaks. In larger landscapes reciprocal sign epistasis is necessary for multiple peaks but does not guarantee them (Poelwijk et al. 2011).']
   ],n?44:88,{d0:1.1,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
@@ -562,13 +619,23 @@ function scDualTn(n){
   let s=G('a-fade',0,T(n?16:24,28,'Genome-wide bacterial epistasis: dual Tn-seq logic','cname start '+(n?'f13':'f15')));
   const steps=[
     ['1 · Barcoded Tns','1 · Two barcoded libraries','Tn1–BC1–lox & Tn2–BC2–lox in S. pneumoniae D39W','#A9C4DC'],
-    ['2 · Double pool','2 · Pooled double mutants','Natural transformation yields ≈1.4 billion pairs','#E0C88A'],
-    ['3 · Cre–lox fuse','3 · Cre–lox barcode fusion','Cre joins distant lox sites → BC1–BC2 on one read','#C9A9D6'],
-    ['4 · Score pairs','4 · Observed vs expected','Depleted = synthetic lethal; enriched = positive','#A9C49A']
+    ['2 · Double pool','2 · Pooled double mutants','gDNA of one library transforms the other','#E0C88A'],
+    ['3 · Cre–lox fuse','3 · Cre–lox barcode fusion','Cre joins the lox sites → BC1–BC2 on one read','#C9A9D6'],
+    ['4 · Score pairs','4 · Observed vs expected','Too few reads = synthetic sick or lethal','#A9C49A']
   ];
+  { // two insertions far apart, then Cre fuses the barcodes
+    const X=n?16:24, W=n?328:592, y1=74, y2=n?152:146, a=X+W*.2, b=X+W*.74, bw=n?40:46;
+    const tn=(x,y,lab,col,lox)=>box(x,y-10,bw,20,col,3)+Tc(x+bw/2,y+4,lab,'#3A2E22',10.8,'mono mid','600')+T(x+bw/2,y-16,lox,'note mid f11');
+    s+=G('a-fade',.1,ln(X,y1,X+W,y1,'#6A5B47',3)+tn(a,y1,'BC1','#A9C4DC','Tn1 · lox66')+tn(b,y1,'BC2','#E0C88A','Tn2 · lox71')
+      +T((a+bw+b)/2,y1+18,n?'too far for one read':'often hundreds of kb: too far apart for one short read','note mid f11'));
+    s+=G('a-fade',.8,arw(X+W/2,y1+26,X+W/2,y2-16,{blue:1,w:2})+T(X+W/2+10,y1+(n?46:42),'+ Cre','lab strong start f13'));
+    s+=G('a-fade',1.3,ln(X+W/2-bw-34,y2,X+W/2+bw+34,y2,'#6A5B47',3)+box(X+W/2-bw,y2-10,bw,20,'#A9C4DC',3)+Tc(X+W/2-bw/2,y2+4,'BC1','#3A2E22',10.8,'mono mid','600')
+      +box(X+W/2,y2-10,bw,20,'#E0C88A',3)+Tc(X+W/2+bw/2,y2+4,'BC2','#3A2E22',10.8,'mono mid','600')+T(X+W/2,y2+27,n?'fused at lox72, which Cre cannot reverse':'barcodes fused at lox72, which Cre cannot reverse','note mid f11'));
+  }
+  const oy=n?152:146;
   if(!n){
     steps.forEach((st,i)=>{
-      const x=20+i*154, y=48, w=138, h=90;
+      const x=20+i*154, y=48+oy, w=138, h=90;
       const L=wrap(st[2],18);
       s+=G('a-fade',(.2+i*.25).toFixed(2),box(x,y,w,h,st[3],6)+Tc(x+w/2,y+20,st[0],'#3A2E22',10.8,'mono mid','600')
         +L.map((l,j)=>T(x+w/2,y+40+j*15,l,'note mid f11')).join('')
@@ -576,31 +643,31 @@ function scDualTn(n){
     });
   }else{
     steps.forEach((st,i)=>{
-      const x=16, y=44+i*64, w=328, h=50;
+      const x=16, y=44+oy+i*64, w=328, h=50;
       s+=G('a-fade',(.2+i*.2).toFixed(2),box(x,y,w,h,st[3],6)+Tc(x+12,y+20,st[1],'#3A2E22',11,'mono start','600')+T(x+12,y+38,st[2],'note start f11')
         +(i<3?arw(180,y+h+1,180,y+h+12,{blue:1,w:1.8}):''));
     });
   }
-  const yy=n?44+4*64+14:166;
+  const yy=(n?44+4*64+14:166)+oy;
   const b=bullets(n?24:30,yy,[
     ['Solving the distant-insertion bottleneck','Standard Tn-seq maps single insertions across a genome, but random double transposons sit hundreds of kilobases apart — far beyond short-read length. Dual Tn-seq (Zik, Price, Arkin, Deutschbauer & Sham, Science 2025) pairs randomly barcoded RB-TnSeq with inducible Cre–lox recombination to fuse both barcodes into one Illumina read.'],
-    ['All-by-all bacterial coverage without mutant arrays','Sequencing >10 billion fused barcodes from ≈1.4 billion Streptococcus pneumoniae D39W double mutants sampled 958,696 gene pairs (73% of all 1.3 million possible double deletions) and called 244 high-confidence interactions by comparing observed vs expected pair counts (readRatio and zStrains).'],
-    ['Illuminating bacterial “genetic dark matter”','Negative interactions recovered classic synthetic lethals (pbp1a–pbp2a, redundant Pst phosphate transporters) and assigned functions to 67 uncharacterised genes — including the cell-wall regulator yjbK (synthetic lethal with murZ) and the alternative CTP synthase pyrJ.'],
-    ['Essential × non-essential pairs via CRISPRi–TnSeq','Because transposons cannot disrupt essential genes, complementary CRISPRi–TnSeq (Jana et al. 2024) combines inducible CRISPRi knockdown of essential pneumococcal genes with genome-wide Tn-seq (≈24,000 pairs), capturing both synthetic-sick and suppressor interactions.']
+    ['All-by-all bacterial coverage without mutant arrays','Sequencing >10 billion fused barcodes from ≈1.4 billion Streptococcus pneumoniae D39W double mutants sampled 958,696 gene pairs (73% of all 1.3 million possible double deletions) and called 244 high-confidence interactions, from partial growth impairment to synthetic lethality. A hit needs few reads (readRatio ≤ 0.2) and few independent double mutants (zStrains ≤ −3.0) relative to expectation.'],
+    ['Illuminating bacterial “genetic dark matter”','The screen recovered known pairs such as pbp1a–pbp2a and gave functional clues for 67 uncharacterised proteins. Follow-up showed that PyrJ is an ammonia-dependent CTP synthase that backs up PyrG. YjbK, lethal in combination with loss of murZ, is a putative activator of MurA.'],
+    ['Essential × non-essential pairs via CRISPRi–TnSeq','Because transposons cannot disrupt essential genes, complementary CRISPRi–TnSeq (Jana et al. 2024) combines inducible CRISPRi knockdown of essential pneumococcal genes with genome-wide Tn-seq across 13 knockdown strains. From ≈24,000 pairs it found 1,334 interactions, 754 negative and 580 positive.']
   ],n?44:88,{d0:1.1,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 function scModCompare(n){
   const rows=[
-    ['Classical (Bateson 1909)','Qualitative F2 ratios (9:7, 9:3:4, 12:3:1, 15:1)','Pathway order, complementation, masking of one locus by another'],
+    ['Classical (Bateson 1907)','Qualitative F2 ratios (9:7, 9:3:4, 12:3:1, 15:1)','Whether one locus masks another, and whether both are needed'],
     ['Quantitative fitness','ε = W(AB) − W(A)·W(B) (negative vs positive)','Parallel buffering / synthetic lethality (ε < 0) vs linear-pathway masking (ε > 0)'],
-    ['Evolutionary landscape','Magnitude, sign and reciprocal sign epistasis','Predicts accessible mutational paths (TEM-1: 18/120) and rugged multi-peak landscapes'],
-    ['Genome-scale mapping','Dual Tn-seq, CRISPRi–TnSeq, yeast SGA','All-by-all interaction profiles that assign functions to hypothetical genes']
+    ['Evolutionary landscape','Magnitude, sign and reciprocal sign epistasis','Which mutational paths selection can follow (TEM-1: 18 of 120)'],
+    ['Genome-scale mapping','Dual Tn-seq, CRISPRi–TnSeq, yeast SGA','Clues to the function of uncharacterised genes, from the partners they interact with']
   ];
   const t=n?wtable(n,['Framework','What it measures'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,14],[124,36]],{y0:30})
            :wtable(n,['Framework','Metric / signature','What it reveals'],rows,[[24,18],[184,26],[390,34]],{y0:30});
-  const p=para(n?16:24,t.y+18,'In 1908 William Bateson told his Cambridge students to “treasure your exceptions”. More than a century later, deviations from genetic independence — from 9:7 sweet-pea crosses to 10-billion-read dual Tn-seq maps — remain the sharpest experimental lens for uncovering how genes wire a living cell.',n?50:92,'note start f13',17,1.2);
+  const p=para(n?16:24,t.y+18,'In 1908 William Bateson told his Cambridge students to “treasure your exceptions”. More than a century later, deviations from genetic independence — from 9:7 sweet-pea crosses to 10-billion-read dual Tn-seq maps — remain one of the best clues to how genes work together.',n?50:92,'note start f13',17,1.2);
   return {vb:n?slim(p.y+8):wide(p.y+10),s:t.s+p.s};
 }
 
@@ -617,15 +684,15 @@ const S=[
  {p:1,title:'The second generation',who:'William Bateson',draw:n=>gridScene(n,'comb'),
   text:"Then we bred the walnut birds together. Four comb types appeared in a 9:3:3:1 ratio — Mendel’s two-gene ratio, but for a single trait. One bird in sixteen showed a single comb, which neither grandparent had displayed."},
  {p:1,title:'Two genes, one comb',who:'William Bateson',draw:scKey,
-  text:"Two loci shape the same comb: <i>R</i> alone gives rose, <i>P</i> alone gives pea, <i>R</i> and <i>P</i> together give walnut, and neither gives the wild-type single comb. A century later, genomics showed that <i>R</i> is a 7.4 Mb inversion causing ectopic <i>MNR2</i> expression (Imsland et al. 2012) and <i>P</i> is an intron-1 copy-number expansion driving ectopic <i>SOX5</i> expression (Wright et al. 2009); walnut emerges when both transcription factors co-express in embryonic comb mesenchyme."},
+  text:"Two loci shape the same comb: <i>R</i> alone gives rose, <i>P</i> alone gives pea, <i>R</i> and <i>P</i> together give walnut, and neither gives the wild-type single comb. A century later, genomics showed that <i>R</i> is a 7.4 Mb inversion causing ectopic <i>MNR2</i> expression (Imsland et al. 2012) and <i>P</i> is an intron-1 copy-number expansion driving ectopic <i>SOX5</i> expression (Wright et al. 2009); a walnut comb needs both changes in one bird."},
  {p:1,title:'Two whites make purple',who:'William Bateson',draw:n=>cross(n,['flower',WHITE],['flower',WHITE],['flower',PURPLE],'White strain 1','White strain 2','F1: all purple','two white parents'),
   text:"Edith Saunders, Punnett and I found something even more striking in sweet peas (<i>Lathyrus odoratus</i>). Crossing two pure-breeding white-flowered strains produced an F1 generation with entirely purple flowers."},
  {p:1,title:'The 9:7 ratio',who:'William Bateson',draw:n=>gridScene(n,'sweetpea'),
   text:"In the F2 generation, purple and white segregated in a 9:7 ratio. A plant made purple pigment only if it carried at least one dominant copy of both genes, <i>C</i> and <i>P</i>; losing either locus produced a white flower."},
  {p:1,title:'A two-step pathway',who:'Narrator',draw:scPath,
-  text:"Today we read the 9:7 cross as genetic complementation in a two-step anthocyanin biosynthetic pathway. Each white strain was blocked at a different enzymatic step; their F1 hybrid inherited a working copy of both genes, restoring flux to purple pigment."},
+  text:"Today we read the F1 as complementation. Each white strain lacked a different function needed for anthocyanin, and the hybrid inherited a working copy of both. The two steps are drawn in one order here for clarity: a 9:7 ratio shows that both genes are needed, not which one acts first."},
  {p:1,title:'Naming it: epistasis',who:'William Bateson',draw:scName,
-  text:"In 1909 (<i>Mendel’s Principles of Heredity</i>) I coined the word epistasis, from the Greek for standing upon. The masking gene is epistatic; the masked gene is hypostatic. Unlike dominance — which acts between alleles of one locus — epistasis acts between different loci."},
+  text:"In 1907 I needed words for one gene hiding another. I called the masking gene epistatic, from the Greek for standing upon, and the masked gene hypostatic, and I used both in <i>Mendel’s Principles of Heredity</i> in 1909. Dominance acts between alleles of one gene. Epistasis acts between different genes."},
  {p:2,title:'The ratio is a fingerprint',who:'Narrator',draw:scPrint,
   text:"In a dihybrid cross, the 16 boxes of the Punnett square always partition into 9, 3, 3 and 1. Epistasis merges subsets of those classes into indistinguishable phenotypes, so the modified F2 ratio is a fingerprint of the underlying genetic architecture."},
  {p:2,title:'Recessive epistasis · 9:3:4',who:'Narrator',draw:n=>gridScene(n,'lab'),
@@ -634,16 +701,20 @@ const S=[
   text:"In summer squash, a single dominant <i>W</i> allele inhibits pigment accumulation and yields white fruit. Only <i>ww</i> plants reveal the hypostatic colour locus (yellow <i>Y_</i> or green <i>yy</i>), merging 9 and 3 into 12:3:1."},
  {p:2,title:'Duplicate genes · 15:1',who:'Narrator',draw:n=>gridScene(n,'purse'),
   text:"In shepherd’s purse (<i>Capsella bursa-pastoris</i>), an allotetraploid carrying duplicated homeologous loci, a single dominant copy of either <i>A</i> or <i>B</i> suffices for a triangular seed capsule. Only <i>aabb</i> (1 in 16) is oval — George Shull’s 1914 demonstration of genetic redundancy."},
- {p:2,title:'Try it yourself',who:'William Bateson',explore:true,draw:n=>gridScene(n,exploreKey),
+ {p:2,title:'Try it yourself',who:'William Bateson',explore:true,chips:'cross',draw:n=>gridScene(n,exploreKey),
   text:"Pick a cross. The 16-cell Punnett square never changes; only how the two genes interact to read it changes. As I told my students in 1908: treasure your exceptions."},
- {p:3,title:'Buffering vs synthetic lethality',who:'Narrator',draw:scQuant,
-  text:"Modern genetics quantifies epistasis as deviation from multiplicative fitness: ε = W(AB) − W(A)·W(B). Negative epistasis (ε < 0, peaking at synthetic lethality) reveals parallel redundant buffering (such as <i>S. pneumoniae pbp1a</i>–<i>pbp2a</i>), whereas positive epistasis (ε > 0) typically marks sequential steps in one pathway or complex."},
+ {p:3,title:'Better or worse than expected',who:'Narrator',draw:scQuant,
+  text:"Modern genetics quantifies epistasis as deviation from multiplicative fitness: ε = W(AB) − W(A)·W(B). Negative epistasis (ε < 0, peaking at synthetic lethality) often means two genes back each other up, as <i>pbp1a</i> and <i>pbp2a</i> do in <i>S. pneumoniae</i>. Positive epistasis (ε > 0) often means both genes serve one pathway or complex."},
+ {p:3,title:'Score a double mutant',who:'Narrator',chips:'eps',draw:scEps,
+  text:"Mutant A grows at 0.8 of the wild-type rate and mutant B at 0.7. If they are independent, the double should grow at 0.56. Choose an outcome to see its ε and what it suggests about the two genes."},
+ {p:3,title:'What the wiring predicts',who:'Narrator',chips:'pw',draw:scPw,
+  text:"Work the other way, from the pathway to the double mutant. Two parallel routes predict synthetic lethality. Two steps of one route predict masking. A late block that traps an essential carrier can be rescued by an earlier block, as in the <i>S. pneumoniae</i> serotype 2 capsule pathway."},
  {p:3,title:'Sign and reciprocal sign epistasis',who:'Narrator',draw:scSign,
-  text:"When a mutation flips from harmful to beneficial depending on another locus (sign epistasis), evolutionary paths are pruned: in <i>E. coli</i> TEM-1 β-lactamase, Weinreich et al. (2006) showed that only 18 of 120 mutational orders reach high cefotaxime resistance uphill. Reciprocal sign epistasis carves fitness valleys and multi-peaked landscapes."},
+  text:"When a mutation flips from harmful to beneficial depending on another locus (sign epistasis), evolutionary paths are pruned: in <i>E. coli</i> TEM-1 β-lactamase, Weinreich et al. (2006) showed that only 18 of 120 mutational orders reach high cefotaxime resistance uphill. With reciprocal sign epistasis both single steps go downhill, so the better double mutant lies across a valley."},
  {p:3,title:'Dual Tn-seq logic',who:'Narrator',draw:scDualTn,
-  text:"Dual Tn-seq (Zik et al., <i>Science</i> 2025) couples randomly barcoded transposons with inducible Cre–<i>lox</i> barcode fusion in <i>S. pneumoniae</i> D39W, scoring 73% of 1.3 million possible double deletions in one pooled experiment — revealing 244 interactions, the cell-wall regulator <i>yjbK</i> and the CTP synthase <i>pyrJ</i>, alongside CRISPRi–TnSeq for essential genes."},
- {p:3,title:'From 1909 to systems genetics',who:'Narrator',draw:scModCompare,
-  text:"Whether read as a 9:7 sweet-pea ratio, a synthetic lethal score ε, a rugged β-lactamase fitness landscape or a 10-billion-read dual Tn-seq map, epistasis turns deviations from independence into a blueprint of cellular pathways."}
+  text:"Dual Tn-seq (Zik et al., <i>Science</i> 2025) couples randomly barcoded transposons with inducible Cre–<i>lox</i> barcode fusion in <i>S. pneumoniae</i> D39W, so a single short read identifies both mutations in a cell. It sampled 73% of the 1.3 million possible double deletions and called 244 interactions. Follow-up of its hits led to PyrJ, a second CTP synthase, and YjbK, a putative activator of the cell-wall enzyme MurA."},
+ {p:3,title:'One word, four meanings',who:'Narrator',draw:scModCompare,
+  text:"Whether read as a 9:7 sweet-pea ratio, a synthetic lethal score ε, a rugged β-lactamase fitness landscape or a 10-billion-read dual Tn-seq map, epistasis asks the same question: does the effect of one gene depend on another? Always check which meaning, and which null model, a paper is using."}
 ];
 
 /* cover: written by tools/covers.py */
@@ -663,7 +734,12 @@ let cur=0, lastNarrow=null;
 try{const h=location.hash.replace('#','');const k=parseInt(h.replace('scene',''),10);if(k>=1&&k<=S.length)cur=k-1;}catch(e){}
 
 S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className=s.p===2?'p2':s.p===3?'p3':'';b.setAttribute('aria-label',`Scene ${i+1}: ${s.title}`);b.onclick=()=>go(i);dots.appendChild(b);});
-['comb','sweetpea','lab','squash','purse'].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=MODES[k].chip;b.dataset.k=k;b.onclick=()=>{exploreKey=k;render();};chips.appendChild(b);});
+const CROSS=['comb','sweetpea','lab','squash','purse'];
+const CHIPS={cross:{list:CROSS.map(k=>MODES[k].chip),get:()=>CROSS.indexOf(exploreKey),set:k=>{exploreKey=CROSS[k];}},
+  eps:{list:EPS.map(e=>e[0]),get:()=>epsK,set:k=>{epsK=k;}},pw:{list:PW.map(e=>e.c),get:()=>pwK,set:k=>{pwK=k;}}};
+function buildChips(sc){const C=CHIPS[sc.chips];chips.hidden=!C;const key=C?sc.chips:'';
+  if(chips.dataset.set!==key){chips.dataset.set=key;chips.innerHTML='';if(C)C.list.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{C.set(k);render();};chips.appendChild(b);});}
+  if(C)[...chips.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===C.get()));}
 
 function isNarrow(){return stage.parentElement.clientWidth<560;}
 function render(){
@@ -677,8 +753,7 @@ function render(){
   const txt=sc.explore?sc.text+' '+MODES[exploreKey].desc:sc.text;
   $('narr').innerHTML=txt;
   stage.setAttribute('aria-label',sc.title+'. '+txt.replace(/<[^>]+>/g,''));
-  chips.hidden=!sc.explore;
-  [...chips.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===exploreKey));
+  buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
   $('part1').setAttribute('aria-current',sc.p===1);$('part2').setAttribute('aria-current',sc.p===2);$('part3').setAttribute('aria-current',sc.p===3);
   $('prev').disabled=cur===0;$('next').disabled=cur===S.length-1;
