@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Replicons, copy number and incompatibility; partition, dimer resolution and addiction systems; cost, host range and what is on a vector.">
+<meta name="description" content="Research-grade primer on plasmid biology: replicons, theta/rolling-circle/strand-displacement replication, iteron handcuffing and ColE1 RNA I/II, incompatibility, ParB CTP-clamp segregation, XerCD/cer dimer resolution, Type I–VIII toxin–antitoxin systems, compensatory evolution and conjugative T4SS.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Plasmid Biology">
-<meta property="og:description" content="Replicons, copy number and incompatibility; partition, dimer resolution and addiction systems; cost, host range and what is on a vector.">
+<meta property="og:description" content="Research-grade primer on plasmid biology: replicons, theta/rolling-circle/strand-displacement replication, iteron handcuffing and ColE1 RNA I/II, incompatibility, ParB CTP-clamp segregation, XerCD/cer dimer resolution, Type I–VIII toxin–antitoxin systems, compensatory evolution and conjugative T4SS.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/plasmids/">
 <meta name="twitter:card" content="summary">
 <title>Plasmid Biology</title>
@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:11px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#F3EDE0}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -148,7 +148,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <a class="hubback" href="../../">← All primers</a>
   <header>
     <p class="eyebrow">Plasmids · an animated primer</p>
-    <h1>Replicons that are not the chromosome</h1>
+    <h1>Extra-chromosomal replicons, segregation and conjugative spread</h1>
   </header>
   <nav class="parts" aria-label="Parts">
     <button id="part1" type="button">I · Replicons</button>
@@ -167,15 +167,24 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Copy numbers, sizes and incompatibility groups are typical values; individual plasmids and host backgrounds vary widely.</p>
+  <p class="foot">Research-grade primer (Pass 2: primary literature). Copy numbers, partition mechanisms and Inc/PTU assignments reflect model enterobacterial, pseudomonad and Gram-positive systems; individual isolates vary.</p>
 </div>
 <script>
 
 
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
+/* species names in upright text and in the caption are set in italics (note text is already italic) */
+const SPP=/\b(Streptococcus pneumoniae|Bacillus subtilis|Staphylococcus aureus|Vibrio cholerae|Enterococcus faecalis|Pseudomonas aeruginosa|Escherichia coli|Agrobacterium tumefaciens|Bacillus thuringiensis|Bacillus anthracis|Streptococcus agalactiae|(?:S|E|B|V|P)\. (?:pneumoniae|coli|subtilis|aureus|cholerae|faecalis|mitis|agalactiae|aeruginosa)|Salmonella|Shigella|(?:com|pbp|dex|ali|cps|ssb|dpr|cbp|cib)[A-Z0-9][A-Za-z0-9]*)\b/g;
+const ITAL=s=>String(s).replace(SPP,'<tspan font-style="italic">$1</tspan>');
+/* inhibition: red line ending in a perpendicular bar at (x2,y2) */
+function inhb(x1,y1,x2,y2,b=6){const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+  return `<path d="M${FX(x1)} ${FX(y1)} L${FX(x2)} ${FX(y2)} M${FX(x2-uy*b)} ${FX(y2+ux*b)} L${FX(x2+uy*b)} ${FX(y2-ux*b)}" stroke="${RED}" stroke-width="2" fill="none"/>`;}
+/* lipid bilayer band: heads as dots on both faces */
+function memb(x1,x2,y,h=18){let d='';for(let x=x1+4;x<x2;x+=8)d+=`<circle cx="${FX(x)}" cy="${y+2.5}" r="2.5" fill="#D9B85A" stroke="${INK}" stroke-width=".4"/><circle cx="${FX(x)}" cy="${y+h-2.5}" r="2.5" fill="#D9B85A" stroke="${INK}" stroke-width=".4"/>`;
+  return `<rect x="${x1}" y="${y}" width="${x2-x1}" height="${h}" fill="#E7DEC9"/>`+d;}
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${/note|mono/.test(c)?s:ITAL(s)}</text>`;
 const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
 const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>`;
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
@@ -519,10 +528,10 @@ function scP1(n){
   let y=cy+(n?108:100);
   s+=G('a-fade',1.8,T(n?16:24,y,'A plasmid is defined by its replicon, not its cargo','cname start f14'));
   y+=22;
-  const q=para(n?16:24,y,'The replicon is the origin of replication plus whatever protein and RNA elements control initiation from it. Everything else a plasmid carries — resistance, virulence, metabolism, nothing at all — is cargo. Two plasmids with the same replicon cannot be stably co-inherited; two with different replicons can, which is why a single cell routinely carries several.',n?50:92,'note start f13',17,2);
-  const rows=[['Small, high copy','1–10 kb, 15–500 copies','Cloning vectors, small resistance plasmids. Usually rolling-circle or ColE1-type, and segregated by sheer numbers.'],
-   ['Medium','10–60 kb, 1–20 copies','Most natural resistance plasmids. Often conjugative or mobilisable, with partition and addiction systems.'],
-   ['Large','60 kb to >1 Mb, 1–2 copies','Megaplasmids and second chromosomes: symbiosis plasmids of Rhizobium, the virulence plasmids of Shigella and Bacillus anthracis.']];
+  const q=para(n?16:24,y,'The replicon is the origin of replication plus the trans-acting Rep proteins and antisense RNAs that govern initiation frequency. Everything else — antimicrobial resistance, virulence, catabolic operons, or cryptic sequence — is cargo. Modern genomics groups plasmids by replicon (Inc), relaxase (MOB) and whole-backbone Plasmid Taxonomic Units (PTUs). Two plasmids sharing a replication or partition control system cannot coexist stably; distinct replicons coexist routinely.',n?50:92,'note start f13',17,2);
+  const rows=[['Small, high copy','1–10 kb, 15–500 copies','Cloning vectors and small resistance plasmids (ColE1-type or rolling-circle). Segregated by random diffusion; often mobilisable (oriT + MOB) rather than self-transmissible.'],
+   ['Medium','10–60 kb, 1–20 copies','Core clinical resistance plasmids (IncX3, IncN, IncI1). Typically conjugative via a T4SS, with active par segregation and toxin–antitoxin addiction.'],
+   ['Large & chromids','60 kb to >1 Mb, 1–2 copies','IncF/IncHI2 MDR plasmids, megaplasmids and chromids: Rhizobium RepABC pSym plasmids, Shigella pINV, Bacillus anthracis pXO1/pXO2, and Vibrio secondary chromosomes.']];
   const t=wtable(n,['Size class','Typical numbers','What lives there'],rows,n?[[10,13],[118,15],[230,20]]:[[24,16],[180,20],[370,40]],{y0:q.y+22,d0:2.4});
   return {vb:n?slim(t.y+8):wide(t.y+10),s:s+q.s+t.s};
 }
@@ -581,9 +590,9 @@ function scP2(n){
     t+=`<circle cx="${FX(s2[0])}" cy="${FX(s2[1])}" r="3.2" fill="${INK}"/>`+lab(cx-R*(n?.55:.3),cy+R+20,'displaced single strand','mid')+lab(cx-R*(n?.55:.3),cy+R+34,'with its own origin (●)','mid');
     return t;};
   const modes=[['Theta',theta],['Rolling circle',rolling],['Strand displacement',disp]];
-  const txt=['Both strands are copied at once from a single origin, through a θ-shaped bubble with one or two forks: leading and lagging strands, as in the chromosome. The origin is opened by a plasmid Rep protein, often with DnaA (ColE1 instead uses an RNA primer extended by Pol I); host Pol III then copies. The mode of most medium and large plasmids.',
-   'Rep nicks one strand at the double-strand origin (dso) and stays bound to its 5′ end. Host polymerase extends the free 3′ end round the template, peeling the old strand off as a single strand, which is released as a circle and made double-stranded from a separate single-strand origin (sso). Common in small Gram-positive plasmids.',
-   'A plasmid primase starts a new strand at one origin and copies it continuously, displacing the other parental strand as single-stranded DNA. That displaced strand exposes a second origin, from which it too is copied continuously. No lagging strand. Used by IncQ plasmids such as RSF1010.'];
+  const txt=['Both strands replicate together from a θ bubble (one or two forks) with leading and lagging synthesis. Iteron plasmids (P1, F, RK2) open ori via Rep + host DnaA/DnaB; ColE1 instead cleaves an RNA II transcript with RNase H so Pol I initiates before handing off to Pol III. Used by most medium and large plasmids.',
+   'An HUH-family Rep nicks one strand at dso and stays covalently bound to the 5′ end via a catalytic tyrosine. Host Pol III + PcrA helicase extend the 3′-OH, displacing the old strand as ssDNA that circularises and converts to dsDNA from a host-specific sso. Common in small Gram-positive plasmids (pT181, pC194, pWV01).',
+   'Broad-host-range IncQ plasmids (e.g. RSF1010) encode their own initiator (RepC), helicase (RepA) and primase (RepB′). Continuous leading-strand synthesis from oriV displaces the other strand, exposing ssiA/ssiB origins for continuous synthesis in reverse — no lagging strand and no host DnaA/DnaG required.'];
   const leg=(x,y)=>`<path d="M${x} ${y} h18" stroke="${PA}" stroke-width="3"/><path d="M${x} ${y+6} h18" stroke="${PB}" stroke-width="3"/>`+T(x+24,y+7,'parental strands','note start f12')
     +`<path d="M${x+150} ${y+3} h18" stroke="${NEW}" stroke-width="3"/>`+T(x+174,y+7,'new DNA','note start f12');
   let s='';
@@ -620,36 +629,38 @@ function scP3(n){
       +A(30,y+20,1,1)+A(30,y+72,0,-1)
       +Tc(30,y+96,'handcuffing: Rep on the iterons of','#6A5B47',10,'note start')
       +Tc(30,y+110,'one copy binds Rep on the other;','#6A5B47',10,'note start')
-      +Tc(30,y+124,'initiation is blocked','#6A5B47',10,'note start'));
+      +Tc(30,y+124,'initiation is blocked','#A4473A',10,'note start'));
+    s+=G('a-fade',1.1,inhb(377,y+42,377,y+37,7));
     s+=G('a-fade',.9,pLine(340,246,y+28,'#D6CDB8',5)
       +gArrow(346,y+28,190,'RNA II (primer)','#E0C88A',{h:15})
       +`<path d="M538 ${y+20} V${y+36}" stroke="${INK}" stroke-width="2"/>`+Tc(548,y+32,'ori','#3A2E22',10,'mono start','600')
       +gArrowL(348,y+50,58,'RNA I','#E0C88A',{h:14,fs:9})
-      +Tc(340,y+8,'ColE1: two overlapping transcripts','#6A5B47',10,'note start')
-      +Tc(414,y+54,'← antisense, other strand,','#6A5B47',9,'note start')
-      +Tc(428,y+68,'over the 5′ end','#6A5B47',9,'note start')
-      +Tc(340,y+94,'RNA I pairs with the RNA II primer','#6A5B47',10,'note start')
-      +Tc(340,y+108,'and stops it maturing; Rom makes','#6A5B47',10,'note start')
-      +Tc(340,y+122,'the pairing faster — delete rom','#6A5B47',10,'note start')
-      +Tc(340,y+136,'and the copy number rises','#6A5B47',10,'note start'));
+      +Tc(340,y+8,'ColE1: kissing-loop antisense control','#6A5B47',10,'note start')
+      +Tc(414,y+54,'← RNA I (≈108 nt), other strand,','#6A5B47',9,'note start')
+      +Tc(428,y+68,'over the 5′ end of RNA II','#6A5B47',9,'note start')
+      +Tc(340,y+94,'RNA I pairs with RNA II (≈555 nt)','#6A5B47',10,'note start')
+      +Tc(340,y+108,'blocking RNase H cleavage at ori;','#6A5B47',10,'note start')
+      +Tc(340,y+122,'Rom dimer stabilises pairing — pUC19','#6A5B47',10,'note start')
+      +Tc(340,y+136,'deletes rom + mutates RNA II (G→A)','#6A5B47',10,'note start'));
   } else {
     s+=G('a-fade',.3,[0,1,2,3].map(i=>`<path d="M${FX(40+i*27.5)} ${y+31} V${y+57}" stroke="${METC}" stroke-width="2" stroke-dasharray="3 2"/>`).join('')
       +A(20,y+22,1,1)+A(20,y+66,0,-1)
       +Tc(20,y+90,'handcuffing: Rep-bound iterons','#6A5B47',10,'note start')
       +Tc(20,y+104,'of two copies pair; initiation blocked','#6A5B47',10,'note start'));
+    s+=G('a-fade',1.1,inhb(55,y+157,55,y+153,7));
     s+=G('a-fade',.9,pLine(20,318,y+144,'#D6CDB8',5)
       +gArrow(24,y+144,220,'RNA II (primer)','#E0C88A',{h:15})
       +`<path d="M246 ${y+136} V${y+152}" stroke="${INK}" stroke-width="2"/>`+Tc(254,y+148,'ori','#3A2E22',10,'mono start','600')
-      +gArrowL(26,y+164,58,'RNA I','#E0C88A',{h:14,fs:9})+Tc(92,y+168,'← antisense, over the 5′ end','#6A5B47',9,'note start')
-      +Tc(20,y+126,'ColE1: two overlapping transcripts','#6A5B47',10,'note start')
-      +Tc(20,y+188,'RNA I pairs with the RNA II primer','#6A5B47',10,'note start')
-      +Tc(20,y+202,'and stops it maturing; Rom speeds','#6A5B47',10,'note start')
-      +Tc(20,y+216,'that up — delete rom, copies rise','#6A5B47',10,'note start'));
+      +gArrowL(26,y+164,58,'RNA I','#E0C88A',{h:14,fs:9})+Tc(92,y+168,'← ≈108 nt antisense, 5′ end','#6A5B47',9,'note start')
+      +Tc(20,y+126,'ColE1: kissing-loop antisense control','#6A5B47',10,'note start')
+      +Tc(20,y+188,'RNA I pairs with RNA II (≈555 nt),','#6A5B47',10,'note start')
+      +Tc(20,y+202,'blocking RNase H at ori; Rom speeds','#6A5B47',10,'note start')
+      +Tc(20,y+216,'pairing — pUC19 deletes rom + G→A','#6A5B47',10,'note start'));
   }
   let yy=n?y+246:y+162;
-  const b=bullets(n?24:30,yy,[['The inhibitor is counted, not the plasmid','In every system the cell measures the concentration of something made in proportion to plasmid number — an antisense RNA, a Rep protein, a set of binding sites — and shuts initiation down above a threshold. Copy number is the steady state of that loop.'],
-   ['Randomly, then corrected','Which copy fires is random, so copy number drifts; the feedback pulls it back. That is why runaway mutants are easy to isolate: break the inhibitor and the plasmid replicates until it kills the host.'],
-   ['Copy number is a design parameter','High copy gives yield and strong expression but a heavy burden and more recombination between repeats. Low copy gives stability and faithful representation of a library. Choosing a vector is mostly choosing a replicon.']],n?44:88,{d0:1.6,gap:24});
+  const b=bullets(n?24:30,yy,[['Iteron handcuffing and chaperone licensing','In iteron plasmids (P1, F, RK2, pSC101), Rep monomers bind iterons to initiate replication, whereas Rep dimers repress rep transcription and bridge iterons on two plasmids (“handcuffing”). Host DnaK/DnaJ/GrpE chaperones convert inactive Rep dimers back into active monomers.'],
+   ['ColE1 antisense kinetics and pUC19','RNA I–RNA II kissing-loop pairing is accelerated by the Rom/Rop homodimer, folding RNA II away from RNase H cleavage. pUC19 reaches ≈500–700 copies per cell at 37 °C by combining a rom deletion with a single temperature-sensitive G→A point mutation in RNA II.'],
+   ['Stochastic firing and runaway mutants','Initiation chooses plasmid copies at random from the pool, and negative feedback pulls copy number back to the steady-state set point. Breaking the inhibitor yields runaway replication that exhausts host dNTPs and kills the cell.']],n?44:88,{d0:1.6,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
@@ -668,13 +679,43 @@ function scP4(n){
     s+=G('a-fade',1.2,cell(90,y+136,PLS,INTC,'both kept')+cell(268,y+136,PLS,null,'one is lost'));
   }
   let yy=y+(n?210:230);
-  const b=bullets(n?24:30,yy,[['Incompatibility is a consequence of shared control','Two plasmids with the same replication control system are counted together. The cell holds the total at the set point, so each is replicated half as often as it should be, and random partition quickly separates them into different daughters. Nothing actively expels anything.'],
-   ['Inc groups are an operational classification','Historically defined by testing whether two plasmids could be maintained together; now assigned by typing the replicon sequence. IncF, IncI, IncN, IncX and IncH dominate the Enterobacteriaceae; IncP and IncQ are the broad-host-range workhorses.'],
-   ['It is why multireplicon plasmids exist','A plasmid carrying two different replicons can coexist with plasmids of either group, and some large resistance plasmids carry three. Replicon typing then gives an ambiguous answer, which is a real problem in surveillance.'],
-   ['And why your two vectors fight','Most common cloning vectors are ColE1-derived. Put two in the same cell and you will lose one unless you select for both continuously — the practical face of incompatibility.']],n?44:88,{d0:1.6,gap:24});
+  const b=bullets(n?24:30,yy,[['Shared replication or partition control','Two plasmids sharing an antisense inhibitor, iteron-Rep system or identical par centromere are counted or segregated as one pool. Random selection for replication and partition inevitably fixes one plasmid and loses the other without active expulsion.'],
+   ['From Inc groups to Plasmid Taxonomic Units (PTUs)','Historically defined by pairwise co-maintenance tests, plasmids are now typed by replicon (Inc), relaxase (MOB) and whole-backbone ANI clusters (PTUs). IncF, IncI1, IncN, IncX3, IncHI2 and IncL/M dominate Enterobacterales; IncP-1 and IncQ are broad-host-range.'],
+   ['Multireplicon plasmids evade incompatibility','Clinical IncF plasmids routinely fuse two or three replicons (e.g. IncFIA + IncFIB + IncFII). If one replicon encounters an incompatible resident, a secondary replicon takes over — enabling coexistence while complicating replicon-based AMR surveillance.'],
+   ['Practical cloning compatibility','Most standard vectors (pUC, pET, pBluescript) share ColE1/pMB1 RNA I control. For dual-plasmid expression in E. coli, pair distinct replicons such as ColE1 with p15A (pACYC), pSC101 or CloDF13 under dual antibiotic selection.']],n?44:88,{d0:1.6,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 /* ===================== Part II · staying put ===================== */
+/* interactive: chance of plasmid-free daughters if n independent copies are shared at random */
+const SEGN=[2,4,8,16,32];let segSel=0;
+const pct=v=>v>=.1?(v*100).toFixed(v>.999?2:1).replace(/\.0+$/,'')+'%':v>=1e-4?(v*100).toPrecision(2)+'%':'1 in '+(()=>{const k=1/v;return k>=1e9?(k/1e9).toPrecision(2)+' billion':k>=1e6?Number((k/1e6).toPrecision(2))+' million':Math.round(k/1000)+',000';})();
+function scPS(n){
+  const N=SEGN[segSel],pd=v=>Math.pow(2,1-v),free=1-Math.pow(1-Math.pow(2,-N),25);
+  let s=G('a-fade',0,T(n?16:24,28,N+' copies at division, shared at random','cname start f14'));
+  const cx=n?180:150,cy=n?96:130,L=n?210:170,R=n?46:58;
+  s+=G('a-fade',.2,cellRod(cx,cy,L,R,{})+`<path d="M${cx} ${cy-R-8} V${cy+R+8}" stroke="${INK}" stroke-width="1.4" stroke-dasharray="4 3"/>`);
+  const cols=N<=4?2:N<=8?4:8,rows=Math.ceil(N/cols),gx=Math.min(48,(L+10)/cols),gy=20;
+  for(let i=0;i<N;i++){const c=i%cols,r=Math.floor(i/cols);
+    s+=G('a-pop',(.3+i*.02).toFixed(2),pRing(FX(cx+(c-(cols-1)/2)*gx),FX(cy+(r-(rows-1)/2)*gy),7,{col:PLS,w:2.2}));}
+  s+=G('a-fade',.4,T(cx,cy+R+24,'plane of division','note mid f12'));
+  const P=n?xyPlot(62,196,270,150,[0,34],[-10,0],{xlab:'independent copies at division',ylab:'chance per division (log scale)',xdy:36,ydx:46})
+           :xyPlot(370,56,236,160,[0,34],[-10,0],{xlab:'independent copies at division',ylab:'chance per division (log scale)',xdy:38,ydx:50});
+  s+=G('a-fade',.5,P.s+[0,-2,-4,-6,-8,-10].map(v=>`<path d="M${P.x-4} ${FX(P.py(v))} h4" stroke="#6A5B47"/>`+Tc(P.x-7,FX(P.py(v)+4),v===0?'1':'10'+String(-v).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('').replace(/^/,'⁻'),'#6A5B47',10,'mono end')).join('')
+    +SEGN.concat([1]).filter(v=>v!==1&&(v!==2)).concat([1]).map(v=>`<path d="M${FX(P.px(v))} ${P.y+P.h} v4" stroke="#6A5B47"/>`+Tc(FX(P.px(v)),P.y+P.h+17,v,'#6A5B47',10,'mono mid')).join(''));
+  s+=G('a-fade',.8,xyCurve(P,v=>Math.log10(pd(v)),{xr:[1,33],col:PLS,n:60}));
+  s+=G('a-pop',1,xyPts(P,[[N,Math.log10(pd(N))]],{r:6,col:METC}));
+  if(N>2)s+=G('a-fade',1.2,xyPts(P,[[N/2,Math.log10(pd(N/2))]],{r:5,col:'#F3EDE0'}));
+  let y=n?410:282;
+  s+=G('a-fade',1.2,keyRow(n?16:24,y,[[N+' separate copies',METC]].concat(N>2?[['the same DNA as '+N/2+' dimers','#F3EDE0']]:[]),{cw:n?150:180}));
+  y+=30;
+  const rowsT=[['A division gives one plasmid-free daughter',pct(pd(N))],['A given daughter has no plasmid',pct(Math.pow(2,-N))],['Population plasmid-free after 25 generations',pct(free)]];
+  s+=G('a-fade',1.4,rowsT.map((r,i)=>T(n?16:24,y+i*21,r[0],'note start '+(n?'f11':'f13'))+Tc(n?348:480,y+i*21,r[1],'#2F5276',12,'mono end','600')).join(''));
+  y+=rowsT.length*21+18;
+  const b=bullets(n?24:30,y,[['What the model assumes','Every copy moves independently, each daughter is equally likely to receive it, and cells with and without the plasmid grow equally fast. The numbers are calculated, not measured.'],
+   ['Units count, not DNA','Dimers halve the number of independent units. Sixteen copies held as eight dimers are lost 256 times as often per division as sixteen monomers. Clusters of copies have the same effect.'],
+   ['Why one or two copies need a machine','At low copy number no realistic growth advantage makes up for random loss, so such plasmids carry a partition system. At high copy number, chance alone is nearly enough.']],n?44:88,{d0:1.8,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+}
 function scP5(n){
   let s='';const y=n?54:58;
   /* par picture: cell with two plasmids pushed apart */
@@ -691,12 +732,12 @@ function scP5(n){
   s+=G('a-fade',1.1,T(cx-dx,cy+(n?44:50),'ParR on parC','note mid f12')+T(cx+dx,cy+(n?44:50),'ParR on parC','note mid f12')
     +T(cx,cy+(n?62:68),n?'Type II shown; type I uses ParB on parS':'Type II (plasmid R1) shown; type I uses ParB bound to parS and a ParA gradient','note mid f12'));
   let yy=y+(n?122:128);
-  const rows=[['Type I','ParA, a Walker-box ATPase','ParB binds parS and forms a large nucleoprotein complex; ParA on the nucleoid is depleted locally, and the complex chases the remaining gradient to the cell pole. The commonest type, and the same system many bacterial chromosomes use.'],
-   ['Type II','ParM, an actin homologue','ParR bound at parC caps a filament that elongates between two plasmid copies and pushes them apart — an insertional ratchet. The R1 plasmid system, and one of the first bacterial cytoskeletal filaments studied in action.'],
-   ['Type III','TubZ, a tubulin homologue','A treadmilling filament tows the plasmid along. Found on large Bacillus virulence plasmids such as pXO1 and pBtoxis.']];
+  const rows=[['Type I','ParA (Walker ATPase) + ParB (CTPase)','ParB binds CTP and closes as a sliding clamp at parS (Soh et al., 2019; Osorio-Valeriano et al., 2019), spreading along flanking DNA into a condensate that stimulates ParA ATPase and follows the retreating nucleoid-bound ParA (diffusion ratchet). The result is even spacing along the nucleoid, not movement to the poles. Used by F, P1 and most bacterial chromosomes.'],
+   ['Type II','ParM (actin-like ATPase)','ParR bound at parC holds one end of a ParM filament and lets subunits add there. Two such filaments pair in antiparallel to form a bipolar spindle (Gayathri et al., 2012), which pushes sister R1 plasmids to opposite ends of the cell.'],
+   ['Type III','TubZ (tubulin-like GTPase)','A treadmilling TubZ filament tows TubR–tubC plasmid complexes along the cell. Found on large Bacillus virulence plasmids such as pBtoxis and pXO1.']];
   const t=wtable(n,['Type','Motor','How it works'],rows,n?[[10,8],[72,16],[186,23]]:[[24,10],[110,22],[320,44]],{y0:yy,d0:1.4});
-  const b=bullets(n?24:30,t.y+14,[['Only low-copy plasmids need this','With forty copies, the chance that a daughter gets none by random partition is vanishingly small. With one or two, it is close to a quarter per division — so every low-copy plasmid carries an active partition system, and losing it is lethal to the plasmid within tens of generations.'],
-   ['Partition explains the “second chromosome” problem','Megaplasmids and chromids keep plasmid-type replication and partition systems (RepABC in rhizobia, for example), yet some carry essential genes. Whether to call a large replicon a chromosome or a plasmid is then a question of gene content, not of mechanism.']],n?44:88,{d0:2.2,gap:24});
+  const b=bullets(n?24:30,t.y+14,[['The arithmetic of random loss','With n copies at division, each daughter receives none with probability (1/2)^n — 25% of daughter cells (50% of divisions) for n=2, versus <1 in a million for n=20. Every low-copy plasmid therefore encodes an active par locus; deleting it causes rapid loss.'],
+   ['Partition bridges plasmids and chromids','Megaplasmids and chromids (such as Rhizobium RepABC pSym replicons and Vibrio secondary chromosomes) retain plasmid-like Rep and ParABS segregation systems while carrying essential housekeeping genes.']],n?44:88,{d0:2.2,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+t.s+b.s};
 }
 
@@ -709,18 +750,18 @@ function scP6(n){
   s+=G('a-fade',.4,arw(cx-(n?64:122),y+R,cx-(n?40:86),y+R,{blue:1})
     +`<ellipse cx="${ex}" cy="${y+R}" rx="${erx}" ry="${R*.85}" fill="none" stroke="${PLS}" stroke-width="2.6"/>`
     +`<path d="M${FX(ex-erx)} ${FX(y+R-7)} V${FX(y+R+7)} M${FX(ex+erx)} ${FX(y+R-7)} V${FX(y+R+7)}" stroke="${INTC}" stroke-width="6"/>`
-    +T(ex,y+2*R+22,n?'a dimer':'a dimer: one replicon,','note mid f11')+(n?'':T(ex,y+2*R+37,'half the copies','note mid f11')));
+    +T(ex,y+2*R+22,n?'a dimer':'a dimer: two origins,','note mid f11')+(n?'':T(ex,y+2*R+37,'one unit to share out','note mid f11')));
   s+=G('a-fade',.9,arw(cx+(n?46:60),y+R,cx+(n?70:98),y+R,{blue:1})
     +mono(cx+(n?104:170))
     +T(cx+(n?104:170),y+2*R+22,n?'resolved':'XerCD at cer:','note mid f11')+(n?'':T(cx+170,y+2*R+37,'monomers again','note mid f11')));
   s+=G('a-fade',1,Tc(FX(cx+(n?104:170)+d+r+8),y+R+4,'cer','#2E7D78',10,'mono start','600'));
-  if(n)s+=G('a-fade',1.2,Tc(20,y+2*R+44,'a dimer is one replicon with half the','#6A5B47',10,'mono start')
-    +Tc(20,y+2*R+58,'copies; XerCD at cer resolves it','#6A5B47',10,'mono start'));
+  if(n)s+=G('a-fade',1.2,Tc(20,y+2*R+44,'a dimer has two origins but is one unit','#6A5B47',10,'mono start')
+    +Tc(20,y+2*R+58,'to share out; XerCD at cer resolves it','#6A5B47',10,'mono start'));
   let yy=y+2*R+(n?84:64);
-  const b=bullets(n?24:30,yy,[['Recombination between copies makes dimers','Homologous recombination between two identical circles produces one circle of twice the size. It replicates as a single unit, so the cell has the same mass of plasmid DNA but half as many independently segregating objects.'],
-   ['The dimer catastrophe','Dimers replicate slightly faster per origin and accumulate, so the number of segregating units falls and plasmid-free cells appear. A high-copy plasmid can be lost through this alone, without any change in replication control.'],
-   ['Site-specific resolution is the fix','ColE1 carries cer, a site at which the host XerC and XerD recombinases, with ArgR and PepA, convert dimers back to monomers. Larger plasmids often carry their own resolvase and res site instead.'],
-   ['Which is why recA strains are cloning strains','DH5α, Stbl3 and their relatives are recA to stop plasmid multimerisation and rearrangement between repeats. If a construct with direct repeats keeps coming back wrong, this is usually why.']],n?44:88,{d0:1.4,gap:24});
+  const b=bullets(n?24:30,yy,[['RecA-driven dimerisation halves segregating units','Homologous recombination between identical copies fuses two monomers into one dimer. DNA mass is unchanged, so negative feedback still counts the same number of origins, but the cell has half as many independently segregating particles.'],
+   ['The dimer catastrophe','Because a dimer carries two origins, it has twice the probability of firing per round of replication (Summers & Sherratt). Dimers therefore take over within single cells and stay concentrated in a small subpopulation. When 4% of pBR322 is dimeric, more than half of it is in dimer-only cells, which lose the plasmid easily and grow more slowly (Summers et al., 1993).'],
+   ['Topological filter at cer','ColE1 cer recruits host XerC/XerD tyrosine recombinases plus accessory proteins ArgR and PepA, wrapping DNA into an antiparallel synaptic complex that resolves intramolecular dimers exclusively and never fuses monomers. Large plasmids often encode their own resolvase (e.g. Cre/loxP in phage-plasmid P1, ParA/res in RP4).'],
+   ['Why cloning strains are recA−','DH5α, Stbl3 and NEB Stable carry recA mutations to prevent plasmid multimerisation and deletion between direct repeats. If a repeat-rich construct keeps collapsing, multimerisation or RecA-mediated recombination is the first suspect.']],n?44:88,{d0:1.4,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
@@ -747,47 +788,86 @@ function scP7(n){
     s+=G('a-fade',1,arw(180,y+96,180,y+112,{blue:1})+step(180,y+146,false,true,'antitoxin decays first','the toxin kills the cell',0));
   }
   let yy=n?y+226:y+118;
-  const rows=[['I','antisense RNA','small RNA blocks translation of the toxin mRNA','hok/sok of R1'],
-   ['II','protein–protein','a labile antitoxin protein binds and neutralises the toxin','ccdAB of F, relBE, mazEF'],
-   ['III','RNA–protein','an RNA pseudoknot array sequesters the toxin protein','toxIN of Pectobacterium'],
-   ['IV','protein–target','the antitoxin protects the target instead of binding the toxin','cbtA/cbeA'],
-   ['V','antitoxin RNase','the antitoxin cuts the toxin mRNA','ghoST'],
-   ['VI','adaptor to protease','the antitoxin delivers the toxin to a host protease','socAB']];
+  const rows=[['I','antisense RNA','small RNA blocks translation or triggers decay of toxin mRNA','hok/sok (R1), tisB/istR'],
+   ['II','protein–protein','labile antitoxin protein binds and neutralises toxin (protease-sensitive)','ccdAB (F), relBE, mazEF'],
+   ['III','RNA–protein','pseudoknot RNA repeats directly sequester the toxin protein','toxIN (Pectobacterium)'],
+   ['IV','protein–target','antitoxin protects or repairs the cellular target rather than binding toxin','cbtA/cbeA, darTG'],
+   ['V','antitoxin RNase','protein antitoxin enzymatically cleaves the toxin mRNA','ghoST'],
+   ['VI','protease adaptor','antitoxin delivers toxin to ClpXP protease for degradation','socAB (Caulobacter)'],
+   ['VII','enzyme modification','antitoxin chemically modifies the toxin (e.g. phosphorylation, AMPylation)','hepT/mntA, hha/tomB'],
+   ['VIII','RNA–RNA','RNA antitoxin guides Cascade transcriptional repression or RNase III decay of RNA toxin','creTA, sdsR/ryeA']];
   const t=wtable(n,['Type','Pairing','Mechanism','Example'],rows,n?[[10,4],[50,13],[140,19],[268,14]]:[[24,6],[80,16],[230,40],[520,16]],{y0:yy,d0:1.4});
-  const b=bullets(n?24:30,t.y+14,[['Post-segregational killing, not maintenance','A toxin–antitoxin system does not help the plasmid replicate or segregate. It kills the cells that lose it, so the population appears to keep the plasmid. From the host’s point of view it is addiction.'],
-   [n?'Gyrase poisons and mRNA cutters':'The toxins are mostly mRNA-cutting RNases or gyrase poisons','CcdB and ParE jam DNA gyrase; RelE, MazF, HigB and YoeB cleave mRNA. The same families appear in chromosomes, where their function is argued over — persistence, phage defence, or simply parasitic elements of their own.'],
-   ['They are a practical problem and a practical tool','They are why curing a clinical plasmid is hard. They are also why the ccdB gene is used for counter-selection in Gateway cloning, and why TA pairs are used to keep plasmids without antibiotics in production strains.']],n?44:88,{d0:2.2,gap:24});
+  const b=bullets(n?24:30,t.y+14,[['Post-segregational killing, not active segregation','A TA locus does not improve replication or partition; it kills plasmid-free daughters when the labile antitoxin decays before the stable toxin. From the host’s perspective this is genetic addiction — and it also helps plasmids outcompete incompatible rivals.'],
+   [n?'Gyrase poisons, mRNases and phage defence':'Toxin targets and anti-phage abortive infection','Toxins poison DNA gyrase (CcdB, ParE), cleave mRNA/tRNA (RelE, MazF, VapC), acetylate tRNAs (TacT) or depolarise membranes (Hok). Beyond plasmid addiction, both plasmid and chromosomal TA systems (e.g. ToxIN, DarTG) act as abortive-infection anti-phage defences.'],
+   ['Practical obstacle and engineering tool','TA systems make clinical MDR plasmids difficult to cure; in biotechnology, ccdB provides positive counter-selection in Gateway cloning and TA pairs stabilise antibiotic-free industrial production plasmids.']],n?44:88,{d0:2.2,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+t.s+b.s};
 }
 /* ===================== Part III · cost and consequence ===================== */
 function scP8(n){
-  const P=n?xyPlot(44,46,286,140,[0,400],[0,1.02],{xlab:'generations without selection',ylab:'fraction carrying',xdy:24,ydx:14})
-          :xyPlot(62,52,300,160,[0,400],[0,1.02],{xlab:'generations without selection',ylab:'fraction of cells carrying the plasmid',xdy:24,ydx:16});
+  const P=n?xyPlot(64,46,268,140,[0,400],[0,1.02],{xlab:'generations without selection',ylab:'fraction carrying',xdy:36,ydx:47})
+          :xyPlot(82,52,300,160,[0,400],[0,1.02],{xlab:'generations without selection',ylab:'fraction of cells carrying the plasmid',xdy:38,ydx:50});
   const loss=(c,seg)=>t=>Math.exp(-c*t)*(1-seg)+seg*Math.exp(-c*t*.1);
-  let s=G('a-fade',0,P.s);
+  let s=G('a-fade',0,P.s+[0,.25,.5,.75,1].map(v=>`<path d="M${P.x-4} ${FX(P.py(v))} h4" stroke="#6A5B47"/>`+Tc(P.x-7,FX(P.py(v)+4),v,'#6A5B47',10,'mono end')).join('')+[0,100,200,300,400].map(v=>`<path d="M${FX(P.px(v))} ${P.y+P.h} v4" stroke="#6A5B47"/>`+Tc(FX(P.px(v)),P.y+P.h+17,v,'#6A5B47',10,'mono mid')).join('')+T(P.x+(n?0:0),P.y-14,'illustrative model, not data','note start f12'));
   s+=G('a-fade',.4,xyCurve(P,t=>Math.exp(-0.02*t),{col:PHG,n:120}));
   s+=G('a-fade',.8,xyCurve(P,t=>Math.exp(-0.004*t),{col:TNC,n:120,dash:'6 4'}));
   s+=G('a-fade',1.2,xyCurve(P,t=>Math.max(.86,Math.exp(-0.02*t)+.86*(1-Math.exp(-0.02*t))),{col:CORE,n:120}));
-  s+=G('a-fade',1.5,keyRow(n?24:P.x+8,P.y+P.h+(n?44:46),[['costly plasmid, no addiction system',PHG],['same plasmid with a TA system',TNC],['after compensatory mutation',CORE]],{rh:16,fs:'f11'}));
-  let y=P.y+P.h+(n?110:112);
-  const b=bullets(n?24:30,y,[['Plasmids are usually costly at first','Replication, partition, and above all the expression of cargo genes consume ribosomes and precursors. A newly acquired resistance plasmid often costs a few percent of growth rate, enough to be lost in a few hundred generations without selection.'],
-   ['And then they stop being costly','Compensatory mutations appear quickly — in the plasmid, in the chromosome, or in a regulator that damps plasmid gene expression. After a few hundred generations the cost can be nearly zero, and the plasmid is then effectively permanent even if the antibiotic is withdrawn.'],
-   ['The plasmid paradox','Costly, imperfectly segregated elements should be lost; conjugation alone is usually too slow to maintain them. Compensatory evolution, addiction systems, occasional selection, and the fact that useful cargo is sometimes recombined into the chromosome between them resolve it.'],
-   [n?'Why stopping an antibiotic does not help':'Which is why stopping an antibiotic does not reverse resistance quickly','This is the central practical consequence, and it is a population-level argument, not a claim about any single strain.']],n?44:88,{d0:1.8,gap:24});
+  s+=G('a-fade',1.5,keyRow(n?24:P.x+8,P.y+P.h+(n?60:62),[['costly plasmid, no addiction system',PHG],['same plasmid with a TA system',TNC],['after compensatory mutation',CORE]],{rh:16,fs:'f11'}));
+  let y=P.y+P.h+(n?126:128);
+  const b=bullets(n?24:30,y,[['Initial fitness cost is mainly expression and replication conflict','Cargo transcription/translation, helicase titration and SOS induction can all slow growth. Across published experiments the mean relative fitness of new plasmid carriers was about 0.91, a cost near 9%, with wide variation (Vogwill and MacLean, 2015).'],
+   ['Compensatory evolution can remove the cost','Within ≈100–300 generations, single mutations in chromosomal helicases/global regulators (e.g. uvrD, gacA/gacS in Pseudomonas, hns) or in plasmid rep/cargo loci can reduce the burden. For pNUK73 in Pseudomonas aeruginosa this slowed loss but did not keep the plasmid by itself; occasional antibiotic selection was also needed (San Millan et al., 2014).'],
+   ['Resolving the plasmid paradox','A costly plasmid should be lost, yet plasmids persist. Compensation, addiction and occasional selection all help, and transfer can be enough: several common conjugative plasmids persisted in E. coli without selection because they spread faster than they were lost (Lopatkin et al., 2017).'],
+   [n?'Why stopping an antibiotic is slow':'Why antimicrobial stewardship reverses resistance slowly','Where the cost has been compensated, loss is punished or transfer is fast, withdrawing the antibiotic selects only weakly against cells that carry the plasmid.']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
+/* interactive: conjugative type IV secretion system in cross-section */
+const T4=[{k:'build the pilus',h:'Pilus mode: VirB2 to VirB11',t:'The R388 machine purified from E. coli is about 2.8 MDa and contains 92 polypeptides (Macé et al. 2022). VirB2 subunits are taken from the inner membrane and added at the base of the pilus, so it grows from below and carries VirB5 at its tip. VirB4 and VirB11 are the ATPases that power assembly.'},
+ {k:'send the DNA',h:'Transfer mode: VirD4 joins',t:'VirD4, the coupling protein, brings the relaxase and the nicked strand to the machine. The relaxase is covalently bound to the 5′ end and leads the strand out. VirD4, VirB11 and the pilus were not in the solved structure, so their positions here, and the route of the DNA, are inferred.'},
+ {k:'Gram-positive: pIP501',h:'One membrane and a thick wall',t:'pIP501 has relatives of the core motor and channel proteins, but no outer-membrane core, no pilus and no known adhesin. TraG is a peptidoglycan hydrolase, essential for transfer. The plasmid transfers among streptococci, enterococci and other Gram-positive bacteria. No complete structure exists, so this arrangement is schematic.'}];
+let t4Sel=0;
+function scPT(n){
+  const q=T4[t4Sel],gp=t4Sel===2,cx=n?160:250,lx=n?246:380,x1=n?8:20,x2=n?352:620,TE='#9DB4AE',LI='#C9A9D6',DA='stroke-dasharray="4 3"';
+  const bx=(x,y,w,h,f,dash)=>`<rect x="${FX(x)}" y="${y}" width="${w}" height="${h}" rx="4" fill="${f}" stroke="${INK}" stroke-width=".9" ${dash?DA:''}/>`;
+  const lab=(y,l1,fx,fy)=>ln(fx,fy,lx-5,y-4,'#8A7B66',.8)+Tc(lx,y,l1,INK,11,'mono start','600');
+  let s=G('a-fade',0,T(n?16:24,28,q.h,'cname start f14')+T(x1+2,gp?56:72,'outside','note start f12')+T(x1+2,n?300:300,'cytoplasm','note start f12')+memb(x1,x2,198));
+  if(!gp){
+    s+=G('a-fade',.1,memb(x1,x2,98)+T(x1+2,94,n?'outer m.':'outer membrane','note start f12')+T(x1+2,160,'periplasm','note start f12')+T(x1+2,232,n?'inner m.':'inner membrane','note start f12'));
+    s+=G('a-fade',.4,`<path d="M${cx-22} 90 H${cx+22} L${cx+36} 132 H${cx-36} Z" fill="${TE}" stroke="${INK}" stroke-width=".9"/>`+bx(cx-9,132,18,52,'#E0C88A')
+      +[-1,1].map(k=>`<path d="M${cx+k*52} 200 C${cx+k*54} 164 ${cx+k*30} 150 ${cx+k*20} 164" stroke="#7E9C6E" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')
+      +bx(cx-38,186,76,40,'#C8D3DA')+bx(cx-38,226,30,34,LI)+bx(cx+8,226,30,34,LI)+bx(cx-14,264,28,18,'#D9B89A',1));
+    s+=G('a-fade',.8,lab(134,'VirB7, B9, B10',cx+34,126)+lab(157,'VirB5, VirB6',cx+9,152)+lab(180,'VirB8 arches',cx+52,182)+lab(248,'VirB3, VirB4',cx+38,244)+lab(280,'VirB11',cx+14,274));
+    if(t4Sel===0)s+=G('a-fade',1.1,[0,1,2,3,4].map(i=>bx(cx-7,80-i*9,14,8,'#E8D9A8',1)).join('')+`<circle cx="${cx}" cy="39" r="5" fill="#E0C88A" stroke="${INK}"/>`+lab(66,'pilus: VirB2',cx+7,62)+lab(46,'tip: VirB5',cx+5,40)+arw(cx-20,84,cx-20,50,{blue:1}));
+    else s+=G('a-fade',1.1,bx(cx-74,190,28,58,'#9DC4C0',1)+Tc(cx-78,264,'VirD4',INK,11,'mono end','600')
+      +`<path d="M${cx-60} 322 V252" stroke="${RECC}" stroke-width="3"/>`+Tc(cx-50,322,'3′ end follows','#2F5276',11,'mono start')
+      +`<path d="M${cx-60} 190 C${cx-60} 170 ${cx} 176 ${cx} 130 V60" stroke="${RECC}" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/><circle cx="${cx}" cy="52" r="9" fill="#D98C5F" stroke="${INK}"/>`
+      +arw(cx-20,84,cx-20,50,{blue:1})+lab(56,n?'relaxase, 5′':'relaxase, on the 5′ end',cx+9,52));
+  } else {
+    s+=G('a-fade',.1,`<rect x="${x1}" y="92" width="${x2-x1}" height="58" fill="#DCE3D0" stroke="#A9B796"/>`+[104,118,132,144].map(y=>`<path d="M${x1} ${y} H${x2}" stroke="#A9B796" stroke-width="1.4" stroke-dasharray="9 4"/>`).join('')
+      +`<rect x="${cx-12}" y="90" width="24" height="62" fill="#F3EDE0"/>`+T(x1+2,84,n?'thick wall':'thick peptidoglycan wall','note start f12')+T(x1+2,232,'membrane','note start f12'));
+    s+=G('a-fade',.4,bx(cx-30,186,60,40,'#C8D3DA',1)+[-1,1].map(k=>`<path d="M${cx+k*42} 200 V166" stroke="#7E9C6E" stroke-width="8" stroke-linecap="round"/>`).join('')+bx(cx-30,226,60,32,LI,1)+bx(cx-74,190,28,58,'#9DC4C0',1)
+      +`<circle cx="${cx+18}" cy="160" r="8" fill="#E0C88A" stroke="${INK}"/>`);
+    s+=G('a-fade',.8,`<rect x="${lx-3}" y="${n?158:158}" width="${n?100:220}" height="0"/>`+lab(168,n?'TraG hydrolase':'TraG, opens the wall',cx+26,160)+lab(190,n?'TraM':'TraM (VirB8-like)',cx+46,186)+lab(238,n?'TraL':'TraL (VirB6-like)',cx+30,216)+lab(262,n?'TraE':'TraE (VirB4-like)',cx+30,246)
+      +Tc(cx-78,264,'TraJ',INK,11,'mono end','600'));
+    s+=G('a-fade',1.1,`<path d="M${cx-60} 322 V252" stroke="${RECC}" stroke-width="3"/>`+Tc(cx-50,322,'3′ end follows','#2F5276',11,'mono start')+`<path d="M${cx-60} 190 C${cx-60} 170 ${cx} 176 ${cx} 130 V60" stroke="${RECC}" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/><circle cx="${cx}" cy="52" r="9" fill="#D98C5F" stroke="${INK}"/>`
+      +arw(cx-22,84,cx-22,50,{blue:1})+lab(56,n?'TraA, 5′ end':'TraA relaxase, on the 5′ end',cx+9,52));
+  }
+  const p=para(n?16:24,352,q.t,n?50:92,'note start f13',17,.6);
+  const b=bullets(n?24:30,p.y+14,[['Symmetry changes along the machine','In R388 the outer-membrane core has 14-fold and 16-fold layers, the stalk is made of pentamers, and the inner-membrane complex is a hexamer of VirB4 dimers. How such mismatched rings work together is unresolved.'],
+   ['Transfer is not incompatibility','Entry exclusion (TraS and TraT in F) stops a cell that already has F from receiving it again. Incompatibility acts later, on replication or partition, after both plasmids are inside.']],n?44:88,{d0:1.2,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+p.s+b.s};
+}
 function scP9(n){
-  const rows=[['IncF','E. coli, Klebsiella','Narrow, enterobacterial. The F plasmid’s family; multireplicon, large, and the vehicle of CTX-M extended-spectrum β-lactamases in the pandemic ST131 lineage.'],
-   ['IncX3','Enterobacteriaceae','Small, highly conjugative, and the main carrier of blaNDM carbapenemases across species.'],
-   ['IncHI2','Salmonella, E. coli','Large, temperature-sensitive for transfer, carrying multidrug resistance regions and often mcr colistin resistance.'],
-   ['IncP (IncP-1)','very broad','Transfers to and replicates in almost all Gram-negative bacteria. RP4 and RK2 are the laboratory standards and the basis of most mobilisable vector systems.'],
-   ['IncQ','very broad','Small, mobilisable but not self-transmissible, strand-displacement replication with its own primase. RSF1010 is the archetype.'],
-   ['Rep_3, Inc18','Gram-positive','The pAMβ1 and pIP501 families of Enterococcus and Streptococcus: broad-host-range, conjugative, and the route by which vanA reached Staphylococcus aureus.']];
+  const rows=[['IncF','Enterobacterales','Multireplicon, large T4SS conjugative plasmids (e.g. F, pKpQIL) driving CTX-M-15 ESBLs in E. coli ST131 and KPC carbapenemases in Klebsiella. TraN variants pair with recipient porins (OmpA, OmpK36, OmpW, OmpF).'],
+   ['IncX3 / IncL','Enterobacterales','Compact, high-frequency conjugative plasmids: IncX3 is the primary vehicle of blaNDM, while IncL (pOXA-48a) spreads blaOXA-48 carbapenemases across hospital species.'],
+   ['IncHI2','Salmonella, E. coli','Large (>200 kb), thermosensitive for conjugation (optimal ≈25–30 °C), carrying composite MDR islands and mcr-1 colistin resistance.'],
+   ['IncP-1','very broad (Gram−)','Self-transmissible plasmids (RP4, RK2) that replicate across α-, β- and γ-proteobacteria; backbone of laboratory oriT/mob trans-conjugation systems.'],
+   ['IncQ','very broad (Gram−)','Small mobilisable plasmids (RSF1010) replicating by strand displacement with their own RepA helicase, RepB′ primase and RepC initiator.'],
+   ['pDP1 family','S. pneumoniae','Small cryptic rolling-circle plasmids. D39 carries pDP1 (3,161 bp), which its descendant R6 has lost. Plasmids are rare in pneumococci, in about 3% of strains, and no native conjugative plasmid is known.'],
+   ['Inc18','Gram-positive','Broad-host-range conjugative plasmids of Enterococcus and Streptococcus (pAMβ1, pIP501). Inc18-like plasmids carrying vanA were found with vancomycin-resistant Staphylococcus aureus in Michigan.']];
   const t=n?wtable(n,['Family','Host range, and why it matters'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,10],[98,41]],{y0:30})
           :wtable(n,['Family','Host range','Why it matters'],rows,[[24,12],[130,18],[300,46]],{y0:30});
-  const b=bullets(n?24:30,t.y+14,[[n?'Self-transmissible or mobilisable':'Self-transmissible, mobilisable, or neither','A conjugative plasmid encodes the whole apparatus and is usually large. A mobilisable one carries only oriT and a relaxase and borrows the rest — small, and therefore far more common. A non-mobilisable plasmid moves only by transformation or transduction, which is what makes a cloning vector safe to use.'],
-   [n?'Host range is set by replication':'Host range is set by replication, not by transfer','Conjugation delivers DNA to a much wider range of species than the plasmid can replicate in. Broad-host-range plasmids are broad because their replication is independent of host-specific initiation factors — IncQ carries its own primase, IncP its own Rep and a trans-acting control system.']],n?44:88,{d0:1.8,gap:24});
+  const b=bullets(n?24:30,t.y+14,[[n?'Conjugative T4SS, TraN and anti-defence':'Conjugative T4SS specificity and leading-region anti-defence','Self-transmissible plasmids encode oriT, relaxase, T4CP and T4SS (mobilisable plasmids borrow a co-resident T4SS). In F-like plasmids, donor TraN isoforms lock onto specific recipient OMPs for mating-pair stabilisation (Low et al., 2022), while leading-region ssDNA promoters (Frpo) immediately express anti-restriction (ardA) and anti-SOS (psiB) genes on entry.'],
+   [n?'Host range is set by replication':'Transfer range far exceeds replication host range','Conjugation routinely injects DNA into distant taxa where the plasmid cannot replicate. Broad-host-range replicons (IncQ, IncP-1, Inc18) succeed because their initiation machinery is independent of narrow host-specific factors such as host DnaA or DnaG.']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:t.s+b.s};
 }
 
@@ -799,24 +879,24 @@ function scP10(n){
   parts.forEach((p,i)=>{s+=G('a-fade',(.4+i*.25).toFixed(2),gArrow(x+p[2]*W,y,p[3]*W-6,p[0],p[1],{h:17}));});
   s+=G('a-fade',1.8,Tc(x,y+30,'and the choices behind each one','#6A5B47',10,'mono start'));
   let yy=y+(n?52:56);
-  const rows=[['Origin','sets copy number and host range','ColE1/pUC for high copy in E. coli; p15A or pSC101 when two vectors must coexist; pAMβ1-type theta replicons for larger streptococcal constructs; pWV01- or pE194-type rolling-circle replicons for small Gram-positive ones.'],
-   ['Marker','selects the cells that have it','Choose one the host is not already resistant to, and remember that β-lactamase is secreted, so satellite colonies appear. In the pneumococcus spectinomycin, erythromycin, kanamycin and chloramphenicol cassettes are the usual set.'],
-   ['Replicating or integrating','two different experiments','A replicating vector gives extra copies and is lost without selection. An integrating vector, or a suicide vector with a counter-selectable marker, puts a single copy at a defined site — essential for clean complementation and for allelic exchange.'],
-   ['Mobility','how it gets in, and whether it can leave','oriT lets a plasmid be conjugated from a donor strain, which is the standard route into species that are hard to transform. Leaving oriT out is a containment decision as much as a technical one.']];
+  const rows=[['Origin','sets copy number and host range','ColE1/pUC (≈500 copies) for E. coli yield; p15A or pSC101 for compatible dual-plasmid or low-copy expression; pAMβ1 theta replicons for large Gram-positive inserts; pWV01/pE194 rolling-circle replicons for small streptococcal constructs.'],
+   ['Marker','selects plasmid-bearing cells','Secreted β-lactamase (ampR) produces satellite colonies (carbenicillin reduces this). In S. pneumoniae D39, aad9 (spectinomycin), ermB (erythromycin), aphA3 (kanamycin) and cat (chloramphenicol) are standard, with Janus/Sweet Janus for counter-selection.'],
+   ['Replicating vs integrating','copy number versus clean genetics','Replicating vectors alter gene dosage and require selection. Integrating or suicide vectors (with sacB or rpsL counter-selection) insert a single copy at a neutral locus (e.g. bgaA or cep in S. pneumoniae D39) for clean complementation and scarless allelic exchange.'],
+   ['Mobility','entry route and biosafety','Adding oriT (e.g. RK2) enables conjugation from E. coli helper strains (S17-1, MFDpir) into hard-to-transform species; omitting oriT/mob enforces biological containment.']];
   const t=n?wtable(n,['Element','What it decides, and what to watch'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,10],[98,41]],{y0:yy,d0:2})
           :wtable(n,['Element','What it decides','Notes'],rows,[[24,12],[130,20],[320,44]],{y0:yy,d0:2});
-  const p=para(n?16:24,t.y+14,'A vector is a replicon with accessories. Almost every frustrating cloning result — instability, low yield, loss without selection, a construct that cannot be moved into the real host — is a property of the replicon that was chosen at the start rather than of the insert.',n?50:92,'note start f13',17,2.6);
+  const p=para(n?16:24,t.y+14,'A vector is a replicon with accessories. Almost every frustrating cloning result — instability, low yield, loss without selection, or failure to establish in the target organism — traces back to the replicon and counter-selection strategy chosen at the start.',n?50:92,'note start f13',17,2.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 
 const PLOSS=[
- {q:'A 60 kb plasmid with one or two copies per cell is lost from about a quarter of daughter cells each division.',a:'No partition system',t:'Random partition of one or two objects leaves a daughter with none surprisingly often. Every stably maintained low-copy plasmid carries an active par locus; delete it and this is exactly the loss rate you see.'},
- {q:'A high-copy plasmid is lost slowly, and gel electrophoresis shows a ladder of larger forms.',a:'Multimerisation',t:'Homologous recombination between identical copies makes dimers and higher multimers. These replicate as single units, so the number of segregating objects falls even though the DNA mass does not. Use a recA host, or a vector with cer.'},
- {q:'Plasmid-free cells appear in the culture, but they stop growing and lyse.',a:'A toxin–antitoxin system is working',t:'Post-segregational killing. The cells do lose the plasmid; they are then killed by the toxin that outlives its unstable antitoxin, so the surviving population looks stable. This is maintenance by selection, not by segregation.'},
- {q:'Two compatible-looking vectors are co-transformed, but after overnight growth only one is recovered.',a:'Shared replication control',t:'Most common vectors are ColE1 derivatives, so they are counted together by the same RNA I inhibitor. Choose replicons from different incompatibility groups — p15A with ColE1, for instance — and select for both.'},
- {q:'A plasmid is stable in the laboratory strain and lost in a clinical isolate of a different species.',a:'Host range, not stability',t:'Replication initiation depends on host factors. A plasmid can be delivered efficiently by conjugation and still fail to replicate; and a par or TA system from one host may not function in another.'},
- {q:'A resistance plasmid persists for years in a population even where the antibiotic is no longer used.',a:'Compensatory evolution',t:'The initial fitness cost is usually removed within a few hundred generations by mutations in the plasmid or the chromosome. Once the cost is near zero, withdrawing the antibiotic no longer selects against carriage.'},
- {q:'A construct with two direct repeats keeps coming back with one repeat deleted.',a:'Recombination, not instability of the replicon',t:'RecA-mediated recombination between repeats deletes the intervening sequence, and the smaller plasmid replicates faster. Use a recA strain, break the repeat with synonymous changes, or move to a low-copy vector.'}];
+ {q:'A 60 kb plasmid with one or two copies per cell is lost from ≈25% of daughter cells each division.',a:'Missing active partition (par) locus',t:'Random segregation of n=2 copies leaves each daughter plasmid-free with probability (1/2)^n = 25% (50% of divisions). Stably inherited low-copy plasmids require a Type I (ParABS CTP-clamp), Type II (ParMRC) or Type III (TubZRC) partition system.'},
+ {q:'A high-copy plasmid is lost slowly, and gel electrophoresis shows a ladder of larger forms.',a:'Dimer catastrophe (multimerisation)',t:'RecA-mediated homologous recombination fuses monomers into dimers that carry two origins and out-replicate monomers, halving the number of segregating particles. Move to a recA− host (e.g. DH5α) or include a XerCD/cer resolution site.'},
+ {q:'Plasmid-free cells appear in the culture, then stop growing and lyse.',a:'Toxin–antitoxin post-segregational killing',t:'Cells still lose the plasmid, but the labile antitoxin decays before the stable toxin (e.g. CcdB, Hok, RelE), killing plasmid-free daughters so the surviving population remains plasmid-positive — addiction rather than active segregation.'},
+ {q:'Two vectors co-transformed into E. coli yield only one plasmid after overnight growth.',a:'Replicon incompatibility (shared control)',t:'Both vectors likely share ColE1/pMB1 RNA I antisense control (or an identical par locus), so they are counted as one pool and drift apart. Pair compatible origins such as ColE1 + p15A or pSC101 under dual selection.'},
+ {q:'A plasmid is stable in E. coli but lost rapidly after conjugation into another genus.',a:'Replication host range, not transfer failure',t:'T4SS conjugation delivers DNA much more broadly than narrow-host-range origins can initiate replication. Switch to a broad-host-range replicon (IncQ RSF1010, IncP-1 RK2, or Inc18 pAMβ1 for Gram-positives) that bypasses host-specific initiators.'},
+ {q:'A clinical resistance plasmid persists for years after the antibiotic is withdrawn.',a:'Compensatory evolution (+ TA addiction)',t:'Chromosomal or plasmid mutations can remove much of the initial cost, and TA systems punish loss. Fast conjugation or occasional antibiotic exposure can also maintain the plasmid, so compare the cost and the transfer rate before deciding which applies.'},
+ {q:'A construct carrying two direct repeats repeatedly returns with the intervening region deleted.',a:'RecA-mediated intramolecular recombination',t:'Recombination between direct repeats loops out the intervening DNA, and the smaller deletion derivative replicates faster — especially on high-copy or rolling-circle vectors. Use a recA− host, break homology with synonymous codons, or drop to low copy.'}];
 let plSel=0;
 function scP11(n){
   const q=PLOSS[plSel];let s='',y=34;
@@ -840,18 +920,20 @@ function scP11(n){
 
 const NAR='Narrator';
 const S=[
- {p:1,title:'What a plasmid is',draw:scP1,text:"A plasmid is a replicon that is not the chromosome: an origin plus the machinery that decides how often to fire it. Everything else it carries is cargo, and a cell routinely holds several plasmids of different sizes and copy numbers at once. Size and copy number together determine almost everything else about how one behaves."},
- {p:1,title:'Three ways to copy a circle',draw:scP2,text:"Plasmids replicate by one of three mechanisms. Theta replication proceeds through a conventional fork; rolling-circle replication nicks one strand and spools the circle out, leaving single-stranded intermediates; strand displacement copies each strand continuously from its own origin, with no lagging strand. The mechanism explains why small Gram-positive vectors become unstable above about ten kilobases."},
- {p:1,title:'Controlling copy number',draw:scP3,text:"Copy number is a steady state, not a setting. The plasmid makes an inhibitor in proportion to its own number — an antisense RNA, a Rep protein, an array of binding sites — and initiation stops above a threshold. Break the inhibitor and you get a runaway plasmid that kills its host."},
- {p:1,title:'Incompatibility',draw:scP4,text:"Two plasmids that share a replication control system are counted as one pool. Each is then under-replicated, and random partition quickly separates them into different daughter cells. Nothing actively expels anything: incompatibility is simply what shared control looks like after a few divisions. Inc typing is built on this observation."},
- {p:2,title:'Partition',draw:scP5,text:"A plasmid present in one or two copies cannot rely on chance to reach both daughters. Low-copy plasmids therefore carry active partition systems — a centromere-like site, a binding protein, and a motor that is either a Walker ATPase, an actin homologue or a tubulin homologue. ParM, the actin-like motor of plasmid R1, was one of the first bacterial cytoskeletal filaments seen working in the cell."},
- {p:2,title:'Dimers and how they are resolved',draw:scP6,text:"Recombination between identical copies fuses two circles into one. The DNA mass is unchanged but the number of independently segregating objects halves, and because dimers replicate preferentially they accumulate. Site-specific resolution systems such as cer and XerCD undo this, and recA cloning strains avoid it altogether."},
- {p:2,title:'Addiction systems',draw:scP7,text:"A toxin–antitoxin pair does not help a plasmid segregate; it kills the cells that lose it. The antitoxin is unstable and the toxin is not, so a daughter that inherits no plasmid runs out of antitoxin first. Six main mechanistic types are known, with two more proposed recently, and the same families are scattered through chromosomes, where their role is still argued over."},
- {p:3,title:'What a plasmid costs',draw:scP8,text:"Carrying a plasmid usually slows growth at first, mostly through the expression of its cargo. Compensatory mutations appear within a few hundred generations and can remove almost all of that cost, after which the plasmid persists whether or not the antibiotic is still being used. That is the central reason resistance does not simply fade away."},
- {p:3,title:'The families that matter',draw:scP9,text:"A handful of plasmid families carry most of the clinically important resistance. IncF plasmids carry extended-spectrum β-lactamases in E. coli; IncX3 carries carbapenemases across species; the Inc18 family of the enterococci delivered vancomycin resistance to Staphylococcus aureus. Host range is set by replication, not by how widely the plasmid can be transferred."},
- {p:3,title:'Plasmids in the laboratory',draw:scP10,text:"A cloning vector is a replicon with accessories: an origin that sets copy number and host range, a selectable marker, a site to clone into, usually a promoter, and sometimes an origin of transfer. Most frustrating cloning results are properties of the replicon chosen at the beginning rather than of the insert."},
- {p:3,title:'Why is my plasmid being lost?',chips:'ploss',draw:scP11,text:"Plasmid loss has a small number of causes, and they can be told apart from the pattern of loss. Pick a symptom to see the likely explanation and what to do about it. Most of them are decisions made when the vector was chosen rather than accidents at the bench."}];
-const CHIPS={ploss:{list:PLOSS.map((q,i)=>String(i+1)),get:()=>plSel,set:k=>plSel=k}};
+ {p:1,title:'What a plasmid is',draw:scP1,text:"A plasmid is defined by its replicon — origin plus initiation controls — rather than its cargo. Modern genomics classifies plasmids by Inc replicon, MOB relaxase and whole-backbone Plasmid Taxonomic Units (PTUs), spanning 1 kb high-copy circles to >1 Mb chromids."},
+ {p:1,title:'Three ways to copy a circle',draw:scP2,text:"Plasmids replicate by theta forks (iteron-Rep or ColE1 RNA II/RNase H), HUH-Rep rolling-circle synthesis via ssDNA intermediates (dso/sso, unstable above ≈10 kb), or IncQ strand displacement using self-encoded RepA helicase and RepB′ primase without lagging strands."},
+ {p:1,title:'Controlling copy number',draw:scP3,text:"Copy number is a negative-feedback steady state. Iteron plasmids couple Rep dimer handcuffing with DnaK/DnaJ/GrpE monomer licensing, whereas ColE1 uses kissing-loop RNA I–RNA II pairing stabilised by Rom; pUC19 deletes rom and mutates RNA II to reach ≈500–700 copies per cell."},
+ {p:1,title:'Incompatibility and PTUs',draw:scP4,text:"Two plasmids sharing a replication or partition control system are counted as a single pool and drift apart without active expulsion. Multireplicon IncF plasmids evade incompatibility by carrying backup origins, complicating surveillance; cloning vectors avoid it by pairing ColE1 with p15A or pSC101."},
+ {p:2,title:'The arithmetic of segregation',chips:'seg',draw:scPS,text:"If copies are shared at random, a dividing cell with n copies leaves one daughter without the plasmid with probability 2 to the power of 1 minus n. With two copies that is half of all divisions; with sixteen it is about 1 in 33,000. The open circle shows what happens when the same DNA is held as dimers. Pick a copy number."},
+ {p:2,title:'Active partition systems',draw:scP5,text:"Low-copy plasmids lose ≈25% of daughters per division by chance and require active segregation: Type I ParABS (where ParB acts as a CTP-dependent sliding clamp driving a ParA Brownian ratchet), Type II actin-like ParMRC filaments (R1), or Type III tubulin-like TubZRC treadmilling."},
+ {p:2,title:'Dimers and topological resolution',draw:scP6,text:"RecA-mediated dimerisation halves segregating units while doubling origin firing per dimer — the dimer catastrophe. ColE1 cer recruits host XerCD plus ArgR and PepA as a topological filter that resolves intramolecular dimers without ever fusing monomers; recA− strains prevent multimerisation."},
+ {p:2,title:'Toxin–antitoxin addiction and defence',draw:scP7,text:"Toxin–antitoxin loci enforce post-segregational killing when labile antitoxins decay before stable toxins in plasmid-free daughters. Eight mechanistic types (I–VIII) are now recognised — including enzyme-modifying Type VII and CRISPR-linked RNA–RNA Type VIII — acting in both plasmid addiction and anti-phage defence."},
+ {p:3,title:'Fitness cost and the plasmid paradox',draw:scP8,text:"New plasmids usually slow growth, by about 9% on average in published experiments. The curves are a simple model, not data: without help a costly plasmid disappears, addiction slows the loss, and compensatory mutation removes the disadvantage. Fast conjugation can also keep a plasmid in the population without selection."},
+ {p:3,title:'The type IV secretion system',chips:'t4',draw:scPT,text:"A conjugative plasmid builds the machine that exports it. In Gram-negative bacteria the type IV secretion system spans both membranes, first making a pilus and then, with the coupling protein VirD4, sending out one strand with the relaxase in front. Gram-positive systems such as pIP501 cross one membrane and a thick wall. Dashed outlines mark parts whose position is inferred."},
+ {p:3,title:'Clinical families and conjugative T4SS',draw:scP9,text:"IncF (CTX-M-15 in ST131), IncX3 (blaNDM), IncL (blaOXA-48), IncHI2 (mcr-1) and Gram-positive Inc18 (vanA) drive clinical AMR. In F-like T4SS conjugation, donor TraN isoforms pair with specific recipient porins while leading-region ssDNA promoters express anti-defence genes; ultimately, replication machinery sets host range."},
+ {p:3,title:'Plasmids in the laboratory',draw:scP10,text:"Vector choice is replicon choice: ColE1/p15A/pSC101 in E. coli, pAMβ1 theta or pWV01 rolling-circle replicons in Gram-positives, single-copy chromosomal integration (e.g. bgaA/cep in S. pneumoniae D39) for clean complementation, and oriT/mob for trans-conjugation versus containment."},
+ {p:3,title:'Why is my plasmid being lost?',chips:'ploss',draw:scP11,text:"Plasmid instability falls into seven diagnostic patterns: missing par loci, dimer catastrophe, TA post-segregational killing, shared replicon incompatibility, replication host-range failure, compensatory persistence and RecA-mediated repeat deletion. Pick a symptom to inspect the mechanism."}];
+const CHIPS={seg:{list:SEGN.map(v=>v+' copies'),get:()=>segSel,set:k=>segSel=k},t4:{list:T4.map(c=>c.k),get:()=>t4Sel,set:k=>t4Sel=k},ploss:{list:PLOSS.map((q,i)=>String(i+1)),get:()=>plSel,set:k=>plSel=k}};
 /* cover: written by tools/covers.py */
 const COVER=null;
 if(COVER)S.unshift({p:S[0].p, title:document.title||'Plate', text:(document.querySelector('meta[name="description"]')||{}).content||'',
@@ -876,7 +958,7 @@ function render(){
   const out=sc.draw(n);
   stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s;
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
-  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').textContent=sc.text;
+  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').innerHTML=sc.text.replace(SPP,'<i>$1</i>');
   stage.setAttribute('aria-label',sc.title+'. '+sc.text);
   buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
