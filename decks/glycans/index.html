@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Monosaccharides, linkages and nucleotide sugars; glycosyltransferase folds and mechanisms; and how the pneumococcal capsule is built.">
+<meta name="description" content="Sugars, linkages and activated donors; inverting and retaining glycosyltransferase mechanisms, folds and CAZy families; lipid-linked donors and undecaprenyl phosphate recycling; and how Streptococcus pneumoniae D39 builds its capsule, bond by bond.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Glycans and Glycosyltransferases">
-<meta property="og:description" content="Monosaccharides, linkages and nucleotide sugars; glycosyltransferase folds and mechanisms; and how the pneumococcal capsule is built.">
+<meta property="og:description" content="Sugars, linkages and activated donors; inverting and retaining glycosyltransferase mechanisms, folds and CAZy families; lipid-linked donors and undecaprenyl phosphate recycling; and how Streptococcus pneumoniae D39 builds its capsule, bond by bond.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/glycans/">
 <meta name="twitter:card" content="summary">
 <title>Glycans and Glycosyltransferases</title>
@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:11px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#F3EDE0}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -132,6 +132,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#A4473A"/></marker>
   <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2F5276"/></marker>
   <marker id="ahn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#3E5F82"/></marker>
+  <marker id="tbar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 V10" stroke="#A4473A" stroke-width="2.4"/></marker>
   <filter id="plate" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="warp"/>
     <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="wob"/>
@@ -169,7 +170,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Structures and pathways are schematic and simplified. The example capsule repeat unit is illustrative, not a specific serotype. Enzyme names and details are as usually given and worth checking before teaching.</p>
+  <p class="foot">Research-grade primer (Pass 2: current mechanisms and primary literature, checked December 2026). Drawings are schematic and not to scale. Capsule plates follow <i>Streptococcus pneumoniae</i> serotype 2, strain D39, unless another serotype is named; other organisms are named where they appear.</p>
 </div>
 <script>
 
@@ -177,8 +178,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
-const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
+/* species and gene names are set in italics everywhere: spans in SVG text, <i> in captions and chips */
+const NB='\u00a0', ITRE=/(Streptococcus[ \u00a0]pneumoniae|Escherichia[ \u00a0]coli|Bacillus[ \u00a0]subtilis|Neisseria[ \u00a0]meningitidis|Raoultella[ \u00a0]terrigena|Caulobacter|Campylobacter|\b(?:[ESBV]|Sa|St)\.[ \u00a0](?:coli|pneumoniae|subtilis|aureus|cholerae)|\b(?:cps|tts|wzx|wzy|tus|rtp|ssb|recA|uvrA|smc|dif|ter)\b(?:3S|[A-Z](?:[–-][A-Z])?)?|\b(?!mRN|tRN|rRN|dNT|dTT|dGT|dCT|dAT)[a-z]{3}[A-Z]{1,5}\d?(?:–[A-Z])?(?![a-zA-Z]))/g;
+const nbsp=t=>t.replace(/\b([ESB])\. (coli|pneumoniae|subtilis)/g,'$1.'+NB+'$2');
+const italS=t=>/</.test(t)?t:t.replace(ITRE,'<tspan font-style="italic">$1</tspan>');
+const ital=t=>nbsp(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(ITRE,'<i>$1</i>');
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${/\bnote\b/.test(c)?s:italS(String(s))}</text>`;
+const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${italS(String(s))}</text>`;
 const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>`;
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
 const box=(x,y,w,h,fill,rx=3,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${INK}" stroke-width="1" ${extra}/>`;
@@ -186,7 +192,7 @@ const wide=h=>`0 0 640 ${h||400}`, slim=h=>`0 0 360 ${h}`;
 const ln=(x1,y1,x2,y2,c='#6A5B47',w=1,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
 const blob=(cx,cy,rx,ry,fill,extra='')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="1" class="tint" ${extra}/>`;
 function mark(x,y,ok,r=11){return ok?`<circle cx="${x}" cy="${y}" r="${r}" class="okc"/><path d="M${x-5} ${y} l3.5 3.5 l6.5 -7" class="tick"/>`:`<circle cx="${x}" cy="${y}" r="${r}" class="badc"/><path d="M${x-4.5} ${y-4.5} l9 9 m0 -9 l-9 9" class="tick"/>`;}
-function wrap(text,max){const w=text.split(' ');const L=[''];w.forEach(x=>{if((L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
+function wrap(text,max){const w=nbsp(text).split(' ');const L=[''];w.forEach(x=>{if((L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
 function badge(x,y,num){return `<circle cx="${x}" cy="${y}" r="8.5" fill="#2F5276"/>`+Tc(x,y+3.5,num,'#F3EDE0',10,'mono mid','600');}
 function rungs(x1,x2,y1,y2,step=7){let r='';for(let x=x1+3;x<x2;x+=step)r+=`M${x} ${y1} V${y2}`;return `<path d="${r}" stroke="${INK}" stroke-width=".9" opacity=".4"/>`;}
 function dsDNA(x1,x2,y,col=DNA,gap=8){return rungs(x1,x2,y,y+gap)+`<path d="M${x1} ${y} H${x2} M${x1} ${y+gap} H${x2}" stroke="${col}" stroke-width="2.2" fill="none"/>`;}
@@ -260,7 +266,7 @@ function wtable(n,head,rows,cols,o={}){
     const hi=o.hi===i;
     s+=G('a-fade',((o.d0||0)+.1*i).toFixed(2),(hi?`<rect x="${cols[0][0]-6}" y="${y-15}" width="${R2-cols[0][0]+8}" height="${h}" rx="3" fill="#E7DEC9" stroke="${INK}" stroke-width="1"/>`
         :(i%2?'':`<rect x="${cols[0][0]-6}" y="${y-15}" width="${R2-cols[0][0]+8}" height="${h}" fill="#E7DEC9" opacity=".5"/>`))
-      +W.map((w,j)=>w.map((l,k)=>T(cols[j][0],y+k*16,l,(j?'note':'lab')+' start '+(n?'f12':'f13'))).join('')).join(''));
+      +W.map((w,j)=>w.map((l,k)=>T(cols[j][0],y+k*16,l,(j?'note':(o.c0it?'note mono':'lab'))+' start '+(n?'f12':'f13'))).join('')).join(''));
     y+=h;});
   return {s,y};
 }
@@ -301,6 +307,8 @@ function recaFil(x1,x2,y,o={}){let s='';for(let x=x1;x<=x2-8;x+=9)s+=`<rect x="$
 function ssb(cx,y){return `<circle cx="${FX(cx)}" cy="${FX(y)}" r="5" fill="${E4}" stroke="${INK}" stroke-width=".7"/>`;}
 function arw(x1,y1,x2,y2,o={}){const m=o.red?'ahr':o.blue?'ahb':'ahp', c=o.red?'#A4473A':o.blue?'#2F5276':(o.col||'#6A5B47');
   return `<path d="M${FX(x1)} ${FX(y1)} ${o.q?`Q${FX(o.q[0])} ${FX(o.q[1])} `:'L'}${FX(x2)} ${FX(y2)}" stroke="${c}" stroke-width="${o.w||1.6}" fill="none" marker-end="url(#${m})"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;}
+/* inhibition: red line with a flat bar at (x2,y2) */
+function inh(x1,y1,x2,y2,o={}){return `<path d="M${FX(x1)} ${FX(y1)} L${FX(x2)} ${FX(y2)}" stroke="${RED}" stroke-width="${o.w||1.6}" fill="none" marker-end="url(#tbar)"/>`;}
 function pairBox(cx,cy,t,b,o={}){const w=o.w||62,h=o.h||46;
   return box(cx-w/2,cy-h/2,w,h,o.fill||'#EFE6D2',5)+Tc(cx,cy-5,t,o.tc||'#3A2E22',o.fs||13,'mono mid','600')
     +`<path d="M${cx-10} ${cy+1} h20" stroke="${INK}" stroke-width="1" stroke-dasharray="2 2"/>`+Tc(cx,cy+17,b,o.bc||'#3A2E22',o.fs||13,'mono mid','600');}
@@ -440,7 +448,7 @@ function snfg(t,cx,cy,r=8,o={}){const [sh,c]=SN[t];let s='';
 /* link two sugar-centres with a thin line (drawn first so symbols sit on top) */
 function glink(x1,y1,x2,y2){return `<path d="M${FX(x1)} ${FX(y1)} L${FX(x2)} ${FX(y2)}" stroke="${INK}" stroke-width="1"/>`;}
 /* Haworth pyranose, drawn with the ring oxygen as a proper vertex.
-   subs keyed by ring position 1..4 and 6; each [text,'up'|'down']. hi = positions drawn red.
+   subs keyed by ring position 1..4 and 6; each [text,'up'|'down']. hi = positions highlighted in accent blue.
    returns the SVG; use haworthExtent(cy,k) for the lowest drawn y. */
 function haworth(cx,cy,k,subs,o={}){
   const P={1:[62,0],2:[31,23],3:[-31,23],4:[-62,0],5:[-31,-18],O:[31,-18]};
@@ -450,12 +458,12 @@ function haworth(cx,cy,k,subs,o={}){
     return `<path d="M${FX(x1+dx*(t1||0))} ${FX(y1+dy*(t1||0))} L${FX(x2-dx*(t2||0))} ${FX(y2-dy*(t2||0))}" stroke="${INK}" stroke-width="${w}" stroke-linecap="round"/>`;};
   let s=bond(4,5,1.4)+bond(5,'O',1.4,0,.26)+bond('O',1,1.4,.26,0)+bond(1,2,3.2)+bond(2,3,4.2)+bond(3,4,3.2);
   const [ox,oy]=p('O');
-  s+=Tc(FX(ox),FX(oy+4.6*k),'O','#A4473A',13.5*k,'mono mid','600');
+  s+=Tc(FX(ox),FX(oy+4.6*k),'O','#2F5276',13.5*k,'mono mid','600');
   /* ring position numbers, just outside each vertex on the side away from the substituent bonds */
   if(o.num!==false){const off={1:[11,4],2:[9,10],3:[-9,10],4:[-11,4],5:[-11,-2]};
-    [1,2,3,4,5].forEach(i=>{const [x,y]=p(i);s+=Tc(FX(x+off[i][0]*k),FX(y+off[i][1]*k),String(i),'#9A8E78',8*k,'mono mid');});}
+    [1,2,3,4,5].forEach(i=>{const [x,y]=p(i);s+=Tc(FX(x+off[i][0]*k),FX(y+off[i][1]*k),String(i),'#6A5B47',10.8,'mono mid');});}
   /* substituents: a vertical bond from the ring carbon, label beyond it */
-  const put=(i,sb)=>{if(!sb)return;const anchor=i===6?p(5):p(i),dir=sb[1]==='up'?-1:1,len=(((i===2||i===3)&&dir<0)||(i===6&&dir>0)?12:24)*k,col=(o.hi||[]).includes(i)?'#A4473A':'#3A2E22';
+  const put=(i,sb)=>{if(!sb)return;const anchor=i===6?p(5):p(i),dir=sb[1]==='up'?-1:1,len=(((i===2||i===3)&&dir<0)||(i===6&&dir>0)?12:24)*k,col=(o.hi||[]).includes(i)?'#2F5276':'#3A2E22';
     s+=`<path d="M${FX(anchor[0])} ${FX(anchor[1])} V${FX(anchor[1]+dir*len)}" stroke="${INK}" stroke-width="1.3"/>`
       +(len<20*k&&sb[0].length>4?Tc(FX(anchor[0]-6*k),FX(anchor[1]+dir*len+(dir<0?-5*k:13*k)),sb[0],col,11*k,'mono start halo','600'):Tc(FX(anchor[0]),FX(anchor[1]+dir*len+(dir<0?-5*k:13*k)),sb[0],col,11*k,'mono mid halo','600'));};
   [1,2,3,4,6].forEach(i=>put(i,subs[i]));
@@ -491,31 +499,32 @@ function sugarChain(x,y0,seq,dir,r=6.5,gap=15){
   return s;}
 /* ===================== Part I · the sugars ===================== */
 function scG1(n){
-  const groups=[['Peptidoglycan','the wall backbone',['GlcNAc','MurNAc','GlcNAc','MurNAc']],['Capsule','repeating units, 2–8 sugars',['Glc','Rha','GlcA','Rha']],['O-antigen','the Gram-negative surface',['Man','Rha','Gal','Man']],['Exopolysaccharide','e.g. cellulose in biofilms',['Glc','Glc','Glc','Glc']]];
+  const groups=[['Peptidoglycan','GlcNAc–MurNAc strands',['GlcNAc','MurNAc','GlcNAc','MurNAc']],['Capsule','repeat units, many branched',['Glc','Rha','GlcA','Rha']],['O-antigen','LPS, outer leaflet',['Man','Rha','Gal','Man']],['Exopolysaccharide','biofilm, e.g. cellulose',['Glc','Glc','Glc','Glc']]];
   let s='',y;
-  if(!n){groups.forEach((g,i)=>{const cx=88+i*156;s+=G('a-fade',(i*.35).toFixed(2),glycanRow(cx-36,56,g[2],24,8)+T(cx,90,g[0],'cname mid f14')+T(cx,107,g[1],'note mid f11'));});y=132;}
+  if(!n){groups.forEach((g,i)=>{const cx=88+i*156;s+=G('a-fade',(i*.35).toFixed(2),glycanRow(cx-36,56,g[2],24,8)+T(cx,90,g[0],'cname mid f14')+T(cx,107,g[1],'note mid f10'));});y=132;}
   else{y=30;groups.forEach((g,i)=>{s+=G('a-fade',(i*.35).toFixed(2),glycanRow(26,y,g[2],22,7)+T(122,y-2,g[0],'cname start f13')+T(122,y+14,g[1],'note start f11'));y+=44;});y+=4;}
   const key=['Glc','Gal','Man','GlcNAc','GalNAc','GlcA','Rha','MurNAc'];
-  s+=G('a-fade',1.5,T(n?16:24,y,'Symbol key (SNFG)','mono acc start f11'));
+  s+=G('a-fade',1.5,T(n?16:24,y,n?'Symbol key (SNFG, 2015; updated 2019)':'Symbol key: Symbol Nomenclature for Glycans (SNFG, 2015; updated 2019)','mono acc start f11'));
   y+=18;
   s+=G('a-fade',1.6,n?snfgKey(26,y+2,key,2,166,22,{r:6.5,fs:'f11'}):snfgKey(34,y+2,key,8,75,0,{r:6.5,fs:'f11'}));
-  y+=n?4*22+8:34;
-  s+=G('a-fade',1.9,T(n?16:24,y,'Why sugars carry so much information','cname start f14'));y+=22;
-  const L=[['linkage','a sugar can join through C2, C3, C4 or C6 of the next'],['anomer','each new bond is α or β'],['branching','one sugar can carry several others at once']];
-  L.forEach((l,i)=>{const W=wrap(l[1],n?36:70);s+=G('a-fade',(2.1+i*.25).toFixed(2),Tc(n?16:24,y,l[0],'#2F5276',n?12:13,'mono start','600')+W.map((w,j)=>T(n?110:150,y+j*15,w,'note start f12')).join(''));y+=Math.max(1,W.length)*15+8;});
-  y+=10;
-  const p=para(n?16:24,y,'Two glucoses can be joined in eleven distinct ways; two amino acids, in one. A short glycan therefore holds more structural information than a short peptide, and bacterial surfaces are built mostly of glycans — which is exactly what antibodies, phages and host receptors read first.',n?50:92,'note start f13',17,2.8);
-  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
+  y+=n?4*22+12:36;
+  const rows=[['Position','C1 of the donor can join O2, O3, O4 or O6 of a hexose, or its O1','a different polymer from the same sugar'],
+    ['Anomer','every glycosidic bond is fixed as α or β','helix or flat ribbon'],
+    ['Branching','one residue can accept several sugars','side chains, often the immunodominant part'],
+    ['Decoration','O-acetyl, pyruvate, phosphocholine','new epitopes on an unchanged backbone']];
+  const t=wtable(n,['Variable','What can change','What it alters'],rows,n?[[10,11],[96,20],[234,18]]:[[24,14],[134,40],[400,36]],{y0:y,d0:1.8});
+  const p=para(n?16:24,t.y+12,'Two D-glucopyranose rings can form eleven disaccharides: three joined 1↔1 (αα, αβ, ββ), plus α and β at each of O2, O3, O4 and O6. Two identical amino acids form one dipeptide. No template specifies a glycan. The cell encodes it indirectly, in the set of glycosyltransferases it makes and the donors it supplies.',n?50:92,'note start f13',17,2.4);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 
 const MONO=[
- {n:'D-Glucose',sym:'Glc',subs:{1:['OH','up'],2:['OH','down'],3:['OH','up'],4:['OH','down'],6:['CH₂OH','up']},hi:[],t:'The reference hexose, here as the β-pyranose. Every other sugar below is described by how it differs from glucose.'},
- {n:'D-Galactose',sym:'Gal',subs:{1:['OH','up'],2:['OH','down'],3:['OH','up'],4:['OH','up'],6:['CH₂OH','up']},hi:[4],t:'The C4 epimer of glucose: the OH on carbon 4 points the other way. UDP-Gal is made from UDP-Glc by the epimerase GalE, without any bond to the ring being broken.'},
- {n:'D-Mannose',sym:'Man',subs:{1:['OH','up'],2:['OH','up'],3:['OH','up'],4:['OH','down'],6:['CH₂OH','up']},hi:[2],t:'The C2 epimer of glucose. Carried as GDP-mannose.'},
- {n:'N-Acetylglucosamine',sym:'GlcNAc',subs:{1:['OH','up'],2:['NHAc','down'],3:['OH','up'],4:['OH','down'],6:['CH₂OH','up']},hi:[2],t:'An amino sugar: the C2 hydroxyl is replaced by an acetylated amine. One of the two sugars of peptidoglycan; donated as UDP-GlcNAc, the hub of amino-sugar metabolism.'},
- {n:'N-Acetylmuramic acid',sym:'MurNAc',subs:{1:['OH','up'],2:['NHAc','down'],3:['O–lactyl','up'],4:['OH','down'],6:['CH₂OH','up']},hi:[3],t:'GlcNAc with a lactyl ether added to C3. That lactyl group’s carboxyl carries the stem peptide of peptidoglycan. Found only in bacteria — a target with no human counterpart.'},
- {n:'D-Glucuronic acid',sym:'GlcA',subs:{1:['OH','up'],2:['OH','down'],3:['OH','up'],4:['OH','down'],6:['COOH','up']},hi:[6],t:'Glucose with carbon 6 oxidised to a carboxyl. It gives many capsules their negative charge. UDP-GlcA is made from UDP-Glc by a dehydrogenase.'},
- {n:'L-Rhamnose',sym:'Rha',subs:{1:['OH','up'],2:['OH','down'],3:['OH','down'],4:['OH','up'],6:['CH₃','down']},hi:[6],t:'6-deoxy-L-mannose: an L-sugar with a methyl where glucose has CH₂OH, drawn as the α-L anomer found in bacterial glycans (C1-OH on the face opposite the methyl). Being L-series, every group sits on the opposite face to its position in D-mannose, which is why the ring looks inverted here. Absent from humans, common in bacterial walls and capsules; built as dTDP-L-rhamnose by RmlABCD, itself a drug target.'}];
+ {n:'D-Glucose',sym:'Glc',subs:{1:['OH','up'],2:['OH','down'],3:['OH','up'],4:['OH','down'],6:['CH₂OH','up']},hi:[],d:'UDP-Glc',e:'Glc-1-P + UTP, by GalU',t:'The reference hexose, drawn as β-D-glucopyranose. In the ⁴C₁ chair every ring substituent is equatorial, which is why it is the most stable aldohexose. UDP-glucose is also the parent of UDP-Gal and UDP-GlcA, so it sits at the head of several pathways at once.'},
+ {n:'D-Galactose',sym:'Gal',subs:{1:['OH','up'],2:['OH','down'],3:['OH','up'],4:['OH','up'],6:['CH₂OH','up']},hi:[4],d:'UDP-Gal',e:'epimerised from UDP-Glc by GalE',t:'The C4 epimer of glucose. GalE oxidises C4 with a tightly bound NAD⁺, turns the 4-keto sugar over, and returns the hydride to the other face. The coenzyme is regenerated in every cycle and the ring is never opened.'},
+ {n:'D-Mannose',sym:'Man',subs:{1:['OH','up'],2:['OH','up'],3:['OH','up'],4:['OH','down'],6:['CH₂OH','up']},hi:[2],d:'GDP-Man',e:'from Fru-6-P by ManA, ManB and ManC',t:'The C2 epimer of glucose. GDP-mannose supplies O-antigens and mycobacterial lipoglycans, and it is also the precursor of GDP-L-fucose.'},
+ {n:'N-Acetylglucosamine',sym:'GlcNAc',subs:{1:['OH','up'],2:['NHAc','down'],3:['OH','up'],4:['OH','down'],6:['CH₂OH','up']},hi:[2],d:'UDP-GlcNAc',e:'from Fru-6-P by GlmS, GlmM and GlmU',t:'An amino sugar with an N-acetyl group at C2. UDP-GlcNAc is a branch point: peptidoglycan, wall teichoic acid linkage units, lipid A and many capsules all draw on it.'},
+ {n:'N-Acetylmuramic acid',sym:'MurNAc',subs:{1:['OH','up'],2:['NHAc','down'],3:['O–lactyl','up'],4:['OH','down'],6:['CH₂OH','up']},hi:[3],d:'UDP-MurNAc-pentapeptide',e:'from UDP-GlcNAc by MurA–F',t:'GlcNAc carrying a D-lactyl ether at O3. MurA adds enolpyruvate from PEP (the step fosfomycin blocks), and MurB reduces it. The lactyl carboxylate then bears the stem peptide. This sugar is a signature of bacterial peptidoglycan.'},
+ {n:'D-Glucuronic acid',sym:'GlcA',subs:{1:['OH','up'],2:['OH','down'],3:['OH','up'],4:['OH','down'],6:['COO⁻','up']},hi:[6],d:'UDP-GlcA',e:'UDP-Glc + 2 NAD⁺, by UDP-Glc dehydrogenase (CpsK in D39)',t:'Glucose oxidised at C6 to a carboxylate, a four-electron oxidation that uses two NAD⁺. It is the only charged residue in the serotype 2 repeat unit, and it gives the capsule its negative charge.'},
+ {n:'L-Rhamnose',sym:'Rha',subs:{1:['OH','up'],2:['OH','down'],3:['OH','down'],4:['OH','up'],6:['CH₃','down']},hi:[6],d:'dTDP-β-L-Rha',e:'Glc-1-P + dTTP, by RmlA–D (CpsL–O in D39)',t:'6-deoxy-L-mannose, drawn as the α-L anomer (C1–OH trans to the C5 methyl). Every substituent sits on the opposite face to D-mannose. Humans do not make it, so the Rml enzymes are of interest as drug targets. Half the residues in the D39 capsule are rhamnose.'}];
 let monoSel=0;
 function scG2(n){
   const m=MONO[monoSel];let s='';
@@ -525,9 +534,10 @@ function scG2(n){
   s+=G('a-fade',.3,snfg(m.sym,sx,sy,n?13:18)+T(sx,sy+(n?30:36),m.sym,'lab mid f13')+T(sx,sy+(n?46:52),'SNFG symbol','note mid f10'));
   let y=haworthExtent(cy,k)+(n?14:16);
   s+=G('a-fade',.5,T(cx,y,m.n,'cname mid f15'));
-  y+=22;
-  const p=para(n?16:24,y,m.t,n?50:92,'note start f13',17,.6);
-  const q=para(n?16:24,p.y+14,'Haworth projection of the pyranose ring: the ring oxygen sits at the back right, carbon 1 (the anomeric carbon) at the right, and the three front bonds are drawn bold. Ring positions are numbered beside each carbon; the group that differs from glucose is red.',n?50:92,'lab start f12',16,.9);
+  y+=24;
+  [['Activated donor',m.d],['Made from',m.e]].forEach((r,i)=>{const W=wrap(r[1],n?30:62);s+=G('a-fade',(.6+i*.1).toFixed(1),T(n?16:24,y,r[0],'lab start f12')+W.map((l,j)=>T(n?132:160,y+j*16,l,'note start f12')).join(''));y+=W.length*16+6;});
+  const p=para(n?16:24,y+8,m.t,n?50:92,'note start f13',17,.8);
+  const q=para(n?16:24,p.y+12,'Haworth projection: the ring oxygen is at the back right, the anomeric carbon (C1) at the right, and the bold bonds are nearest you. Blue marks the substituent that sets this sugar apart from D-glucose.',n?50:92,'lab start f12',16,1);
   return {vb:n?slim(q.y+6):wide(q.y+8),s:s+p.s+q.s};
 }
 
@@ -537,22 +547,28 @@ function scG3(n){
   s+=G('a-fade',.3,haworth(c1,y,k,{1:['OH','down'],2:['OH','down'],3:['OH','up'],4:['OH','down'],6:['CH₂OH','up']},{hi:[1],num:false}));
   s+=G('a-fade',.6,haworth(c2,y,k,{1:['OH','up'],2:['OH','down'],3:['OH','up'],4:['OH','down'],6:['CH₂OH','up']},{hi:[1],num:false}));
   const ce=haworthExtent(y,k)+14;
-  s+=G('a-fade',.8,T(c1,ce,'α: C1–OH points down','note mid f12')+T(c2,ce,'β: C1–OH points up','note mid f12'));
-  let yy=ce+30;
-  const rows=[['Starch, glycogen','Glc α1→4 Glc','coils; an energy store the cell can digest'],['Cellulose','Glc β1→4 Glc','straight H-bonded fibres; stiffens biofilms'],['Peptidoglycan','GlcNAc β1→4 MurNAc','strands cross-linked by peptides']];
-  const t=wtable(n,['Polymer','Linkage','What it does'],rows,n?[[10,14],[112,15],[224,20]]:[[24,22],[180,24],[380,36]],{y0:yy,d0:1});
-  const p=para(n?16:24,t.y+12,'A glycosidic bond joins the anomeric carbon (C1) of a donor to a hydroxyl of the acceptor, and is written donor-first: Glcβ1→4Glc is C1 of a β-glucose bonded to O4 of the next. The same two sugars, linked α or β, give starch or cellulose — utterly different materials.',n?50:92,'note start f13',17,1.8);
+  s+=G('a-fade',.8,T(c1,ce,'α-D: O1 trans to C6','note mid f12')+T(c2,ce,'β-D: O1 cis to C6','note mid f12'));
+  const rows=[['Glycogen, amylose','Glc α1→4 Glc, with α1→6 branches in glycogen','open helix; a store that amylases can reach'],
+    ['Cellulose','Glc β1→4 Glc','each ring turned 180° from the last; flat ribbons pack into fibres'],
+    ['Peptidoglycan','MurNAc β1→4 GlcNAc β1→4','strands cross-linked by peptides; lysozyme cuts MurNAc β1→4 GlcNAc'],
+    ['Type 3 capsule','GlcA β1→4 Glc β1→3','linear, two-sugar repeat'],
+    ['Serotype 2 (D39) capsule','Glc β1→3 Rha α1→3 Rha α1→3 Rha β1→4, with GlcA α1→6 Glc α1→2 on the first Rha','branched hexasaccharide repeat']];
+  const t=wtable(n,['Polymer','Linkage','Consequence'],rows,n?[[10,13],[106,16],[232,18]]:[[24,20],[180,32],[398,34]],{y0:ce+30,d0:1});
+  const p=para(n?16:24,t.y+12,'A linkage is read from the non-reducing end: Glc β1→4 Glc joins C1 of a β-glucose to O4 of the next residue. The α and β labels describe O1 relative to the substituent on C5, trans for α and cis for β, in both the D and the L series. The one free anomeric carbon left at the end of a chain is its reducing end.',n?50:92,'note start f13',17,1.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s+s};
 }
 
 function scG4(n){
   let s='';const x0=n?20:40, y=68;
   const blocks=[['uridine','#9DB4AE',68],['P','#D9B85A',24],['P','#D9B85A',24],['Glc','#0072BC',48]];
-  let x=x0;blocks.forEach((b,i)=>{s+=G('a-fade',(i*.25).toFixed(2),`<rect x="${x}" y="${y}" width="${b[2]}" height="30" rx="${b[0]==='P'?13:5}" fill="${b[1]}" fill-opacity="${b[0]==='Glc'?.9:1}" stroke="${INK}"/>`+Tc(x+b[2]/2,y+19,b[0],b[0]==='Glc'?'#FFF':'#3A2E22',11,'mono mid','600'));x+=b[2]+3;});
-  s+=G('a-fade',1,T(x0,y-14,'UDP-glucose: an activated donor','cname start f14')+`<path d="M${x-26} ${y+34} v10 h-16" stroke="#A4473A" stroke-width="1.3" fill="none"/>`+T(x0,y+62,'the sugar is held through C1, poised to be handed off','note start f12'));
-  const rows=[['UDP-Glc, UDP-Gal, UDP-GlcA','most bacterial polysaccharides'],['UDP-GlcNAc, UDP-MurNAc-peptide','peptidoglycan'],['GDP-Man, GDP-Fuc','O-antigens, glycoproteins'],['dTDP-L-Rha','walls, capsules, O-antigens'],['CMP-sialic acid','capsules that mimic host sugars'],['undecaprenyl-P sugars','donors used outside the membrane']];
-  const t=wtable(n,['Activated donor','Builds'],rows,n?[[10,24],[188,24]]:[[24,42],[340,40]],{y0:y+96,d0:1.2});
-  const p=para(n?16:24,t.y+12,'Joining two sugars is uphill, so the cell pays in advance: it makes a donor in which the sugar is linked through its anomeric carbon to a nucleotide (a nucleoside diphosphate, or CMP for sialic acid), and an enzyme then transfers the sugar to an acceptor. Luis Leloir discovered the first such donor, UDP-glucose, in 1949 (Nobel Prize, 1970).',n?50:92,'note start f13',17,2.2);
+  let x=x0;blocks.forEach((b,i)=>{s+=G('a-fade',(i*.25).toFixed(2),`<rect x="${x}" y="${y}" width="${b[2]}" height="30" rx="${b[0]==='P'?13:5}" fill="${b[1]}" stroke="${INK}"/>`+Tc(x+b[2]/2,y+19,b[0],b[0]==='Glc'?'#FFF':'#3A2E22',11,'mono mid','600'));x+=b[2]+3;});
+  /* the bond that is transferred lies between the outer phosphate and C1 */
+  const bx=x-52.5;
+  s+=G('a-fade',1,T(x0,y-20,'UDP-α-D-glucose, an activated donor','cname start f14')+`<path d="M${bx} ${y-6} V${y+44}" stroke="#2F5276" stroke-width="1.6" stroke-dasharray="3 2"/>`+T(bx+6,y+48,n?'the bond a GT exchanges':'the C1–O–P bond a glycosyltransferase exchanges','note start f12'));
+  const rows=[['UDP-Glc, UDP-Gal, UDP-GlcA','capsules, teichoic acids, O-antigens'],['UDP-GlcNAc, UDP-MurNAc-pentapeptide','peptidoglycan, lipid A, wall teichoic acids'],['GDP-Man, GDP-L-Fuc','O-antigens, mycobacterial lipoglycans'],['ADP-Glc','bacterial glycogen'],
+    ['dTDP-β-L-Rha','streptococcal wall polysaccharides, D39 capsule'],['CMP-Neu5Ac, CMP-Kdo','sialic-acid capsules; LPS core (β-linked monophosphate donors)'],['Und-PP- and Und-P-sugars','substrates for GT-C enzymes outside the cytoplasm']];
+  const t=wtable(n,['Donor','Used to build'],rows,n?[[10,24],[188,24]]:[[24,40],[320,44]],{y0:y+84,d0:1.2});
+  const p=para(n?16:24,t.y+12,'Joining two free sugars in water is uphill. A pyrophosphorylase therefore spends an NTP to make the donor, and pyrophosphatase removes the PPi, which pulls that step forward. Leloir’s group reported UDP-glucose in 1950, and he received the 1970 Nobel Prize in Chemistry for sugar nucleotides and their role in carbohydrate synthesis.',n?50:92,'note start f13',17,2.2);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 /* ===================== Part II · the enzymes ===================== */
@@ -563,185 +579,300 @@ function scG5(n){
   s+=G('a-fade',.5,arw(x0+196,y,x0+(n?240:250),y)+Tc(x0+(n?218:223),y-11,'GT','#2F5276',12,'mono mid','600'));
   if(!n)s+=G('a-fade',.8,piece(x0+262,y,'Glc–acceptor','#C9DCEB',112)+Tc(x0+388,y+4,'+','#3A2E22',16,'mono mid','600')+piece(x0+402,y,'UDP','#E3D7B8',54));
   else s+=G('a-fade',.8,piece(x0,y+42,'Glc–acceptor','#C9DCEB',112)+Tc(x0+126,y+46,'+','#3A2E22',16,'mono mid','600')+piece(x0+140,y+42,'UDP','#E3D7B8',54));
-  let yy=n?y+86:y+54;
-  const C=[['Inverting','The acceptor hydroxyl attacks C1 from the face opposite the departing UDP, in a single step helped by a catalytic base. An α-linked donor therefore gives a β product.'],
-   ['Retaining','The product keeps the donor’s configuration. How — two inversions through a covalent intermediate, or a same-face attack — differs between enzymes and is still debated.']];
-  C.forEach((c,i)=>{const L=wrap(c[1],n?52:42);
-    if(n){s+=G('a-fade',(1.2+i*.5).toFixed(1),T(16,yy,c[0],'cname start f14')+L.map((l,j)=>T(16,yy+20+j*16,l,'note start f12')).join(''));yy+=24+L.length*16+14;}
-    else s+=G('a-fade',(1.2+i*.5).toFixed(1),T(i?330:24,yy,c[0],'cname start f14')+L.map((l,j)=>T(i?330:24,yy+20+j*16,l,'note start f12')).join(''));});
-  if(!n)yy+=24+Math.max(...C.map(c=>wrap(c[1],42).length))*16+22;
-  const p=para(n?16:24,yy,'A glycosyltransferase is specific for its donor sugar, its acceptor, the carbon it links to, and whether the bond is α or β — one enzyme, one linkage, as a rule. That is why a polysaccharide’s structure is effectively encoded in the set of GT genes that build it.',n?50:92,'note start f13',17,2.4);
-  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
+  const rows=[['Donor','which sugar, on which leaving group','CpsG and CpsE both use UDP-Glc'],
+    ['Acceptor','which residue, lipid or side chain','PglB: sequon D/E-X-N-X-S/T'],
+    ['Position','which hydroxyl attacks','α1→4 in glycogen, α1→6 at its branches'],
+    ['Stereochemistry','whether C1 is inverted or retained','from UDP-α-Glc: β if inverted, α if retained']];
+  const t=wtable(n,['A GT chooses','Meaning','Example'],rows,n?[[10,13],[118,18],[236,17]]:[[24,18],[164,34],[388,36]],{y0:n?y+82:y+48,d0:1.1});
+  const p=para(n?16:24,t.y+12,'The names describe the outcome, not the anomer drawn. An inverting enzyme turns an α donor into a β product, and a β donor into an α product. This matters for rhamnose: dTDP-L-rhamnose is a β donor, so the α-rhamnosyl bonds of the D39 capsule come from inversion and its β-rhamnosyl bond from retention.',n?50:92,'note start f13',17,2);
+  const q=para(n?16:24,p.y+10,'As a rule, one enzyme makes one linkage. A polysaccharide’s structure can therefore be read, with care, from the GT genes that build it.',n?50:92,'lab start f13',17,2.4);
+  return {vb:n?slim(q.y+6):wide(q.y+8),s:s+t.s+p.s+q.s};
+}
+
+/* side-on view of the reacting carbon: the ring is a flat line, up = β face, down = α face */
+const MECH=[
+ {n:'Inverting',f:['1. In-line attack','2. Transition state','3. Inverted product'],
+  rows:[['Course','one displacement, SN2-like, at the anomeric carbon'],['Catalysis','an enzyme side chain, usually Asp or Glu, acts as base on the acceptor OH'],['Leaving group','GT-A: a divalent metal ion, often held by a DxD motif. GT-B: side chains and helix dipoles'],['Examples','MurG (GT28), BcsA (GT2), SpsA (GT2)']],
+  t:'The acceptor oxygen approaches from the face opposite UDP. The bond to C1 forms as the bond to phosphate breaks, through a transition state with oxocarbenium character. This mechanism is well settled.'},
+ {n:'Retaining, front face',f:['1. Same-face attack','2. Short-lived ion pair','3. Retained product'],
+  rows:[['Course','SNi or SNi-like: departure and attack on one face'],['Catalysis','no enzyme nucleophile lies in the right place in most families'],['Intermediate','a brief oxocarbenium–phosphate ion pair; no covalent adduct'],['Examples','OtsA (GT20), GlgA (GT5), LgtC (GT8)']],
+  t:'Most retaining GTs lack a residue that could form a covalent intermediate. The favoured view is that the acceptor attacks from the side the leaving group has just left, while the enzyme shields the other face.'},
+ {n:'Retaining, two steps',f:['1. Asp attacks','2. Glycosyl-enzyme','3. Retained product'],
+  rows:[['Course','double displacement: two inversions, net retention'],['Catalysis','an Asp carboxylate is the nucleophile'],['Evidence','covalent Asp–Kdo adducts were found: Asp232 in WbbB (2022), Asp160 in KpsC (2023)'],['Examples','WbbB (GT99, Raoultella terrigena); KpsC (GT107, E. coli)']],
+  t:'Long proposed by analogy with retaining glycosidases, and shown directly only recently, in two bacterial families that transfer β-Kdo from CMP-β-Kdo. The donor here is a β-linked ketose, so the reacting carbon is C2.'}];
+let mechSel=0;
+function scMech(n){
+  const m=MECH[mechSel], pw=n?116:200, x0=n?6:20, yc=n?122:128;
+  const kdo=mechSel===2, lgN=kdo?'CMP':'UDP', Cn=kdo?'C2':'C1';
+  const px=i=>x0+i*pw+pw/2-(n?4:0);
+  const ringL=(cx,flat)=>`<path d="M${cx-(n?38:52)} ${yc-(flat?0:7)} L${cx-(n?26:36)} ${yc+(flat?0:7)} L${cx-(n?12:16)} ${yc-(flat?0:4)} L${cx} ${yc}" stroke="${INK}" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${cx}" cy="${yc}" r="4.5" fill="#2F5276"/>`;
+  const up=(cx,l,c,part)=>`<path d="M${cx} ${yc-6} V${yc-30}" stroke="${part==='cut'?RED:INK}" stroke-width="1.8"${part?' stroke-dasharray="3 2.5"':''}/>`+Tc(cx,yc-36,l,c,11,'mono mid','600');
+  const dn=(cx,l,c,part)=>`<path d="M${cx} ${yc+6} V${yc+30}" stroke="${part==='cut'?RED:INK}" stroke-width="1.8"${part?' stroke-dasharray="3 2.5"':''}/>`+Tc(cx,yc+43,l,c,11,'mono mid','600');
+  const OX='#2F5276', LG='#6A4A12', EN='#7D4A98';
+  let s='';
+  const P=[];
+  if(mechSel===0){
+    P.push(ringL(px(0))+dn(px(0),'UDP',LG)+Tc(px(0),yc-44,'RO–H',OX,11,'mono mid','600')+Tc(px(0),yc-62,'base',EN,11,'mono mid','600')+arw(px(0),yc-38,px(0),yc-9,{blue:1,w:1.3}));
+    P.push(ringL(px(1),1)+up(px(1),'RO',OX,'form')+dn(px(1),'UDP',LG,'cut')+Tc(px(1)+14,yc-6,'δ+','#3A2E22',11,'mono start'));
+    P.push(ringL(px(2))+up(px(2),'OR',OX)+Tc(px(2),yc+43,'UDP',LG,11,'mono mid','600'));
+  }else if(mechSel===1){
+    P.push(ringL(px(0))+dn(px(0),'UDP',LG)+Tc(px(0)+(n?31:44),yc+22,'RO–H',OX,11,'mono mid','600')+arw(px(0)+(n?24:34),yc+11,px(0)+7,yc+3,{blue:1,w:1.3}));
+    P.push(ringL(px(1),1)+dn(px(1),'UDP⁻',LG,'cut')+Tc(px(1)+12,yc-6,'δ+','#3A2E22',11,'mono start')+`<path d="M${px(1)+6} ${yc+3} L${px(1)+(n?20:26)} ${yc+12}" stroke="${INK}" stroke-width="1.8" stroke-dasharray="3 2.5"/>`+Tc(px(1)+(n?32:42),yc+22,'ROH',OX,11,'mono mid','600'));
+    P.push(ringL(px(2))+dn(px(2),'OR',OX)+Tc(px(2)+(n?24:44),yc+22,n?'':'+ UDP',LG,11,'mono mid','600')+(n?Tc(px(2),yc+58,'+ UDP',LG,11,'mono mid','600'):''));
+  }else{
+    P.push(ringL(px(0))+up(px(0),'CMP',LG)+Tc(px(0),yc+43,'Asp–COO⁻',EN,11,'mono mid','600')+arw(px(0),yc+32,px(0),yc+9,{blue:1,w:1.3}));
+    P.push(ringL(px(1))+dn(px(1),'Asp',EN)+Tc(px(1),yc-44,'RO–H',OX,11,'mono mid','600')+arw(px(1),yc-38,px(1),yc-9,{blue:1,w:1.3}));
+    P.push(ringL(px(2))+up(px(2),'OR',OX)+Tc(px(2),yc+43,'Asp–COO⁻',EN,11,'mono mid','600'));
+  }
+  s+=G('a-fade',0,T(n?14:24,24,`The reacting carbon (${Cn}) from the side`,'cname start f14')+T(n?14:24,42,'up is the β face, down is the α face; the ring is seen edge-on','note start f11'));
+  P.forEach((d,i)=>{s+=G('a-fade',(.2+i*.5).toFixed(1),d+wrap(m.f[i],n?15:30).map((l,j)=>T(px(i),yc+(n?78:72)+j*14,l,'lab mid '+(n?'f10':'f12'))).join(''));
+    if(i<2)s+=G('a-fade',(.4+i*.5).toFixed(1),arw(px(i)+pw/2-(n?6:14)+(mechSel===1&&!n?8:0),yc+(n?-14:-14),px(i)+pw/2+(n?8:18)+(mechSel===1&&!n?8:0),yc-14,{w:1.3}));});
+  let y=yc+(n?112:98);
+  const t=wtable(n,[m.n,''],m.rows,n?[[10,14],[118,35]]:[[24,18],[164,70]],{y0:y,d0:1.4});
+  const p=para(n?16:24,t.y+12,m.t,n?50:92,'note start f13',17,1.9);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 
 const GTS=[
- {n:'MurG',fold:'GT-B',mech:'inverting',fam:'GT28',rx:'UDP-GlcNAc + lipid I → lipid II',t:'Adds GlcNAc to make the complete peptidoglycan building block, on the inner face of the membrane: the last step before lipid II is flipped out.'},
- {n:'Cellulose synthase BcsA',fold:'GT-A, in the membrane',mech:'inverting',fam:'GT2',rx:'UDP-Glc + (Glc)ₙ → (Glc)ₙ₊₁, β1→4',t:'Processive: one enzyme adds thousands of glucoses and threads the chain out through its own channel. Bacterial cellulose binds cells together in biofilms.'},
- {n:'Glycogen synthase GlgA',fold:'GT-B',mech:'retaining',fam:'GT5',rx:'ADP-Glc + (Glc)ₙ → (Glc)ₙ₊₁, α1→4',t:'Bacteria build glycogen from ADP-glucose (plants too), not the UDP-glucose animals use. The donor’s α configuration is retained.'},
- {n:'LgtC',fold:'GT-A',mech:'retaining',fam:'GT8',rx:'UDP-Gal + acceptor → Galα1→4Gal…',t:'From Neisseria: caps lipooligosaccharide with a human-like glycolipid structure, a form of molecular mimicry. A textbook retaining GT, much used in mechanism studies.'},
- {n:'OtsA (trehalose-6-P synthase)',fold:'GT-B',mech:'retaining',fam:'GT20',rx:'UDP-Glc + Glc-6-P → trehalose-6-P',t:'Makes the stress-protectant disaccharide trehalose. In Mycobacterium tuberculosis, trehalose sugars are central to the cell envelope.'},
- {n:'PglB',fold:'GT-C, in the membrane',mech:'inverting',fam:'GT66',rx:'lipid-linked glycan + Asn → N-glycoprotein',t:'From Campylobacter jejuni — proof that bacteria perform N-linked glycosylation. GT-C enzymes are integral membrane proteins that work from lipid-linked donors.'}];
+ {n:'MurG',fold:'GT-B',mech:'inverting',fam:'GT28',rx:'UDP-GlcNAc + lipid I → lipid II (β1→4)',side:'cytoplasm, on the inner leaflet',t:'Adds GlcNAc to MurNAc on lipid I and so completes the peptidoglycan precursor. MurJ then flips lipid II to the outer face.'},
+ {n:'BcsA (cellulose synthase)',fold:'GT-A domain fused to a membrane channel',mech:'inverting',fam:'GT2',rx:'UDP-Glc + (Glc)ₙ → (Glc)ₙ₊₁ (β1→4)',side:'cytoplasm; the chain leaves through BcsA itself',t:'A processive enzyme: it keeps hold of the chain and moves it one glucose at a time through its own channel. Cyclic di-GMP switches it on.'},
+ {n:'GlgA (glycogen synthase)',fold:'GT-B',mech:'retaining',fam:'GT5',rx:'ADP-Glc + (Glc)ₙ → (Glc)ₙ₊₁ (α1→4)',side:'cytoplasm',t:'Bacteria, like plants, build storage glucan from ADP-glucose. Animal glycogen synthase uses UDP-glucose and belongs to a different family, GT3.'},
+ {n:'LgtC',fold:'GT-A',mech:'retaining',fam:'GT8',rx:'UDP-Gal + lactose-terminated LOS → Galα1→4Gal',side:'cytoplasm',t:'From Neisseria meningitidis. It builds a lipooligosaccharide tip that matches a human glycolipid, an example of molecular mimicry. Its structure with donor and acceptor analogues made it a test case for the front-face mechanism.'},
+ {n:'OtsA (trehalose-6-P synthase)',fold:'GT-B',mech:'retaining',fam:'GT20',rx:'UDP-Glc + Glc-6-P → α,α-trehalose-6-P (1↔1)',side:'cytoplasm',t:'Joins two anomeric carbons, so the product has no reducing end. OtsB then removes the phosphate to give trehalose, a stress protectant.'},
+ {n:'PglB',fold:'GT-C, in the membrane',mech:'inverting',fam:'GT66',rx:'lipid-linked heptasaccharide + Asn → N-glycoprotein',side:'periplasm',t:'The Campylobacter oligosaccharyltransferase, a single-subunit relative of eukaryotic STT3. It moves a whole glycan from its lipid carrier to asparagine in one step, which is the basis of glycoconjugate vaccine production in E. coli.'}];
 let gtSel=0;
 function scG6(n){
   const g=GTS[gtSel];let s='';
-  const rows=[['Fold',g.fold],['Mechanism',g.mech],['CAZy family',g.fam],['Reaction',g.rx]];
-  let y=34;s+=G('a-fade',0,T(n?16:24,y,g.n,'cname start')+ln(n?16:24,y+10,n?344:616,y+10));y+=34;
-  rows.forEach((r,i)=>{const L=wrap(r[1],n?29:60);s+=G('a-fade',(.2+i*.2).toFixed(1),T(n?16:24,y,r[0],'lab start f13')+L.map((l,j)=>T(n?124:184,y+j*17,l,'note start f13')).join(''));y+=L.length*17+12;});
-  const p=para(n?16:24,y+4,g.t,n?50:92,'note start f13',17,1);
-  const f=para(n?16:24,p.y+18,'Most soluble GTs fold one of two ways. GT-A has a single Rossmann-like domain and usually a DxD motif gripping a metal ion on the donor’s diphosphate; GT-B has two such domains with the site between them and needs no metal. GT-C enzymes are membrane-embedded and use lipid-linked donors. The CAZy database sorts GTs into more than a hundred sequence families.',n?50:92,'lab start f12',16,1.3);
-  return {vb:n?slim(f.y+6):wide(f.y+8),s:s+p.s+f.s};
+  /* fold cartoon: GT-A one lobe + metal, GT-B two lobes + cleft, GT-C helices in a membrane with an outside domain */
+  const kind=g.fold.slice(0,4), fx=n?180:530, fy=n?88:96;
+  let f='';
+  if(kind==='GT-C')f=memb(fx-70,fx+70,fy-8,26)+[-24,-12,0,12,24].map(d=>`<rect x="${fx+d-4}" y="${fy-12}" width="8" height="34" rx="3" fill="${E2}" stroke="${INK}" stroke-width=".9"/>`).join('')+`<ellipse cx="${fx+8}" cy="${fy-28}" rx="28" ry="15" fill="${E6}" stroke="${INK}"/>`+T(fx,fy+40,'active site on the outer face','note mid f10');
+  else if(kind==='GT-B')f=`<ellipse cx="${fx-24}" cy="${fy}" rx="24" ry="29" fill="${E1}" stroke="${INK}"/><ellipse cx="${fx+26}" cy="${fy}" rx="24" ry="29" fill="${E4}" stroke="${INK}"/>`+Tc(fx-26,fy+4,'N','#3A2E22',11,'mono mid','600')+Tc(fx+28,fy+4,'C','#3A2E22',11,'mono mid','600')+T(fx,fy+48,'two lobes, site in the cleft','note mid f10');
+  else f=`<ellipse cx="${fx}" cy="${fy}" rx="44" ry="28" fill="${E1}" stroke="${INK}"/><circle cx="${fx+16}" cy="${fy-6}" r="7" fill="${E3}" stroke="${INK}"/>`+Tc(fx-12,fy+6,'DxD','#3A2E22',11,'mono mid','600')+T(fx,fy+46,'one lobe, metal ion (gold)','note mid f10');
+  s+=G('a-fade',.4,f);
+  const rows=[['Fold',g.fold],['Outcome',g.mech],['CAZy family',g.fam],['Reaction',g.rx],['Donor side',g.side]];
+  s+=G('a-fade',0,T(n?16:24,34,g.n,'cname start')+ln(n?16:24,44,n?344:616,44));
+  let y=n?168:70;
+  rows.forEach((r,i)=>{const L=wrap(r[1],n?29:36);s+=G('a-fade',(.2+i*.15).toFixed(2),T(n?16:24,y,r[0],'lab start f13')+L.map((l,j)=>T(n?124:140,y+j*17,l,'note start f13')).join(''));y+=L.length*17+9;});
+  const p=para(n?16:24,Math.max(y+8,n?0:172),g.t,n?50:92,'note start f13',17,1);
+  const q=para(n?16:24,p.y+14,'Fold and outcome are independent: both GT-A and GT-B enzymes can invert or retain. GT-A enzymes usually need a metal ion, GT-B enzymes do not, and GT-C enzymes take their sugar from a lipid carrier. CAZy groups GTs by sequence, with families now numbered to at least GT140; members of a family share a fold and an outcome, but often not a donor or acceptor.',n?50:92,'lab start f12',16,1.3);
+  return {vb:n?slim(q.y+6):wide(q.y+8),s:s+p.s+q.s};
 }
 
 function scG7(n){
   let s='';
   const x1=n?8:20, x2=n?352:620, my=n?108:112, h=24, X=n?[48,114,180,246,312]:[82,190,298,406,514];
   s+=G('a-fade',0,memb(x1,x2,my,h)+T(x1+2,my-8,n?'outside':'outside the membrane','note start f11')+T(x2-2,my+h+14,n?'cyto.':'cytoplasm','note end f11'));
-  const names=n?['Und-P','+ sugar-P','+ sugars','flipped','Und-PP left']:['Und-P','+ sugar-1-P','+ more sugars','flipped out','Und-PP released'];
-  const who=n?['','PGT','GTs','Wzx','polymerase']:['the carrier','PGT: WbaP,|MraY, CpsE','GTs, nucleotide|sugars','Wzx or MurJ','Wzy or a synthase'];
+  const names=n?['Und-P','loaded','built','flipped','Und-PP']:['Und-P','+ sugar-1-P','+ more sugars','flipped out','Und-PP released'];
+  const who=n?['','PGT','GTs','Wzx','Wzy']:['the carrier','PGT: CpsE, WbaP,|WecA or MraY','GTs, from|nucleotide sugars','Wzx or MurJ','Wzy, SEDS,|GT51 or LCP'];
   const st=[];
   {const L=undp(X[0],my,h,'in',1);st.push(L.s);}
   {const L=undp(X[1],my,h,'in',2);st.push(L.s+snfg('Glc',X[1],L.end+7,6.5));}
   {const L=undp(X[2],my,h,'in',2);st.push(L.s+sugarChain(X[2],L.end+7,['Glc','Rha','GlcA'],1,6,13));}
   {const L=undp(X[3],my,h,'out',2);st.push(L.s+sugarChain(X[3],L.end-7,['Glc','Rha','GlcA'],-1,6,13));}
   {const L=undp(X[4],my,h,'out',2);st.push(L.s);}
-  st.forEach((d,i)=>{s+=G('a-fade',(.3+i*.35).toFixed(2),d+T(i?X[i]:X[0]-4,my+h+(n?74:78),names[i],'lab '+(i?'mid ':'start ')+(n?'f10':'f11'))+(who[i]?who[i].split('|').map((l,j)=>T(i?X[i]:X[0]-4,my+h+(n?88:93)+j*14,l,'note '+(i?'mid ':'start ')+(n?'f10':'f10'))).join(''):''));
+  st.forEach((d,i)=>{s+=G('a-fade',(.3+i*.35).toFixed(2),d+T(i?X[i]:X[0]-4,my+h+(n?74:78),names[i],'lab '+(i?'mid ':'start ')+(n?'f10':'f11'))+(who[i]?who[i].split('|').map((l,j)=>T(i?X[i]:X[0]-4,my+h+(n?88:93)+j*14,l,'note '+(i?'mid ':'start ')+'f10')).join(''):''));
     if(i<4)s+=G('a-fade',(.5+i*.35).toFixed(2),arw(X[i]+(n?16:22),my-66,X[i+1]-(n?16:22),my-66,{w:1.2}));});
   /* recycling: Und-PP is dephosphorylated and returns to the inner face */
-  const ry=my+h+(n?112:134);
-  s+=G('a-fade',2.2,`<path d="M${X[4]} ${my+h+(n?98:104)} V${ry} H${X[0]-(n?9:14)} V${my+h+6} H${X[0]-7}" stroke="#6A5B47" stroke-width="1.3" fill="none" stroke-dasharray="4 3" marker-end="url(#ahp)"/>`
-    +T((X[0]+X[4])/2,ry+14,n?'dephosphorylated outside, flipped back: Und-P':'BacA or PgpB removes one phosphate on the outer face; Und-P then flips back in, ready again','note mid '+(n?'f10':'f11'))
-    +Tc((X[1]+X[2])/2,ry-6,'bacitracin ⊣ this step','#A4473A',n?10:11,'mono mid','600'));
-  const y=ry+(n?34:36);
-  const b=bullets(n?20:30,y,[['One lipid, many jobs','Undecaprenyl phosphate, a C55 isoprenoid, carries sugars across the membrane for peptidoglycan, capsule, O-antigen and wall teichoic acids alike — so these pathways all draw on one small shared pool.'],
-   ['The cycle','A phosphoglycosyltransferase loads the first sugar-phosphate, giving Und-PP-sugar; GTs extend it; a flippase moves it out; the polymer is built; and the spent Und-PP is dephosphorylated on the outer face (BacA, PgpB) before Und-P flips back to the inner face.'],
-   ['Where it breaks','Bacitracin binds Und-PP and stops the recycling step, so every carrier-dependent pathway starves at once. Blocking a middle step of any one pathway traps the carrier the same way (plate 11).']],n?44:88,{d0:2.6,gap:24});
-  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+  const ry=my+h+(n?118:142);
+  s+=G('a-fade',2.2,`<path d="M${X[4]} ${my+h+(n?96:114)} V${ry} H${X[0]-(n?14:18)} V${my+h+6} H${X[0]-8}" stroke="#6A5B47" stroke-width="1.3" fill="none" stroke-dasharray="4 3" marker-end="url(#ahp)"/>`
+    +T((X[0]+X[4])/2,ry+34,n?'UppP removes a phosphate; UptA or PopT flips Und-P in':'UppP (BacA) or PgpB removes one phosphate outside; UptA or PopT flips Und-P back in','note mid '+(n?'f10':'f11'))
+    +inh((X[2]+X[3])/2,ry+(n?20:20),(X[2]+X[3])/2,ry+3)+Tc((X[2]+X[3])/2+8,ry+17,'bacitracin','#A4473A',11,'mono start','600'));
+  const rows=[['Load','PGT','CpsE, WbaP, WecA, MraY','tunicamycin (WecA, MraY)'],['Extend','GTs','MurG; capsule GTs','no drug in clinical use'],['Flip','MOP-family flippases','MurJ, Wzx','loss traps the carrier'],['Release','polymerase or ligase','Wzy, SEDS, GT51, WaaL','moenomycin (GT51)'],['Dephosphorylate','phosphatase','UppP (BacA), PgpB','bacitracin binds Und-PP'],['Return','Und-P flippase','UptA, PopT','amphomycin binds Und-P']];
+  const t=wtable(n,n?['Step','Protein','Blocked by']:['Step','Class','Proteins','Blocked by'],n?rows.map(r=>[r[0],r[2],r[3]]):rows,n?[[10,15],[122,17],[236,17]]:[[24,16],[152,22],[302,26],[466,26]],{y0:ry+64,d0:2.5});
+  const p=para(n?16:24,t.y+12,'Undecaprenyl phosphate is a C55 lipid shared by peptidoglycan, capsule, O-antigen and wall teichoic acid synthesis. The pool is small, so a pathway that fails to give its carrier back starves the others.',n?50:92,'note start f13',17,3);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
+}
+
+function scLLO(n){
+  let s='';
+  const my=n?168:150, x1=n?8:20, x2=n?352:620, dx=n?44:90;
+  /* membrane, one lipid-linked oligosaccharide on the outer leaflet, and three acceptors */
+  const L=undp(dx,my,24,'out',2);
+  s+=G('a-fade',0,memb(x1,x2,my,24)+T(x2-2,my+40,'cytoplasm','note end f11')+T(x1+2,my+40,n?'Und-PP-glycan':'one donor: an Und-PP-linked glycan','lab start f11'));
+  s+=G('a-fade',.3,L.s+sugarChain(dx,L.end-7,['Glc','Rha',['Rha',['GlcA']]],-1,6.5,14));
+  const A=n?[156,232,312]:[260,400,540], nm=n?['polymerase','ligase','OST']:['polymerase','O-antigen ligase','oligosaccharyltransferase'], who=n?['Wzy, SEDS','WaaL','PglB']:['Wzy, SEDS, GT51','WaaL','PglB'], ac=n?['next unit','lipid A core','Asn']:['onto the next lipid-linked unit','onto the lipid A core','onto asparagine in a protein'];
+  const top=my-(n?100:92);
+  A.forEach((x,i)=>{let d='';
+    d+=`<rect x="${x-13}" y="${my-7}" width="26" height="38" rx="6" fill="${[E5,E3,E6][i]}" stroke="${INK}"/>`;
+    if(i===0){const U=undp(x+(n?24:28),my,24,'out',2);d+=U.s+sugarChain(x+(n?24:28),U.end-7,['Glc','Rha','Rha','Glc','Rha'],-1,5,10.5);}
+    if(i===1){const lx=x+(n?24:28);d+=[-6,-2,2,6].map(k=>`<path d="M${lx+k} ${my} v11" stroke="#8C6D46" stroke-width="1.6"/>`).join('')+snfg('GlcNAc',lx-6,my-6,5)+snfg('GlcNAc',lx+6,my-6,5)+glink(lx,my-12,lx,my-60)+['Glc','Rha','Rha'].map((t,k)=>snfg(t,lx,my-24-k*13,5)).join('');}
+    if(i===2){const lx=x+(n?20:28);d+=`<path d="M${lx-24} ${my-18} q8 -8 16 0 t16 0 t16 0" stroke="#4F7A3F" stroke-width="3" fill="none"/>`+glink(lx,my-20,lx,my-60)+['Glc','Rha','Rha'].map((t,k)=>snfg(t,lx,my-32-k*13,5)).join('');}
+    s+=G('a-fade',(.7+i*.4).toFixed(1),d+T(x+(n?4:10),top-14,nm[i],'cname mid '+(n?'f11':'f13'))+Tc(x+(n?4:10),top+2,who[i],'#2F5276',11,'mono mid','600')+T(x+(n?2:0),my+(n?(i===1?72:58):58),ac[i],'note mid '+(n?'f10':'f11')));});
+  s+=G('a-fade',2,arw(dx+(n?22:36),my-46,A[0]-(n?18:26),my-46,{w:1.4}));
+  const rows=[['PGT, monotopic','WbaP, CpsE, PglC','NDP-sugar + Und-P','Asp–phosphosugar intermediate, ping-pong (shown for PglC)'],['PGT, polytopic','WecA, MraY','NDP-sugar + Und-P','ternary complex, no covalent intermediate'],
+    ['GT51','class A PBPs','lipid II','inverting; processive'],['SEDS, GT119','RodA, FtsW','lipid II','inverting; works with a class B PBP'],['Wzy, GT122–135','CpsH in D39','Und-PP repeat unit','some families invert, others retain'],
+    ['WaaL, GT121','O-antigen ligase','Und-PP-O-antigen','inverting; acceptor is lipid A core'],['PglB, GT66','bacterial OST',n?'Und-PP-glycan':'Und-PP-oligosaccharide','inverting; acceptor is Asn']];
+  const t=wtable(n,n?['Class','Substrate','Mechanism']:['Class','Members','Lipid substrate','Mechanism'],n?rows.map(r=>[r[0]+': '+r[1],r[2],r[3]]):rows,n?[[10,15],[118,16],[240,16]]:[[24,18],[156,18],[284,24],[448,28]],{y0:my+(n?100:92),d0:1.8});
+  const p=para(n?16:24,t.y+12,'Growth is at the reducing end in the Wzy and peptidoglycan polymerases: the whole growing chain is moved from its carrier onto the next lipid-linked unit. CAZy gave the SEDS, WaaL and Wzy enzymes family numbers only in 2024, because their sequences are so diverse.',n?50:92,'note start f13',17,2.4);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 /* ===================== Part III · building polymers ===================== */
 function scG8(n){
-  const cols=[['Wzx / Wzy','Repeat units are built on Und-PP inside, flipped out by Wzx, then joined by Wzy. Wzz sets the chain length.','most capsules; O-antigens'],
-   ['ABC transporter','The whole chain is finished inside on a lipid, then pushed out by an ABC transporter.','some O-antigens; group 2 capsules'],
-   ['Synthase','A single processive enzyme both polymerises the chain and threads it through the membrane.','cellulose; pneumococcal type 3']];
+  const cols=[['Wzx/Wzy','Repeat units are built inside on Und-PP, flipped by Wzx and joined outside by Wzy.','most pneumococcal capsules; many O-antigens'],
+   ['ABC transporter','The whole chain is finished inside on a lipid, then exported.','some O-antigens; E. coli group 2 capsules'],
+   ['Synthase','One processive enzyme makes the chain and passes it through the membrane.','cellulose; pneumococcal types 3 and 37']];
   let s='';
   const draw=(i,cx,my)=>{let d=memb(cx-78,cx+78,my,22);
-    if(i===0)d+=`<rect x="${cx-51}" y="${my-6}" width="30" height="34" rx="4" fill="${E2}" stroke="${INK}"/><rect x="${cx+20}" y="${my-6}" width="30" height="34" rx="4" fill="${E5}" stroke="${INK}"/>`
+    if(i===0)d+=`<rect x="${cx-52}" y="${my-6}" width="32" height="34" rx="4" fill="${E2}" stroke="${INK}"/><rect x="${cx+19}" y="${my-6}" width="32" height="34" rx="4" fill="${E5}" stroke="${INK}"/>`
       +[0,1,2].map(j=>snfg(['Glc','Rha','GlcA'][j],cx-62,my+32+j*13,5)).join('')+[0,1,2,3,4,5].map(j=>snfg(['Glc','Rha','GlcA','Glc','Rha','GlcA'][j],cx+34,my-14-j*12,5)).join('')+Tc(cx-36,my+15,'Wzx','#3A2E22',8,'mono mid')+Tc(cx+35,my+15,'Wzy','#3A2E22',8,'mono mid');
-    if(i===1)d+=`<rect x="${cx-14}" y="${my-6}" width="28" height="34" rx="4" fill="${E4}" stroke="${INK}"/>`+[0,1,2,3,4].map(j=>snfg('Man',cx,my-14-j*12,5)).join('')+Tc(cx,my+15,'ABC',"#3A2E22",8,'mono mid');
+    if(i===1)d+=`<rect x="${cx-15}" y="${my-6}" width="30" height="34" rx="4" fill="${E4}" stroke="${INK}"/>`+[0,1,2,3,4].map(j=>snfg('Man',cx,my-14-j*12,5)).join('')+Tc(cx,my+15,'ABC','#3A2E22',8,'mono mid');
     if(i===2)d+=`<rect x="${cx-16}" y="${my-6}" width="32" height="34" rx="6" fill="${E6}" stroke="${INK}"/>`+[0,1,2,3,4,5].map(j=>snfg(j%2?'GlcA':'Glc',cx,my-14-j*12,5)).join('')+snfg('Glc',cx+16,my+42,5)+snfg('GlcA',cx+42,my+42,5);
-    d+=T(cx-78,my-8,'outside','note start f12')+(i===0?T(cx+78,my+42,'cytoplasm','note end f12'):i===1?T(cx+78,my+42,'cytoplasm','note end f12'):T(cx-78,my+42,'cytoplasm','note start f12'));
+    d+=T(cx-78,my-8,'outside','note start f10')+(i<2?T(cx+78,my+42,'cytoplasm','note end f10'):T(cx-78,my+42,'cytoplasm','note start f10'));
     return d;};
   let y;
-  if(!n){cols.forEach((c,i)=>{const cx=110+i*210;s+=G('a-fade',(i*.6).toFixed(1),draw(i,cx,98)+T(cx,172,c[0],'cname mid f14')+wrap(c[1],30).map((l,j)=>T(cx,192+j*16,l,'note mid f12')).join('')+wrap(c[2],26).map((l,j)=>T(cx,192+4*16+j*15,l,'mono acc mid f11')).join(''));});y=320;}
-  else{y=20;cols.forEach((c,i)=>{const Lx=wrap(c[1],27);s+=G('a-fade',(i*.6).toFixed(1),T(16,y+8,c[0],'cname start f14')+Lx.map((l,j)=>T(16,y+28+j*15,l,'note start f12')).join('')+wrap(c[2],22).map((l,j)=>T(16,y+34+Lx.length*15+j*13,l,'mono acc start f10')).join('')+draw(i,272,y+66));y+=Math.max(148,50+Lx.length*15)+10;});}
-  const p=para(n?16:24,y,'Bacteria make long surface polysaccharides in three ways. All begin from nucleotide sugars in the cytoplasm; they differ in where the chain is built and how it crosses the membrane. The pneumococcal capsule, next, almost always uses the Wzx/Wzy route.',n?50:92,'note start f13',17,2);
-  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
+  if(!n){cols.forEach((c,i)=>{const cx=110+i*210;s+=G('a-fade',(i*.6).toFixed(1),draw(i,cx,98)+T(cx,178,c[0],'cname mid f14')+wrap(c[1],30).map((l,j)=>T(cx,198+j*16,l,'note mid f12')).join(''));});y=278;}
+  else{y=20;cols.forEach((c,i)=>{const Lx=wrap(c[1],25);s+=G('a-fade',(i*.6).toFixed(1),T(16,y+8,c[0],'cname start f14')+Lx.map((l,j)=>T(16,y+28+j*15,l,'note start f12')).join('')+draw(i,272,y+72));y+=Math.max(146,40+Lx.length*15)+8;});y+=6;}
+  const rows=[['Wzx/Wzy','outside, in blocks','reducing end','co-polymerase: Wzz, or CpsC with CpsD','most pneumococcal capsules; many O-antigens'],
+    ['ABC transporter','inside','non-reducing end','often a cap on the finished chain','some O-antigens; E. coli group 2 capsules'],
+    ['Synthase','at the membrane','non-reducing end (type 3)','substrate supply (type 3)','cellulose; pneumococcal types 3 and 37']];
+  const t=wtable(n,n?['Route','Chain grows','Length set by']:['Route','Polymerised','Grows at','Length set by','Found in'],n?rows.map(r=>[r[0],r[1]+'; '+r[2],r[3]]):rows,n?[[10,14],[112,20],[236,17]]:[[24,14],[128,14],[230,16],[344,20],[482,20]],{y0:y,d0:1.8});
+  const p=para(n?16:24,t.y+12,'All three routes start from the same cytoplasmic nucleotide sugars. They differ in where the chain is polymerised, which end grows, and how it crosses the membrane. That also decides what a blocked mutant accumulates: only the Wzx/Wzy route needs one Und-P for every repeat unit.',n?50:92,'note start f13',17,2.3);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 
 /* ===================== Part IV · the capsule ===================== */
 function scG9(n){
-  const genes=[['dexB','#D6CDB8'],['cpsA','#B4766E'],['cpsB','#B4766E'],['cpsC','#B4766E'],['cpsD','#B4766E'],['cpsE','#3E7FA8'],['GTs','#7FA05A'],['wzy','#C99A2E'],['wzx','#A9C4DC'],['rmlABCD','#C9A9D6'],['aliA','#D6CDB8']];
-  const W=n?[26,26,26,26,26,28,34,26,26,44,26]:[44,44,44,44,44,50,52,46,46,70,44];
-  let s='',x=n?8:16;const y=n?92:80;
-  s+=G('a-fade',0,T(n?8:16,n?28:30,'The serotype 2 locus, drawn as the prototype','cname start f14')+T(n?8:16,n?44:48,'gene content and order differ between serotypes','note start f11')
-    +`<path d="M${x-4} ${y} H${x+W.reduce((a,b)=>a+b+3,0)}" stroke="${BB}" stroke-width="2"/>`);
-  genes.forEach((g,i)=>{const w=W[i];s+=G('a-fade',(.1+i*.07).toFixed(2),`<path d="M${x} ${y-9} h${w-7} l7 9 l-7 9 h${-(w-7)}z" fill="${g[1]}" stroke="${INK}" stroke-width=".8"/>`+(n?`<text transform="translate(${x+w/2} ${y-15}) rotate(-42)" class="mono start" style="font-size:8.5px;fill:#3A2E22;font-weight:600">${g[0]}</text>`:Tc(x+w/2,y-15,g[0],'#3A2E22',9.5,'mono mid','600')));x+=w+3;});
-  const yy=y+(n?46:40);
-  const rows=[['cpsA–D','in every Wzy-type serotype','CpsA is one of three LCP ligases, with LytR and Psr, that attach polymers to the wall; CpsC–CpsD form a tyrosine-kinase that sets chain length; CpsB is the phosphatase that reverses it.'],
-   ['cpsE','first variable gene in most types','The initiating phosphoglycosyltransferase: puts the first sugar-phosphate on Und-P.'],
-   ['GTs','serotype-specific','Add the rest of the repeat unit, one linkage each.'],
-   ['wzy, wzx','serotype-specific','Polymerase (CpsH in serotype 2) and flippase, matched to that repeat unit.'],
-   ['rmlABCD etc.','some serotypes','Make unusual nucleotide sugars such as dTDP-rhamnose.']];
-  const t=wtable(n,['Genes','Where','Role'],rows,n?[[8,9],[74,17],[184,25]]:[[24,12],[118,24],[300,48]],{y0:yy,d0:1});
-  const p=para(n?16:24,t.y+12,'Streptococcus pneumoniae has roughly 100 capsule serotypes, nearly all built by the Wzx/Wzy route from a cps locus sitting between the housekeeping genes dexB and aliA. The flanking genes are shared; the middle varies by serotype. Bentley and colleagues sequenced 90 loci in 2006.',n?50:92,'note start f13',17,1.8);
+  /* strain D39: 17 cps genes between dexB and aliA, in chromosomal order */
+  const REG='#CDA29B', INI='#8FB4CF', GTc='#A9C49A', EXP='#E3B26B', DON='#C9A9D6', FL='#D6CDB8';
+  const g=[['dexB',FL],['A',REG],['B',REG],['C',REG],['D',REG],['E',INI],['T',GTc],['F',GTc],['G',GTc],['H',EXP],['I',GTc],['J',EXP],['K',DON],['P',DON],['L',DON],['M',DON],['N',DON],['O',DON],['aliA',FL]];
+  let s=G('a-fade',0,T(n?10:20,28,'The serotype 2 locus of strain D39','cname start f14')+T(n?10:20,46,n?'cpsA to cpsO, 17 genes, between dexB and aliA':'cpsA to cpsO in chromosomal order: 17 genes between dexB and aliA (not to scale)','note start f11'));
+  const w0=n?31:29, wf=n?42:44, rowsG=n?[g.slice(0,10),g.slice(10)]:[g];
+  rowsG.forEach((r,ri)=>{let x=n?10:20;const y=74+ri*36;
+    const tot=r.reduce((a,b)=>a+(b[0].length>1?wf:w0)+2,0);
+    s+=ln(x-4,y,x+tot+4,y,BB,2);
+    r.forEach((q,i)=>{const w=q[0].length>1?wf:w0;s+=G('a-fade',(.1+(ri*10+i)*.05).toFixed(2),`<path d="M${x} ${y-11} h${w-7} l7 11 l-7 11 h${-(w-7)}z" fill="${q[1]}" stroke="${INK}" stroke-width=".8"/>`+Tc(x+w/2-2,y+4.5,q[0],'#3A2E22',10.7,'mono mid','600'));x+=w+2;});});
+  const rows=[['cpsA–D',REG,'conserved','CpsA is an LCP ligase. CpsB is a phosphatase, CpsC the membrane partner and CpsD the tyrosine kinase; together they set chain length.'],
+   ['cpsE',INI,'WbaP homologue','Puts glucose-1-phosphate on Und-P. The reaction is reversible.'],
+   ['cpsT, F, G, I',GTc,'type-specific','Add three rhamnoses, a glucose and a glucuronic acid, in that order.'],
+   ['cpsH, J',EXP,'type-specific','Wzy polymerase (CpsH) and Wzx flippase (CpsJ).'],
+   ['cpsK, P, L–O',DON,'donor synthesis','CpsK makes UDP-GlcA; CpsL–O make dTDP-L-rhamnose; CpsP is a UDP-galactopyranose mutase, although the repeat unit has no galactofuranose.']];
+  const y0=n?146:120;
+  const t=wtable(n,['Genes','Kind','Role in D39'],rows.map(r=>[r[0],r[2],r[3]]),n?[[24,11],[112,14],[210,20]]:[[42,16],[170,18],[300,48]],{y0,d0:1});
+  /* colour key beside each row */
+  let yy=y0+26,kx=n?9:24;rows.forEach(r=>{const L=Math.max(wrap(r[0],n?11:16).length,wrap(r[2],n?14:18).length,wrap(r[3],n?20:48).length);s+=G('a-fade',1.2,`<rect x="${kx}" y="${yy-10}" width="11" height="11" fill="${r[1]}" stroke="${INK}" stroke-width=".8"/>`);yy+=L*16+10;});
+  const p=para(n?16:24,t.y+12,'More than 100 capsule serotypes are now recognised: 10D was the hundredth (2020), and 108 were listed by March 2025. Nearly all are made by the Wzx/Wzy route from a locus in this position. In 2006, Bentley and colleagues sequenced the locus from 90 serotypes. Gene letters are assigned within each serotype, so the same letter can mean a different enzyme in another one.',n?50:92,'note start f13',17,1.8);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
+}
+
+/* the serotype 2 repeat unit as it is built on the carrier, reducing end at the right */
+function scUnit(n){
+  let s='';const r=n?10:13, y=n?160:172, gap=n?62:104, x0=n?72:112;
+  const X=[0,1,2,3].map(i=>x0+i*gap), res=['Rha','Rha','Rha','Glc'];
+  const bond=(x1,y1,x2,y2,l,e,dl,o={})=>G('a-fade',dl,glink(x1,y1,x2,y2)+(x1===x2?T(x1+r+(n?4:6),(y1+y2)/2+(n?0:-1),l,'lab start f10')+Tc(x1+r+(n?4:6)+(n?34:40),(y1+y2)/2+(n?0:-1),e,'#2F5276',10.7,'mono start','600')
+     :T((x1+x2)/2,y1-(n?9:10),l,'lab mid f10')+Tc((x1+x2)/2,y1+(n?26:30),e,'#2F5276',10.7,'mono mid','600')));
+  s+=G('a-fade',0,T(n?12:24,28,'One repeat unit on its carrier','cname start f14')+T(n?12:24,46,n?'enzymes in blue; reducing end at right':'the enzyme for each bond is in blue; the reducing end is at the right','note start f11'));
+  const G1=y-(n?52:56), G2=G1-(n?36:38);
+  s+=bond(X[2],y,X[3],y,'β1→4','CpsT',.6)+bond(X[1],y,X[2],y,'α1→3','CpsF',.9)+bond(X[0],y,X[1],y,'α1→3','CpsF',1.2)+bond(X[0],G1,X[0],y,'α1→2','CpsG',1.5)+bond(X[0],G2,X[0],G1,'α1→6','CpsI',1.8);
+  const pe=X[3]+(n?34:62);
+  s+=G('a-fade',.3,glink(X[3],y,pe+(n?14:20),y)+[0,1].map(i=>`<circle cx="${pe+i*(n?13:17)}" cy="${y}" r="${n?6:7.5}" fill="${E3}" stroke="${INK}"/>`).join('')+T(pe+(n?6:8),y+(n?26:30),'Und','note mid f10')+Tc((X[3]+pe)/2-(n?2:0),y-(n?18:16),n?'CpsE':'CpsE','#2F5276',10.7,'mono mid','600'));
+  s+=G('a-fade',.4,snfg('Glc',X[3],y,r));
+  [2,1,0].forEach((i,k)=>{s+=G('a-fade',(.7+k*.3).toFixed(1),snfg('Rha',X[i],y,r));});
+  s+=G('a-fade',1.6,snfg('Glc',X[0],G1,r))+G('a-fade',1.9,snfg('GlcA',X[0],G2,r*.95));
+  /* where Wzy joins the next chain */
+  const zx=n?8:24;
+  s+=G('a-fade',2.2,`<path d="M${zx+(n?4:10)} ${y} H${X[0]-r}" stroke="#8C5A1E" stroke-width="1.6" stroke-dasharray="4 3"/>`+T((zx+X[0]-r)/2+(n?2:5),y-(n?9:10),n?'β1→3':'β1→3','lab mid f10')+Tc((zx+X[0]-r)/2+(n?2:5),y+(n?26:30),'CpsH','#8C5A1E',10.7,'mono mid','600'));
+  const rows=[['Glc–PP-Und','CpsE','(phosphotransfer)','UDP-Glc + Und-P; reversible in vitro'],
+    ['Rha β1→4 Glc','CpsT','retained','the committed step (2012)'],
+    ['Rha α1→3 Rha, twice','CpsF','inverted','genetics links CpsF to one or both of these bonds'],
+    ['Glc α1→2 Rha','CpsG','retained','without cpsG only traces of capsule are made'],
+    ['GlcA α1→6 Glc','CpsI','retained','needs UDP-GlcA from CpsK'],
+    ['Glc β1→3 Rha','CpsH','inverted','Wzy, outside, after CpsJ flips the unit']];
+  const t=wtable(n,n?['Bond','Enzyme','Notes']:['Bond','Enzyme','C1 outcome','Notes'],n?rows.map(q=>[q[0],q[1],q[2]+'; '+q[3]]):rows,n?[[10,14],[112,8],[178,25]]:[[24,24],[186,10],[262,18],[392,36]],{y0:y+(n?62:66),d0:2.4});
+  const p=para(n?16:24,t.y+12,'The inverted and retained entries follow from the known linkages: UDP-Glc, UDP-GlcA and lipid-linked Glc are α donors, and dTDP-L-rhamnose is a β donor. Not every enzyme has been tested in isolation. The rhamnose branch point carries both the side chain (O2) and the bond Wzy makes (O3).',n?50:92,'note start f13',17,2.9);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 /* shared capsule-assembly picture; block = index of last working step (rest dimmed + X).
-   Layers from top: capsule space, wall, gap, membrane, cytoplasm. Chains that grow outward pass through the wall. */
-const RU=['Glc',['Rha',['GlcA']],'Rha'];
+   Layers from top: capsule space, wall, gap, membrane, cytoplasm. RU is the real serotype 2 unit, reducing end first. */
+const RU=['Glc','Rha','Rha',['Rha',['Glc','GlcA']]];
 function capsuleScene(n,block,short){
-  const x1=n?8:20, x2=n?352:620, X=n?[62,126,190,254,318]:[112,216,320,424,528];
-  const wy=98, wh=20, my=166, mh=24, lx=n?10:24;
-  let s=`<rect x="${x1}" y="${wy}" width="${x2-x1}" height="${wh}" fill="#E3D6B4" opacity=".85"/><path d="M${x1} ${wy+5} H${x2} M${x1} ${wy+15} H${x2}" stroke="#A8916A" stroke-width="1.1"/>`+memb(x1,x2,my,mh);
-  /* layer labels in the empty left margin */
-  s+=T(lx,wy+14,'wall','note start f11')+T(lx,my+16,n?'memb.':'membrane','note start f11')+T(lx,my+mh+22,n?'cyto.':'cytoplasm','note start f11');
+  const x1=n?8:20, x2=n?352:620, X=n?[54,114,184,250,316]:[112,206,318,424,532];
+  const wy=122, wh=18, my=214, mh=24, lx=n?10:24, nameY=my+mh+98;
+  let s=`<rect x="${x1}" y="${wy}" width="${x2-x1}" height="${wh}" fill="#E3D6B4" opacity=".85"/><path d="M${x1} ${wy+4} H${x2} M${x1} ${wy+14} H${x2}" stroke="#A8916A" stroke-width="1.1"/>`+memb(x1,x2,my,mh);
+  s+=T(lx,wy+13,n?'wall':'peptidoglycan','note start f11 halo')+T(lx,my+16,n?'':'membrane','note start f11 halo')+T(lx,my+mh+(n?90:22),n?'':'cytoplasm','note start f11')+(n?T(x2-2,my+mh+80,'cytoplasm','note end f10'):'');
   const st=[];
-  {const L=undp(X[0],my,mh,'in',2);st.push(L.s+snfg('Glc',X[0],L.end+7,6)+`<rect x="${X[0]+14}" y="${my+1}" width="15" height="22" rx="4" fill="#3E7FA8" fill-opacity=".85" stroke="${INK}"/>`);}
-  {const L=undp(X[1],my,mh,'in',2);st.push(L.s+sugarChain(X[1],L.end+7,RU,1,6,13)+`<rect x="${X[1]+22}" y="${my+2}" width="15" height="20" rx="4" fill="#7FA05A" stroke="${INK}"/>`);}
-  {const L=undp(X[2],my,mh,'out',2);st.push(`<rect x="${X[2]-30}" y="${my-5}" width="16" height="34" rx="5" fill="#A9C4DC" stroke="${INK}"/>`+L.s+sugarChain(X[2],L.end-7,RU,-1,6,13));}
-  {const L=undp(X[3],my,mh,'out',2);st.push(`<rect x="${X[3]+14}" y="${my-5}" width="18" height="34" rx="5" fill="#C99A2E" stroke="${INK}"/>`+L.s+sugarChain(X[3],L.end-7,short?RU:RU.concat(RU),-1,5.5,13)+`<rect x="${X[3]-32}" y="${my-1}" width="11" height="26" rx="3" fill="#B4766E" stroke="${INK}"/>`);}
-  {st.push(`<rect x="${X[4]+14}" y="${my-5}" width="15" height="34" rx="4" fill="#B4766E" stroke="${INK}"/>`
-     +`<path d="M${X[4]+21} ${my-7} V${wy+wh+2}" stroke="#8C5A1E" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#ahp)"/>`
-     +`<circle cx="${X[4]}" cy="${wy+4}" r="3" fill="#8C5A1E" stroke="${INK}" stroke-width=".7"/>`+sugarChain(X[4],wy-9,short?['Glc','Rha']:RU.concat(['Glc','Rha']),-1,5.5,13)+glink(X[4],wy+4,X[4],wy-9));}
-  const names=['CpsE','GTs','Wzx','CpsH',n?'LCP':'CpsA/LCP'], nx=n?[X[0]+18,X[1]+28,X[2]-6,X[3]+22,X[4]+20]:[X[0]+22,X[1]+30,X[2]-22,X[3]+23,X[4]+22], ncol=['#2F5276','#3E6131','#2F5276','#8C5A1E','#8C5A1E'];
+  {const L=undp(X[0],my,mh,'in',2);st.push(L.s+snfg('Glc',X[0],L.end+7,6)+`<rect x="${X[0]+12}" y="${my+1}" width="15" height="22" rx="4" fill="#3E7FA8" fill-opacity=".85" stroke="${INK}"/>`);}
+  {const L=undp(X[1],my,mh,'in',2);st.push(L.s+sugarChain(X[1],L.end+7,RU,1,5.8,13)+`<rect x="${X[1]+14}" y="${my+15}" width="15" height="20" rx="4" fill="#7FA05A" stroke="${INK}"/>`);}
+  {const L=undp(X[2],my,mh,'out',2);st.push(`<rect x="${X[2]-28}" y="${my-5}" width="16" height="34" rx="5" fill="#A9C4DC" stroke="${INK}"/>`+L.s+sugarChain(X[2],L.end-7,RU,-1,5.8,13));}
+  {const L=undp(X[3],my,mh,'out',2);st.push(`<rect x="${X[3]+13}" y="${my-5}" width="18" height="34" rx="5" fill="#C99A2E" stroke="${INK}"/>`+L.s+sugarChain(X[3],L.end-7,short?RU:RU.concat(RU),-1,5.2,12)+`<rect x="${X[3]-28}" y="${my-1}" width="11" height="26" rx="3" fill="#B4766E" stroke="${INK}"/>`);}
+  {st.push(`<rect x="${X[4]+13}" y="${my-5}" width="15" height="34" rx="4" fill="#B4766E" stroke="${INK}"/>`
+     +`<path d="M${X[4]+20} ${my-7} V${wy+wh+2}" stroke="#8C5A1E" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#ahp)"/>`
+     +glink(X[4],wy+4,X[4],wy-9)+snfg('GlcNAc',X[4],wy+8,4.6)+sugarChain(X[4],wy-10,short?RU:RU.concat(['Glc','Rha']),-1,5.2,12));}
+  const names=n?['CpsE','TFGI','CpsJ','CpsH','LCP']:['CpsE','CpsT,F,G,I','CpsJ/Wzx','CpsH/Wzy','CpsA/LCP'], nx=n?[X[0]+2,X[1]+8,X[2]-6,X[3]+22,X[4]+14]:[X[0]+10,X[1]+14,X[2]-10,X[3]+34,X[4]+20], ncol=['#2F5276','#3E6131','#2F5276','#8C5A1E','#8C5A1E'];
   st.forEach((d,i)=>{const dim=block!==undefined&&i>=block;
-    s+=G('a-fade',(.3+i*.45).toFixed(1),`<g opacity="${dim?.16:1}">${d}</g>`+Tc(X[i],16+4,String(i+1),'#2F5276',12,'mono mid','600')
-      +`<g opacity="${dim&&i>block?.3:1}">${Tc(nx[i],my+mh+(n?60:62),names[i],ncol[i],n?9.5:10,'mono mid','600')}</g>`);
-    if(i<4){const adim=block!==undefined&&i>=block-1;s+=G('a-fade',(.5+i*.45).toFixed(1),`<g opacity="${adim?.16:1}">${arw(X[i]+(n?16:26),16,X[i+1]-(n?16:26),16,{w:1.1})}</g>`);}});
+    s+=G('a-fade',(.3+i*.45).toFixed(1),`<g opacity="${dim?.16:1}">${d}</g>`+Tc(X[i],20,String(i+1),'#2F5276',12,'mono mid','600')
+      +`<g opacity="${dim&&i>block?.35:1}">${Tc(nx[i],nameY,names[i],ncol[i],10,'mono mid','600')}</g>`);
+    if(i<4){const adim=block!==undefined&&i>=block-1;s+=G('a-fade',(.5+i*.45).toFixed(1),`<g opacity="${adim?.16:1}">${arw(X[i]+(n?14:24),16,X[i+1]-(n?14:24),16,{w:1.1})}</g>`);}});
   /* step 4 also shows CpsC (membrane) with its kinase partner CpsD beside Wzy */
-  s+=G('a-fade',1.9,`<g opacity="${block!==undefined&&3>block?.3:1}">${Tc(X[3]-(n?26:27),my+mh+(n?60:62),'CpsC/D','#8C5A1E',n?9:9.5,'mono mid','600')}</g>`);
-  /* point out the capsule on the extracellular side */
+  s+=G('a-fade',1.9,`<g opacity="${block!==undefined&&3>block?.35:1}">${Tc(X[3]-(n?25:26),my+mh+(n?22:22),'CpsC/D','#8C5A1E',10,'mono mid','600')}</g>`);
   const cdim=block!==undefined&&block<=3;
-  s+=G('a-fade',2.4,`<g opacity="${cdim?.3:1}">${T(lx,52,n?'capsule, outside':'capsule, outside the wall','lab start '+(n?'f11':'f12'))+arw(lx+(n?96:234),62,X[3]-14,72,{w:1.2})+(n?'':T(lx,66,'the chain grows out through the peptidoglycan','note start f10'))}</g>`);
-  if(short)s+=G('a-fade',2.6,Tc((X[3]+X[4])/2,wy-30,'short chains','#A4473A',n?10:12,'mono mid','600'));
-  if(block!==undefined)s+=G('a-fade',.6,mark(X[block]-(n?14:20),16,false,8)+Tc(nx[block],my+mh+(n?74:78),'deleted','#A4473A',n?9.5:11,'mono mid','600'));
-  return {s,y:my+mh+(n?72:76)};
+  s+=G('a-fade',2.4,`<g opacity="${cdim?.35:1}">${T(lx,56,'capsule, outside','lab start '+(n?'f10':'f12'))+(n?'':T(lx,72,'the chain passes out through the wall','note start f10'))}</g>`);
+  if(short)s+=G('a-fade',2.6,Tc((X[3]+X[4])/2,46,'short chains','#3A2E22',11,'mono mid','600'));
+  if(block!==undefined)s+=G('a-fade',.6,mark(X[block]-(n?14:20),16,false,8)+Tc(nx[block],nameY+15,'lost','#A4473A',11,'mono mid','600'));
+  return {s,y:nameY+14};
 }
 function scG10(n){
   const r=capsuleScene(n);
-  const L=[['Initiate','CpsE puts glucose-1-phosphate from UDP-Glc onto Und-P, on the inner face.'],
-   ['Build the unit','Serotype-specific GTs add the other sugars — here rhamnose, a glucuronic-acid branch and another rhamnose — one linkage at a time.'],
-   ['Flip','Wzx carries the finished repeat unit, still on Und-PP, to the outer face.'],
-   ['Polymerise','The Wzy polymerase — CpsH in the pneumococcus — transfers the growing chain onto each new unit. CpsC and CpsD set how long the chains get.'],
-   ['Attach','An LCP ligase — CpsA, LytR or Psr — transfers the polymer from the carrier to peptidoglycan, freeing Und-PP for reuse.']];
-  const b=bullets(n?24:30,r.y+14,L,n?44:88,{d0:2.6,gap:22});
-  const p=para(n?16:24,b.y,'Drawn for a simplified three-sugar repeat unit with a side branch; real serotypes vary in sugars, order and linkages. The principle is general: build inside on the carrier, flip, polymerise outside, attach to the wall.',n?50:92,'note start f12',16,3.6);
+  const L=[['Initiate','CpsE moves glucose-1-phosphate from UDP-Glc to Und-P. Because this step is reversible, commitment comes with the next one, when CpsT adds rhamnose.'],
+   ['Build the unit','CpsF and CpsT assemble the rhamnose backbone; CpsG and CpsI add the glucose and glucuronic acid side chain.'],
+   ['Flip','CpsJ (Wzx) carries the finished unit to the outer face. A complete side chain matters for an efficient hand-over.'],
+   ['Polymerise','CpsH (Wzy) moves the growing chain onto each new unit, forming Glc β1→3 Rha and releasing Und-PP. CpsC and CpsD control how long it gets.'],
+   ['Attach','An LCP ligase joins the chain, through its reducing-end glucose, directly to GlcNAc in peptidoglycan. The bond is glycosidic, probably to O6, with no phosphodiester.']];
+  const b=bullets(n?24:30,r.y+18,L,n?44:88,{d0:2.6,gap:22});
+  const p=para(n?16:24,b.y+2,'In strain D39 this assembly line is recruited to the division septum by the divisome, not by the elongasome, and CpsC arrives early. New capsule therefore appears where new septal wall is being made (Nakamoto et al., 2023).',n?50:92,'note start f13',17,3.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:r.s+b.s+p.s};
 }
 
 const BRK=[
- {n:'cpsE',b:0,t:'No repeat units ever start. Cells are viable but bald, and avirulent in mice — the familiar acapsular mutant, and the usual endpoint of a laboratory strain that has lost its capsule.'},
- {n:'a middle GT',b:1,t:'Half-built units pile up on Und-PP. Because that carrier is shared with peptidoglycan synthesis, the cell is starved of it and grows poorly or dies — so these mutants strongly select for a second mutation that blocks capsule earlier, often in cpsE (shown by the Yother laboratory).'},
- {n:'wzx',b:2,t:'Finished units are stranded on the inner face, tying up the carrier with the same lethal consequence and the same pressure for earlier-blocking suppressors.'},
- {n:'wzy',b:3,t:'Units reach the surface but cannot be joined into a chain. The carrier is again sequestered, and suppressors arise.'},
- {n:'cpsD',b:null,lesson:'Chain length is a separate control problem from chain chemistry. The glycosyltransferases decide what the repeat unit is; the kinase system decides how many of them end up in one polymer.',t:'Polymers come out short. CpsD, the tyrosine-kinase of the CpsBCD system, works with CpsC on the polymerase CpsH (the pneumococcal Wzy); without it units are joined into only short chains, and the trapped carrier can make cells lyse. Chain length is set here, not by the glycosyltransferases (Nakamoto et al., PNAS 2021).'},
- {n:'cpsA',b:null,lesson:'Redundancy is the other lesson. A step carried out by a single enzyme is a single point of failure; a step shared by a family of them is not, and the phenotype only appears when you remove enough of the family at once.',t:'Not lethal, and the capsule still ends up on the wall. CpsA is only one of three LCP ligases in the pneumococcus, alongside LytR and Psr, and they are semi-redundant: with cpsA gone the other two attach the polymer, and attachment, polymer length and the fraction bound to peptidoglycan all look normal. It is combinations that hurt — cpsA with psr leaves the cell dependent on lytR, and cpsA with walK is synthetically lethal once capsule is induced (Zik et al., 2026 preprint).'}];
+ {n:'cpsE',b:0,k:[['Lost','the first phosphosugar transfer'],['On the carrier','nothing; Und-P stays free'],['Capsule','none'],['Growth','normal']],t:'No repeat unit is ever started, so nothing is trapped. Loss of cpsE is also the most common way that other capsule mutants escape, and a frequent cause of unencapsulated laboratory stocks.'},
+ {n:'a middle GT',b:1,k:[['Lost','a sugar in the middle of the unit, or its donor'],['On the carrier','incomplete units on Und-PP'],['Capsule','little or none'],['Growth','often impaired; suppressors take over']],t:'Deleting cpsK, which supplies UDP-GlcA for the last side-chain sugar, was possible only when a second mutation arose, usually in cpsE. Position matters: losing cpsG leaves a trace of capsule, so some incomplete units can still be used.'},
+ {n:'wzx',b:2,k:[['Lost','CpsJ, the repeat-unit flippase'],['On the carrier','finished units on the inner face'],['Capsule','little or none'],['Growth','lethal without a suppressor']],t:'Finished units cannot cross the membrane. The deletion was recovered only with suppressor mutations, most of them in cpsE.'},
+ {n:'wzy',b:3,k:[['Lost','CpsH, the polymerase'],['On the carrier','single units on the outer face'],['Capsule','no high-molecular-weight polymer'],['Growth','lethal without a suppressor']],t:'Units reach the surface but are not joined. In normal cells each Wzy reaction frees one Und-PP, so losing the polymerase stops carrier recycling as well as capsule.'},
+ {n:'cpsD',b:null,k:[['Lost','the tyrosine kinase partner of CpsC'],['On the carrier','short chains'],['Capsule','present, but of short chain length'],['Growth','cpsC and cpsD are essential in D39 while capsule is made']],lesson:'Chain length is controlled separately from chain chemistry. The glycosyltransferases decide what the repeat unit is; CpsC and CpsD decide how many are joined.',t:'CpsC and CpsD act on the polymerase, CpsH. Without them the chains stay short and too much carrier is held up, which can lyse the cell (Nakamoto et al., PNAS 2021).'},
+ {n:'cpsA',b:null,k:[['Lost','one of three LCP ligases'],['On the carrier','no build-up seen in the single mutant'],['Capsule','made, and still attached to the wall'],['Growth','normal alone; sick with walK mutations']],lesson:'Redundancy hides function. CpsA, LytR and Psr can cover for one another, so the phenotype appears only when a second gene is disturbed.',t:'The LCP ligases are semi-redundant, and they also attach wall teichoic acid. Without cpsA, capsule competes with teichoic acid for the remaining ligase activity (Zik et al., mBio 2026).'}];
 let brkSel=0;
 function scG11(n){
   const B=BRK[brkSel], r=capsuleScene(n,B.b===null?undefined:B.b,B.n==='cpsD');
-  const p=para(n?16:24,r.y+(B.b===null?18:30),B.t,n?50:92,'note start f13',17,.8);
-  const q=para(n?16:24,p.y+14,B.lesson||'The pattern: a block in the middle of the pathway is worse than making no capsule at all, because it locks up the undecaprenyl carrier the cell needs to build its wall. This is why acapsular revertants arise so readily.',n?50:92,'lab start f13',17,1.2);
-  return {vb:n?slim(q.y+6):wide(q.y+8),s:r.s+p.s+q.s};
+  const t=wtable(n,[B.n==='a middle GT'?'A middle step lost':'Without '+B.n,''],B.k,n?[[10,14],[122,34]]:[[24,18],[170,66]],{y0:r.y+(B.b===null?20:32),d0:.8});
+  const p=para(n?16:24,t.y+10,B.t,n?50:92,'note start f13',17,1.2);
+  const q=para(n?16:24,p.y+12,B.lesson||'A block in the middle of the pathway is worse than making no capsule, because it locks up the undecaprenyl carrier that wall synthesis needs. Any deletion in these genes should be checked for suppressors, above all in cpsE.',n?50:92,'lab start f13',17,1.5);
+  return {vb:n?slim(q.y+6):wide(q.y+8),s:r.s+t.s+p.s+q.s};
 }
 
 function scG12(n){
-  let s='';const cx=n?110:150, my=n?84:96;
-  s+=G('a-fade',0,memb(cx-86,cx+86,my,22)+`<rect x="${cx-25}" y="${my-9}" width="50" height="40" rx="8" fill="${E6}" stroke="${INK}"/>`+Tc(cx,my+15,'Cps3S','#3A2E22',9.5,'mono mid','600')
-    +[0,1,2,3,4].map(j=>snfg(j%2?'Glc':'GlcA',cx,my-20-j*13,6)).join('')+snfg('Glc',cx-42,my+48,6,{label:'UDP-Glc'})+snfg('GlcA',cx+42,my+48,6,{label:'UDP-GlcA'})
-    +arw(cx-34,my+42,cx-10,my+30,{blue:1})+arw(cx+34,my+42,cx+10,my+30,{blue:1}));
-  const b=n?bullets(24,my+92,[['One enzyme, two sugars','Type 3 capsule is made by a single synthase, Cps3S, that alternately adds glucose and glucuronic acid, giving the repeat [→3)-β-GlcA-(1→4)-β-Glc-(1→]. No Wzx or Wzy is needed.'],
-   ['Why it matters','Type 3 is thickly encapsulated and causes notably severe, often fatal, pneumonia. Its simple two-sugar chemistry made it an early model for studying capsule synthesis in vitro.'],
-   ['Capsules and vaccines','Because capsule type is set by this locus, it is both the target of the polysaccharide and conjugate vaccines and the thing that switching evades — pneumococci can swap cps loci by transformation, so serotypes not covered by a vaccine can replace those that are.']],44,{d0:1.4,gap:24})
-   :bullets(300,44,[['One enzyme, two sugars','Type 3 capsule is made by a single synthase, Cps3S, that alternately adds glucose and glucuronic acid, giving the repeat [→3)-β-GlcA-(1→4)-β-Glc-(1→]. No Wzx or Wzy is needed.'],
-   ['Why it matters','Type 3 is thickly encapsulated and causes notably severe, often fatal, pneumonia. Its simple two-sugar chemistry made it an early model for studying capsule synthesis in vitro.'],
-   ['Capsules and vaccines','Because capsule type is set by this locus, it is both the target of the polysaccharide and conjugate vaccines and the thing that switching evades — pneumococci swap cps loci by transformation, letting uncovered serotypes replace covered ones.']],40,{d0:1.4,gap:24});
-  return {vb:n?slim(b.y-6):wide(Math.max(b.y-6,my+80)),s:s+b.s};
+  let s='';const cx=n?180:150, my=n?100:110;
+  s+=G('a-fade',0,memb(cx-96,cx+96,my,22)+`<rect x="${cx-25}" y="${my-9}" width="50" height="40" rx="8" fill="${E6}" stroke="${INK}"/>`+Tc(cx,my+15,'Cps3S','#3A2E22',9.5,'mono mid','600')
+    +glink(cx,my-9,cx,my-72)+[0,1,2,3,4].map(j=>snfg(j%2?'GlcA':'Glc',cx,my-20-j*13,6)).join('')+snfg('Glc',cx-46,my+50,6,{label:'UDP-Glc'})+snfg('GlcA',cx+46,my+50,6,{label:'UDP-GlcA'})
+    +arw(cx-38,my+44,cx-12,my+33,{blue:1})+arw(cx+38,my+44,cx+12,my+33,{blue:1})+T(cx+14,my-66,'non-reducing end grows','note start f10')+T(cx-94,my-8,'outside','note start f10'));
+  const B=[['One enzyme, two sugars','Cps3S alternates two linkages to give [→3)-β-GlcA-(1→4)-β-Glc-(1→]. It needs no Wzx or Wzy, and starts on a phosphatidylglycerol lipid.'],
+   ['Chain length by supply','UDP-GlcA is the scarcer donor. Mutants that make less of it have shorter chains and less capsule.'],
+   ['Not tied down','Type 3 capsule is not covalently joined to peptidoglycan. It is shed, and shed capsule can absorb protective antibody.']];
+  const b=n?bullets(24,my+96,B,44,{d0:.8,gap:24}):bullets(300,40,B,42,{d0:.8,gap:24});
+  const y0=n?b.y+8:Math.max(b.y+4,my+110);
+  const rows=[['Route','Wzx/Wzy','synthase Cps3S','synthase Tts'],['Genes','17 in the cps locus','cps locus','one gene, tts, outside cps'],['Bound to wall','yes, by LCP ligases','no','no'],['Repeat unit','6 sugars, branched','2 sugars, linear','2 glucoses, branched']];
+  const t=wtable(n,['','Type 2 (D39)','Type 3','Type 37'],rows,n?[[10,9],[84,13],[172,13],[262,12]]:[[24,14],[134,24],[300,24],[466,22]],{y0,d0:1.6});
+  const p=para(n?16:24,t.y+12,'Pneumococci are naturally transformable and can replace one cps locus with another. Capsule switching changes what antibodies see without changing the rest of the strain, so types outside a vaccine can take the place of types inside it.',n?50:92,'note start f13',17,2.2);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+b.s+t.s+p.s};
 }
 
 const NAR='Narrator';
 const S=[
- {p:1,title:'The sugar code',draw:scG1,text:"Sugars are the third great class of biological polymer, and in bacteria they dominate the cell surface. Unlike proteins and nucleic acids, which are joined head-to-tail in one way, sugars can be linked through several positions, in two configurations, and can branch. That makes them dense carriers of information, and the first thing the outside world reads on a cell."},
- {p:1,title:'Seven sugars',draw:scG2,chips:'mono',text:"Most bacterial glycans are built from a modest set of monosaccharides, each a small variation on glucose. Pick a sugar to see how it differs and how it is activated. A single changed hydroxyl, or an oxidised carbon, is the difference between glucose, galactose, mannose and the acidic and amino sugars."},
- {p:1,title:'Linkage and anomer',draw:scG3,text:"The glycosidic bond runs from the anomeric carbon of one sugar to a hydroxyl of the next, and it can form in the alpha or the beta configuration. That single choice is the difference between starch and cellulose, two polymers of nothing but glucose with opposite properties. The notation records donor, configuration and the carbons joined."},
- {p:1,title:'Activated donors',draw:scG4,text:"Linking two sugars costs energy, so the cell activates them first. A nucleotide sugar — a monosaccharide joined through its anomeric carbon to a nucleotide, usually a nucleoside diphosphate — is the high-energy donor from which transferases work. Leloir's discovery of UDP-glucose opened the whole field of how sugars are built into polymers."},
- {p:2,title:'What a glycosyltransferase does',draw:scG5,text:"A glycosyltransferase moves a sugar from an activated donor to an acceptor, forming one new glycosidic bond. Depending on how the acceptor attacks, the configuration at the anomeric carbon is inverted or retained. Each enzyme is specific for one donor, one acceptor, one position and one anomer — so the genes for a cell's transferases spell out the structures it can make."},
- {p:2,title:'Folds and families',draw:scG6,chips:'gt',text:"Thousands of glycosyltransferases fall into a few structural folds and are catalogued by sequence in the CAZy database. Pick an enzyme to see its fold, mechanism and reaction. The same handful of folds, reused across families, build everything from glycogen to the mycobacterial envelope."},
- {p:2,title:'Working on a lipid carrier',draw:scG7,text:"Surface polysaccharides are made partly inside the membrane and partly outside, so their building blocks ride on a lipid. Undecaprenyl phosphate carries sugars across for peptidoglycan, capsule, O-antigen and teichoic acids alike. Because the pool of carrier is small and shared, these pathways are coupled — and vulnerable at a single point."},
- {p:3,title:'Three ways to build a chain',draw:scG8,text:"Bacteria assemble long surface polysaccharides by three routes: Wzx/Wzy, in which repeat units are flipped and then polymerised; ABC-transporter, in which the finished chain is exported whole; and synthase-dependent, in which one enzyme does everything. All start from the same nucleotide sugars, and differ only in where the chain grows and how it leaves the cell."},
- {p:4,title:'The capsule locus',draw:scG9,text:"The pneumococcal capsule is the organism's chief virulence factor and the example we follow to the end. Its genes lie in one locus, cps, with conserved regulatory and attachment genes at one end and serotype-specific synthesis genes in the middle. Reading the locus predicts the capsule, and the roughly 100 serotypes differ almost entirely within it."},
- {p:4,title:'Building the capsule',draw:scG10,text:"Most pneumococcal capsules are made the Wzx/Wzy way. CpsE starts a repeat unit on the carrier; serotype-specific transferases finish it; Wzx flips it out; the polymerase CpsH joins units into a chain, with CpsC and CpsD setting how long it grows; and an LCP ligase transfers the finished polymer to peptidoglycan. It is the general scheme of the earlier plate, now with names."},
- {p:4,title:'Break a step',draw:scG11,chips:'brk',text:"The consequences of blocking each step reveal how the pathway is wired. Pick a gene to disrupt. The striking result is that losing an early step is harmless, but blocking a middle step is often lethal — because trapped intermediates sequester the shared lipid carrier the cell needs for its wall."},
- {p:4,title:'Type 3, and why capsules matter',draw:scG12,text:"Not every capsule uses Wzx/Wzy. Type 3 is made by a single synthase that alternates two sugars — the simplest case, and an early model for making a capsule in a test tube. Whichever route builds it, the capsule is what the immune system sees, what vaccines target, and what the pneumococcus changes, by swapping its cps locus, to slip past them."}];
-const CHIPS={mono:{list:MONO.map(m=>m.sym),get:()=>monoSel,set:k=>monoSel=k},gt:{list:GTS.map(g=>g.n.split(' ')[0]),get:()=>gtSel,set:k=>gtSel=k},brk:{list:BRK.map(b=>b.n),get:()=>brkSel,set:k=>brkSel=k}};
+ {p:1,title:'The sugar code',draw:scG1,text:"Glycans dominate the bacterial surface. Unlike proteins and nucleic acids, which are joined head to tail in one way, sugars can be linked through several positions, in two configurations, and can branch. A few building blocks therefore give a very large number of structures, and they are the first thing that antibodies, complement, phages and lectins meet."},
+ {p:1,title:'Seven common sugars',draw:scG2,chips:'mono',text:"Most bacterial glycans use a modest set of monosaccharides, many of them small variations on glucose. Pick a sugar to see how it differs and how its activated donor is made. One turned hydroxyl separates glucose from galactose or mannose; one oxidised carbon turns it into an acid."},
+ {p:1,title:'Linkage and anomer',draw:scG3,text:"A glycosidic bond runs from the anomeric carbon of one sugar to a hydroxyl of the next, in the alpha or the beta configuration. That choice separates starch from cellulose, two polymers of nothing but glucose. The notation records the donor, the configuration and the two carbons joined."},
+ {p:1,title:'Activated donors',draw:scG4,text:"Linking two sugars costs energy, so the cell activates them first. Most donors are nucleoside diphosphate sugars. Two important ones, CMP-sialic acid and CMP-Kdo, carry a single phosphate, and outside the cytoplasm the donors are lipid-linked. The bond between phosphate and sugar is the one that a glycosyltransferase exchanges."},
+ {p:2,title:'What a glycosyltransferase does',draw:scG5,text:"A glycosyltransferase moves a sugar from an activated donor to an acceptor and forms one new glycosidic bond. It chooses the donor, the acceptor, the position and the stereochemistry. As a rule one enzyme makes one linkage, so the genes for a cell’s transferases hint at the structures it can make."},
+ {p:2,title:'Invert or retain',draw:scMech,chips:'mech',text:"Compare the configuration of the donor with that of the product. Inverting enzymes use one in-line displacement. Most retaining enzymes appear to use a front-face reaction with no covalent intermediate. A few bacterial enzymes that transfer Kdo do it in two steps through an aspartate. Pick a mechanism to see where each group sits."},
+ {p:2,title:'Folds and families',draw:scG6,chips:'gt',text:"Glycosyltransferases use a few structural folds and are grouped by sequence in the CAZy database. Pick an enzyme to see its fold, stereochemical outcome and reaction. The fold does not predict the outcome: GT-A and GT-B enzymes can each invert or retain."},
+ {p:2,title:'Working on a lipid carrier',draw:scG7,text:"Many surface polysaccharides are started inside the cell and finished outside, so their building blocks ride on a lipid. Undecaprenyl phosphate serves peptidoglycan, capsule, O-antigen and wall teichoic acids alike. Flippases of the UptA and PopT families, identified in 2022, return the empty carrier to the inner face. Because the pool is shared, trouble in one pathway spreads to the others."},
+ {p:2,title:'Lipid-linked donors',draw:scLLO,text:"Once a glycan is on its lipid carrier, three kinds of enzyme can take it off. Polymerases add it to a growing chain, ligases move it to lipid A, and oligosaccharyltransferases move it to protein. All work outside the cytoplasm, where there are no nucleotide sugars, and all release undecaprenyl pyrophosphate."},
+ {p:3,title:'Three ways to build a chain',draw:scG8,text:"Bacteria assemble long surface polysaccharides by three routes. In Wzx/Wzy, repeat units are flipped and then polymerised. In the ABC-transporter route, the finished chain is exported whole. In the synthase route, one enzyme both builds and exports the chain. They start from the same donors and differ in where the chain grows and from which end."},
+ {p:4,title:'The capsule locus',draw:scG9,text:"The capsule is a major virulence factor of Streptococcus pneumoniae and the example we follow to the end. In strain D39 the serotype 2 locus holds 17 genes. The first four are shared by nearly all Wzx/Wzy types; the rest start, build, flip and polymerise this particular repeat unit or make its donors."},
+ {p:4,title:'The D39 repeat unit',draw:scUnit,text:"The serotype 2 capsule repeats a branched unit of six sugars: glucose, three rhamnoses, and a side chain of glucose and glucuronic acid. Follow it from the carrier on the right. Each bond has an assigned enzyme, and the last one, made outside by the polymerase CpsH, joins one unit to the next."},
+ {p:4,title:'Building the capsule',draw:scG10,text:"CpsE starts the unit on the carrier and four transferases finish it. CpsJ flips it out, and CpsH joins units into a chain whose length depends on CpsC and CpsD. An LCP ligase then attaches the finished polymer directly to peptidoglycan. The whole assembly line works at the division septum."},
+ {p:4,title:'Break a step',draw:scG11,chips:'brk',text:"Blocking each step in strain D39 reveals how the pathway is wired. Pick a gene to disrupt. Losing the first step is harmless to growth, but blocking a later one can be lethal, because trapped intermediates hold the lipid carrier that the cell needs for its wall."},
+ {p:4,title:'Type 3, and why capsules matter',draw:scG12,text:"Not every capsule uses Wzx/Wzy. Type 3 is made by one synthase that alternates two sugars, and type 37 by another whose gene lies outside the cps locus. Neither capsule is covalently fixed to the wall. Whichever route builds it, the capsule is what antibodies see, what current vaccines target, and what the pneumococcus can change by swapping its locus."}];
+const CHIPS={mono:{list:MONO.map(m=>m.sym),get:()=>monoSel,set:k=>monoSel=k},mech:{list:MECH.map(m=>m.n),get:()=>mechSel,set:k=>mechSel=k},gt:{list:GTS.map(g=>g.n.split(' ')[0]),get:()=>gtSel,set:k=>gtSel=k},brk:{list:BRK.map(b=>b.n),get:()=>brkSel,set:k=>brkSel=k}};
 /* cover: written by tools/covers.py */
 const COVER=null;
 if(COVER)S.unshift({p:S[0].p, title:document.title||'Plate', text:(document.querySelector('meta[name="description"]')||{}).content||'',
@@ -760,13 +891,13 @@ let cur=0, lastNarrow=null;
 S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='p'+s.p;b.setAttribute('aria-label',`Scene ${i+1}: ${s.title}`);b.onclick=()=>go(i);dots.appendChild(b);});
 function isNarrow(){return stage.parentElement.clientWidth<560;}
 function buildChips(sc){chips.innerHTML='';if(!sc.chips){chips.hidden=true;return;}const C=CHIPS[sc.chips];chips.hidden=false;
-  C.list.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',k===C.get());b.onclick=()=>{C.set(k);render();};chips.appendChild(b);});}
+  C.list.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.innerHTML=ital(t);b.setAttribute('aria-pressed',k===C.get());b.onclick=()=>{C.set(k);render();};chips.appendChild(b);});}
 function render(){
   const sc=S[cur], n=isNarrow(); lastNarrow=n;
   const out=sc.draw(n);
   stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s;
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
-  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').textContent=sc.text;
+  $('sceneTitle').innerHTML=ital(sc.title); $('speaker').textContent=NAR; $('narr').innerHTML=ital(sc.text);
   stage.setAttribute('aria-label',sc.title+'. '+sc.text);
   buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
