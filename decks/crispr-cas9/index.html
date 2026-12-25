@@ -563,7 +563,7 @@ function scBact(n){
   const a=n?94:170,b0=n?266:470,cy=n?70:78;
   let s=G('a-fade',0,cell(a,cy,false)+cell(b0,cy,true))+G('a-pop',.8,mark(a,cy+(n?56:62),false)+mark(b0,cy+(n?56:62),true))
     +G('a-fade',1,T(a,cy+(n?84:92),n?'unedited: cut, dies':'Unedited: still cut, so it dies','lab mid f14')+T(b0,cy+(n?84:92),n?'edited: spared':'Edited: target gone, so it lives','lab mid f14'));
-  const t=wtable(n,n?['Method','What Cas9 does']:['Method','What Cas9 does','Where it was shown'],(n?r=>[r[0],r[1]+' '+r[2]]:r=>r)&&[
+  const t=wtable(n,n?['Method','What Cas9 does']:['Method','What Cas9 does','Where it was shown'],[
     ['Counter-selection','Kills cells that did not take up the template.','S. pneumoniae: nearly every recovered cell edited; E. coli with recombineering: 65% (2013).'],
     ['CRISPRi-seq','dCas9 lowers one gene per cell; sequencing counts the guides.','S. pneumoniae D39: 348 genes targeted, 254 (73%) with a growth defect (2017).'],
     ['Make-or-break prime editing','The edit destroys the PAM or seed; wild-type Cas9 kills cells left unedited.','S. pneumoniae: RecA not needed, selection above 93% (2025).'],
@@ -578,7 +578,7 @@ function scBact(n){
 function scClinic(n){
   const rows=[['Casgevy','Cas9 cut in the BCL11A enhancer of the patient’s own blood stem cells, outside the body','Raises fetal haemoglobin. Approved for sickle cell disease in the UK in November 2023 and in the USA in December 2023'],
     ['CPS1 deficiency','Adenine base editor built for one infant, delivered to the liver in lipid nanoparticles','First personalised base-editing treatment, reported in 2025'],
-    ['p47phox granulomatous disease','Prime editor (PM359) used on the patient’s own blood stem cells, outside the body','First two participants reported in 2026']];
+    ['p47phox CGD','Prime editor (PM359) used on the patient’s own blood stem cells, outside the body','First two participants reported in 2026']];
   const t=wtable(n,n?['Case','Editor and outcome']:['Case','Editor and route','What happened'],rows.map(r=>n?[r[0],r[1]+'. '+r[2]+'.']:r),n?[[16,15],[132,31]]:[[30,18],[186,30],[404,30]],{y0:32});
   const y0=t.y+18;let s=t.s;
   s+=G('a-fade',1,T(n?16:30,y0,'Pick the tool from the lesion','cname start f14'));

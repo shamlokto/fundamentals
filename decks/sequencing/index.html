@@ -784,7 +784,7 @@ const PLAT=[
   pro:['Cheapest per base at population scale','Very high per-base accuracy and mature tools','Enormous installed base; every pipeline supports it','Mature multiplexing: hundreds of samples per lane'],
   con:['Reads too short to span most repeats','GC-extreme regions covered unevenly if PCR is used','Index hopping on patterned flow cells (mitigated by UDIs)','Large instruments, batching needed for lowest cost'],
   use:'Variant calling, bulk and single-cell RNA-seq, Tn-seq, spatial capture readout, anything needing depth.'},
- {n:'Element AVITI',link:'element',sub:'Avidite Base Chemistry, rolling-circle polonies',read:'2 × 150 bp typical, up to 2 × 300',acc:'>85% ≥Q40 (≈99.99%); >70% ≥Q50 with UltraQ',out:'up to ≈1.5 Tb per dual-flow-cell run',time:'≈1–2 days',
+ {n:'Element AVITI',link:'element',sub:'Avidite Base Chemistry, rolling-circle polonies',read:'2 × 150 bp typical, up to 2 × 300',acc:'>85% ≥Q40 (≈99.99%); >70% ≥Q50 with UltraQ',out:'up to ≈600–900 Gb per dual-flow-cell run (AVITI / AVITI24)',time:'≈1–2 days',
   pro:['Highest short-read base quality (Q40–Q50), cutting required depth','Low homopolymer error and low duplication rate (PCR-free RCA)','Low reagent consumption and competitive benchtop run cost','Minimal index hopping'],
   con:['Short reads: same repeat-resolution limit as Illumina','Lower maximum per-run output than NovaSeq X','Smaller (though growing) third-party kit ecosystem'],
   use:'Low-frequency somatic variant calling, PCR-free WGS, scRNA-seq and high-accuracy bacterial resequencing.'},
@@ -907,14 +907,14 @@ function scSpatial(n){
       +box(cx-(n?42:108),dy+22,n?46:66,24,ADP1,3)+Tc(cx-(n?19:75),dy+38,'cell BC','#F3EDE0',10,'mono mid','600')
       +box(cx+(n?4:-42),dy+22,n?36:48,24,IDX,3)+Tc(cx+(n?22:-18),dy+38,'UMI','#F3EDE0',10,'mono mid','600')
       +box(cx+(n?40:6),dy+22,n?92:142,24,'#D9CDB0',3)+Tc(cx+(n?86:77),dy+38,'cDNA (mRNA)',INK,10,'mono mid','600')
-      +T(cx+(n?45:20),dy+72,'barcoded library read by short-read NGS','note mid f11'));
+      +T(cx+(n?45:20),dy+72,n?'barcoded library → NGS':'barcoded library read by short-read NGS','note mid f11'));
   }else if(scspSel===1){
     const x0=n?28:110, w=n?304:420;
     s+=G('a-fade',.3,`<rect x="${x0}" y="${dy+6}" width="${w}" height="24" rx="10" fill="#E7A99B" opacity=".55" stroke="${INK}" stroke-width="1"/>`
       +T(x0+w/2,dy+22,'permeabilised tissue section','lab mid f12')
       +`<rect x="${x0}" y="${dy+44}" width="${w}" height="22" rx="3" fill="#DCE6E8" stroke="${GLS}" stroke-width="1.1"/>`
       +[...Array(n?9:13)].map((_,i)=>{const px=x0+18+i*((w-36)/(n?8:12));return `<circle cx="${FX(px)}" cy="${dy+55}" r="5.5" fill="${i%3===0?ADP1:i%3===1?IDX:ADP2}" stroke="${INK}" stroke-width=".6"/>`+`<path d="M${FX(px)} ${dy+31} v11" stroke="${RNAC}" stroke-width="1.5"/>`;}).join('')
-      +T(x0+w/2,dy+82,'spatially barcoded spots (x, y) capture mRNA → sequence on NGS','note mid f11'));
+      +T(x0+w/2,dy+82,n?'barcoded (x, y) spots capture mRNA → NGS':'spatially barcoded spots (x, y) capture mRNA → sequence on NGS','note mid f11'));
   }else{
     const cx=n?180:320;
     const cols=[NB.A,NB.C,NB.G,ADP1];
@@ -922,7 +922,7 @@ function scSpatial(n){
       return `<rect x="${bx-(n?42:58)}" y="${dy+8}" width="${n?84:116}" height="48" rx="6" fill="#E7DEC9" stroke="${INK}" stroke-width="1"/>`
         +`<circle cx="${bx-(n?16:22)}" cy="${dy+26}" r="5" fill="${cols[(r)%4]}"/><circle cx="${bx+(n?14:20)}" cy="${dy+38}" r="5" fill="${cols[(r+2)%4]}"/>`
         +T(bx,dy+72,`cycle ${r+1}`,'mono mid f11');}).join('')
-      +T(cx,dy+90,'colour code across cycles identifies each transcript in situ','note mid f11'));
+      +T(cx,dy+90,n?'colour code across cycles identifies transcripts':'colour code across cycles identifies each transcript in situ','note mid f11'));
   }
   const t=wtable(n,['Method','Principle and resolution'],c.rows,n?[[10,14],[124,30]]:[[24,18],[184,56]],{y0:dy+(scspSel===2?112:104),d0:.6});
   const p=para(n?16:24,t.y+12,c.note,n?50:92,'note start f13',17,1.2);
@@ -945,7 +945,7 @@ function scN14(n){
   const t=TASKS[taskSel];let s='',y=34;
   const Q=wrap(t.q,n?34:56);
   s+=G('a-fade',0,Q.map((l,i)=>T(n?16:24,y+i*22,l,'cname start')).join(''));y+=Q.length*22+10;
-  s+=G('a-fade',.3,`<rect x="${n?12:20}" y="${y-16}" width="${n?338:600}" height="30" rx="4" fill="#E7DEC9" stroke="${INK}"/>`+T(n?20:28,y+4,t.pick,'lab start '+(n?'f14':'f15')));
+  s+=G('a-fade',.3,`<rect x="${n?12:20}" y="${y-16}" width="${n?338:600}" height="30" rx="4" fill="#E7DEC9" stroke="${INK}"/>`+T(n?20:28,y+4,t.pick,'lab start '+(n?(t.pick.length>32?'f12':'f14'):'f15')));
   y+=34;
   const W=para(n?16:24,y,t.why,n?50:92,'note start f13',17,.6);
   const N=para(n?16:24,W.y+12,t.note,n?50:92,'lab start f12',16,1);
@@ -956,7 +956,7 @@ function scN14(n){
 }
 
 function scN15(n){
-  const items=[['Hybrid assembly','Long reads lay out the structure, short reads correct the bases. Still the standard route to a finished genome when HiFi is out of reach, and the usual way nanopore data is polished.'],
+  const items=[['Hybrid assembly','Long reads lay out the structure, short reads correct residual bases. Still useful when polishing low-depth nanopore assemblies, though PacBio HiFi and deep R10.4.1 Q20+ duplex often finish bacterial genomes without short reads.'],
    ['Coverage is not accuracy','Depth cures random error only. Check evenness as well as mean depth: a GC-skewed genome sequenced from a PCR library can be 100× on average and near zero where it matters.'],
    ['Contamination and barcode bleed','Index hopping, carry-over between runs and reagent contamination all put reads where they do not belong. For low-biomass metagenomics, run a blank; for outbreak work, treat a handful of reads of anything as noise until proven.'],
    ['The read is not the answer','Basecalling, trimming, mapping, assembly and variant filtering each change the result. Record the versions and parameters, because a reanalysis two years later with newer tools will not reproduce the old numbers exactly.'],
