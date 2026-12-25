@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Transposon libraries, sequencing insertion sites, and calling essential genes.">
+<meta name="description" content="Transposon insertion sequencing at research level: mariner libraries, short-read alignment, essentiality statistics (TRANSIT2, FiTnEss), bottlenecks, RB-TnSeq, dual Tn-seq genetic interactions and Sup-seq suppressors.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="How Tn-seq Works">
-<meta property="og:description" content="Transposon libraries, sequencing insertion sites, and calling essential genes.">
+<meta property="og:description" content="Transposon insertion sequencing at research level: mariner libraries, short-read alignment, essentiality statistics (TRANSIT2, FiTnEss), bottlenecks, RB-TnSeq, dual Tn-seq genetic interactions and Sup-seq suppressors.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/tn-seq/">
 <meta name="twitter:card" content="summary">
 <title>How Tn-seq Works</title>
@@ -80,6 +80,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
 #stage .gl{font-family:var(--mono);font-size:12px;fill:#3A2E22}
+#stage .gi{font-style:italic}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -134,6 +135,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="part1" type="button">I · The question</button>
     <button id="part2" type="button">II · The method</button>
     <button id="part3" type="button">III · Reading it</button>
+    <button id="part4" type="button">IV · Beyond one gene</button>
   </nav>
   <section class="stage" aria-live="polite">
     <div class="scene-head"><span class="scene-no" id="sceneNo"></span><h2 id="sceneTitle"></h2></div>
@@ -147,11 +149,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Gene names and verdicts are illustrative, drawn from the kind of result a pneumococcal Tn-seq screen gives. The data shown is synthetic.</p>
+  <p class="foot">Insertion tracks, fitness bars and barcode counts are synthetic and illustrate the kind of result a pneumococcal screen gives. Figures quoted with a study come from that paper. Tool behaviour refers to default settings; check the current versions.</p>
 </div>
 
 <script>
-const INK='#3A2E22', TN='#7D4A98', MARK='#C99A2E', RED='#B4473A', S1='#3E5F82', S2='#5B7B40',
+const INK='#3A2E22', TN='#7D4A98', MARK='#C99A2E', RED='#A4473A', S1='#3E5F82', S2='#5B7B40',
       GREEN='#4F7A3F', ESS='#E7A99B', DISP='#A9C4DC', COND='#E0C88A', GREY='#BDB3A0', PAPER2='#E8E0CC';
 const roman=n=>[['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
 const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
@@ -159,7 +161,8 @@ const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
 const box=(x,y,w,h,fill,rx=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${INK}" stroke-width="1" class="tint"/>`;
 const wide=h=>`0 0 640 ${h||400}`, slim=h=>`0 0 360 ${h}`;
-function dsDNA(x1,x2,y,col,gap=8){let r='';for(let x=x1+3;x<x2;x+=7)r+=`M${x} ${y} v${gap}`;return `<path d="${r}" stroke="${col}" stroke-width="1" opacity=".5"/><path d="M${x1} ${y} H${x2} M${x1} ${y+gap} H${x2}" stroke="${col}" stroke-width="2" fill="none"/>`;}
+function dsDNA(x1,x2,y,col,gap=8,ends=0){let r='';for(let x=x1+3;x<x2;x+=7)r+=`M${x} ${y} v${gap}`;return `<path d="${r}" stroke="${col}" stroke-width="1" opacity=".5"/><path d="M${x1} ${y} H${x2} M${x1} ${y+gap} H${x2}" stroke="${col}" stroke-width="2" fill="none"/>`+(ends===1||ends===2?T(x1,y-5,'5′','mono start f10')+T(x1,y+gap+14,'3′','mono start f10'):'')
+  +(ends===1||ends===3?T(x2,y-5,'3′','mono end f10')+T(x2,y+gap+14,'5′','mono end f10'):'');}
 function geneA(x,y,w,h,fill,label){return `<path d="M${x} ${y} h${w-10} l10 ${h/2} l-10 ${h/2} h${-(w-10)} z" fill="${fill}" stroke="${INK}" stroke-width="1" class="tint"/>`+(label?T(x+(w-10)/2+2,y+h/2+4,label,'gl mid'):'');}
 function mark(x,y,ok){return ok?`<circle cx="${x}" cy="${y}" r="11" class="okc"/><path d="M${x-5} ${y} l3.5 3.5 l6.5 -7" class="tick"/>`:`<circle cx="${x}" cy="${y}" r="11" class="badc"/><path d="M${x-4.5} ${y-4.5} l9 9 m0 -9 l-9 9" class="tick"/>`;}
 function cellO(cx,cy,rx,ry,extra=''){return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#DCE2C9" stroke="${INK}" stroke-width="1.4" class="tint"/>${extra}`;}
@@ -200,7 +203,7 @@ function drawTrack(n,cond,showGaps){
   INS.forEach((d,i)=>{const c=d[key];if(c<=0)return;const x=px(d.x,g),h=Math.min(c,MAXC)/MAXC*g.mh;
     s+=`<line x1="${x.toFixed(1)}" y1="${g.ay}" x2="${x.toFixed(1)}" y2="${(g.ay-h).toFixed(1)}" stroke="${GREEN}" stroke-width="1.6" class="a-grow" style="--d:${(0.1+i*0.012).toFixed(2)}s"/>`;});
   GENES.forEach(ge=>{const x=px(ge.s,g),w=px(ge.e,g)-px(ge.s,g);
-    s+=box(x,g.gy,w,g.gh,geneFill(ge.cls))+T(x+w/2,g.gy+g.gh/2+4,ge.name,'gl mid');});
+    s+=box(x,g.gy,w,g.gh,geneFill(ge.cls))+T(x+w/2,g.gy+g.gh/2+4,ge.name,'gl mid gi');});
   return {s,g};
 }
 
@@ -208,37 +211,39 @@ function drawTrack(n,cond,showGaps){
 function scQuestion(n){
   const g=trackGeom(n);g.ay=120;g.gy=96;
   let s=`<line x1="${g.x0}" y1="${g.ay}" x2="${g.x1}" y2="${g.ay}" class="ax"/>`+T((g.x0+g.x1)/2,52,'A bacterial genome','lab mid');
-  GENES.forEach((ge,i)=>{const x=px(ge.s,g),w=px(ge.e,g)-px(ge.s,g);s+=G('a-pop',(.2+i*.15).toFixed(2),box(x,g.gy,w,g.gh,GREY)+T(x+w/2,g.gy+g.gh/2+4,ge.name,'gl mid'));});
+  GENES.forEach((ge,i)=>{const x=px(ge.s,g),w=px(ge.e,g)-px(ge.s,g);s+=G('a-pop',(.2+i*.15).toFixed(2),box(x,g.gy,w,g.gh,GREY)+T(x+w/2,g.gy+g.gh/2+4,ge.name,'gl mid gi'));});
   const marks=[[0,false],[1,true],[2,false],[3,true],[4,true],[5,false]];
   s+=G('a-fade',1.3,T((g.x0+g.x1)/2,n?168:176,'Which of these can be deleted,','lab mid')+T((g.x0+g.x1)/2,n?190:198,'and which are essential?','lab mid'));
   marks.forEach(([gi,ok],k)=>{const ge=GENES[gi],x=px(ge.s,g)+ (px(ge.e,g)-px(ge.s,g))/2;s+=G('a-pop',(2.0+k*.2).toFixed(2),`<text x="${x}" y="${g.gy-8}" class="mid" style="font-size:16px;fill:${ok?'#4F7A3F':'#A4473A'}">?</text>`);});
   return {vb:n?slim(220):wide(230),s};
 }
 
-const HIST=[['1940s','Mobile genes — “jumping genes”','Barbara McClintock'],
- ['1995','Signature-tagged mutagenesis pools mutants','Hensel & Holden'],
+const HIST=[['1940s','Mobile genes, “jumping genes”','Barbara McClintock, in maize'],
+ ['1995','Signature-tagged mutagenesis pools mutants','Hensel, Holden and colleagues'],
  ['2009','Transposon insertions read|by deep sequencing','Tn-seq, HITS, INSeq, TraDIS'],
- ['2015','Genome-wide essential-gene maps','many organisms'],
- ['today','Fitness screens across conditions','a standard tool']];
+ ['2015','Random barcodes: map once,|count many times','RB-TnSeq, Wetmore and colleagues'],
+ ['2018','Mutant phenotypes|across 32 bacteria','Price and colleagues'],
+ ['2025','Pairs of mutations in one pool','dual Tn-seq, Zik and colleagues'],
+ ['2026','Suppressors of essential genes','Sup-seq, Ng and colleagues']];
 function scHistory(n){
   const st=n?56:52,y0=30,lx=n?54:92,yx=n?46:80,tx=n?66:106;
-  let s=`<line x1="${lx}" y1="${y0-12}" x2="${lx}" y2="${y0+st*4+6}" stroke="#B9A889" stroke-width="2"/>`;
-  HIST.forEach((h,i)=>{const y=y0+i*st;s+=G('a-fade',(.2+i*.3).toFixed(2),`<circle cx="${lx}" cy="${y-5}" r="4.5" fill="${i>=2?TN:'#2F5276'}"/>`+T(yx,y,h[0],'mono acc end '+(n?'f12':'f13'))+(()=>{const L=n?h[1].split('|'):[h[1].replace('|',' ')];return L.map((l,j)=>T(tx,y+j*16,l,'lab start '+(n?'f14':'f15'))).join('')+T(tx,y+16*L.length,h[2],'note start f12');})());});
-  return {vb:n?slim(y0+st*4+26):wide(y0+st*4+26),s};
+  let s=`<line x1="${lx}" y1="${y0-12}" x2="${lx}" y2="${y0+st*(HIST.length-1)+6}" stroke="#B9A889" stroke-width="2"/>`;
+  HIST.forEach((h,i)=>{const y=y0+i*st;s+=G('a-fade',(.2+i*.3).toFixed(2),`<circle cx="${lx}" cy="${y-5}" r="4.5" fill="${i>=2?TN:BLUE}"/>`+T(yx,y,h[0],'mono acc end '+(n?'f12':'f13'))+(()=>{const L=n?h[1].split('|'):[h[1].replace('|',' ')];return L.map((l,j)=>T(tx,y+j*16,l,'lab start '+(n?'f14':'f15'))).join('')+T(tx,y+16*L.length,h[2],'note start f12');})());});
+  return {vb:n?slim(y0+st*(HIST.length-1)+30):wide(y0+st*(HIST.length-1)+30),s};
 }
 
 /* ---------- Part II ---------- */
 function scTransposon(n){
-  const P=n?{tx:70,tw:200,ty:30,th:30,dy:140,d1:16,d2:344,ta:180,inY:230,H:316}:{tx:200,tw:250,ty:36,th:34,dy:150,d1:40,d2:600,ta:320,inY:250,H:330};
+  const P=n?{tx:70,tw:200,ty:30,th:30,dy:140,d1:16,d2:344,ta:180,inY:230,H:296}:{tx:200,tw:250,ty:36,th:34,dy:150,d1:40,d2:600,ta:320,inY:250,H:312};
   let s=G('a-fade',0,transposon(P.tx,P.ty,P.tw,P.th,1)
-    +T(P.tx-6,P.ty+P.th/2+4,'ITR','mono f11 end')+T(P.tx+P.tw+6,P.ty+P.th/2+4,'ITR','mono f11 start')+T(P.tx+P.tw/2,P.ty-8,'transposon (Himar1 mariner)','lab mid'));
-  s+=G('a-fade',.5,dsDNA(P.d1,P.d2,P.dy,INK,8)+T(P.d1+4,P.dy+26,'genome','note start'));
+    +T(P.tx-6,P.ty+P.th/2+4,'ITR','mono f11 end')+T(P.tx+P.tw+6,P.ty+P.th/2+4,'ITR','mono f11 start')+T(P.tx+P.tw/2,P.ty-8,it('_Himar1_ mariner transposon'),'lab mid'));
+  s+=G('a-fade',.5,dsDNA(P.d1,P.d2,P.dy,INK,8,1)+T(P.d1+24,P.dy+26,'genome','note start'));
   s+=G('a-fade',.7,box(P.ta,P.dy-7,26,14,'#D9CDB2')+T(P.ta+32,P.dy-10,'TA','mono acc start f12')+T(P.ta+13,P.dy+30,'target site','note mid'));
   s+=G('a-fade',1.2,`<path d="M${P.ta+13} ${P.ty+P.th+10} V${P.dy-16}" class="arrow"/>`+T(P.ta+70,(P.ty+P.th+P.dy)/2,'inserts','note start'));
   s+=G('a-drop',1.8,transposon(P.ta+13-P.tw*.42,P.inY-14,P.tw*.84,26,.84));
-  s+=G('a-fade',2.4,dsDNA(P.d1,P.ta+13-P.tw*.42-6,P.inY,INK,8)+dsDNA(P.ta+13+P.tw*.42+6,P.d2,P.inY,INK,8)
+  s+=G('a-fade',2.4,dsDNA(P.d1,P.ta+13-P.tw*.42-6,P.inY,INK,8,2)+dsDNA(P.ta+13+P.tw*.42+6,P.d2,P.inY,INK,8,3)
     +box(P.ta+13-P.tw*.42-24,P.inY-7,22,14,'#D9CDB2')+box(P.ta+13+P.tw*.42+2,P.inY-7,22,14,'#D9CDB2')
-    +T(n?180:320,P.inY+34,'The TA is duplicated — one copy on each side','lab mid'));
+    +T(n?180:320,P.inY+44,'The TA is duplicated, one copy on each side','lab mid'));
   return {vb:n?slim(P.H):wide(P.H),s};
 }
 
@@ -246,13 +251,13 @@ function scInsert(n){
   const P=n?{cx:180,cy:120,rx:160,ry:84,gy:112,g1:34,g2:326,H:300}:{cx:320,cy:130,rx:250,ry:96,gy:130,g1:110,g2:530,H:310};
   const g=trackGeom(n);
   let s=G('a-fade',0,cellO(P.cx,P.cy,P.rx,P.ry)+dsDNA(P.g1,P.g2,P.gy,INK,8));
-  const gy2=P.gy-7;let gb='';GENES.forEach(ge=>{const x=P.g1+(ge.s/WIN)*(P.g2-P.g1),w=((ge.e-ge.s)/WIN)*(P.g2-P.g1);gb+=box(x,gy2,w,14,GREY)+(n?T(x+w/2,gy2+36+(GENES.indexOf(ge)%2)*16,ge.name,'mono mid f11'):T(x+w/2,gy2+11,ge.name,'gl mid'));});
+  const gy2=P.gy-7;let gb='';GENES.forEach(ge=>{const x=P.g1+(ge.s/WIN)*(P.g2-P.g1),w=((ge.e-ge.s)/WIN)*(P.g2-P.g1);gb+=box(x,gy2,w,14,GREY)+(n?T(x+w/2,gy2+36+(GENES.indexOf(ge)%2)*16,ge.name,'mono mid f11 gi'):T(x+w/2,gy2+11,ge.name,'gl mid gi'));});
   s+=G('a-fade',.3,gb);
   const hit=GENES[1],hx=P.g1+((hit.s+hit.e)/2/WIN)*(P.g2-P.g1);
   s+=G('a-drop',1.0,transposon(hx-54,P.cy- P.ry-4,108,22,.7))+G('a-fade',1.4,`<path d="M${hx} ${P.cy-P.ry+18} V${gy2-4}" class="arrow"/>`);
   s+=G('a-pop',2.0,`<path d="M${hx} ${gy2-6} v26" stroke="${RED}" stroke-width="2.4"/>`+`<text x="${hx+12}" y="${gy2-8}" class="start" style="fill:${RED};font-size:16px">✂</text>`);
   s+=G('a-fade',2.4,T(n?180:320,P.cy+P.ry+34,n?'One random insertion breaks one gene':'Each cell takes one random insertion, breaking the gene it lands in','lab mid')
-    +T(n?180:320,P.cy+P.ry+(n?54:54),'spxB is now a knockout','note mid'));
+    +T(n?180:320,P.cy+P.ry+(n?54:54),'spxB is knocked out in this cell','note mid'));
   return {vb:n?slim(P.H):wide(P.H),s};
 }
 
@@ -263,7 +268,7 @@ function scLibrary(n){
   for(let i=0;i<cols*rows;i++){const c=i%cols,r=Math.floor(i/cols),x=x0+c*(cw+gx),y=y0+r*(ch+gy);
     const gl=x+16,gr=x+cw-16,gyy=y+ch/2;const p=pos[i%pos.length];const tx=gl+(p/WIN)*(gr-gl);
     s+=G('a-pop',(.15*i).toFixed(2),cellO(x+cw/2,y+ch/2,cw/2-6,ch/2-6)+dsDNA(gl,gr,gyy,INK,6)+transposon(tx-18,gyy-20,36,10,.7,false)+`<path d="M${tx} ${gyy-9} v12" stroke="${RED}" stroke-width="1.6"/>`);}
-  s+=G('a-fade',(.15*cols*rows+.3).toFixed(2),T(n?180:320,y0+rows*(ch+gy)+(n?8:14),n?'~10⁵–10⁶ mutants, each hit once':'A pool of 10⁵–10⁶ mutants — together, insertions in almost every gene','lab mid'));
+  s+=G('a-fade',(.15*cols*rows+.3).toFixed(2),T(n?180:320,y0+rows*(ch+gy)+(n?8:14),n?'Up to hundreds of thousands of mutants':'Hundreds of thousands of mutants cover almost every non-essential gene','lab mid'));
   return {vb:n?slim(y0+rows*(ch+gy)+28):wide(y0+rows*(ch+gy)+30),s};
 }
 
@@ -278,16 +283,16 @@ function scGrow(n){
     const h1=m.ess?0:h0*(.92+(i%2?.08:0));
     s+=G('a-grow',(1.0+i*.15).toFixed(2),`<rect x="${bx}" y="${P.baseY-h1}" width="${P.bw}" height="${h1}" rx="3" fill="${m.ess?ESS:S2}" stroke="${INK}" stroke-width="1" class="tint"/>`);
     if(m.ess)s+=G('a-pop',(1.9+i*.1).toFixed(2),mark(bx+P.bw/2,P.baseY-14,false));
-    s+=T(bx+P.bw/2,P.baseY+16,m.n,'mono mid f11');
+    s+=T(bx+P.bw/2,P.baseY+16,m.n,'mono mid f11 gi');
     x+=P.bw+P.gap;}
   s+=`<line x1="${P.x0-6}" y1="${P.baseY}" x2="${x-P.gap+6}" y2="${P.baseY}" class="ax"/>`;
-  s+=G('a-fade',2.6,n?T(180,P.H-32,'Essential-gene mutants cannot grow —','lab mid')+T(180,P.H-12,'they drop out','lab mid'):T(320,P.H-16,'After growth: mutants in essential genes cannot divide and vanish from the pool','lab mid'));
+  s+=G('a-fade',2.6,n?T(180,P.H-32,'Essential-gene mutants cannot grow:','lab mid')+T(180,P.H-12,'they drop out','lab mid'):T(320,P.H-16,'After growth: mutants in essential genes cannot divide and vanish from the pool','lab mid'));
   return {vb:n?slim(P.H):wide(P.H),s};
 }
 
 function scSeq(n){
   const mid=n?180:320, d1=n?20:40, d2=n?340:600, y=n?58:66, tw=n?72:92, tx=mid-tw/2;
-  let s=G('a-fade',0,dsDNA(d1,d2,y,INK,8)+transposon(tx,y-7,tw,22,.64)+T(mid,y-16,'transposon in sheared genomic DNA','note mid'));
+  let s=G('a-fade',0,dsDNA(d1,d2,y,INK,8,1)+transposon(tx,y-7,tw,22,.64)+T(mid,y-16,'transposon in sheared genomic DNA','note mid'));
   const ry=n?120:128;
   s+=G('a-fade',.6,T(mid,ry-22,'Each sequencing read','cname mid'));
   const seg=n?[['ITR',72,TN],['adjacent genome',150,S1]]:[['transposon ITR',150,TN],['adjacent genome',236,S1]];
@@ -311,9 +316,9 @@ function scEssential(n){
   const t=drawTrack(n,'rich',true),g=t.g;
   let s=t.s;
   const ess=GENES.filter(x=>x.cls==='ess'),dsp=GENES.filter(x=>x.cls!=='ess');
-  s+=G('a-fade',1.8,T((g.x0+g.x1)/2,g.ly+(n?8:12),n?'Gaps = essential. Dense = dispensable.':'A gene with no insertions is essential; a gene peppered with them is dispensable','lab mid'));
+  s+=G('a-fade',1.8,T((g.x0+g.x1)/2,g.ly+(n?8:12),n?'Empty: probably essential. Dense: dispensable.':'An empty gene is probably essential; a gene peppered with insertions is dispensable','lab mid'));
   const le=ess[0],x=px(le.s,g);
-  s+=G('a-pop',2.2,`<path d="M${x} ${g.ay-g.mh-6} h${(px(le.e,g)-x).toFixed(1)}" stroke="${RED}" stroke-width="2"/>`+T(Math.max((x+px(le.e,g))/2,n?70:0),g.ay-g.mh-(n?22:10),'no insertions tolerated','note mid f12'));
+  s+=G('a-pop',2.2,`<path d="M${x} ${g.ay-g.mh-6} h${(px(le.e,g)-x).toFixed(1)}" stroke="${RED}" stroke-width="2"/>`+(n?T(16,g.ay-g.mh-14,'no insertions tolerated','note start f12'):T(Math.max((x+px(le.e,g))/2,92),g.ay-g.mh-10,'no insertions tolerated','note mid f12')));
   return {vb:n?slim(g.ly+(n?28:36)):wide(g.ly+38),s};
 }
 
@@ -321,16 +326,16 @@ function scFitness(n){
   const data=[{n:'spxB',lfc:-0.2},{n:'comD',lfc:0.3},{n:'cps2E',lfc:-3.2},{n:'manL',lfc:-1.9},{n:'adcA',lfc:-1.4}];
   const P=n?{lblX:16,zx:300,rowH:40,y0:74,sc:56,mid:180}:{lblX:44,zx:540,rowH:46,y0:64,sc:100,mid:330};
   const bottom=P.y0+data.length*P.rowH;
-  let s=T(P.mid,26,'Fitness in human serum vs rich medium','lab mid');
+  let s=T(P.mid,26,'Human serum against rich medium (synthetic)','lab mid');
   s+=`<line x1="${P.zx}" y1="${P.y0-16}" x2="${P.zx}" y2="${bottom-8}" class="ax"/>`+T(P.zx,P.y0-22,'log₂ fold-change','note mid f12')+T(P.zx+6,P.y0-6,'0','mono start f10')+[1,2,3].map(k=>T(P.zx-k*P.sc,P.y0-6,'−'+k,'mono mid f10')).join('');
   const thr=P.zx-1*P.sc;
   s+=`<line x1="${thr}" y1="${P.y0+4}" x2="${thr}" y2="${bottom-8}" stroke="${RED}" stroke-width="1" stroke-dasharray="4 3"/>`;
   data.forEach((d,i)=>{const y=P.y0+i*P.rowH,w=d.lfc*P.sc,dep=d.lfc<-1,bx=d.lfc<0?P.zx+w:P.zx;
-    s+=T(P.lblX,y+4,d.n,'mono start f12')
+    s+=T(P.lblX,y+4,d.n,'mono start f12 gi')
       +G('a-fade',(.2+i*.22).toFixed(2),`<rect x="${bx.toFixed(1)}" y="${y-11}" width="${Math.abs(w).toFixed(1)}" height="22" rx="3" fill="${dep?'#E7A99B':GREY}" stroke="${dep?RED:INK}" stroke-width="${dep?1.2:.8}" class="tint"/>`
       +(dep?mark(bx+12,y,false):''));});
   const yb=bottom+(n?8:12);
-  s+=G('a-fade',1.7,T(thr,yb,'← depleted','note mid f12')+T(P.mid,yb+22,n?'cps2E drops out — capsule is needed in serum':'cps2E insertions deplete in serum: the capsule is needed there, not in rich medium','lab mid'));
+  s+=G('a-fade',1.7,T(thr,yb,'← depleted','note mid f12')+T(P.mid,yb+22,it(n?'_cps2E_ drops out: serum demands a capsule':'_cps2E_ insertions deplete in serum: the capsule is needed there, not in rich medium'),'lab mid'));
   return {vb:n?slim(yb+40):wide(yb+40),s};
 }
 
@@ -347,45 +352,263 @@ function scExplore(n){
     if(d.x>=ge.s&&d.x<ge.e){taIn++;if(d.rich>0)hits++;}
     if(d.rich>0){const h=Math.min(d.rich,MAXC)/MAXC*g.mh;s+=`<line x1="${x.toFixed(1)}" y1="${g.ay}" x2="${x.toFixed(1)}" y2="${(g.ay-h).toFixed(1)}" stroke="${GREEN}" stroke-width="2" class="a-grow" style="--d:${(0.1+i*0.02).toFixed(2)}s"/>`;}});
   const gx=mapx(ge.s),gw=mapx(ge.e)-mapx(ge.s);
-  s+=box(gx,g.ay+8,gw,n?24:28,geneFill(ge.cls))+T(gx+gw/2,g.ay+(n?24:26),ge.name,'gl mid');
+  s+=box(gx,g.ay+8,gw,n?24:28,geneFill(ge.cls))+T(gx+gw/2,g.ay+(n?24:26),ge.name,'gl mid gi');
   const idx=taIn?Math.round(hits/taIn*100):0;
-  const verdict=ge.cls==='ess'?['Essential',n?'No insertions tolerated: needed to grow.':'No insertions tolerated — the cell needs it to grow.',RED]
-    :ge.cls==='cond'?['Conditionally important',n?'Fine in rich medium, lost under serum selection.':'Disrupted freely in rich medium, but lost under serum selection.',COND]
-    :['Dispensable',n?'Riddled with insertions: not needed.':'Riddled with insertions — the cell grows fine without it.',S2];
+  const verdict=ge.cls==='ess'?['Essential',n?'No insertions tolerated: needed to grow.':'No insertions tolerated: the cell probably needs it to grow.',RED]
+    :ge.cls==='cond'?['Conditionally important',n?'Fine in rich medium; lost in serum.':'Disrupted freely in rich medium, but lost under serum selection.',COND]
+    :['Dispensable',n?'Riddled with insertions: not needed.':'Riddled with insertions: the cell grows well without it.',S2];
   const by=n?(g.ay+60):(g.ay+70);
   s+=G('a-fade',.2,R(n?16:40,by,n?328:560,n?122:96,'card',8)
     +`<circle cx="${n?40:66}" cy="${by+26}" r="8" fill="${verdict[2]}"/>`
     +T(n?58:84,by+31,verdict[0],'cname start')
-    +T(n?32:58,by+(n?58:60),verdict[1],'note start f13',)
+    +T(n?32:58,by+(n?58:60),verdict[1],'note start f13')
     +(n?T(32,by+86,`insertion index: ${idx}%`,'mono start f12')+T(32,by+106,`${hits}/${taIn} TA sites hit`,'mono start f12'):T(58,by+86,`insertion index: ${idx}%  ·  ${hits}/${taIn} TA sites hit`,'mono start f12')));
   return {vb:n?slim(by+138):wide(by+112),s};
+}
+
+
+/* ---------- helpers for the research-grade plates ---------- */
+const BLUE='#2F5276', RNAC='#C17A2C', MUT='#6A5B47';
+// _text_ becomes italic: gene and species names in roman labels and in the caption
+const it=s=>String(s).replace(/_([^_]+)_/g,'<tspan font-style="italic">$1</tspan>');
+const FX=(v,d=1)=>Number(v).toFixed(d);
+function wrap(text,max){const L=[''];text.split(' ').forEach(x=>{const k=L.length-1,t=(L[k]+' '+x).trim();if(t.replace(/_/g,'').length>max)L.push(x);else L[k]=t;});return L;}
+function para(x,y,text,wn,cls='note start f13',lh=17,d=0){const L=wrap(text,wn);return {s:G('a-fade',d,L.map((l,j)=>T(x,y+j*lh,it(l),cls)).join('')),y:y+L.length*lh};}
+function points(n,y,items,d0=.8){const x=n?18:34,w=n?50:92;let s='';items.forEach(([h,b],i)=>{s+=G('a-fade',(d0+i*.25).toFixed(2),T(x,y,it(h),'lab start f14'));const p=para(x,y+18,b,w,'note start f13',17,(d0+i*.25).toFixed(2));s+=p.s;y=p.y+12;});return {s,y};}
+const seg=(x1,y1,x2,y2,c=MUT,w=1.3,dash='')=>`<path d="M${FX(x1)} ${FX(y1)} L${FX(x2)} ${FX(y2)}" stroke="${c}" stroke-width="${w}" fill="none"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const arrow=(x1,y1,x2,y2)=>`<path d="M${FX(x1)} ${FX(y1)} L${FX(x2)} ${FX(y2)}" class="arrow" style="stroke-width:1.6"/>`;
+function wave(x1,x2,y,c=RNAC){const k=Math.max(2,Math.round(Math.abs(x2-x1)/6)),st=(x2-x1)/k;let d=`M${FX(x1)} ${y}`;for(let i=0;i<k;i++)d+=` q${FX(st/2)} ${i%2?5:-5} ${FX(st)} 0`;return `<path d="${d}" stroke="${c}" stroke-width="2.6" fill="none"/>`;}
+function table(n,y,head,rows,cols){const R2=n?350:618;let s=G('a-fade',0,head.map((h,i)=>T(cols[i][0],y,it(h),'lab start f13')).join('')+seg(cols[0][0]-4,y+7,R2,y+7));y+=26;
+  rows.forEach((r,i)=>{const W=r.map((c,j)=>wrap(c,cols[j][1])),h=Math.max(...W.map(w=>w.length))*16+10;
+    s+=G('a-fade',(.15*i).toFixed(2),(i%2?'':`<rect x="${cols[0][0]-6}" y="${y-15}" width="${R2-cols[0][0]+6}" height="${h}" fill="#E7DEC9" opacity=".6"/>`)+W.map((w,j)=>w.map((l,k)=>T(cols[j][0],y+k*16,it(l),(j?'note':'lab')+' start '+(n?'f12':'f13'))).join('')).join(''));y+=h;});
+  return {s,y};}
+
+/* ---------- Part II, continued: aligning very short reads ---------- */
+function scAlign(n){
+  const x0=n?22:210, u=n?10:8.6, rows=[['MmeI genomic tag','16–17 nt',17,DISP],['BWA-MEM shortest seed','19 nt',19,GREY],['BWA-MEM lowest reported score','30 (30 nt matched)',30,GREY]];
+  let s=T(n?180:320,24,'A short tag meets a long-read default','lab mid');
+  rows.forEach(([l,v,k,f],i)=>{const y=n?62+i*52:52+i*42;
+    s+=G('a-fade',(.2+i*.35).toFixed(2),(n?T(x0,y-8,l+': '+v,'note start f12'):T(x0-12,y+15,l,'note end f13')+T(x0+k*u+8,y+15,v,'mono start f11'))+box(x0,y,FX(k*u),22,f));});
+  const x17=x0+17*u, yb=n?190:160;
+  s+=G('a-fade',1.3,seg(x17,n?58:46,x17,yb,BLUE,1.4,'4 3')+T(n?x17+6:x17,yb+14,'tag ends here','note mid f12'));
+  const p=points(n,yb+44,[
+    ['Tags of 16–17 nt','Under its defaults BWA-MEM cannot seed or report them. Bowtie, end to end with no mismatches, places them.'],
+    ['Reads of 50 nt or more','Both aligners can run, but check the count distribution. In one _P. aeruginosa_ PA14 benchmark (2026), the largest site count was 14 to 70 times higher after BWA than after bowtie.'],
+    ['What that did to the calls','Fewer than 10% of gold-standard essential genes were called essential after BWA. Counting growth-defect genes as well, the HMM recovered over 90% with either aligner.']],1.6);
+  return {vb:n?slim(p.y):wide(p.y),s:s+p.s};
+}
+
+/* ---------- Part III: when is an empty gene essential? ---------- */
+function scChance(n){
+  const A=n?{x:64,y:28,w:272,h:190}:{x:90,y:28,w:500,h:210}, X=30;
+  const px2=v=>A.x+v/X*A.w, py2=p=>A.y+(-Math.log10(p))/4*A.h;
+  let s=`<path d="M${A.x} ${A.y} V${A.y+A.h} H${A.x+A.w}" stroke="${MUT}" stroke-width="1.3" fill="none"/>`;
+  [[1,'100%'],[.1,'10%'],[.01,'1%'],[.001,'0.1%'],[.0001,'0.01%']].forEach(([p,l])=>{s+=seg(A.x-4,py2(p),A.x,py2(p))+T(A.x-7,FX(py2(p)+4),l,'note end f10');});
+  [0,5,10,15,20,25,30].forEach(v=>{s+=seg(px2(v),A.y+A.h,px2(v),A.y+A.h+4)+T(FX(px2(v)),A.y+A.h+17,v,'note mid f10');});
+  s+=T(A.x+A.w/2,A.y+A.h+35,'TA sites in the gene','note mid f12')+`<text transform="translate(${n?16:30} ${A.y+A.h/2}) rotate(-90)" class="note mid f12">chance of no insertion (log)</text>`;
+  [[.8,BLUE,2.2,'','80%'],[.5,BLUE,2.2,'','50%'],[.3,MUT,1.8,'5 4','30%']].forEach(([sat,c,w,d,l],i)=>{
+    const kEnd=Math.min(X,-4/Math.log10(1-sat)), pE=Math.pow(1-sat,kEnd*.62);
+    s+=G('a-fade',(.3+i*.35).toFixed(2),seg(px2(0),py2(1),px2(kEnd),py2(Math.pow(1-sat,kEnd)),c,w,d)+T(FX(px2(kEnd*.62)+9),FX(py2(pE)),l,'mono start f11 halo'));});
+  s+=G('a-fade',1.4,T(A.x+A.w,A.y+12,n?'share of TA sites hit: 30, 50, 80%':'line labels: share of all TA sites that carry an insertion','note end f12'));
+  const p=points(n,A.y+A.h+66,[
+    ['Small genes stay ambiguous','With half the sites hit, a dispensable gene with 5 TA sites is empty 3% of the time; with 10 sites, 0.1%.'],
+    ['Some sites resist _Himar1_','In _M. tuberculosis_ about 9% of TA sites, mostly in the context (G/C)GNTANC(G/C), take few insertions even in neutral DNA (DeJesus and colleagues, 2017).']],1.6);
+  return {vb:n?slim(p.y):wide(p.y),s:s+p.s};
+}
+
+/* founding population of an infection: 100,000 mutants, equal abundance; expected loss = exp(-founders/mutants) */
+const FOUND=[['1,000,000 founders',10,0],['100,000 founders',1,37],['10,000 founders',.1,90]];
+let foundSel=1;
+function scBottle(n){
+  const [lab,m,lost]=FOUND[foundSel], r=rng(7), ord=[...Array(100).keys()];
+  for(let i=99;i>0;i--){const j=Math.floor(r()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]];}
+  const gone=new Set(ord.slice(0,lost)), d=n?14:18;
+  const grid=(x,y,f)=>{let g='';for(let i=0;i<100;i++){const cx=x+(i%10)*d,cy=y+Math.floor(i/10)*d,z=f&&gone.has(i);
+    g+=`<circle cx="${cx}" cy="${cy}" r="${n?4.4:5.6}" fill="${z?'none':DISP}" stroke="${z?RED:INK}" stroke-width="${z?1.1:.9}"/>`;}return g;};
+  const xa=n?28:70, xb=n?206:408, y0=62, yb=y0+9*d;
+  let s=T(xa+4.5*d,34,'inoculum','lab mid f14')+T(xb+4.5*d,34,'after the bottleneck','lab mid f14')
+    +G('a-fade',0,grid(xa,y0,false))+arrow(xa+9*d+16,y0+4.5*d,xb-16,y0+4.5*d)+G('a-fade',.6,grid(xb,y0,true));
+  if(!n)s+=T((xa+9*d+xb)/2,y0+4.5*d-12,'few cells found','note mid f12')+T((xa+9*d+xb)/2,y0+4.5*d+22,'the infection','note mid f12');
+  s+=G('a-fade',1,T(n?180:320,yb+34,`${lab}: ${m} per mutant`+(n?'':' on average'),'mono mid f12')
+    +T(n?180:320,yb+58,lost?`about ${lost}% of mutants vanish by chance`:'about 1 mutant in 20,000 vanishes by chance','lab mid'));
+  const p=points(n,yb+90,[
+    ['Equal fitness, unequal luck','Every dot is a neutral mutant from a library of 100,000. The open red circles are lost whatever gene was hit.'],
+    ['Know the founding population first','Of a billion _Vibrio cholerae_ given to rabbits, about 10,000 to 100,000 establish infection. Use smaller pools, more animals or neutral controls.']],1.2);
+  return {vb:n?slim(p.y):wide(p.y),s:s+p.s};
+}
+
+function scStats(n){
+  const rows=[['Gumbel','the longest run of empty TA sites in a gene','blind to short genes; about half of the gold standard'],
+    ['HMM','a state for every site: essential, growth defect, neutral or advantage','over 90%, if growth-defect genes are counted'],
+    ['FiTnEss','reads per gene against a fitted non-essential distribution','all of it at the relaxed (FDR) setting'],
+    ['Resampling','count differences between two conditions, by permutation','for conditions; the longest list, 1,235 genes'],
+    ['ZINB','zeros and counts together, across many conditions','for conditions; 247 genes from the same data']];
+  const t=table(n,30,['Method','What it tests',n?'In PA14':'Result in _P. aeruginosa_ PA14'],rows,n?[[14,11],[104,19],[232,18]]:[[30,12],[136,40],[388,36]]);
+  const p=points(n,t.y+18,[['Choose the test before looking','Gumbel, HMM, resampling and ZINB are in TRANSIT2; FiTnEss was built for _P. aeruginosa_. The benchmark (Van Maele and colleagues, 2026) used 115 genes that four earlier studies agree on. Check it again in your own species.']],1);
+  return {vb:n?slim(p.y):wide(p.y),s:t.s+p.s};
+}
+
+/* ---------- Part IV: beyond one gene at a time ---------- */
+const BC1='#C9A9D6', BC2='#E0C88A';
+function scRB(n){
+  const W=n?360:640, mid=W/2, y=54, tw=n?190:260, tx=mid-tw/2;
+  let s=G('a-fade',0,dsDNA(n?14:40,tx-4,y,INK,8,2)+dsDNA(tx+tw+4,W-(n?14:40),y,INK,8,3)+transposon(tx,y-9,tw,26,.9,false)
+    +T(mid-(n?40:58),y+8,'marker','gl mid')+box(mid+(n?14:20),y-9,n?60:74,26,BC1)+T(mid+(n?44:57),y+8,'barcode','gl mid')
+    +T(mid,y-20,'each transposon carries its own random 20-nt barcode','note mid f12'));
+  const xa=n?14:36, xb=n?14:344, wa=n?332:260, y1=104, H=130, y2=n?y1+H+30:104;
+  s+=G('a-fade',.5,R(xa,y1,wa,H,'card',6)+T(xa+12,y1+22,'Once per library: map','lab start f14')+T(xa+12,y1+42,'Tn-seq links barcode to site','note start f12')
+    +[['TTGCAC…','spxB'],['GACCTA…','cps2E'],['CAGTTG…','comD']].map(([b,g],i)=>T(xa+12,y1+68+i*20,b,'mono start f12')+T(xa+96,y1+68+i*20,'→','mono start f12')+T(xa+124,y1+68+i*20,g,'mono start f12 gi')).join(''));
+  s+=G('a-fade',.9,n?arrow(180,y1+H+3,180,y2-4):arrow(xa+wa+6,y1+H/2,xb-6,y1+H/2));
+  const cx=n?[150,216,290]:[128,184,240];
+  s+=G('a-fade',1.1,R(xb,y2,wa,H,'card',6)+T(xb+12,y2+22,'Every experiment after: count','lab start f14')
+    +['before','after','log₂'].map((h,i)=>T(xb+cx[i],y2+44,h,'note end f12')).join('')
+    +[['spxB',410,395],['cps2E',388,21],['comD',402,430]].map(([g,a,b],i)=>{const yy=y2+68+i*20,l=Math.log2(b/a);
+      return T(xb+12,yy,g,'mono start f12 gi')+[a,b,(l<0?'−':'+')+Math.abs(l).toFixed(1)].map((v,j)=>T(xb+cx[j],yy,v,'mono end f12')).join('');}).join(''));
+  const p=points(n,y2+H+32,[['BarSeq needs one simple PCR','Strain fitness is the log₂ change in barcode abundance; gene fitness is roughly the average over its strains.'],
+    ['What the scale bought','32 bacteria in dozens of conditions gave phenotypes to 11,779 genes that had no specific annotation (Price and colleagues, 2018).']],1.4);
+  return {vb:n?slim(p.y):wide(p.y),s:s+p.s};
+}
+
+function scDual(n){
+  const W=n?360:640, x1=n?14:40, x2=W-x1, bw=n?52:70, lw=n?28:36, y1=62, y2=n?178:172;
+  const tnA=n?34:110, tnB=W-tnA-bw-lw;
+  const bc=(x,y,t,f)=>box(x,y-8,bw,24,f)+T(x+bw/2,y+8,t,'gl mid'), lox=(x,y)=>box(x,y-8,lw,24,PAPER2)+T(x+lw/2,y+8,'lox','gl mid gi');
+  let s=T(W/2,22,'One cell, two transposons, far apart','lab mid');
+  s+=G('a-fade',.2,dsDNA(x1,tnA-3,y1,INK,8,2)+dsDNA(tnA+bw+lw+3,tnB-3,y1,INK,8)+dsDNA(tnB+bw+lw+3,x2,y1,INK,8,3)
+    +bc(tnA,y1,'code A',BC1)+lox(tnA+bw,y1)+lox(tnB,y1)+bc(tnB+lw,y1,'code B',BC2)
+    +T(W/2,y1+36,n?'too far apart for one read':'often hundreds of kilobases: no short read spans both','note mid f12'));
+  s+=G('a-fade',.9,arrow(W/2,y1+46,W/2,y2-18)+T(W/2+12,y1+(n?74:72),'induce Cre','lab start f14'));
+  const jw=lw+18, fw=2*bw+jw, fx=W/2-fw/2;
+  s+=G('a-fade',1.4,dsDNA(x1,fx-3,y2,INK,8,2)+dsDNA(fx+fw+3,x2,y2,INK,8,3)+bc(fx,y2,'code A',BC1)+box(fx+bw,y2-8,jw,24,PAPER2)+T(fx+bw+jw/2,y2+8,'lox72','gl mid gi')+bc(fx+bw+jw,y2,'code B',BC2)
+    +seg(fx,y2+26,fx+fw,y2+26,BLUE,2)+T(W/2,y2+44,'one short read names both genes','note mid f12'));
+  const p=points(n,y2+78,[['Cre joins the two barcodes','The DNA between them is excised or inverted, depending on how the transposons face. The hybrid _lox72_ site no longer recombines, so the join is permanent.'],
+    ['All against all in strain D39W','DNA from one barcoded library transforms the other: over a billion double mutants, 958,696 gene pairs covered (73% of 1.3 million) and 244 high-confidence interactions.'],
+    ['Observed against expected','Each pair is scored on its reads and on its number of distinct barcode pairs, both against what the single mutants predict.']],1.8);
+  return {vb:n?slim(p.y):wide(p.y),s:s+p.s};
+}
+
+/* schematic growth: parent, two single mutants, expected double (the less fit single), observed double */
+const PAIRS=[{k:'pbp1a + pbp2a',a:'Δpbp1a',b:'Δpbp2a',g:[1,.95,.95,.95,0],t:'Negative: synthetic lethal',d:'Two class A penicillin-binding proteins cover for each other. Either can go, but not both.'},
+  {k:'pyrG + pyrJ',a:'ΔpyrG',b:'ΔpyrJ',g:[1,.9,.95,.9,0],t:'Negative: a hidden second enzyme',d:'PyrG makes CTP from glutamine or ammonia. PyrJ, found by dual Tn-seq, uses only ammonia. Added cytidine rescues cells that lack both.'},
+  {k:'ackA + spxB',a:'ΔackA',b:'ΔspxB',g:[1,0,.95,0,.85],t:'Positive: suppression',d:'Loss of acetate kinase is lethal. Loss of pyruvate oxidase cuts H₂O₂ production by about 90% and lets the cell live without AckA.'}];
+let pairSel=0;
+function scPairs(n){
+  const P=PAIRS[pairSel], x0=n?40:90, w=n?300:480, y0=36, h=n?130:150, st=w/5, bw=n?38:58, yb=y0+h;
+  let s=`<path d="M${x0} ${y0-8} V${yb} H${x0+w}" stroke="${MUT}" stroke-width="1.3" fill="none"/>`
+    +`<text transform="translate(${x0-14} ${y0+h/2}) rotate(-90)" class="note mid f12">growth (schematic)</text>`;
+  const L=[['parent',''],[P.a,'gi'],[P.b,'gi'],['double,','','expected'],['double,','','observed']];
+  P.g.forEach((v,i)=>{const x=x0+st*i+(st-bw)/2, H=v*(h-14);
+    if(v>0)s+=G('a-grow',(.2+i*.2).toFixed(2),`<rect x="${FX(x)}" y="${FX(yb-H)}" width="${bw}" height="${FX(H)}" rx="2" fill="${i===3?'none':i===4?S2:GREY}" stroke="${INK}" stroke-width="1"${i===3?' stroke-dasharray="4 3"':''}/>`);
+    else s+=G('a-pop',(.2+i*.2).toFixed(2),mark(x+bw/2,yb-16,false));
+    s+=T(FX(x+bw/2),yb+17,L[i][0],(L[i][1]?'mono gi':'note')+' mid f11')+(L[i][2]?T(FX(x+bw/2),yb+32,L[i][2],'note mid f11'):'');});
+  const p=points(n,yb+64,[[P.t,P.d],['What counts as an interaction','The double mutant departs from expectation. Here the expected double grows like the less fit single mutant (the minimum model).']],1.2);
+  return {vb:n?slim(p.y):wide(p.y),s:s+p.s};
+}
+
+function scSup(n){
+  const D=[['Parent, delete _ackA_','a few spontaneous survivors',3],['Tn library, delete _ackA_','more than ten times as many',30],['Backcross, delete again','causal insertions enriched',62]];
+  const rad=n?38:62; let s='';
+  D.forEach(([h,c,k],i)=>{const cx=n?62:112+i*208, cy=n?64+i*108:112, r=rng(21+i);
+    let g=`<circle cx="${cx}" cy="${cy}" r="${rad}" fill="#E9DAA8" stroke="#7E8F92" stroke-width="2.4"/>`;
+    for(let j=0;j<k;j++){const a=r()*6.283,q=Math.sqrt(r())*(rad-9);g+=`<circle cx="${FX(cx+q*Math.cos(a))}" cy="${FX(cy+q*Math.sin(a))}" r="${n?2.4:3.4}" fill="${i&&j>k*.12?'#A9C4DC':'#F3EEE2'}" stroke="${INK}" stroke-width=".8"/>`;}
+    s+=G('a-pop',(.2+i*.6).toFixed(1),g);
+    s+=G('a-fade',(.4+i*.6).toFixed(1),n?badgeN(124,cy-14,i+1)+T(138,cy-9,it(h),'lab start f14')+T(116,cy+14,c,'note start f12')
+      :T(cx,32,it(h),'lab mid f14')+T(cx,cy+rad+24,c,'note mid f12'));
+    if(i<2)s+=G('a-fade',(.6+i*.6).toFixed(1),n?arrow(cx,cy+rad+5,cx,cy+108-rad-5):arrow(cx+rad+8,cy,cx+208-rad-8,cy));});
+  const ky=n?346:224;
+  s+=G('a-fade',2,`<circle cx="${n?24:196}" cy="${ky-4}" r="4" fill="#F3EEE2" stroke="${INK}" stroke-width=".8"/>`+T(n?34:206,ky,n?'spontaneous':'spontaneous mutation','note start f12')
+    +`<circle cx="${n?150:368}" cy="${ky-4}" r="4" fill="#A9C4DC" stroke="${INK}" stroke-width=".8"/>`+T(n?160:378,ky,n?'transposon insertion':'transposon insertion','note start f12'));
+  const p=points(n,ky+34,[['Why the library wins','A bypass mutation usually arises in fewer than 1 cell in 10,000. In a 2-Mb genome, an insertion in one given 1-kb gene is already there in about 1 mutant in 2,000.'],
+    ['One library, any query gene','Survivor DNA goes back into the parent, and the same gene is deleted again with a second marker. Only cells carrying the causal insertion do not need a new mutation.'],
+    ['Yield in strain D39W','Seven essential query genes; 53 of 58 candidate suppressors held up when rebuilt.']],2.2);
+  return {vb:n?slim(p.y):wide(p.y),s:s+p.s};
+}
+function badgeN(x,y,k){return `<circle cx="${x}" cy="${y}" r="8.5" fill="${BLUE}"/><text x="${x}" y="${y+4}" class="mono mid" style="font-size:12px;fill:#F3EDE0;font-weight:600">${k}</text>`;}
+
+/* where and which way the insertions sit tells how the neighbour is affected; the marker promoter has no terminator */
+const MECH=[{k:'Breaks the gene',v:'loss of function',plus:[.40,.46,.52,.57,.63],minus:[.43,.49,.55,.60,.65],gene:'spxB',
+   t:'Both orientations, inside the gene',d:'The coding sequence is cut, so direction does not matter. Insertions across _spxB_ rescue cells without _ackA_.'},
+  {k:'Reads through',v:'more transcript',plus:[.15,.19,.23,.27,.31],minus:[],gene:'arcC',
+   t:'One orientation, upstream',d:'Transcription runs out of the marker into the gene. Insertions upstream of _arcC_ raise carbamate kinase, which makes ATP from acetyl phosphate in place of AckA.'},
+  {k:'Antisense',v:'less transcript',plus:[],minus:[.71,.75,.79,.83],gene:'gene',
+   t:'Opposite orientation, downstream',d:'Transcription from the marker runs back over the gene and lowers its expression, for example when polymerases collide head on.'}];
+let mechSel=1;
+function scRead(n){
+  const M=MECH[mechSel], x0=n?16:40, x1=n?344:600, X=f=>x0+f*(x1-x0), y=112, g1=X(.37), g2=X(.68);
+  let s=T(x0,24,'marker reads →','mono start f11')+T(x0,y+100,'marker reads ←','mono start f11');
+  s+=dsDNA(x0,x1,y,INK,8,1)+`<path d="M${FX(g1)} ${y-11} H${FX(g2-14)} L${FX(g2)} ${y+4} L${FX(g2-14)} ${y+19} H${FX(g1)} Z" fill="${mechSel===0?ESS:COND}" stroke="${INK}" stroke-width="1"/>`
+    +T(FX((g1+g2)/2-4),y+8,M.gene,'mono mid f12'+(M.gene==='gene'?'':' gi'));
+  const tick=(f,up,i)=>G('a-drop',(.3+i*.1).toFixed(2),`<path d="M${FX(X(f))} ${up?y-16:y+24} v${up?-28:28}" stroke="${TN}" stroke-width="2.4"/><path d="M${FX(X(f))} ${up?y-44:y+52} h${up?7:-7} m${up?-3:3} -3 l${up?3:-3} 3 l${up?-3:3} 3" stroke="${TN}" stroke-width="1.5" fill="none"/>`);
+  M.plus.forEach((f,i)=>{s+=tick(f,true,i);});M.minus.forEach((f,i)=>{s+=tick(f,false,i);});
+  if(mechSel===1)s+=G('a-fade',1.1,wave(X(.34),X(.66),y-24)+arrow(X(.66),y-24,X(.70),y-24)+T(FX(X(.52)),y-36,'extra mRNA','note mid f12'));
+  if(mechSel===2)s+=G('a-fade',1.1,wave(X(.69),X(.40),y+34)+arrow(X(.40),y+34,X(.36),y+34)+T(FX(X(.53)),y+56,'antisense RNA','note mid f12'));
+  s+=G('a-fade',1.3,T(n?180:320,y+128,`effect on the gene: ${M.v}`,'lab mid'));
+  const p=points(n,y+160,[[M.t,M.d],['Before naming the suppressor','More than half of the confirmed hits probably act through the marker promoter on a neighbour. Rebuild the mutant, then add back or overexpress the suspected gene.']],1.4);
+  return {vb:n?slim(p.y):wide(p.y),s:s+p.s};
+}
+
+function scContext(n){
+  const D=[['universal',206,'essential in every strain',ESS],['core, strain-dependent',186,'present in all, essential in some',COND],['accessory',128,'essential where present',DISP]];
+  const x0=n?16:216, sc=n?1.15:1.35;
+  let s=T(n?16:34,24,it(n?'Essential genes in 36 _S. pneumoniae_ strains':'Essential genes across 36 clinical _S. pneumoniae_ strains'),'lab start f14');
+  D.forEach(([l,v,d,f],i)=>{const y=n?62+i*56:48+i*46;
+    s+=G('a-fade',(.2+i*.3).toFixed(1),(n?T(x0,y-7,`${l}: ${d}`,'note start f12'):T(x0-12,y+10,l,'lab end f13')+T(x0-12,y+26,d,'note end f11'))
+      +box(x0,y,FX(v*sc),24,f)+T(FX(x0+v*sc+8),y+17,v,'mono start f12'));});
+  const p=points(n,n?238:212,[
+    ['A verdict belongs to a strain and a medium','Redundant genes, toxic intermediates and rewired pathways decide whether a loss is tolerated (Rosconi and colleagues, 2022).'],
+    ['Coverage hides real pairs','Dual Tn-seq missed the known lethal pair _pbp1a_ and _macP_, because _macP_ is too short to collect enough insertions.'],
+    ['Polarity','An insertion can change its neighbours. A marker without a terminator allows read-through downstream; antisense reading can silence an essential gene next door.'],
+    ['Confirm by hand','Clean deletion, complementation and depletion remain the test of any single call.']],1.1);
+  return {vb:n?slim(p.y):wide(p.y),s:s+p.s};
 }
 
 const NAR='Narrator';
 const S=[
  {p:1,title:'Which genes are essential?',draw:scQuestion,
-  text:"A bacterial genome holds a few thousand genes. Some can be deleted with no ill effect; others are indispensable, and which is which can change with the conditions. Testing them one at a time, by making knockout after knockout, would take years. Tn-seq tests them all at once."},
+  text:"A pneumococcal genome holds about 2,000 genes. Some can be deleted with no ill effect; others are indispensable, and which is which can change with the strain and the conditions. Knocking them out one at a time takes years. Tn-seq tests them all at once."},
  {p:1,title:'A brief history',draw:scHistory,
-  text:"Transposons, the mobile 'jumping genes' Barbara McClintock described in maize, became the tool. Pooled transposon screens appeared in the 1990s, but reading them was slow. Around 2009 several groups joined transposon mutagenesis to deep sequencing, and the method arrived under names like Tn-seq, HITS, INSeq and TraDIS."},
+  text:"Barbara McClintock described mobile genes in maize. Pooled transposon screens followed in the 1990s, and in 2009 four groups joined transposon mutagenesis to deep sequencing. Since then random barcodes have made screens cheap to repeat, and in the pneumococcus they now reach pairs of mutations (dual Tn-seq) and suppressors of essential genes (Sup-seq)."},
  {p:2,title:'The transposon',draw:scTransposon,
-  text:"The workhorse is the mariner transposon Himar1. It carries a selectable marker between two inverted terminal repeats, and it inserts only at TA dinucleotides, which are scattered densely through a genome. On insertion it duplicates the TA, leaving one copy on each side."},
+  text:"The workhorse is the mariner transposon _Himar1_. It carries a selectable marker between two inverted terminal repeats and inserts only at TA dinucleotides, duplicating the TA so that one copy sits on each side. _Himar1_ has a mild taste for some TA sites over others, which matters when an empty site is read as evidence."},
  {p:2,title:'One insertion per cell',draw:scInsert,
-  text:"A transposase drops the transposon into the chromosome at a random TA site. Each cell receives just one insertion. Wherever it lands inside a gene, it interrupts the coding sequence, so that gene is knocked out in that cell while every other gene stays intact."},
+  text:"In the pneumococcus the reaction is usually run in a tube on purified genomic DNA, which naturally competent cells then take up. Most cells end up with one insertion, and a gene hit in its central part is knocked out. Insertions close to either end may leave a working protein, so analyses often ignore the outer tenth of each gene."},
  {p:2,title:'A library of mutants',draw:scLibrary,
-  text:"Do this across a whole culture and you build a library of hundreds of thousands of mutants. Each carries a single insertion at a different site. Taken together, the pool has knockouts in nearly every non-essential gene, many times over at different TA sites."},
+  text:"Do this across a whole culture and you build a library of up to hundreds of thousands of mutants, each with one insertion at a different site. Together they hold knockouts of nearly every non-essential gene, many times over. The number of distinct mutants, not the number of cells, sets how much the screen can see."},
  {p:2,title:'Grow, then compete',draw:scGrow,
-  text:"Now grow the pool. Every mutant competes. A cell whose insertion broke a dispensable gene divides normally. A cell whose insertion broke an essential gene cannot grow at all, so it is already missing — or it is outcompeted and fades from the pool."},
+  text:"Now grow the pool. Mutants in dispensable genes divide normally; mutants in essential genes are missing from the start. Very slow mutants can vanish as well: in the first pneumococcal Tn-seq study no gene scored between zero and about half of normal fitness, so an empty gene is best called possibly essential."},
  {p:2,title:'Sequence the junctions',draw:scSeq,
-  text:"Harvest the DNA, shear it, and sequence outward from the transposon's inverted repeat into the neighbouring chromosome. Every read is part transposon, part genome. The genomic part is an address: it says exactly which TA site that insertion sits at."},
+  text:"Harvest the DNA and sequence outward from the inverted repeat into the neighbouring chromosome. Every read is part transposon, part genome, and the genomic part gives the exact TA site. Libraries cut with the enzyme MmeI leave only 16 or 17 nucleotides of genome; sheared libraries leave longer reads."},
  {p:2,title:'Map the insertions',draw:scMap,
-  text:"Map the millions of reads back to the reference genome and count them at each site. The result is a track along the chromosome: a tall stack of reads marks a TA site that tolerated an insertion, and the height reflects how many cells carried it."},
+  text:"Map the reads back to the reference genome and count them at each TA site. A stack of reads marks a site that tolerated an insertion, and its height reflects how many cells carried it. PCR jackpots and copy number near the replication origin also change the height, so counts are normalised first."},
+ {p:2,title:'The aligner matters',draw:scAlign,
+  text:"Aligners tuned for long reads can quietly drop or misplace short transposon tags. BWA-MEM needs a 19-nucleotide seed by default, longer than an MmeI tag. Bowtie handles such tags end to end. Whichever is used, look at the spread of counts per site before calling a single gene."},
  {p:3,title:'Reading essentiality',draw:scEssential,
-  text:"Now read the pattern against the genes. A gene dense with insertions could be broken without penalty: it is dispensable. A gene that sits empty, with no insertions recovered along its whole length, could not be broken in a growing cell. That silence is the signature of an essential gene."},
+  text:"Now read the pattern against the genes. A gene dense with insertions can be broken without penalty. A gene that sits empty along its whole length probably cannot, provided the library was dense enough and the gene long enough for the silence to mean something."},
+ {p:3,title:'Empty by chance',draw:scChance,
+  text:"How surprising is an empty gene? If a share s of all TA sites is hit at random, a dispensable gene with k sites is empty with probability (1 − s) to the power k. Dense libraries make even short genes readable; sparse ones do not. The curve assumes that every site is equally easy to hit, which is only roughly true."},
+ {p:3,title:'Bottlenecks imitate selection',chips:'found',draw:scBottle,
+  text:"In an animal, only a few of the injected or inhaled bacteria may found the infection. When founders are no more numerous than mutants, many mutants disappear by luck and look attenuated. Pick a founding population to see the expected loss from a library of 100,000 equally fit mutants."},
+ {p:3,title:'Choosing the statistics',draw:scStats,
+  text:"Different tests ask different questions of the same counts. Some look for gaps in one condition, others for changes between conditions. On one benchmark recovery of well-established essential genes ranged from none to all, depending on aligner and test, so the method belongs in the claim."},
  {p:3,title:'Fitness under a condition',draw:scFitness,
-  text:"Run the same pool under two conditions and compare insertion counts gene by gene. A gene whose mutants deplete in one condition is needed there. In serum, insertions in the capsule gene cps2E fall away, because the capsule protects the pneumococcus from complement — a cost it need not pay in rich medium."},
- {p:3,title:'Explore a genome',chips:true,draw:scExplore,
-  text:"Pick a gene to see its own insertion profile and the call it earns. The insertion index — the fraction of TA sites that tolerated a hit — is the number behind the verdict: near zero for essential genes, high for dispensable ones."}
+  text:"Run the same pool under two conditions and compare counts gene by gene. In this synthetic example, insertions in the capsule gene _cps2E_ fall away in serum, where the capsule limits complement attack. Tn-seq fitness can also be scaled by how much the population expanded, so that a value of 0.5 means a doubling time twice as long."},
+ {p:3,title:'Explore a genome',chips:'gene',draw:scExplore,
+  text:"Pick a gene to see its insertion profile and the call it earns. The insertion index, here the fraction of TA sites that tolerated a hit, is near zero for essential genes and high for dispensable ones. Conditional genes need a second experiment to show themselves."},
+ {p:4,title:'Barcodes: map once, count often',draw:scRB,
+  text:"Random-barcode Tn-seq (RB-TnSeq, 2015) puts a unique 20-nucleotide barcode in every transposon. One round of Tn-seq links each barcode to its site. After that, each experiment needs only a PCR across the barcodes, so dozens of conditions become affordable. The counts shown are synthetic."},
+ {p:4,title:'Dual Tn-seq',draw:scDual,
+  text:"Redundant genes hide from single-mutant screens. Dual Tn-seq (Zik and colleagues, 2025) puts two barcoded transposons in one cell and uses Cre recombinase to bring their barcodes together, so that one read identifies a double mutant. In the pneumococcus this surveyed most pairs of non-essential genes in one pool."},
+ {p:4,title:'Reading a genetic interaction',chips:'pair',draw:scPairs,
+  text:"Two genes interact when losing both has an effect that the single losses do not predict. A negative interaction points to shared or redundant work; a positive one can mean that one loss repairs the other. Pick a pneumococcal pair. Bar heights are schematic, not measurements."},
+ {p:4,title:'Sup-seq',draw:scSup,
+  text:"Sup-seq (Ng and colleagues, 2026) asks which insertions let a cell live without an essential gene. The gene is deleted in a barcoded library, the survivors’ insertions are moved into a clean parent, and the deletion is repeated. Barcode counts, compared with a control deletion at a neutral site, then name the suppressors."},
+ {p:4,title:'How an insertion suppresses',chips:'mech',draw:scRead,
+  text:"A transposon does more than break genes. Its marker promoter has no terminator, so it can also raise or lower the expression of a neighbour. The position and direction of the enriched insertions tell these cases apart. Pick a pattern."},
+ {p:4,title:'Essential, but where?',draw:scContext,
+  text:"Essentiality is a property of a gene in a strain in a medium. Across 36 pneumococcal strains, 520 genes were essential somewhere but only 206 everywhere. Every screen also has blind spots, from short genes to polar effects, so important calls are confirmed with clean mutants."}
 ];
+const CHIPSETS={gene:{list:GENES.map(g=>g.name),gi:1,get:()=>geneSel,set:k=>geneSel=k},found:{list:FOUND.map(f=>f[0]),get:()=>foundSel,set:k=>foundSel=k},
+  pair:{list:PAIRS.map(p=>p.k),gi:1,get:()=>pairSel,set:k=>pairSel=k},mech:{list:MECH.map(m=>m.k),get:()=>mechSel,set:k=>mechSel=k}};
 
 /* cover: written by tools/covers.py */
 const COVER={"src": "cover.webp", "w": 900, "h": 473};
@@ -402,7 +625,8 @@ const $=id=>document.getElementById(id);
 const stage=$('stage'), chips=$('chips'), dots=$('dots');
 let cur=0, lastNarrow=null;
 S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className=s.p>1?'p'+s.p:'';b.setAttribute('aria-label',`Scene ${i+1}: ${s.title}`);b.onclick=()=>go(i);dots.appendChild(b);});
-GENES.forEach((ge,k)=>{const b=document.createElement('button');b.type='button';b.textContent=ge.name;b.onclick=()=>{geneSel=k;render();};chips.appendChild(b);});
+function buildChips(sc){chips.innerHTML='';chips.hidden=!sc.chips;if(!sc.chips)return;const C=CHIPSETS[sc.chips];
+  C.list.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(C.gi)b.style.fontStyle='italic';b.setAttribute('aria-pressed',k===C.get());b.onclick=()=>{C.set(k);render();chips.children[k]?.focus();};chips.appendChild(b);});}
 
 function isNarrow(){return stage.parentElement.clientWidth<560;}
 function render(){
@@ -410,17 +634,16 @@ function render(){
   const out=sc.draw(n);
   stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s;
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
-  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').textContent=sc.text;
-  stage.setAttribute('aria-label',sc.title+'. '+sc.text);
-  chips.hidden=!sc.chips;
-  [...chips.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===geneSel));
+  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').innerHTML=sc.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/_([^_]+)_/g,'<i>$1</i>');
+  stage.setAttribute('aria-label',sc.title+'. '+sc.text.replace(/_/g,''));
+  buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
-  [1,2,3].forEach(k=>$('part'+k).setAttribute('aria-current',sc.p===k));
+  [1,2,3,4].forEach(k=>$('part'+k).setAttribute('aria-current',sc.p===k));
   $('prev').disabled=cur===0; $('next').disabled=cur===S.length-1;
 }
 function go(i){cur=Math.max(0,Math.min(S.length-1,i));render();}
 $('prev').onclick=()=>go(cur-1); $('next').onclick=()=>go(cur+1); $('replay').onclick=render;
-[1,2,3].forEach(k=>$('part'+k).onclick=()=>go(S.findIndex(s=>s.p===k)));
+[1,2,3,4].forEach(k=>$('part'+k).onclick=()=>go(S.findIndex(s=>s.p===k)));
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
   if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(e.key==='Home'){e.preventDefault();go(0);}else if(e.key==='End'){e.preventDefault();go(S.length-1);}});
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(isNarrow()!==lastNarrow)render();},150);});
