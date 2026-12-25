@@ -731,6 +731,7 @@ const S=[
   text:"Choose a mutation in a three-gene operon and compare the expression of genes A, B and C. Polar effects can run downstream as loss (Rho or terminator) or gain (read-out promoter), and even upstream via antisense interference. For a clean loss-of-function allele, build an in-frame markerless deletion and confirm complementation in <i>trans</i>."}
 ];
 
+const CHIPS={mut:{list:MUTS.map(m=>m.label),get:()=>mutSel,set:k=>mutSel=k},lead:{list:LEAD,get:()=>leadSel,set:k=>leadSel=k},srna:{list:SRNAS.map(c=>c.k),get:()=>srnaSel,set:k=>srnaSel=k}};
 /* cover: written by tools/covers.py */
 const COVER={"src": "cover.webp", "w": 900, "h": 365};
 if(COVER)S.unshift({p:S[0].p, title:document.title||'Plate', text:(document.querySelector('meta[name="description"]')||{}).content||'',
@@ -742,7 +743,6 @@ if(COVER){document.head.insertAdjacentHTML('beforeend','<style>.narr:has(#narr:e
   // History decks redraw their portrait plate when the photo loads, but only if it is plate 1; it is now plate 2
   if(typeof PHOTO!=='undefined'&&PHOTO.src){const im=new Image();im.onload=()=>{if(typeof cur!=='undefined'&&cur===1)render();};im.src=PHOTO.src;}}
 /* /cover */
-const CHIPS={mut:{list:MUTS.map(m=>m.label),get:()=>mutSel,set:k=>mutSel=k},lead:{list:LEAD,get:()=>leadSel,set:k=>leadSel=k},srna:{list:SRNAS.map(c=>c.k),get:()=>srnaSel,set:k=>srnaSel=k}};
 const $=id=>document.getElementById(id);
 const stage=$('stage'), chips=$('chips'), dots=$('dots');
 let cur=0, lastNarrow=null;

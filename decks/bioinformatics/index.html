@@ -687,7 +687,7 @@ const PIPE=[
  {k:'Variant calling',id:'var',in:'sorted BAM and reference',out:'variants (VCF) and consensus calls',tools:'bcftools, FreeBayes, Snippy; breseq for evolved clones; Clair3 for ONT',chk:'depth, base and mapping quality, strand bias, clonal allele frequency (≈100% in haploids)'},
  {k:'Assembly',id:'asm',in:'short, long or hybrid reads',out:'contigs (FASTA) and assembly graph (GFA)',tools:'SPAdes, Unicycler, Flye, Autocycler; MEGAHIT or metaSPAdes for metagenomes',chk:'contig count, circularity in Bandage, N50, CheckM2 completeness and contamination'},
  {k:'Annotation',id:'ann',in:'contigs, pangenomes or MAGs',out:'genes, orthologues and functions (GFF3, GenBank, FAA)',tools:'Prodigal, Bakta, NCBI PGAP; Panaroo, ggCaller; HMMER, Foldseek, DeepFRI, CLEAN',chk:'≈85–90% coding density, consistent start codons, <30% identity abstention'},
- {k:'Binning',id:'bin',in:'metagenome contigs and multi-sample coverage',out:'metagenome-assembled genomes (MAGs)',tools:'MetaBAT2, SemiBin2, VAMB, DAS Tool; CheckM2, GUNC; GTDB-Tk for taxonomy',chk:'MIMAG completeness, contamination, rRNA/tRNA count and chimerism (GUNC)'},
+ {k:'Binning',id:'bin',in:'metagenome contigs and multi-sample coverage',out:'metagenome-assembled genomes (MAGs)',tools:'MetaBAT2, SemiBin2, VAMB, DAS Tool; CheckM2, GUNC, GTDB-Tk',chk:'MIMAG completeness, contamination, rRNA/tRNA count and chimerism (GUNC)'},
  {k:'Profiling',id:'prof',in:'metagenomic reads (or 16S amplicons)',out:'taxon abundance table per sample',tools:'Kraken2 with Bracken, Sylph, MetaPhlAn 4, mOTUs; DADA2 and QIIME 2 for amplicons',chk:'database coverage of the sampled habitat; false positives at low abundance'},
  {k:'Differential abundance',id:'da',in:'count matrix and sample metadata',out:'genes or taxa with log₂ fold changes and FDR',tools:'DESeq2, edgeR, limma-voom; for microbiomes, ANCOM-BC2,\u00a0ALDEx2,\u00a0MaAsLin2',chk:'biological replicates, batch effects, compositionality and cross-method agreement'}];
 let pipeSel=0;
@@ -805,7 +805,7 @@ function scI8(n){
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 function scI9(n){
-  const L=[['$ zcat reads.fq.gz | awk \'NR%4==2\' | wc -l','# count reads'],['$ grep -c \'&gt;\' assembly.fasta','# count contigs'],['$ samtools view -c -q 30 sample.bam','# reads with MAPQ ≥ 30'],['$ snakemake --cores 8 --sdm conda','# rerun the whole pipeline']];
+  const L=[[n?'$ zcat r.fq.gz | awk \'NR%4==2\' | wc -l':'$ zcat reads.fq.gz | awk \'NR%4==2\' | wc -l','# count reads'],['$ grep -c \'&gt;\' assembly.fasta','# count contigs'],['$ samtools view -c -q 30 sample.bam','# reads with MAPQ ≥ 30'],['$ snakemake --cores 8 --sdm conda','# rerun the whole pipeline']];
   const x0=n?10:24, w=n?340:592, lh=n?38:38;
   let t=`<rect x="${x0}" y="20" width="${w}" height="${L.length*lh+24}" rx="6" fill="#2B2620"/>`;
   L.forEach(([c,m],i)=>{const y=42+i*lh;t+=n?Tc(x0+10,y,c,'#EFE8D8',12,'mono start')+Tc(x0+10,y+16,m,'#A9C49A',12,'mono start'):Tc(x0+14,y,c,'#EFE8D8',12,'mono start')+Tc(x0+40,y+16,m,'#A9C49A',12,'mono start');});
