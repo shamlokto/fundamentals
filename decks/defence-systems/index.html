@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Restriction–modification, CRISPR, abortive infection and the new anti-phage arsenal; second messengers, defence islands, and the counter-measures phages use.">
+<meta name="description" content="Restriction–modification, CRISPR–Cas, abortive infection, CBASS, Thoeris, prokaryotic viperins, bacterial gasdermins, DarTG, retrons, defence islands, phage anti-defence sponges, and the bacterial origins of eukaryotic innate immunity.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Bacterial Defence Systems">
-<meta property="og:description" content="Restriction–modification, CRISPR, abortive infection and the new anti-phage arsenal; second messengers, defence islands, and the counter-measures phages use.">
+<meta property="og:description" content="Restriction–modification, CRISPR–Cas, abortive infection, CBASS, Thoeris, prokaryotic viperins, bacterial gasdermins, DarTG, retrons, defence islands, phage anti-defence sponges, and the bacterial origins of eukaryotic innate immunity.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/defence-systems/">
 <meta name="twitter:card" content="summary">
 <title>Bacterial Defence Systems</title>
@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:11px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#F3EDE0}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -131,6 +131,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#A4473A"/></marker>
   <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2F5276"/></marker>
   <marker id="ahn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#3E5F82"/></marker>
+  <marker id="tbar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 V10" stroke="#A4473A" stroke-width="2.4"/></marker>
   <filter id="plate" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="warp"/>
     <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="wob"/>
@@ -167,7 +168,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">The anti-phage field is moving quickly; mechanisms for several recently described systems are still provisional.</p>
+  <p class="foot">Research-grade primer (Pass 2: primary literature and current models). Over 150 bacterial anti-phage defence families are now catalogued, and mechanisms for several newly described systems remain actively investigated.</p>
 </div>
 <script>
 
@@ -501,14 +502,18 @@ function keyRow(x,y,items,o={}){
   return s;}
 /* ===================== Part I · restriction and CRISPR ===================== */
 const dLine=(x,w,y,col,sw)=>`<path d="M${x} ${y} h${w}" stroke="${col||'#D6CDB8'}" stroke-width="${sw||5}" stroke-linecap="round"/>`;
+function inh(x1,y1,x2,y2,o={}){const L=Math.hypot(x2-x1,y2-y1)||1, ux=(x1-x2)/L, uy=(y1-y2)/L;
+  let s=`<path d="M${FX(x1)} ${FX(y1)} L${FX(x2)} ${FX(y2)}" stroke="${RED}" stroke-width="${o.w||1.6}" fill="none" marker-end="url(#tbar)"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;
+  if(o.drug)s+=Tc(FX(x1+ux*6+(o.dx||0)),FX(y1+uy*6+(o.dy||0)),o.drug,RED,12,'note mid');
+  return s;}
 
 function scD1(n){
   let s='';const cy=n?84:92;
   /* layered defence: phage meets a series of gates */
   const gates=[['adsorption',"receptor loss, O-antigen, capsule",CELLE],
                ['entry',"superinfection exclusion",INTC],
-               ['the genome',"restriction–modification, CRISPR, BREX",RECC],
-               ['replication',"abortive infection: the cell kills itself",PHG]];
+               ['the genome',"RM, CRISPR–Cas, BREX, viperins",RECC],
+               ['replication',"abortive infection: CBASS, Thoeris, bGSDM",PHG]];
   if(!n){
     s+=G('a-fade',0,phIcon(54,cy-18,.9));
     gates.forEach((g,i)=>{const x=130+i*126;
@@ -524,10 +529,10 @@ function scD1(n){
         +wrap(g[1],30).map((l,j)=>T(132,y+22+j*14,l,'note start f11')).join(''));});
   }
   let y=n?74+4*54+22:cy+116;
-  const b=bullets(n?24:30,y,[['Defence is layered, and most of it is not CRISPR','A given strain typically carries several systems acting at different stages. Surveys of sequenced genomes find a median of five or six anti-phage systems per genome, and CRISPR is present in well under half of bacteria.'],
-   ['Two strategies, not one','Either destroy the invading nucleic acid and survive, or detect the infection and die before the phage finishes — abortive infection sacrifices the cell to protect its clonal neighbours. The second strategy only makes sense because the neighbours are relatives.'],
-   ['Defence systems cluster in the genome','They sit together in “defence islands”, next to each other and next to mobile elements. That observation is itself a discovery tool: genes of unknown function that repeatedly appear in those islands usually turn out to be new defence systems.'],
-   ['And defence systems are themselves mobile','They move on plasmids, prophages and ICEs, which is why closely related strains differ so much in what they can resist.']],n?44:88,{d0:1.8,gap:24});
+  const b=bullets(n?24:30,y,[['Layered defence and the pan-immune system','Sequenced bacterial genomes carry a median of ≈5–6 distinct anti-phage systems (Tesson et al., 2022), while CRISPR–Cas occurs in ≈40% of bacteria. Because no single strain carries the full repertoire, immunity acts as a community-level “pan-immune system” shared across the species (Bernheim and Sorek, 2020).'],
+   ['Direct immunity vs abortive infection (Abi)','First-line systems (RM, CRISPR–Cas, BREX, prokaryotic viperins) block viral replication and preserve the host cell. Last-resort Abi systems (CBASS, Thoeris, bacterial gasdermins, retrons, DarTG) kill or arrest the infected cell before virion maturation to protect clonal neighbours.'],
+   ['Defence islands as a discovery engine','Anti-phage operons cluster in genomic “defence islands” alongside mobile elements (Makarova et al., 2011; Doron et al., 2018). Guilt-by-association searches of these islands have expanded the known arsenal to >150 defence families.'],
+   ['Mobile immunity across strains','Defence systems travel on plasmids, prophages, ICEs and phage satellites (such as P4-like satellites carrying hypervariable defence hotspots), explaining why closely related isolates differ sharply in phage susceptibility.']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
@@ -545,7 +550,7 @@ function scD2(n){
         +`<circle cx="${FX(mx2)}" cy="${FX(y2+11)}" r="4" fill="${METC}" stroke="${INK}" stroke-width=".6"/>`+ln(mx2,y2+4,mx2,y2+7,INK,.8)
         +T(FX(mx1+8),FX(y1-19),'CH₃ (N6-methyl-A)','note start f12 halo')+T(FX(mx2+8),FX(y2+21),'CH₃','note start f12 halo');}
     if(cut){const c1=sx+cw, c2=sx+5*cw, ym=(y1+y2)/2-3;
-      t+=`<path d="M${FX(c1)} ${FX(y1-15)} V${FX(ym)} H${FX(c2)} V${FX(y2+7)}" stroke="${PHG}" stroke-width="2.2" fill="none"/>`;}
+      t+=`<path d="M${FX(c1)} ${FX(y1-15)} V${FX(ym)} H${FX(c2)} V${FX(y2+7)}" stroke="${RED}" stroke-width="2.2" fill="none"/>`;}
     return t;};
   const side=(yy,l1,l2)=>n?'':T(x+W+20,yy-4,l1,'note start f13')+T(x+W+20,yy+13,l2,'note start f13');
   s+=G('a-fade',0,T(x,y-46,n?'host DNA: site methylated on both strands':'host DNA: M.EcoRI has methylated the site on both strands','note start f12')
@@ -555,15 +560,15 @@ function scD2(n){
     +site(y2,false,true)+side(y2,'staggered cut on both','strands: 5′-AATT overhangs')
     +(n?T(x,y2+32,'staggered cut, 5′-AATT overhangs','note start f12'):''));
   let yy=y2+(n?58:50);
-  const rows=[['Type I','one complex does both','EcoKI and relatives: a three-subunit enzyme recognises a bipartite site, then translocates DNA until it collides with another and cuts far away. Needs ATP and SAM.'],
-   ['Type II','separate enzyme and methylase','Short palindromic site, cut at a fixed position, no ATP needed. The cloning workhorses: EcoRI, BamHI, and every other enzyme in the freezer.'],
-   ['Type III','a pair of sites in head-to-head orientation','Cuts a short distance from the site; requires two unmethylated sites in the correct relative orientation, so a single site is not enough.'],
-   ['Type IV','cuts modified DNA instead','McrBC and GmrSD recognise methylated or glucosylated-hydroxymethyl DNA — a counter-defence against phages that modify their own genomes to evade types I–III.']];
+  const rows=[['Type I','pentameric R₂M₂S complex','EcoKI and relatives: HsdS recognises an asymmetric bipartite site; HsdR motors translocate flanking DNA using ATP until two complexes collide and cleave at variable distant sites. Needs ATP and SAM.'],
+   ['Type II','separate R and M enzymes','Palindromic recognition (EcoRI, BamHI) with fixed cleavage inside the site, or Type IIS offset cutters (BsaI, FokI) used in Golden Gate assembly. Requires Mg²⁺, no ATP.'],
+   ['Type III','two inverse sites, ATP sliding','Mod₂Res₁ complexes (e.g. EcoP15I) require two unmethylated asymmetric sites in head-to-head orientation, sliding along DNA via ATP hydrolysis to cleave ≈25–27 bp downstream.'],
+   ['Type IV','cleaves modified DNA','McrBC, GmrSD and SauUSI target 5-methylcytosine, 5-hydroxymethylcytosine or glucosylated 5hmC — a counter-defence against phages (such as T4) that hypermodify bases to evade Types I–III.']];
   const t=n?wtable(n,['Type','How it works'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,8],[80,44]],{y0:yy,d0:1})
          :wtable(n,['Type','Logic','Detail'],rows,[[24,10],[110,22],[320,44]],{y0:yy,d0:1});
-  const b=bullets(n?24:30,t.y+14,[['Self and non-self by methylation pattern','Restriction–modification is not sequence-specific immunity; it is a tag. Everything made in this cell carries the tag, everything that arrives does not. The system has no memory of what it has seen.'],
-   ['Which also makes it a barrier to your cloning','Transforming a plasmid that lacks the recipient’s methylation pattern into a strain with an active restriction system fails. Passage through a host carrying the recipient’s methyltransferases, in vitro methylation, preparing the plasmid in a dam⁻ dcm⁻ host when the recipient’s type IV systems cut methylated DNA, or a restriction-deficient recipient are ways round it.'],
-   ['And it writes the methylome','The same methyltransferases mark thousands of sites across the chromosome, and those marks regulate genes. Restriction–modification is where bacterial epigenetics comes from.']],n?44:88,{d0:2,gap:24});
+  const b=bullets(n?24:30,t.y+14,[['Self vs non-self by epigenetic tag','Restriction–modification carries no sequence memory: everything replicated in this cell receives the cognate methylome (m6A, m4C or m5C), whereas incoming unmethylated phage or plasmid DNA is cleaved.'],
+   ['The primary cloning barrier','Unmatched methylation cuts transformation efficiency by orders of magnitude (e.g. SauI in Staphylococcus aureus, DpnI/DpnII in Streptococcus pneumoniae). Plasmid artificial modification, dam⁻ dcm⁻ hosts (evading Type IV), or ΔhsdR recipients bypass the block.'],
+   ['Bacterial epigenetics and phasevarions','Orphan methyltransferases (Dam, CcrM) and phase-variable Type I/III specificity subunits (“phasevarions”) switch genome-wide methylation patterns, coupling phage defence to global gene regulation.']],n?44:88,{d0:2,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+t.s+b.s};
 }
 
@@ -585,22 +590,19 @@ function scD3(n){
     +T(FX(sx[0]),y+(n?40:25),n?'newest spacer':'newest','note mid f12 acc')+T(FX(sx[3]),y+(n?40:25),'oldest','note mid f12')
     +T(x,y+(n?58:44),n?'new spacers enter beside the leader':'new spacers are inserted beside the leader; each is a remembered piece of an invader','note start f12'));
   let yy=y+(n?74:62);
-  const steps=[['Adaptation','Cas1–Cas2 cut a piece out of the invading genome and insert it as a new spacer at the leader end of the array. A PAM next to the protospacer is required, which is how the system knows the fragment came from outside.'],
-   ['Expression','The array is transcribed and processed into small crRNAs, each carrying one spacer. In type II this needs a tracrRNA and host RNase III; in types I and III a dedicated Cas endoribonuclease does it.'],
-   ['Interference','The crRNA guides an effector — Cascade plus Cas3, Cas9, Cas12, Cas13 — to a matching sequence. In types I, II and V, base pairing beside a correct PAM licenses cleavage; the same sequence inside the array has no PAM, so the cell does not cut itself. Type III instead checks that the crRNA tag does not pair with a repeat.']];
+  const steps=[['Adaptation','Cas1–Cas2 (often with Cas4 or Csn2) capture dsDNA prespacers — frequently RecBCD/AddAB degradation products from linear phage ends — and integrate them beside the leader. Primed adaptation in Type I rapidly adds new spacers against escape phages.'],
+   ['Expression','The array is transcribed into pre-crRNA and matured into single-spacer crRNAs by Cas6 (Class 1), tracrRNA + host RNase III (Type II Cas9), or the effector’s own RNase domain (Type V Cas12a, Type VI Cas13).'],
+   ['Interference','In Types I, II and V, base pairing next to a protospacer-adjacent motif (PAM) licenses target DNA cleavage while sparing the PAM-less chromosomal array. Type III (Csm/Cmr) targets nascent RNA and synthesises cyclic oligoadenylates (Cas10) to trigger Csm6/Csx1; Type VI (Cas13) drives collateral RNA cleavage and dormancy.']];
   if(n){steps.forEach((st,i)=>{const b=boxItem(16,yy,332,st[0],st[1],{num:i+1,cw:6.1});s+=G('a-fade',(1.4+i*.3).toFixed(1),b.s);yy+=b.h+9;});}
   else{steps.forEach((st,i)=>{const b=boxItem(24,yy,592,st[0],st[1],{num:i+1,cw:6.3});s+=G('a-fade',(1.4+i*.3).toFixed(1),b.s);yy+=b.h+10;});}
-  const b2=bullets(n?24:30,yy+20,[['Two classes, six main types','Class 1 systems — types I, III and IV — use a multi-subunit effector complex and account for most CRISPR in nature. Class 2 — types II, V and VI — use a single protein, which is precisely why Cas9 and Cas12a became tools.'],
-   ['Heritable, sequence-specific, and acquired','This is the only bacterial defence system with a memory. A population records the phages it has met, and that record is readable: spacer content dates and orders past encounters, and matches spacers to the phages circulating in the same environment.'],
-   ['Not only phages','CRISPR targets plasmids and ICEs as well, which makes it a genuine barrier to horizontal gene transfer — and a cost, when the element being excluded carries something useful.']],n?44:88,{d0:2.4,gap:24});
+  const b2=bullets(n?24:30,yy+20,[['Class 1 dominates nature; Class 2 built tools','Class 1 systems (Types I, III and IV) use multi-subunit effectors (Cascade–Cas3, Csm/Cmr) and represent ≈90% of natural CRISPR loci. Class 2 (Types II Cas9, V Cas12, VI Cas13) pack interference into a single multidomain protein.'],
+   ['Heritable molecular memory','CRISPR is the only adaptive bacterial immune system. Spacer arrays preserve a chronological log of past encounters (newest at the leader end), linking uncultured phages to their hosts in metagenomes.'],
+   ['Beyond phage defence','CRISPR restricts plasmids and ICEs, creating a fitness trade-off under antibiotic selection. Conversely, Tn7-like CRISPR-associated transposons (CASTs) co-opt nuclease-dead Type I or V effectors for RNA-guided DNA integration.']],n?44:88,{d0:2.4,gap:24});
   return {vb:n?slim(b2.y-6):wide(b2.y-6),s:s+b2.s};
 }
 /* ===================== Part II · the wider arsenal ===================== */
 function scD4(n){
   let s='';const y=n?50:56;
-  const cells=(x,yy,states,lab1,lab2)=>{let t='';
-    states.forEach((st,i)=>{t+=cellRod(x+i*(n?0:0),yy,0,0,{});});
-    return t;};
   /* picture: one infected cell dies, neighbours survive */
   const cx=n?180:320;
   const grid=[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]];
@@ -612,26 +614,26 @@ function scD4(n){
   s+=G('a-fade',1.3,Tc(cx,y0+dys+(n?34:40),'the infected cell dies before the phage matures;','#6A5B47',10,'note mid')
     +Tc(cx,y0+dys+(n?48:54),'its clonal neighbours are spared','#6A5B47',10,'note mid'));
   let yy=y0+dys+(n?74:80);
-  const b=bullets(n?24:30,yy,[['Abortive infection is altruistic suicide','The cell detects that infection is under way and triggers something lethal: membrane depolarisation, NAD⁺ depletion, degradation of an essential tRNA, or arrest of translation. No phage progeny are released, so the clone survives even though the individual does not.'],
-   ['Kin selection makes it work','In a colony or a biofilm the surrounding cells are near-identical, so a gene that kills its host to protect its neighbours is still favoured. This is one of the clearest cases of kin selection in bacteria.'],
-   ['Classic examples','The Rex system of λ lysogens depolarises the membrane on infection by a second phage; PrrC cleaves tRNA^Lys when phage T4 inactivates a restriction enzyme; Lit cuts translation elongation factor EF-Tu in response to a T4 capsid peptide.'],
-   [n?'Toxin–antitoxin pairs do this too':'Toxin–antitoxin pairs double as abortive infection systems','Many chromosomal TA systems are triggered by phage infection: the phage shuts down host transcription, the unstable antitoxin disappears, and the toxin stops the cell. The same mechanism that keeps a plasmid can defend a chromosome.']],n?44:88,{d0:1.6,gap:24});
+  const b=bullets(n?24:30,yy,[['Abortive infection (Abi) is regulated cell death','Upon sensing infection, the host activates a lethal effector: membrane pores (CBASS Cap effectors, bacterial gasdermins), NAD⁺ hydrolysis (Thoeris ThsA), tRNA cleavage (PrrC), or replication/translation arrest (DarTG, Type VI Cas13). No phage burst is released.'],
+   ['Kin selection in structured habitats','In colonies and biofilms, adjacent cells are clonal relatives. Sacrificing one infected cell halts local spread and protects the clone — one of the clearest cases of kin selection in prokaryotes.'],
+   ['Classic guard and sensing modules','λ RexAB depolarises the inner membrane on T4 rII superinfection; E. coli PrrC guards EcoPrrI and cleaves tRNA^Lys when T4 Stp inhibits restriction; Lit cleaves EF-Tu upon recognising the T4 major capsid Gol peptide.'],
+   ['Toxin–antitoxin pairs: the DarTG paradigm','Many chromosomal TA systems are dedicated phage defences (LeRoux and Laub, 2022). In DarTG, infection frees DarT — a DNA ADP-ribosyltransferase — which ADP-ribosylates viral DNA to halt phage replication and transcription, aborting the cycle.']],n?44:88,{d0:1.6,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 function scD5(n){
-  const rows=[['BREX','methylation-based, no cleavage','Marks host DNA like restriction–modification but blocks phage DNA replication rather than cutting it. Six genes, widespread, and invisible to a standard restriction assay.'],
-   ['DISARM','methylation plus a helicase','Related in logic to BREX: self-marking by methylation, with a DRM helicase and phospholipase-like protein doing the blocking.'],
-   ['CBASS','cyclic nucleotide signalling','A cGAS-like enzyme makes a cyclic oligonucleotide on infection; that second messenger activates an effector — a nuclease, a phospholipase, a pore — which kills the cell. Ancestral to animal cGAS–STING.'],
-   ['Thoeris','NAD⁺ depletion','ThsB, a TIR-domain protein, senses infection and makes cyclic ADP-ribose isomers; ThsA then destroys the cell’s NAD⁺. TIR domains do the same thing in plant and animal immunity.'],
-   ['Gabija, Hachiman, Lamassu, Zorya','nuclease and membrane effectors','A family of two- and three-gene systems found by looking in defence islands; most act by abortive infection, several by degrading the host genome once infection is detected.'],
-   ['Retrons','reverse transcriptase plus RNA','A reverse-transcribed msDNA guards an effector; tampering with the complex by a phage protein releases a toxin. Known as a curiosity for thirty years before their function was found.'],
-   ['Prokaryotic Argonautes','guide-directed nuclease','Use short DNA guides rather than RNA, and cleave invading DNA or trigger abortive infection. The ancestors of eukaryotic RNA interference.'],
-   ['Wadjet / JetABCD','SMC-like, plasmid-specific','Recognises small circular DNA and cuts it, defending specifically against plasmids rather than phages.']];
+  const rows=[['CBASS','cyclic oligo signalling','cGAS-like CD-NTase makes 3′3′-cGAMP or cyclic trinucleotides on infection, activating Cap nucleases, phospholipases or pores. Ancestral to animal cGAS–STING (Cohen et al., 2019).'],
+   ['Thoeris','TIR → gcADPR → NADase','TIR sensor ThsB makes 1′′-3′ gcADPR from NAD⁺; binding the ThsA SLOG domain drives SIR2 filament assembly and lethal NAD⁺ depletion (Ofir et al., 2021; Tamulaitiene et al., 2024).'],
+   ['Prokaryotic viperins','chain-terminating NTPs','Radical-SAM enzymes (pVips) convert NTPs into ddhCTP, ddhGTP or ddhUTP, terminating phage RNAP elongation (e.g. T7) without host lysis. Ancestral to human viperin (Bernheim et al., 2021).'],
+   ['Bacterial gasdermins','protease-gated pores','Caspase-like proteases cleave an inhibitory C-terminal peptide from lipidated bGSDMs, assembling ≈20–30 nm membrane-disrupting pores. Ancient root of mammalian pyroptosis (Johnson et al., 2022).'],
+   ['DarTG (TA)','viral DNA ADP-ribosylation','Phage infection liberates DarT toxin from DarG antitoxin; DarT ADP-ribosylates phage DNA to arrest viral replication and transcription, aborting infection (LeRoux et al., 2022).'],
+   ['Retrons','RT + msDNA guard complex','Reverse transcriptase makes multicopy ssDNA (msDNA) holding an effector silent; in E. coli Retron-Ec48, phage inhibition of RecBCD (λ Gam, T7 gp5.9) unleashes Abi (Millman et al., 2020).'],
+   ['BREX & DISARM','epigenetic replication block','Methylate host DNA like RM but block phage replication or entry without classic restriction cleavage; widespread and invisible to standard endonuclease assays.'],
+   ['pAgos & Wadjet','guide & plasmid surveillance','Prokaryotic Argonautes use DNA/RNA guides to cleave invaders or trigger Abi (ancestors of RNAi); SMC-like Wadjet (JetABCD) topologically senses and cleaves small circular plasmids.']];
   const t=n?wtable(n,['System','What it does'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,12],[110,40]],{y0:30})
          :wtable(n,['System','Principle','How it works'],rows,[[24,16],[180,22],[380,42]],{y0:30});
-  const b=bullets(n?24:30,t.y+14,[['Most of this was discovered after 2018','Systematic searches of defence islands, followed by cloning candidate operons into a naive host and challenging with phage, turned dozens of hypothetical proteins into named systems in a few years. The arsenal is certainly not complete.'],
-   ['The same chemistry keeps reappearing','TIR domains, cyclic nucleotide messengers, NAD⁺ destruction, gasdermin-like pore formation and Argonaute proteins are all present in bacterial defence and in plant and animal innate immunity. Innate immunity appears to be older than eukaryotes.']],n?44:88,{d0:2,gap:24});
+  const b=bullets(n?24:30,t.y+14,[['Post-2018 explosion and nucleotide depletion','Guilt-by-association discovery uncovered >150 systems, including dCTP deaminases and dGTPases that starve phage DNA synthesis, plus chemical defences (anthracyclines and other secondary metabolites) that block viral replication without killing the host.'],
+   ['Bacterial origins of eukaryotic innate immunity','cGAS–STING (CBASS), TIR signalling (Thoeris), gasdermin pyroptosis (bGSDMs), viperin chain terminators (pVips) and Argonaute RNAi (pAgos) all trace back to bacterial anti-phage immunity (Wein and Sorek, 2022).']],n?44:88,{d0:2,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:t.s+b.s};
 }
 
@@ -645,16 +647,16 @@ function scD6(n){
       +wrap(nd[1],n?14:20).map((l,j)=>T(x,y+36+j*14,l,'note mid f12')).join(''));
     if(i<2)s+=G('a-fade',(.3+i*.4).toFixed(1),arw(x+(n?46:78),y+29,x+stepW-(n?46:78),y+29,{blue:1}));});
   s+=G('a-fade',1.4,`<circle cx="${cx}" cy="${y+(n?80:84)}" r="7" fill="${METC}" fill-opacity=".6" stroke="${INK}"/>`
-    +Tc(cx,y+(n?102:106),'cGAMP, cyclic tri-AMP, cyclic ADP-ribose','#6A5B47',10,'mono mid'));
+    +Tc(cx,y+(n?102:106),n?'cGAMP, cA₃, 1′′-3′ gcADPR, cCMP':'3′3′-cGAMP, cA₃/cA₄, 1′′-3′ gcADPR, cCMP/cUMP','#6A5B47',10,'mono mid'));
   let yy=y+(n?134:142);
-  const rows=[['CBASS','a cGAS/DncV-like cyclase','cyclic di- or tri-nucleotide','phospholipase, nuclease, or a transmembrane pore'],
-   ['Thoeris','a TIR-domain protein','cyclic ADP-ribose isomer','a SIR2 domain that destroys NAD⁺'],
-   ['Type III CRISPR','Cas10, on target recognition','cyclic oligoadenylate','Csm6/Csx1, a promiscuous RNase'],
-   ['Pycsar','a pyrimidine cyclase','cyclic CMP or UMP','membrane effectors and NADases']];
+  const rows=[['CBASS','cGAS/DncV-like CD-NTase','3′3′-cGAMP, cAAA, cAAG','CapV phospholipase, Cap4/5 nuclease, or transmembrane pore'],
+   ['Thoeris','TIR-domain protein (ThsB)','1′′-3′ gcADPR (Type I)','ThsA SIR2 filament that depletes cellular NAD⁺'],
+   ['Type III CRISPR','Cas10 Palm domain','cyclic oligoadenylates (cA₄/cA₆)','Csm6/Csx1 HEPN RNase, Can1/2 nuclease, or CalpL protease'],
+   ['Pycsar','pyrimidine cyclase (PycC)','cCMP or cUMP','PycTM membrane effectors and PycTIR NADases']];
   const t=n?wtable(n,['System','Sensor → messenger → effector'],rows.map(r=>[r[0],r[1]+' → '+r[2]+' → '+r[3]]),[[10,14],[122,36]],{y0:yy,d0:1.8})
          :wtable(n,['System','Sensor','Messenger','Effector'],rows,[[24,14],[150,20],[320,18],[470,22]],{y0:yy,d0:1.8});
-  const b=bullets(n?24:30,t.y+14,[['Why a second messenger at all','It separates detection from killing. One sensor molecule can make many messengers, so a single recognition event produces a fast, amplified, all-or-nothing response — exactly what abortive infection needs, since a half-hearted response releases phage.'],
-   ['And it allows the phage a target','Several phages encode “sponge” proteins or nucleases that degrade the messenger, which is a clean demonstration that the messenger is the signal and not a by-product.']],n?44:88,{d0:2.4,gap:24});
+  const b=bullets(n?24:30,t.y+14,[['Signal amplification and all-or-nothing commitment','Separating detection from execution lets one activated cyclase or TIR enzyme synthesise hundreds of messenger molecules, driving a rapid, irreversible switch to cell death before virion assembly finishes.'],
+   ['Intercepted by phage nucleases and sponges','Phages neutralise second-messenger immunity with cyclic-nucleotide phosphodiesterases (Acb1; Hobbs et al., 2022) and high-affinity molecular sponges (Acb2 hexamers, Tad1/Tad2; Leavitt et al., 2022; Huiting et al., 2023) — confirming that the messenger is the causal signal.']],n?44:88,{d0:2.4,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+t.s+b.s};
 }
 
@@ -668,32 +670,32 @@ function scD7(n){
   g.forEach((p,i)=>{s+=G('a-fade',(.3+i*.12).toFixed(2),gArrow(x+p[2]*W,y,p[3]*W-4,p[0],p[1],{h:16,fs:n?8:10}));});
   s+=G('a-fade',1.6,Tc(x,y+28,n?'known systems in colour; others grey':'known systems in colour; genes of unknown function in grey','#6A5B47',10,'mono start'));
   let yy=y+(n?52:56);
-  const b=bullets(n?24:30,yy,[['Guilt by association','Defence systems cluster. If a hypothetical gene family sits inside defence islands far more often than chance allows, across thousands of genomes, it is probably a defence system — and the prediction can be tested directly by cloning it into a naive strain and challenging with phage.'],
-   ['That is how the field was opened','Doron and colleagues used exactly this logic in 2018 to discover nine new anti-phage systems and one, Wadjet, against plasmids. The same approach has since produced more than a hundred.'],
-   ['Islands are also where the elements are','Defence islands sit in prophages, ICEs and plasmids, so defence systems are among the most horizontally mobile genes in bacteria. A strain’s resistance profile against phages is largely accessory genome.'],
-   ['And the phages carry counter-measures in the same way','Anti-CRISPR and anti-restriction genes cluster in phage genomes, often beside each other, and can be found by the same guilt-by-association argument run in reverse.']],n?44:88,{d0:1.8,gap:24});
+  const b=bullets(n?24:30,yy,[['Guilt by association','Genes of unknown function that repeatedly co-localise with known RM, CRISPR or Abi loci across thousands of genomes are strong defence candidates — tested directly by cloning candidate operons into naive E. coli or B. subtilis and challenging with phage panels.'],
+   ['From ten systems to over 150','Doron et al. (2018) validated nine anti-phage systems (including Thoeris, Zorya, Gabija, Lamassu, Hachiman) and plasmid-targeting Wadjet. Subsequent screens uncovered CBASS, retrons, viperins, bGSDMs, dNTP depletases and >150 distinct families.'],
+   ['Mobile defence hotspots','Defence islands reside inside prophages, ICEs, plasmids and phage satellites (such as P4-like satellites carrying hypervariable defence cassettes), making a strain’s anti-phage profile largely accessory genome.'],
+   ['Anti-defence islands in phages','Phages mirror this organisation: anti-CRISPR (acr), anti-RM (ocr, ardA) and anti-CBASS/Thoeris (acb, tad) genes cluster in phage anti-defence islands beside conserved regulators (aca), enabling guilt-by-association discovery in reverse.']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 /* ===================== Part III · the arms race ===================== */
 function scD8(n){
-  const rows=[['Avoid the site','lose or modify the recognition sequence','Phages under restriction pressure lose sites by point mutation; genomes of phages that infect heavily restricting hosts are measurably depleted of common recognition sequences.'],
-   ['Mask the genome','modify every base','T-even phages glucosylate hydroxymethyl-cytosine; others carry their own methyltransferase and methylate the injected genome before the host can cut it. This is what type IV enzymes evolved to counter.'],
-   ['Block the enzyme','a protein decoy','Ocr of phage T7 is a DNA mimic: a highly acidic dimer the shape and charge of bent B-DNA that occupies type I restriction enzymes. ArdA proteins on conjugative plasmids do the same job for incoming plasmid DNA.'],
-   ['Block CRISPR','anti-CRISPR proteins','Small, unrelated proteins that bind the effector, block PAM recognition, occupy the DNA-binding groove, or enzymatically degrade the cyclic messenger. More than a hundred families are known, and none resemble one another.'],
-   ['Degrade the signal','sponge the messenger','Phage proteins that bind or hydrolyse cyclic nucleotides neutralise CBASS, Thoeris and type III CRISPR by removing the second messenger.'],
-   ['Hide in a shell','nucleus-like compartments','Jumbo phages of Pseudomonas build a proteinaceous shell around the replicating phage genome that excludes host nucleases entirely — physical, not biochemical, evasion.']];
+  const rows=[['Avoid the site','palindrome & PAM loss','Phages under RM or CRISPR pressure are depleted of common recognition sites; escape mutants arise by single-base changes in the protospacer seed or PAM.'],
+   ['Mask the genome','hypermodified bases','T-even phages replace cytosine with glucosylated 5-hydroxymethylcytosine (g5hmC); others encode orphan methyltransferases or deazapurines — provoking host Type IV nucleases (McrBC, GmrSD).'],
+   ['Block the enzyme','DNA-mimic decoys','T7 Ocr and conjugative-plasmid ArdA are acidic dimers shaped like bent B-DNA that jam Type I RM complexes; T4 Stp inhibits EcoPrrI (guarded in turn by PrrC).'],
+   ['Block CRISPR','anti-CRISPRs (Acr)','Over 100 unrelated small protein families block PAM recognition, lock Cas9/Cascade active sites, prevent DNA loading, or cleave cOA signals (ring nucleases such as AcrIII-1).'],
+   ['Intercept the signal','nucleases & sponges','Acb1 hydrolyses CBASS/Pycsar cyclic nucleotides (Hobbs et al., 2022); hexameric Acb2 and Tad1/Tad2 act as sponges sequestering cGAMP, cA₃ and 1′′-3′ gcADPR — some blocking both CBASS and Thoeris.'],
+   ['Hide in a shell','Chimallin phage nucleus','Chimalliviridae jumbo phages (Pseudomonas ΦKZ, E. coli Goslar) enclose replicating DNA in a ChmA protein lattice (<2 nm pores) that physically excludes RM and DNA-targeting CRISPR–Cas.']];
   const t=n?wtable(n,['Counter-measure','How it works'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,14],[122,37]],{y0:30})
          :wtable(n,['Counter-measure','Strategy','How it works'],rows,[[24,14],[150,20],[320,44]],{y0:30});
-  const p=para(n?16:24,t.y+14,'Every defence has a counter-measure, and several counter-measures have counter-counter-measures. This is not an argument that defence is futile: it is the reason both sides carry so many systems at once, and the reason defence genes are among the fastest-evolving in any genome.',n?50:92,'note start f13',17,1.8);
+  const p=para(n?16:24,t.y+14,'Every defence has a counter-measure, and counter-measures in turn select for second-tier defences — from Type IV nucleases that cut modified phage DNA to guard systems (PrrC, Retron-Ec48) that fire when a phage disables a first-line defence.',n?50:92,'note start f13',17,1.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 
 function scD9(n){
   let s='';const y=n?48:54;
-  const items=[['Autoimmunity',PHG,'A CRISPR spacer matching the host chromosome is lethal. Self-targeting spacers are found in real genomes, and are usually accompanied by an inactivated cas operon or an anti-CRISPR-carrying prophage.'],
-   ['Lost opportunities',TNC,'Defence excludes useful DNA as readily as harmful DNA. A strain with an active restriction system or a matching CRISPR spacer cannot easily acquire a resistance plasmid — which is good for us and bad for the strain.'],
-   ['Direct cost',CORE,'Expressing several systems costs resources, and abortive infection kills cells. In the absence of phage, defence genes are lost, which is why carriage is patchy even within a species.'],
-   ['Autoimmune accidents',INTC,'Restriction systems kill the cell if methylation falls behind replication; CBASS and TA systems can fire spuriously. Several systems are tightly repressed until infection is detected for exactly this reason.']];
+  const items=[['Autoimmunity',PHG,'A self-targeting CRISPR spacer matching the host chromosome is lethal. Surviving genomes with self-spacers almost always carry a disrupted cas operon or a prophage-encoded anti-CRISPR.'],
+   ['Blocked HGT',TNC,'RM and CRISPR exclude beneficial mobile DNA as readily as phages, blocking acquisition of antibiotic-resistance or metabolic plasmids — creating a sharp fitness trade-off under drug pressure.'],
+   ['Metabolic & Abi cost',CORE,'Expressing multiple operons drains resources, and Abi kills infected cells. In phage-free environments defence loci are rapidly lost, explaining patchy carriage within a species.'],
+   ['Spurious firing',INTC,'Restriction kills the cell if methylation lags replication; CBASS, bGSDMs and TA toxins can fire accidentally. Tight transcriptional repression or guard gating prevents self-destruction.']];
   if(!n){items.forEach((it,i)=>{const cx=88+i*156;
     s+=G('a-fade',(i*.35).toFixed(2),`<circle cx="${cx}" cy="${y+26}" r="22" fill="${it[1]}" fill-opacity=".25" stroke="${it[1]}" stroke-width="2"/>`
       +T(cx,y+68,it[0],'cname mid f13')
@@ -705,32 +707,34 @@ function scD9(n){
       +T(50,yy+8,it[0],'cname start f13')
       +L.map((l,j)=>T(16,yy+30+j*15,l,'note start f11')).join(''));
     yy+=36+L.length*15+12;});}
-  const b=bullets(n?24:30,yy,[['Defence is regulated, not constitutive','Many systems are kept off until infection is sensed, and some are phase-variable: an invertible promoter or a phase-variable methyltransferase switches defence on in part of the population. The colony hedges rather than committing.'],
-   ['Which is why phage resistance looks so variable','Two isolates of the same clone can differ completely in which phages they resist, because the systems sit on mobile elements and several of them are switched stochastically.']],n?44:88,{d0:1.8,gap:24});
+  const b=bullets(n?24:30,yy,[['Regulated, guarded and phase-variable','Many systems stay silent until infection or quorum sensing (high cell density) induces them, while phase-variable Type I/III methyltransferases (“phasevarions”) and invertible promoters switch defence on in a subset of cells so the population hedges its bets.'],
+   ['Why clinical phage resistance looks so variable','Two isolates from the same clonal complex can differ completely in phage susceptibility because defence islands move horizontally and epigenetic or phase-variable switches toggle them stochastically.']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 function scD10(n){
   let s='';const y=n?30:32;
-  const rows=[['Phage therapy','Resistance to a therapeutic phage arises by every route on the previous plates. Cocktails, phages targeting essential receptors, and deliberately chosen receptor–virulence trade-offs are the practical responses.'],
-   ['Fermentation and dairy','Phage infection of starter cultures is a major industrial problem. Strain rotation is built around defence profiles, and some of the earliest CRISPR work came from Streptococcus thermophilus cultures for exactly this reason.'],
-   ['Genome editing','Cas9, Cas12a and base editors all come from class 2 CRISPR; restriction enzymes built molecular cloning; Argonautes, retrons and recombineering systems are all defence or counter-defence in origin.'],
-   ['Building strains','A strain with its restriction systems deleted takes up DNA orders of magnitude better. Conversely, adding a CRISPR system targeting a resistance gene has been proposed as a way to resensitise populations.'],
-   ['Reading genomes','Spacer content records past infections, and defence-system content predicts which phages a strain will resist. Both are now routine annotations, and tools such as PADLOC and DefenseFinder make them a single step.']];
+  const rows=[['Phage therapy','Therapeutic failure arises from receptor loss and defence islands alike. Modern trials combine cocktails, phages that force antibiotic-resensitising receptor trade-offs (e.g. OprM), and anti-defence-equipped phages.'],
+   ['Fermentation & dairy','Phage sweeps of starter cultures remain a major industrial threat. Strain rotation tracks defence profiles, and CRISPR’s adaptive role was first demonstrated in Streptococcus thermophilus dairy strains (Barrangou et al., 2007).'],
+   ['Genome editing & biotech','Restriction enzymes launched cloning; Class 2 CRISPR (Cas9, Cas12a, base/prime editors) transformed editing; prokaryotic Argonautes, retrons, CASTs and nucleotide-signalling enzymes are powering the next generation of tools.'],
+   ['Genetic tractability','Deleting native RM systems (or matching host methylation via plasmid artificial modification) raises transformation efficiency in clinical isolates by orders of magnitude.'],
+   ['Genome annotation','Spacer arrays reveal past phage encounters, while DefenseFinder and PADLOC map a genome’s full >150-family anti-phage repertoire in a single automated scan.']];
   const t=wtable(n,['Where it matters','Why'],rows,n?[[10,13],[114,38]]:[[24,16],[190,54]],{y0:y});
-  const p=para(n?16:24,t.y+14,'Restriction enzymes, Cas9, Cas12a and the λ Red recombineering system were all taken from this arms race. The systems being described now are the next set of tools, and the reason to follow the field even if phages are not your subject.',n?50:92,'note start f13',17,1.6);
+  const p=para(n?16:24,t.y+14,'Restriction enzymes, Cas9, Cas12a and λ Red recombineering all emerged from the bacteria–phage arms race. Every newly solved defence mechanism is both a window into ancient immunity and a potential molecular tool.',n?50:92,'note start f13',17,1.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 
 const DEFQ=[
- {q:'Plasmid DNA prepared from E. coli transforms a clinical isolate a thousand times worse than DNA prepared from that isolate.',a:'Restriction–modification',t:'The marker is the methylation pattern, not the sequence. DNA made in the wrong host lacks the right marks and is cut. Passage through a strain carrying the recipient’s methyltransferases, or use of a restriction-deficient derivative, restores the efficiency.'},
- {q:'Phage adsorbs and injects normally, no progeny are produced, and the infected cells lyse early and release nothing.',a:'Abortive infection',t:'The infection is detected after entry and the cell commits suicide before the phage matures. Nothing has to recognise a specific sequence; the trigger is usually some general consequence of infection, such as host shut-off.'},
- {q:'A strain resists one particular phage completely, and sequencing finds a 32 bp match to that phage in a repeat array.',a:'CRISPR–Cas',t:'Sequence-specific, heritable, and acquired. The spacer length and the flanking repeats are the giveaway. Escape mutants of the phage will carry point mutations in the protospacer or its PAM.'},
- {q:'A small circular plasmid is destroyed on entry, but phages infect normally.',a:'Wadjet',t:'A plasmid-specific system: the JetABCD complex recognises small circular DNA topologically rather than by sequence, so it defends against plasmids and leaves linear phage genomes alone.'},
- {q:'Infected cells stop growing and release no phage, and their NAD⁺ pool is gone.',a:'Thoeris, or another NADase system',t:'TIR-domain sensors making cyclic ADP-ribose, which activates a SIR2 NADase, deplete NAD⁺ and arrest the cell. The same TIR–NADase chemistry appears in plant and animal immunity.'},
- {q:'Resistance is present in about half the cells of a clonal culture, and the proportion changes over time.',a:'Phase-variable defence',t:'An invertible promoter or a phase-variable methyltransferase switches the system stochastically. The population hedges: some cells pay the cost and are protected, others do not. This is heterogeneity, not mutation.'},
- {q:'The phage genome is not cut, and does not replicate either.',a:'BREX, or a related methylation-based system',t:'BREX marks the host genome by methylation but blocks phage DNA replication rather than cleaving it. A standard restriction assay, which looks for cut DNA, sees nothing — which is why these systems were missed for so long.'},
- {q:'A phage that was restricted for several generations suddenly propagates freely on the same strain.',a:'Acquired modification, not mutation',t:'A phage that escapes restriction once is methylated by the host system during that round and its progeny are then protected on that host — but not on a different one. The classic observation of host-controlled restriction and modification, and the reason it was named that way.'}];
+ {q:'Plasmid DNA prepared from E. coli transforms a clinical isolate a thousand times worse than DNA prepared from that isolate.',a:'Restriction–modification',t:'The self-tag is the host methylation pattern, not sequence memory. DNA replicated in the wrong host lacks cognate marks and is cleaved; plasmid artificial modification, dam⁻ dcm⁻ prep (if Type IV cuts), or a ΔhsdR recipient restores transformation.'},
+ {q:'Phage adsorbs and injects normally, no progeny are produced, and the infected cells die early without a burst.',a:'Abortive infection (Abi)',t:'Infection triggers regulated host suicide before virion maturation, sparing clonal neighbours. Effectors include CBASS Cap pores/nucleases, bacterial gasdermins, Thoeris NADases, Retron-Ec48 and DarTG.'},
+ {q:'A strain resists one particular phage completely, and sequencing finds a 32 bp match to that phage inside a repeat array.',a:'CRISPR–Cas',t:'Sequence-specific, acquired and heritable immunity. The spacer length and flanking repeats are diagnostic; escape phages typically carry point mutations in the protospacer seed or PAM.'},
+ {q:'A small circular plasmid is destroyed on entry, but linear phages infect normally.',a:'Wadjet (JetABCD)',t:'An SMC-like, plasmid-specific surveillance complex that recognises small circular DNA topologically rather than by sequence, cleaving plasmids while leaving linear phage genomes untouched.'},
+ {q:'Infected cells arrest growth with no phage burst, and their cellular NAD⁺ pool collapses.',a:'Thoeris (or another TIR/SIR2 NADase)',t:'TIR-domain sensor ThsB converts NAD⁺ into 1′′-3′ gcADPR, binding the ThsA SLOG domain to drive SIR2 filament assembly and rapid NAD⁺ hydrolysis. Phage Tad1 sponges sequester the signal.'},
+ {q:'Resistance is present in about half the cells of a clonal culture, and the proportion shifts reversibly over time.',a:'Phase-variable defence (phasevarion)',t:'An invertible promoter or slipped-strand repeat in a Type I/III specificity subunit toggles defence stochastically across the population — bet-hedging heterogeneity rather than permanent mutation.'},
+ {q:'The phage genome is neither cleaved nor replicated inside the host.',a:'BREX (or DISARM)',t:'BREX methylates host DNA like RM but blocks phage DNA replication without endonucleolytic cleavage, making it invisible to classic restriction-digest assays.'},
+ {q:'A phage restricted for several generations suddenly propagates freely on the same strain, yet loses that ability after one passage on another host.',a:'Acquired epigenetic modification (RM)',t:'A rare phage that escapes restriction gets methylated by the host methyltransferase during that round, protecting its progeny on that host only — the classic host-controlled restriction–modification phenotype.'},
+ {q:'Phage T7 transcription stalls mid-infection and no burst forms, yet infected host cells survive and keep growing.',a:'Prokaryotic viperin (pVip)',t:'Radical-SAM pVips convert cellular NTPs into chain-terminating 3′-deoxy-3′,4′-didehydro nucleotides (ddhCTP, ddhGTP, ddhUTP) that poison viral RNA polymerase without killing the bacterium.'},
+ {q:'Phage infection triggers caspase-like proteolysis, followed within minutes by ≈25 nm plasma-membrane pores and rapid cell lysis.',a:'Bacterial gasdermin (bGSDM)',t:'Dedicated proteases cleave an inhibitory C-terminal peptide from lipidated bGSDMs, driving oligomerisation into large membrane-disrupting pores — the ancient bacterial ancestor of mammalian pyroptosis.'}];
 let dSel=0;
 function scD11(n){
   const q=DEFQ[dSel];let s='',y=34;
@@ -754,17 +758,17 @@ function scD11(n){
 
 const NAR='Narrator';
 const S=[
- {p:1,title:'A layered problem',draw:scD1,text:"Phages outnumber bacteria in most environments, and a bacterium carries not one defence but several, acting at different stages: before adsorption, at entry, against the injected genome, and finally by killing the infected cell outright. A typical genome carries five or six systems, and fewer than half carry CRISPR at all."},
- {p:1,title:'Restriction and modification',draw:scD2,text:"The oldest known defence distinguishes self from non-self by a methylation tag rather than by sequence memory. Everything replicated in this cell is marked; anything that arrives unmarked is cut. The same methyltransferases write marks across the chromosome, which is where bacterial epigenetics comes from."},
- {p:1,title:'CRISPR–Cas',draw:scD3,text:"CRISPR is the one system with a memory. Fragments of past invaders are stored as spacers between repeats, transcribed into guide RNAs, and used to direct a nuclease to matching sequences. Six main types are known in two classes; the single-protein class 2 effectors are the ones that became laboratory tools."},
- {p:2,title:'Abortive infection',draw:scD4,text:"If the invading genome cannot be destroyed, the cell can still deny the phage a harvest by killing itself. Membrane depolarisation, NAD⁺ depletion, tRNA cleavage and translation arrest are all used. It only makes evolutionary sense because the neighbouring cells are clonal relatives, and it is one of the clearest cases of kin selection in bacteria."},
- {p:2,title:'The new arsenal',draw:scD5,text:"Since 2018, systematic searching of defence islands has turned dozens of hypothetical operons into named anti-phage systems: BREX, DISARM, CBASS, Thoeris, Gabija, Zorya, retrons, prokaryotic Argonautes and more. Several use chemistry that reappears, unmistakably, in plant and animal innate immunity."},
- {p:2,title:'Second messengers',draw:scD6,text:"Several of the new systems share an architecture: a sensor detects infection, makes a cyclic nucleotide, and that messenger activates an effector that destroys the cell. CBASS, Thoeris, type III CRISPR and Pycsar all work this way — and CBASS is the evolutionary ancestor of the cGAS–STING pathway of animals."},
- {p:2,title:'Defence islands',draw:scD7,text:"Defence systems cluster together in the genome, beside each other and beside mobile elements. That clustering is the main reason the recent wave of discovery was possible: a hypothetical gene that keeps turning up in defence islands is probably a defence gene, and the prediction can be tested directly."},
- {p:3,title:'What the phages do about it',draw:scD8,text:"Every defence has a counter-measure. Phages lose recognition sites, modify every base in their genomes, carry DNA-mimicking decoys, encode anti-CRISPR proteins, degrade second messengers, and in the case of jumbo phages build a physical shell around their replicating genome. The counter-measures in turn provoked systems that target modified DNA."},
- {p:3,title:'The cost of defence',draw:scD9,text:"Defence is not free. CRISPR spacers that match the host are lethal; restriction systems kill cells when methylation falls behind; and every system excludes useful DNA along with harmful DNA. Most defence genes are lost when phage pressure is relaxed, and several are switched on in only part of the population."},
- {p:3,title:'Why this matters at the bench',draw:scD10,text:"Restriction enzymes, Cas9, Cas12a and recombineering all came out of this arms race, and so will the next generation of tools. More immediately: defence systems explain why a construct will not transform into a clinical isolate, and why a phage cocktail stops working after a week."},
- {p:3,title:'Which system is this?',chips:'def',draw:scD11,text:"The systems can usually be told apart from the pattern of the phenotype: whether the DNA is cut, whether the cell survives, whether resistance is specific to one phage, and whether it is heritable. Pick an observation to see what it points to."}];
+ {p:1,title:'A layered problem',draw:scD1,text:"Phages outnumber bacteria in most environments, and a bacterium stacks multiple defences across adsorption, entry, genome replication and abortive cell death. A typical genome carries five or six systems, fewer than half carry CRISPR, and mobile defence islands turn immunity into a species-wide pan-immune system."},
+ {p:1,title:'Restriction and modification',draw:scD2,text:"Restriction–modification distinguishes self from non-self by a methylation tag rather than sequence memory. Types I, II and III cleave unmethylated DNA, while Type IV nucleases counter phages that hypermodify their bases. The same methyltransferases write bacterial epigenomes and phasevarions."},
+ {p:1,title:'CRISPR–Cas',draw:scD3,text:"CRISPR–Cas is the sole adaptive bacterial defence, integrating foreign prespacers beside the leader to build a heritable memory. Class 1 multi-subunit complexes dominate nature, while single-protein Class 2 effectors (Cas9, Cas12, Cas13) became biotechnology workhorses."},
+ {p:2,title:'Abortive infection',draw:scD4,text:"When first-line defences fail, abortive infection sacrifices the infected cell before virions mature — using membrane pores, NAD⁺ depletion, tRNA cleavage or DarTG-mediated ADP-ribosylation of viral DNA. Kin selection favours this suicide because neighbours in colonies and biofilms are clonal relatives."},
+ {p:2,title:'The modern anti-phage arsenal',draw:scD5,text:"Post-2018 defence-island screens uncovered over 150 systems, including CBASS, Thoeris, prokaryotic viperins, bacterial gasdermins, DarTG, retrons, BREX, prokaryotic Argonautes and Wadjet. Many represent the direct evolutionary ancestors of plant and animal innate immunity."},
+ {p:2,title:'Second messengers',draw:scD6,text:"CBASS, Thoeris, Type III CRISPR and Pycsar decouple sensing from killing via cyclic nucleotide or gcADPR second messengers, amplifying a single detection event into irreversible cell death — and giving phages a target for Acb1 nucleases and Acb2/Tad1 molecular sponges."},
+ {p:2,title:'Defence islands',draw:scD7,text:"Anti-phage operons cluster in genomic defence islands carried by plasmids, prophages, ICEs and phage satellites. Guilt-by-association searches of these islands drove the modern wave of discovery, and the same logic in reverse uncovers clustered phage anti-defence genes."},
+ {p:3,title:'Phage counter-measures',draw:scD8,text:"Every bacterial defence selects for viral evasion: motif depletion, glucosylated 5-hydroxymethylcytosine, DNA-mimic decoys (Ocr, ArdA), over 100 anti-CRISPR families, Acb1/Acb2/Tad1 signal interceptors, and Chimallin phage nuclei. These counter-measures in turn selected for Type IV nucleases and guard immunity."},
+ {p:3,title:'The cost of defence',draw:scD9,text:"Immunity carries steep costs: self-targeting CRISPR spacers are lethal, defence restricts beneficial horizontal gene transfer, and Abi kills cells. Consequently, defence loci are lost without phage pressure and are often tightly repressed, guard-gated or switched stochastically via phasevarions."},
+ {p:3,title:'Why this matters at the bench',draw:scD10,text:"Restriction enzymes, Cas9, Cas12a and recombineering all emerged from this arms race, and retrons, Argonautes and CASTs are next. Practically, defence systems explain transformation barriers in clinical isolates, dairy starter failures and rapid phage-therapy resistance."},
+ {p:3,title:'Which system is this?',chips:'def',draw:scD11,text:"Anti-phage systems leave distinct experimental signatures: DNA cleavage, host survival, sequence specificity, NAD⁺ collapse, RNA chain termination or large membrane pores. Pick an observation to diagnose the underlying mechanism."}];
 const CHIPS={def:{list:DEFQ.map((q,i)=>String(i+1)),get:()=>dSel,set:k=>dSel=k}};
 /* cover: written by tools/covers.py */
 const COVER=null;
