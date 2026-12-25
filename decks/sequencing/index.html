@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Sanger to nanopore: how each platform holds molecules apart and detects a base, what each gets wrong, and which to choose for a given job.">
+<meta name="description" content="Sanger to nanopore and spatial omics: Illumina SBS, Element avidity, PacBio HiFi, ONT Q20+ duplex, single-cell and spatial RNA-seq, error modes and platform choice.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Next-Generation Sequencing">
-<meta property="og:description" content="Sanger to nanopore: how each platform holds molecules apart and detects a base, what each gets wrong, and which to choose for a given job.">
+<meta property="og:description" content="Sanger to nanopore and spatial omics: Illumina SBS, Element avidity, PacBio HiFi, ONT Q20+ duplex, single-cell and spatial RNA-seq, error modes and platform choice.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/sequencing/">
 <meta name="twitter:card" content="summary">
 <title>Next-Generation Sequencing</title>
@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:11px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#3A2E22}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -177,7 +177,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const SPX=/\b(E\.[ \u00a0]coli|B\.[ \u00a0]subtilis|S\.[ \u00a0]pneumoniae|P\.[ \u00a0]aeruginosa|M\.[ \u00a0]tuberculosis|K\.[ \u00a0]pneumoniae|B\.[ \u00a0]thetaiotaomicron|in[ \u00a0]situ|de[ \u00a0]novo)\b/g;
+const ital=s=>String(s).replace(SPX,m=>`<i>${m}</i>`);
+const italS=s=>String(s).replace(SPX,m=>`<tspan font-style="italic">${m}</tspan>`);
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${/\b(lab|cname)\b/.test(c)?italS(s):s}</text>`;
 const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
 const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>`;
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
@@ -477,10 +480,12 @@ function zmw(cx,by,w,h,o={}){
 function poreMemb(cx,my,o={}){
   const h=o.h||26;
   let s=`<rect x="${cx-110}" y="${my}" width="220" height="${h}" fill="#EDE0B8"/><path d="M${cx-108} ${my+3} H${cx+108} M${cx-108} ${my+h-3} H${cx+108}" stroke="#B89A5E" stroke-width="5" stroke-dasharray="0.1 7.5" stroke-linecap="round"/>`;
+  s+=T(cx-104,my-6,'cis','note start f11')+T(cx-104,my+h+16,'trans','note start f11');
   s+=`<path d="M${cx-17} ${my-3} h34 l-7 ${h+6} h-20 z" fill="#9DB4AE" stroke="${INK}" stroke-width="1.1"/>`;
   s+=`<path d="M${cx-70} ${my-30} q30 4 50 -8 q12 -7 20 2" stroke="${DNAC}" stroke-width="2.4" fill="none"/>`;
   s+=`<path d="M${cx} ${my-16} V${my+h+22}" stroke="${DNAC}" stroke-width="2.2"/>`;
-  s+=prot(cx-30,my-18,22,10,'#C99A2E','motor',{fs:8.5});
+  s+=Tc(cx-76,my-27,'3′',AXC,11,'mono end')+Tc(cx+8,my+h+24,'5′',AXC,11,'mono start');
+  s+=prot(cx-30,my-18,22,10,'#C99A2E','motor',{fs:9});
   if(o.label)s+=T(cx,my+h+40,o.label,'note mid f11');
   return s;}
 /* generic trace: pts = array of y values 0..1, drawn in a box */
@@ -510,6 +515,7 @@ function xlink(x,y,text,url,o={}){
   return `<a href="${url}" target="_blank" rel="noopener"><text x="${FX(x)}" y="${FX(y)}" class="mono ${o.a||'start'} ${o.fs||'f11'}">${text} \u2197</text></a>`;}
 const VENDOR={
   illumina:['Illumina: sequencing by synthesis, with animation','https://www.illumina.com/science/technology/next-generation-sequencing/sequencing-technology.html'],
+  element:['Element Biosciences: Avidite Base Chemistry','https://www.elementbiosciences.com/technology/avidite-base-chemistry'],
   ion:['Thermo Fisher: Ion Torrent semiconductor sequencing','https://www.thermofisher.com/sg/en/home/life-science/sequencing/next-generation-sequencing/ion-torrent-next-generation-sequencing-technology.html'],
   mgi:['MGI: DNBSEQ technology, with figures','https://global-mgitech.com/technologies/dnbseq-technology'],
   pacbio:['PacBio: the steps of SMRT sequencing','https://www.pacb.com/blog/steps-of-smrt-sequencing'],
@@ -529,9 +535,9 @@ function scN1(n){
     s+=G('a-fade',(.2+i*.22).toFixed(2),`<rect x="${x0}" y="${FX(yy)}" width="${FX(X(o[2])-x0)}" height="${n?13:15}" rx="2" fill="${o[3]}" stroke="${INK}" stroke-width=".7"/>`
       +T(x0,yy-4,o[0],'lab start '+(n?'f12':'f13'))+Tc(FX(X(o[2])+6),FX(yy+(n?11:12)),o[1],'#6A5B47',10,'mono start','600'));});
   let yb=y+OUT.length*rh+(n?2:4);
-  s+=G('a-fade',1.6,[5,7,9,11,13].map(e=>ln(FX(X(Math.pow(10,e))),yb,FX(X(Math.pow(10,e))),yb+5)+T(FX(X(Math.pow(10,e))),yb+18,'10'+SP(e),'note mid f11')).join('')+ln(x0,yb,x1,yb));
-  const BL=[['A hundred-millionfold in twenty years','A capillary machine reads 96 fragments at a time; a modern instrument reads tens of billions in one run, because the reactions are miniaturised and read in parallel rather than one lane at a time.'],['The cost followed','A human genome cost on the order of 100 million dollars in 2001 and a few hundred today. The same shift turned bacterial genomes from a thesis into an afternoon.']];
-  const b=bullets(n?20:30,yb+(n?42:46),BL,n?44:92,{d0:2,gap:24});
+  s+=G('a-fade',1.6,[5,7,9,11,13].map(e=>ln(FX(X(Math.pow(10,e))),yb,FX(X(Math.pow(10,e))),yb+5)+T(FX(X(Math.pow(10,e))),yb+18,'10'+SP(e),'note mid f11')).join('')+ln(x0,yb,x1,yb)+T((x0+x1)/2,yb+34,'bases per run (log scale)','note mid f12'));
+  const BL=[['A hundred-millionfold in twenty years','A capillary machine reads 96 fragments at a time; a modern instrument reads tens of billions in one run, because the reactions are miniaturised and read in parallel rather than one lane at a time.'],['The cost followed','A human genome cost on the order of 100 million dollars in 2001 and a few hundred today. The same shift turned bacterial genomes from a thesis into an afternoon.'],['Phred quality scores (Q)','Every base call carries a logarithmic error estimate, Q = −10 log₁₀ p: Q20 is 99% accuracy (1 error in 100), Q30 is 99.9% (1 in 1,000), Q40 is 99.99% (1 in 10,000) and Q50 is 99.999%.']];
+  const b=bullets(n?20:30,yb+(n?54:58),BL,n?44:92,{d0:2,gap:24});
   const p=para(n?16:30,b.y+4,'Output figures are order-of-magnitude, for a maximum run on a typical configuration; real yields depend on the flow cell, read length and run mode.',n?50:92,'note start f12',16,2.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+b.s+p.s};
 }
@@ -539,12 +545,13 @@ function scN1(n){
 function scN2(n){
   let s='';const x0=n?16:30;
   s+=G('a-fade',0,T(x0,30,'Chain termination, Sanger 1977','cname start f14'));
-  const ty=n?58:62, tx=n?20:40;
-  s+=G('a-fade',.3,`<path d="M${tx} ${ty} h${n?300:260}" stroke="${BB}" stroke-width="2.6"/>`
+  const ty=n?58:62, tx=n?26:46;
+  s+=G('a-fade',.3,`<path d="M${tx} ${ty} h${n?292:260}" stroke="${BB}" stroke-width="2.6"/>`
+    +Tc(tx-5,ty+4,'5′',AXC,11,'mono end')+Tc(tx+(n?292:260)+14,ty+4,'3′',AXC,11,'mono start')
     +[0,1,2,3,4,5].map(i=>Tc(tx+14+i*(n?44:38),ty-8,'ACGTAC'[i],NB['ACGTAC'[i]],12,'mono mid','600')).join('')
-    +prot(tx+(n?250:220),ty+18,22,11,'#9DB4AE','pol',{fs:9})
-    +`<circle cx="${tx+(n?290:252)}" cy="${ty}" r="7" fill="${NB.G}" stroke="${INK}"/>`+Tc(tx+(n?290:252),ty+4,'G','#F3EDE0',9,'mono mid','600')
-    +T(tx+(n?290:252),ty+46,'ddNTP: no 3′-OH,','note mid f11')+T(tx+(n?290:252),ty+60,'so the chain stops','note mid f11'));
+    +prot(tx+(n?244:220),ty+18,22,11,'#9DB4AE','pol',{fs:9})
+    +`<circle cx="${tx+(n?284:252)}" cy="${ty}" r="7" fill="${NB.G}" stroke="${INK}"/>`+Tc(tx+(n?284:252),ty+4,'G','#F3EDE0',9,'mono mid','600')
+    +T(tx+(n?266:252),ty+46,'ddNTP: no 3′-OH,','note mid f11')+T(tx+(n?266:252),ty+60,'so the chain stops','note mid f11'));
   const cy=ty+(n?112:108);
   s+=G('a-fade',.9,chroma(tx,cy,n?300:280,n?50:56,'GATTACAGC')+T(tx+(n?150:140),cy+(n?80:88),'one trace, read by eye or software','note mid f11'));
   const y=cy+(n?110:116);
@@ -580,12 +587,12 @@ function scN3(n){
 }
 
 function scN4(n){
-  const steps=[['Fragment','Sonication, enzymes, or tagmentation — a transposase that cuts and inserts adapters in one step.'],
-   ['Repair and A-tail','Blunt the ends and add a single A. It pairs with the adapter’s T overhang, so fragments cannot join each other.'],
-   ['Ligate adapters','Adapters carry the sequences that bind the flow cell, the primer sites, and the index.'],
-   ['Index','A short barcode per sample. Dual indexes on both ends let you spot and discard mis-assigned reads.'],
-   ['Amplify or not','A few PCR cycles raise yield but introduce duplicates and GC bias. PCR-free needs more input but gives flatter coverage.'],
-   ['Size-select and pool','Beads select the fragment size that suits the run, then many indexed samples are mixed into one lane.']];
+  const steps=[['Fragment','Sonication, enzymatic shearing, or Tn5 tagmentation — a transposase that cuts and inserts adapters in one step (with modest sequence preference).'],
+   ['Repair and A-tail','Blunt the ends and add a single 3′ A. It pairs with the adapter’s T overhang, stopping fragments from ligating to each other.'],
+   ['Ligate adapters','Adapters carry the sequences that bind the flow cell, the sequencing primer sites, and sample or molecular barcodes.'],
+   ['UDIs and UMIs','Unique dual indexes (UDIs) on both ends filter out index hopping. Unique molecular identifiers (UMIs) tag each original molecule to collapse PCR duplicates and call rare variants.'],
+   ['Amplify or not','PCR raises yield but adds duplicates and GC bias. PCR-free needs more input DNA but gives flatter coverage across AT-rich (S. pneumoniae) or GC-rich (P. aeruginosa) genomes.'],
+   ['Size-select and pool','SPRI beads select the fragment size that suits the run, then many indexed libraries are pooled into one lane.']];
   let s='',y=26;
   const x=n?16:24, W=n?332:292;
   if(n){steps.forEach((st,i)=>{const b=boxItem(x,y,W,st[0],st[1],{num:i+1,cw:6.1});s+=G('a-fade',(i*.3).toFixed(1),b.s);y+=b.h+9;});}
@@ -645,12 +652,39 @@ function scN6(n){
       +T(bx+2*(bw+gap),54+bh+32,'repeat for every base of the read','note mid f11'));
     my=54+bh+46;}
   let y=my+(n?10:12);
-  const rows=[['4-colour','one dye per base','older HiSeq, MiSeq'],['2-colour','red, green, both, or neither','NextSeq, NovaSeq, MiniSeq'],['1-colour','two images per cycle distinguish the four','iSeq 100']];
-  const t=wtable(n,['Chemistry','How a base is told apart','Instruments'],rows,n?[[10,10],[96,20],[244,14]]:[[30,12],[170,30],[420,24]],{y0:y,d0:2.2});
-  const b=bullets(n?20:30,t.y+12,[['Paired-end reads','After the first read the cluster is regenerated and sequenced from the other end. The two reads bracket a fragment of known approximate length, which helps across repeats and detects structural variants.'],
-   ['Phasing','A few strands in a cluster fall a base behind or jump a base ahead. The mixture grows with each cycle, which is why quality falls towards the end of a read and why read length is capped around 300 bases.']],n?44:88,{d0:2.8,gap:24});
+  const rows=[['4-colour','one dye per base','older HiSeq, MiSeq'],['2-colour','red, green, both, or neither','NextSeq, NovaSeq 6000'],['XLEAP-SBS (2-colour)','blue/green excitation; faster, higher fidelity (≈94% ≥Q30)','NovaSeq X (up to 16 Tb), NextSeq, MiSeq i100'],['1-colour','two images per cycle distinguish the four','iSeq 100']];
+  const t=wtable(n,['Chemistry','How a base is told apart','Instruments'],rows,n?[[10,10],[96,20],[244,14]]:[[30,14],[170,30],[420,24]],{y0:y,d0:2.2});
+  const b=bullets(n?20:30,t.y+12,[['Paired-end reads','After the first read the cluster is regenerated and sequenced from the other end. The two reads bracket a fragment of known approximate length, which helps across short repeats and detects structural variants.'],
+   ['Phasing and pre-phasing','A few strands in a cluster fail to cleave the 3′ block (falling a base behind) or incorporate an unblocked nucleotide (jumping ahead). The mixture grows with each cycle, capping read length near 300 bases.']],n?44:88,{d0:2.8,gap:24});
   const Lk=vendorLine(n,b.y,['illumina']);
   return {vb:n?slim(Lk.y+2):wide(Lk.y+2),s:s+t.s+b.s+Lk.s};
+}
+
+function scAvidity(n){
+  let s='',y=30;
+  s+=G('a-fade',0,T(n?16:30,y,'Separating base identification from stepping','cname start f14'));
+  const st=[['1 · Roll','Circularise and roll into a clonal polony (no PCR)'],['2 · Bind avidite','Dye-labelled multivalent polymer grips several copies at once'],['3 · Image & wash','Read the bright colour, then wash the avidite off'],['4 · Step','A second polymerase adds one unlabelled 3′-blocked base']];
+  const bw=n?158:140, bh=n?80:78, gap=n?14:12;
+  let my;
+  if(n){const bx=18;st.forEach((c,i)=>{const col=i%2,row=Math.floor(i/2),x=bx+col*(bw+gap),y0=52+row*(bh+26);
+      s+=G('a-fade',(.3+i*.35).toFixed(1),box(x,y0,bw,bh,'#E7DEC9',4)+T(x+10,y0+20,c[0],'cname start f13')
+        +wrap(c[1],Math.floor((bw-20)/6.2)).map((l,j)=>T(x+10,y0+38+j*15,l,'note start f11')).join(''));});
+    my=52+2*(bh+26)+8;}
+  else{const bx=30;st.forEach((c,i)=>{const x=bx+i*(bw+gap);
+      s+=G('a-fade',(.3+i*.35).toFixed(1),box(x,54,bw,bh,'#E7DEC9',4)+T(x+10,74,c[0],'cname start f13')
+        +wrap(c[1],Math.floor((bw-20)/6.2)).map((l,j)=>T(x+10,92+j*15,l,'note start f11')).join(''));
+      if(i<3)s+=G('a-fade',(.45+i*.35).toFixed(1),arw(x+bw+1,54+bh/2,x+bw+gap-1,54+bh/2,{w:1.2}));});
+    my=54+bh+22;}
+  const cx=n?180:320, py=my+(n?76:72);
+  s+=G('a-fade',1.6,lawn(cx-110,cx+110,py+12)+clust(cx,py+12,7,DNAC,{h:24,sp:14})
+    +`<circle cx="${cx}" cy="${py-42}" r="14" fill="${NB.C}" stroke="${INK}" stroke-width="1.1" class="tint"/>`+Tc(cx,py-38,'dye','#F3EDE0',10,'mono mid','600')
+    +[-28,-14,0,14,28].map(dx=>`<path d="M${cx} ${py-28} L${cx+dx} ${py-12}" stroke="${NB.C}" stroke-width="1.6"/>`+`<circle cx="${cx+dx}" cy="${py-12}" r="3.2" fill="${NB.A}" stroke="${INK}" stroke-width=".6"/>`).join('')
+    +T(cx,py+38,'one avidite polymer grips multiple identical copies in the polony','note mid f12'));
+  const b=bullets(n?20:30,py+62,[['Why avidity raises accuracy','Because one avidite must match several neighbouring copies at once, out-of-phase strands lack matching neighbours and fail to bind. Reagent concentration drops from micromolar to nanomolar, and each step uses an engineered polymerase optimised for its own job.'],
+   ['Q40 and beyond','Element Biosciences’ AVITI system (Arslan et al., 2024) reports >96% of bases ≥Q30 and >85% ≥Q40 (1 error in 10,000 bp) on standard Cloudbreak kits, and >70% ≥Q50 with UltraQ, with strong accuracy across homopolymers.'],
+   ['PCR-free rolling circle','Like DNBSEQ, rolling-circle amplification on the flow cell avoids exponential PCR duplicate stacking and lowers index hopping.']],n?44:88,{d0:2.2,gap:24});
+  const Lk=vendorLine(n,b.y,['element']);
+  return {vb:n?slim(Lk.y+2):wide(Lk.y+2),s:s+b.s+Lk.s};
 }
 
 function scN7(n){
@@ -658,12 +692,12 @@ function scN7(n){
   s+=G('a-fade',0,T(n?16:30,30,'A pH meter in every well','cname start f14'));
   const seqs=[['T',1],['A',2],['A',0]];
   wx.forEach((x,i)=>{s+=G('a-fade',(.3+i*.4).toFixed(1),well(x,by,ww,n?50:58,{sense:i===2?'#B9C6CE':'#9FB4C0'})
-    +Tc(x,by-(n?62:70),seqs[i][1]?('+'+seqs[i][1]+' H'+SP('+')):'no H'+SP('+'),seqs[i][1]?'#A4473A':'#6A5B47',12,'mono mid','600')
+    +Tc(x,by-(n?62:70),seqs[i][1]?('+'+seqs[i][1]+' H'+SP('+')):'no H'+SP('+'),seqs[i][1]?'#2F5276':'#6A5B47',12,'mono mid','600')
     +T(x,by+28,'flood with d'+seqs[i][0]+'TP','note mid f11')
     +(n?'':T(x,by+44,seqs[i][1]===2?'two bases: twice the signal':seqs[i][1]===1?'one base added':'no match: no signal','note mid f11')));});
   let y=by+(n?70:74);
   const px=n?20:60, pw=n?320:300;
-  s+=G('a-fade',1.6,trace(px,y,pw,n?56:62,[0,0,.3,.3,.3,.75,.75,.75,.75,.3,.3,0,0,.95,.95,.95],{step:true,col:'#A4473A'})
+  s+=G('a-fade',1.6,trace(px,y,pw,n?56:62,[0,0,.3,.3,.3,.75,.75,.75,.75,.3,.3,0,0,.95,.95,.95],{step:true,col:'#2F5276'})
     +T(px+pw/2,y+(n?80:86),'voltage steps: one, two, then four identical bases','note mid f11'));
   y+=n?104:112;
   const b=n?bullets(20,y,[['No optics at all','Each well sits on an ion-sensitive field-effect transistor from a standard semiconductor fab. Releasing a proton when a base is added shifts the voltage. There are no dyes, no lasers and no camera, so runs are fast and machines are cheap.'],
@@ -684,7 +718,7 @@ function scN8(n){
   s+=G('a-fade',.9,arw(cx+(n?44:50),cy,bx-(n?44:50),cy)+(n?Tc((cx+bx)/2,cy-28,'φ-29','#2F5276',11,'mono mid','600')+Tc((cx+bx)/2,cy-11,'polymerase','#2F5276',11,'mono mid','600'):Tc((cx+bx)/2,cy-10,'φ-29 polymerase','#2F5276',11,'mono mid','600')));
   const r=rnd(7);let ball='';
   for(let i=0;i<34;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*(n?26:30);ball+=`<circle cx="${FX(bx+Math.cos(a)*d)}" cy="${FX(cy+Math.sin(a)*d)}" r="${FX(3+r()*2)}" fill="none" stroke="${DNAC}" stroke-width="1.2" opacity=".8"/>`;}
-  s+=G('a-fade',1.3,ball+T(bx,cy+(n?44:50),'DNA nanoball: ~300 tandem copies','note mid f11'));
+  s+=G('a-fade',1.3,ball+T(bx,cy+(n?44:50),'DNA nanoball: ≈300 tandem copies','note mid f11'));
   let y=cy+(n?74:82);
   s+=G('a-fade',1.8,`<rect x="${n?20:60}" y="${y}" width="${n?320:520}" height="${n?40:46}" rx="3" fill="#DCE6E8" stroke="${GLS}"/>`
     +[...Array(n?9:14)].map((_,i)=>{const px=(n?44:92)+i*(n?34:36);return `<circle cx="${px}" cy="${y+(n?20:23)}" r="${n?9:10}" fill="#C9D6DA" stroke="${INK}" stroke-width=".8"/>`;}).join('')
@@ -720,9 +754,9 @@ function scN9(n){
     +`<path d="M${ccx+cR+(n?176:268)} ${y+cR+6} h${n?74:120}" stroke="#2F5276" stroke-width="5" stroke-linecap="round"/>`
     +T(ccx+cR+(n?213:328),y+2*cR+(n?22:26),'HiFi read, Q20+','note mid f11'));
   y+=n?2*cR+50:2*cR+54;
-  const b=bullets(n?20:30,y,[['Two modes from one chemistry','Read the insert once and you get a long, error-prone read (CLR). Make the insert short enough to go round many times and average the passes, and you get a HiFi read of 15–25 kb at about 99.9 percent accuracy.'],
-   ['Random errors, not systematic','Because the errors are mostly random indels at each pass, averaging removes them. That is why consensus works so well here.'],
-   ['The trade','HiFi costs throughput: the more passes you demand, the fewer distinct molecules you read. Instruments are also expensive and not portable.']],n?44:88,{d0:2.4,gap:24});
+  const b=bullets(n?20:30,y,[['HiFi consensus and DeepConsensus','Circularising a 15–20 kb insert lets one polymerase read it many times; neural-network polishing (DeepConsensus) lifts median accuracy to ≈Q30–Q33 (99.9%+), removing random single-pass indels.'],
+   ['Revio, Vega and SPRQ chemistry','Revio with SPRQ / SPRQ-Nx chemistry delivers 100–120 Gb of HiFi data per SMRT Cell (with multi-use SMRT Cells cutting cost), while the benchtop Vega brings the same Q30+ HiFi accuracy to smaller labs.'],
+   ['Native epigenetics and full-length RNA','Inter-pulse duration kinetics call 5mC, 6mA and 5hmC directly on native DNA without bisulphite conversion, and Kinnex concatenates cDNA or 16S amplicons for high-yield full-length isoform and microbiome reads.']],n?44:88,{d0:2.4,gap:24});
   const Lk=vendorLine(n,b.y,['pacbio','hifi']);
   return {vb:n?slim(Lk.y+2):wide(Lk.y+2),s:s+b.s+Lk.s};
 }
@@ -737,46 +771,51 @@ function scN10(n){
   let y=py+(n?110:118);
   s+=G('a-fade',1.8,arw(px+pw/2,y-10,px+pw/2,y+10,{w:1.4})+T(px+pw/2,y+30,'a neural network converts the squiggle into bases','lab mid f12'));
   y+=n?52:54;
-  const b=bullets(n?20:30,y,[['No polymerase, no copying','The native strand itself is read, so base modifications such as 5-methylcytosine and 6-methyladenine change the current and can be called directly, without bisulfite treatment.'],
-   ['Read length is set by your pipetting','Reads as long as the DNA you deliver: tens of kilobases routinely, megabases if handled gently. Nothing in the chemistry imposes a limit.'],
-   ['Accuracy has moved fast','Early pores made around 10 percent errors. R10.4 chemistry with modern basecallers reaches roughly 99 percent for single reads and higher for duplex, though homopolymers and some modified bases remain harder.'],
-   ['Portable and real time','A MinION is the size of a stapler and streams data as it runs, so a run can be stopped once enough is in hand, and adaptive sampling can reject uninteresting molecules mid-strand.']],n?44:88,{d0:2.2,gap:24});
+  const b=bullets(n?20:30,y,[['R10.4.1 Q20+ and duplex reads','The dual-reader-head R10.4.1 pore with Kit 14 chemistry and Dorado super-accurate (sup) basecalling reaches ≈99%–99.5% modal accuracy (Q20–Q23) for simplex reads. When the complement strand immediately follows the template through the same pore, duplex consensus reaches ≈99.9% (Q30) and ≥97% in homopolymers.'],
+   ['Direct DNA and RNA modifications','Because the native strand itself passes through the pore, 5mC, 6mA, 5hmC and RNA m⁶A shift the current and are called directly, with no bisulphite treatment or cDNA copying.'],
+   ['Read length is set by your pipetting','Reads are as long as the DNA you deliver: tens of kilobases routinely, and megabases with ultra-long extraction. Nothing in the chemistry imposes a ceiling.'],
+   ['Portable, real-time and adaptive','From a pocket-sized MinION to a PromethION, data stream live; adaptive sampling reverses the voltage at a single pore to eject off-target molecules mid-strand, enriching targets without wet-lab capture.']],n?44:88,{d0:2.2,gap:24});
   const Lk=vendorLine(n,b.y,['ont']);
   return {vb:n?slim(Lk.y+2):wide(Lk.y+2),s:s+b.s+Lk.s};
 }
 
 const PLAT=[
- {n:'Illumina',link:'illumina',sub:'SBS, reversible terminators',read:'2 × 150 bp typical, up to 2 × 300',acc:'~99.9% (Q30+), errors mostly substitutions',out:'up to ~16 Tb per run',time:'~1–2 days',
-  pro:['Cheapest per base by a wide margin','Very high per-base accuracy','Enormous installed base; every tool supports it','Mature multiplexing: hundreds of samples per lane'],
-  con:['Reads too short to span most repeats','GC-extreme regions covered unevenly if PCR is used','Index hopping on patterned flow cells','Large instruments, long turnaround, batching needed'],
-  use:'Variant calling, RNA-seq, Tn-seq, amplicon and metagenomic surveys, anything needing depth and accuracy.'},
- {n:'Ion Torrent',link:'ion',sub:'semiconductor, pH detection',read:'200–600 bp',acc:'~99%, indel errors in homopolymers',out:'up to ~50 Gb per run (560 chip)',time:'2–8 hours',
-  pro:['Fast runs and inexpensive instruments','No optics, so simple and robust','Good for targeted panels in clinical labs'],
-  con:['Homopolymer indels corrupt reading frames','Lower throughput than Illumina','Shrinking ecosystem and tool support'],
-  use:'Targeted clinical panels and rapid typing where turnaround beats throughput.'},
- {n:'DNBSEQ',link:'mgi',sub:'nanoballs, cPAS',read:'2 × 100 to 2 × 150 bp',acc:'~99.9%, like Illumina',out:'up to ~several Tb per run',time:'~1 day',
-  pro:['Rolling circle avoids PCR duplicate stacking','Low index hopping','Competitive pricing per gigabase'],
+ {n:'Illumina',link:'illumina',sub:'SBS / XLEAP-SBS, reversible terminators',read:'2 × 150 bp typical, up to 2 × 300',acc:'≈99.9% (≈94% ≥Q30 on XLEAP-SBS); errors mostly substitutions',out:'up to ≈16 Tb per run (NovaSeq X Plus)',time:'≈1–2 days',
+  pro:['Cheapest per base at population scale','Very high per-base accuracy and mature tools','Enormous installed base; every pipeline supports it','Mature multiplexing: hundreds of samples per lane'],
+  con:['Reads too short to span most repeats','GC-extreme regions covered unevenly if PCR is used','Index hopping on patterned flow cells (mitigated by UDIs)','Large instruments, batching needed for lowest cost'],
+  use:'Variant calling, bulk and single-cell RNA-seq, Tn-seq, spatial capture readout, anything needing depth.'},
+ {n:'Element AVITI',link:'element',sub:'Avidite Base Chemistry, rolling-circle polonies',read:'2 × 150 bp typical, up to 2 × 300',acc:'>85% ≥Q40 (≈99.99%); >70% ≥Q50 with UltraQ',out:'up to ≈600–900 Gb per dual-flow-cell run (AVITI / AVITI24)',time:'≈1–2 days',
+  pro:['Highest short-read base quality (Q40–Q50), cutting required depth','Low homopolymer error and low duplication rate (PCR-free RCA)','Low reagent consumption and competitive benchtop run cost','Minimal index hopping'],
+  con:['Short reads: same repeat-resolution limit as Illumina','Lower maximum per-run output than NovaSeq X','Smaller (though growing) third-party kit ecosystem'],
+  use:'Low-frequency somatic variant calling, PCR-free WGS, scRNA-seq and high-accuracy bacterial resequencing.'},
+ {n:'DNBSEQ',link:'mgi',sub:'DNA nanoballs, cPAS',read:'2 × 100 to 2 × 150 bp',acc:'≈99.9% (Q30+), like Illumina',out:'up to several Tb per run',time:'≈1 day',
+  pro:['Rolling circle avoids PCR duplicate stacking','Low index hopping','Competitive pricing per gigabase; powers Stereo-seq spatial arrays'],
   con:['Short reads, with the same repeat problem','Fewer third-party protocols than Illumina','Availability varies by region'],
-  use:'A drop-in alternative to Illumina for large resequencing projects.'},
- {n:'PacBio HiFi',link:'hifi',sub:'SMRT, circular consensus',read:'15–25 kb',acc:'at least 99% (Q20) by definition; typically ~99.9% (Q30)',out:'tens of Gb per SMRT cell',time:'~1 day',
-  pro:['Long and accurate at once: the best of both','Closes most bacterial genomes from one library','Detects base modifications from kinetics','Even coverage across GC extremes'],
-  con:['Expensive instrument and consumables','Lower throughput per pound than short reads','Needs high-quality, high-mass input DNA'],
-  use:'Reference-quality bacterial assemblies, plasmid and structural resolution, complex metagenome assembly.'},
- {n:'Nanopore',link:'ont',sub:'current through a protein pore',read:'10 kb to megabases',acc:'~99% single read (R10.4), higher with duplex',out:'Gb (MinION) to Tb (PromethION)',time:'minutes to 72 hours, streamed',
-  pro:['Longest reads available; limited only by DNA handling','Portable and real time; works in the field','Reads base modifications natively','Cheap entry cost; adaptive sampling enriches targets'],
-  con:['Highest raw error rate of the current platforms','Systematic errors in homopolymers and some motifs','Yield varies between flow cells and with input quality','Basecalling needs real compute'],
-  use:'Rapid outbreak typing, closing genomes, long-range structure, field and clinical metagenomics.'},
- {n:'Sanger',link:'',sub:'capillary chain termination',read:'500–1000 bp',acc:'highest for a single clean template',out:'~0.1 Mb per run (96 wells)',time:'hours',
+  use:'A high-throughput short-read alternative to Illumina for large resequencing and spatial projects.'},
+ {n:'Ion Torrent',link:'ion',sub:'semiconductor, pH detection',read:'200–600 bp',acc:'≈99%, indel errors in homopolymers',out:'up to ≈50 Gb per run (560 chip)',time:'2–8 hours',
+  pro:['Fast runs and inexpensive instruments','No optics, so simple and robust','Good for targeted panels in clinical labs'],
+  con:['Homopolymer indels corrupt reading frames','Lower throughput than Illumina or AVITI','Shrinking ecosystem and tool support'],
+  use:'Targeted clinical panels and rapid typing where turnaround beats throughput.'},
+ {n:'PacBio HiFi',link:'hifi',sub:'SMRT circular consensus (Revio / Vega, SPRQ)',read:'15–20 kb typical',acc:'≥99% (Q20) by definition; median ≈99.9%+ (Q30–Q33)',out:'100–120 Gb per Revio SMRT Cell',time:'≈1 day',
+  pro:['Long and accurate at once: best genome-wide SNV, indel and SV F1','Closes bacterial genomes and plasmids from one library','Calls 5mC, 6mA and 5hmC natively from kinetics','Even coverage across GC extremes; multi-use SMRT Cells cut cost'],
+  con:['High capital cost (Revio); Vega lowers entry price','Still pricier per gigabase than ultra-high-output short reads','Needs intact, high-molecular-weight input DNA'],
+  use:'Reference-quality bacterial and T2T eukaryotic assemblies, plasmid resolution, Kinnex full-length RNA.'},
+ {n:'Nanopore',link:'ont',sub:'ionic current through R10.4.1 pore (Kit 14, Dorado)',read:'10 kb to megabases',acc:'≈99%–99.5% simplex (Q20+); ≈99.9% duplex (Q30)',out:'Gb (MinION) to ≈14 Tb (PromethION)',time:'minutes to 72 hours, streamed',
+  pro:['Longest reads available; limited only by DNA handling','Portable and real time; adaptive sampling enriches targets live','Reads native DNA and RNA modifications directly','Low entry cost (MinION) scaling up to PromethION'],
+  con:['Residual systematic errors in certain homopolymers and modified motifs','Duplex fraction varies with library and pore loading (typically 10–25%)','Yield varies between flow cells and with input purity','Super-accurate Dorado basecalling needs GPU compute'],
+  use:'Rapid outbreak typing, closing genomes, ultra-long T2T scaffolding, direct RNA and field metagenomics.'},
+ {n:'Sanger',link:'',sub:'capillary chain termination',read:'500–1,000 bp',acc:'highest for a single clean template',out:'≈0.1 Mb per run (96 wells)',time:'hours',
   pro:['Still the reference for confirming one variant','Simple, cheap for a handful of templates','Trivially interpretable trace'],
   con:['No throughput at all by modern standards','Needs a pure template or a cloned fragment','Cannot see minor variants in a mixture'],
   use:'Confirming a construct, a clone or a single mutation; MLST in small studies.'}];
 let platSel=0;
 function scN11(n){
   const p=PLAT[platSel];let s='',y=32;
-  s+=G('a-fade',0,T(n?16:24,y,p.n,'cname start')+T(n?16:24,y+20,p.sub,'mono acc start f12'));
-  y+=40;
+  const subL=wrap(p.sub,n?36:72);
+  s+=G('a-fade',0,T(n?16:24,y,p.n,'cname start')+subL.map((l,j)=>T(n?16:24,y+20+j*16,l,'mono acc start f12')).join(''));
+  y+=24+subL.length*16;
   const specs=[['Read length',p.read],['Accuracy',p.acc],['Output',p.out],['Run time',p.time]];
-  specs.forEach((r,i)=>{const L=wrap(r[1],n?32:52);
+  specs.forEach((r,i)=>{const L=wrap(r[1],n?26:52);
     s+=G('a-fade',(.2+i*.15).toFixed(2),T(n?16:24,y,r[0],'lab start f13')+L.map((l,j)=>T(n?126:170,y+j*16,l,'note start f13')).join(''));y+=L.length*16+10;});
   y+=8;
   const colW=n?330:292, cx2=n?16:328;
@@ -817,38 +856,98 @@ function scN12(n){
 }
 
 function scN13(n){
-  const rows=[['Illumina, DNBSEQ','substitutions, at random','Easily spotted by depth: a real variant appears in most reads, an error in a few.','#8FB1CF'],
-   ['Ion Torrent','indels in homopolymers','Systematic. Depth does not rescue it, because every read makes the same mistake in the same place.','#C99A2E'],
-   ['PacBio CLR','indels, at random','Averaged away by circular consensus — which is why HiFi exists.','#9A9384'],
-   ['PacBio HiFi','few, mostly random','Residual errors cluster in long homopolymers.','#4F7A3F'],
-   ['Nanopore','indels and some substitutions','Partly systematic: certain motifs and homopolymers are consistently harder, so consensus improves but does not fully cure them.','#C17A2C']];
-  const t=wtable(n,['Platform','Typical error','Does more depth fix it?'],rows.map(r=>[r[0],r[1],r[2]]),n?[[10,12],[108,14],[214,22]]:[[30,16],[200,20],[370,42]],{y0:32});
+  const rows=[['Illumina, DNBSEQ','substitutions, at random','Easily spotted by depth: a real variant appears in most reads, an error in a few.'],
+   ['Element AVITI','very rare substitutions (Q40+)','Random and ≈10× rarer; cuts depth needed for low-frequency variants and homopolymers.'],
+   ['Ion Torrent','indels in homopolymers','Systematic. Depth does not rescue it, because every read makes the same mistake in the same place.'],
+   ['PacBio HiFi (SPRQ)','very few, mostly random','Circular consensus + DeepConsensus removes single-pass indels; residual errors sit in long homopolymers or GA microsatellites.'],
+   ['Nanopore (R10.4.1)','few indels and motif errors','Much lower than R9.4.1 (Q20+ simplex, Q30 duplex), but some methylated motifs and long homopolymers still show systematic bias.']];
+  const t=wtable(n,['Platform','Typical error','Does more depth fix it?'],rows,n?[[10,12],[108,14],[214,22]]:[[30,17],[206,20],[376,41]],{y0:32});
   let y=t.y+16;
   let s=t.s;
   s+=G('a-fade',1.4,T(n?16:30,y,'Why the distinction matters','cname start f14'));
   y+=22;
   const L=[['Random errors','disappear with coverage; a consensus of enough reads is essentially correct'],['Systematic errors','survive any coverage, and become confident wrong answers']];
   L.forEach((l,i)=>{const W=wrap(l[1],n?36:62);s+=G('a-fade',(1.6+i*.3).toFixed(1),T(n?16:30,y,l[0],'lab start f13')+W.map((w,j)=>T(n?16:190,y+(n?17:0)+j*16,w,'note start f12')).join(''));y+=(n?17:0)+W.length*16+14;});
-  const p=para(n?16:30,y+4,'In bacterial work this decides what you can trust. A systematic indel in a homopolymer introduces a frameshift that the annotation pipeline reports as a pseudogene, and it will be reported identically in every replicate — so it looks like biology, not error. This is the usual reason a long-read-only assembly is polished with short reads, or replaced by HiFi.',n?50:92,'note start f13',17,2.2);
+  const p=para(n?16:30,y+4,'In bacterial work this decides what you can trust. A systematic indel in a homopolymer introduces a frameshift that the annotation pipeline reports as a pseudogene, and it will be reported identically in every replicate — so it looks like biology, not error. R10.4.1 Q20+ duplex and PacBio HiFi largely solve this, though short-read polishing remains a useful cross-check for critical loci.',n?50:92,'note start f13',17,2.2);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
+const SCSP=[
+ {k:'scRNA-seq',h:'Single-cell RNA-seq: eukaryotes and bacteria',sub:'Cell barcode + UMI tags every transcript to its cell of origin',
+  rows:[['Droplet (10x Chromium)','One cell + one barcoded gel bead per nanolitre droplet; oligo(dT) captures eukaryotic poly(A) mRNA.'],
+   ['Split-pool (SPLiT-seq)','Fixed cells pass through 3–4 rounds of 96-well barcoding; scales to millions of cells without microfluidics.'],
+   ['Why bacteria are harder','Bacterial mRNA lacks poly(A) tails, ≈95% of RNA is rRNA, cell walls resist lysis, and each cell holds only a few hundred to a few thousand mRNAs.'],
+   ['Bacterial scRNA-seq','microSPLiT and PETRI-seq use split-pool barcoding with in situ polyadenylation or random priming (>25,000 B. subtilis or E. coli cells); ProBac-seq and BacDrop use gene-specific probes or RNase H rRNA depletion on 10x droplets.']],
+  note:'scRNA-seq resolves rare persisters, competence states, prophage induction and cell types hidden by bulk averaging — but dissociating a tissue or biofilm erases where each cell sat.'},
+ {k:'Spatial capture',h:'Spatial transcriptomics: barcoded capture arrays',sub:'Sequencing-based: unbiased whole transcriptome mapped to x,y coordinates',
+  rows:[['10x Visium','55 µm spots (multi-cell); poly(dT) or probe capture from fresh-frozen or FFPE sections, read on short-read sequencers.'],
+   ['10x Visium HD','2 µm native barcoded squares (typically binned to 8 µm); reaches single-cell scale across whole tissue sections.'],
+   ['Stereo-seq','0.22 µm DNA nanoball patterned array (DNBSEQ); subcellular spot density across centimetre-scale sections.'],
+   ['Host–microbe spatial','INVADEseq and spatial metatranscriptomics pair host capture with bacterial 16S or microbial probes to locate bacteria inside tumours or gut niches.']],
+  note:'Capture arrays survey the entire transcriptome without choosing genes in advance, but lateral RNA diffusion and lower per-gene capture sensitivity remain key trade-offs.'},
+ {k:'Spatial imaging',h:'Spatial transcriptomics: in situ fluorescence imaging',sub:'Imaging-based: subcellular resolution (50–100 nm) for targeted gene panels',
+  rows:[['MERFISH (MERSCOPE)','Combinatorial smFISH with error-robust binary barcodes across imaging rounds; ≈100 nm resolution, up to ≈1,000 genes.'],
+   ['10x Xenium','Padlock probes hybridise to mRNA, ligate and undergo rolling-circle amplification, then cyclic fluorescent decoding; ≈50 nm, up to ≈5,000 genes.'],
+   ['CosMx SMI','Cyclic in situ hybridisation on FFPE or frozen tissue; ≈50 nm resolution, 1,000+ RNA targets plus proteins.'],
+   ['Bacterial-MERFISH','Embeds fixed bacteria in a hydrogel for ≈1,000-fold volumetric expansion, resolving subcellular mRNA organisation in E. coli and B. thetaiotaomicron in mouse colon.']],
+  note:'Imaging methods achieve the highest sensitivity per transcript and true subcellular coordinates, but require pre-designed probe panels and accurate cell segmentation.'}];
+let scspSel=0;
+function scSpatial(n){
+  const c=SCSP[scspSel];
+  let s='',y=30;
+  const subL=wrap(c.sub,n?46:92);
+  s+=G('a-fade',0,T(n?16:24,y,c.h,'cname start '+(n?'f14':'f15'))+subL.map((l,j)=>T(n?16:24,y+20+j*16,l,'note start f12')).join(''));
+  /* mode-specific schematic */
+  const dy=y+20+subL.length*16+10;
+  if(scspSel===0){
+    const cx=n?180:320;
+    s+=G('a-fade',.3,`<circle cx="${cx-(n?118:190)}" cy="${dy+34}" r="24" fill="#E7DEC9" stroke="${INK}" stroke-width="1.2"/>`
+      +`<circle cx="${cx-(n?124:196)}" cy="${dy+32}" r="9" fill="#A9C49A" stroke="${INK}" stroke-width=".9"/>`
+      +`<circle cx="${cx-(n?108:180)}" cy="${dy+36}" r="7" fill="${ADP1}" stroke="${INK}" stroke-width=".9"/>`
+      +T(cx-(n?118:190),dy+72,'cell + bead','note mid f11')
+      +arw(cx-(n?88:158),dy+34,cx-(n?58:116),dy+34)
+      +box(cx-(n?52:108),dy+22,n?60:66,24,ADP1,3)+Tc(cx-(n?22:75),dy+38,'cell BC','#F3EDE0',10,'mono mid','600')
+      +box(cx+(n?8:-42),dy+22,n?36:48,24,IDX,3)+Tc(cx+(n?26:-18),dy+38,'UMI','#F3EDE0',10,'mono mid','600')
+      +box(cx+(n?44:6),dy+22,n?96:142,24,'#D9CDB0',3)+Tc(cx+(n?92:77),dy+38,'cDNA (mRNA)',INK,10,'mono mid','600')
+      +T(cx+(n?46:20),dy+72,n?'barcoded library → NGS':'barcoded library read by short-read NGS','note mid f11'));
+  }else if(scspSel===1){
+    const x0=n?28:110, w=n?304:420;
+    s+=G('a-fade',.3,`<rect x="${x0}" y="${dy+6}" width="${w}" height="24" rx="10" fill="#E7A99B" opacity=".55" stroke="${INK}" stroke-width="1"/>`
+      +T(x0+w/2,dy+22,'permeabilised tissue section','lab mid f12')
+      +`<rect x="${x0}" y="${dy+44}" width="${w}" height="22" rx="3" fill="#DCE6E8" stroke="${GLS}" stroke-width="1.1"/>`
+      +[...Array(n?9:13)].map((_,i)=>{const px=x0+18+i*((w-36)/(n?8:12));return `<circle cx="${FX(px)}" cy="${dy+55}" r="5.5" fill="${i%3===0?ADP1:i%3===1?IDX:ADP2}" stroke="${INK}" stroke-width=".6"/>`+`<path d="M${FX(px)} ${dy+31} v11" stroke="${RNAC}" stroke-width="1.5"/>`;}).join('')
+      +T(x0+w/2,dy+82,n?'barcoded (x, y) spots capture mRNA → NGS':'spatially barcoded spots (x, y) capture mRNA → sequence on NGS','note mid f11'));
+  }else{
+    const cx=n?180:320;
+    const cols=[NB.A,NB.C,NB.G,ADP1];
+    s+=G('a-fade',.3,[0,1,2].map(r=>{const bx=cx+(r-1)*(n?104:156);
+      return `<rect x="${bx-(n?42:58)}" y="${dy+8}" width="${n?84:116}" height="48" rx="6" fill="#E7DEC9" stroke="${INK}" stroke-width="1"/>`
+        +`<circle cx="${bx-(n?16:22)}" cy="${dy+26}" r="5" fill="${cols[(r)%4]}"/><circle cx="${bx+(n?14:20)}" cy="${dy+38}" r="5" fill="${cols[(r+2)%4]}"/>`
+        +T(bx,dy+72,`cycle ${r+1}`,'mono mid f11');}).join('')
+      +T(cx,dy+90,n?'colour code across cycles identifies transcripts':'colour code across cycles identifies each transcript in situ','note mid f11'));
+  }
+  const t=wtable(n,['Method','Principle and resolution'],c.rows,n?[[10,14],[124,30]]:[[24,18],[184,56]],{y0:dy+(scspSel===2?112:104),d0:.6});
+  const p=para(n?16:24,t.y+12,c.note,n?50:92,'note start f13',17,1.2);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
+}
+
 const TASKS=[
- {q:'Resequence 200 isolates to find SNPs',pick:'Illumina (or DNBSEQ)',why:'You need accuracy and cost per sample, not read length. A reference already exists, so short reads map cleanly, and hundreds of indexed libraries share one lane.',note:'Aim for 30–50× depth; more buys little for haploid SNP calling.'},
- {q:'Close one genome to a single circular contig',pick:'Nanopore or PacBio HiFi',why:'Only reads long enough to span rRNA operons and insertion sequences can order the repeats. HiFi usually closes it from one library; nanopore does too, and costs less to start.',note:'Nanopore-only assemblies are often polished; HiFi generally needs no short-read polishing.'},
- {q:'Type an outbreak in the middle of it',pick:'Nanopore',why:'Data stream from the first minutes, the device is portable, and a run can stop as soon as the answer is clear. Hours instead of days matters when the question is whether two patients share a strain.',note:'Confirm anything consequential afterwards with higher-accuracy data.'},
- {q:'Find plasmids and which genes sit on them',pick:'Nanopore or PacBio HiFi',why:'Resistance genes usually lie in repeat-rich mobile elements. Short reads tell you a gene is present but not what it sits on, which is exactly what matters for transmissibility.',note:'A hybrid assembly (long for structure, short for base accuracy) remains a common compromise.'},
- {q:'Measure gene expression (RNA-seq)',pick:'Illumina',why:'Counting needs many reads, not long ones, and depth per pound is what determines the smallest change you can detect.',note:'Long-read RNA-seq is worth it when you care about operon structure or full-length transcripts.'},
- {q:'Tn-seq or any counting screen',pick:'Illumina',why:'The read only has to identify an insertion site. Everything depends on counting millions of them accurately and cheaply.',note:'Short single-end reads are usually enough; spend the budget on depth and replicates.'},
- {q:'Profile a complex microbial community',pick:'Depends on the question',why:'Amplicon surveys of 16S run cheaply on Illumina, but short reads resolve poorly below genus. Long reads sequence the whole rRNA operon or assemble genomes straight from the sample.',note:'Shotgun metagenomics with long reads recovers far more complete genomes from a community.'},
- {q:'Confirm one mutation in a clone',pick:'Sanger',why:'For a single pure template it is faster, cheaper and easier to read than setting up any run. The trace is interpretable by eye.',note:'Still the standard for checking a construct before you trust it.'},
- {q:'Map DNA methylation across a genome',pick:'Nanopore or PacBio',why:'Both read modifications from the native molecule, with no bisulfite conversion or special library. Nanopore sees them in the current; PacBio infers them from polymerase kinetics.',note:'Bacterial methylomes identify restriction-modification systems and reveal phase variation.'}];
+ {q:'Resequence 200 isolates to find SNPs',pick:'Illumina, Element AVITI or DNBSEQ',why:'You need accuracy and low cost per sample, not read length. A reference already exists, so short reads map cleanly, and hundreds of UDI-indexed libraries share one lane.',note:'Aim for 30–50× depth (≈20–30× can suffice at Q40); more buys little for haploid SNP calling.'},
+ {q:'Close one genome to a single circular contig',pick:'PacBio HiFi or Nanopore R10.4.1',why:'Only reads long enough to span rRNA operons (≈5–6 kb) and insertion sequences can order the repeats. HiFi closes it from one library; ONT R10.4.1 Q20+ duplex does too at lower entry cost.',note:'HiFi needs no short-read polishing; R10.4.1 sup/duplex assemblies are near-finished, with short-read polishing optional for critical loci.'},
+ {q:'Type an outbreak in the middle of it',pick:'Nanopore',why:'Data stream from the first minutes, the device is portable, and a run can stop as soon as the answer is clear. Hours instead of days matters when the question is whether two patients share a strain.',note:'Use R10.4.1 + Dorado sup basecalling, and confirm consequential calls with higher depth.'},
+ {q:'Find plasmids and which genes sit on them',pick:'Nanopore or PacBio HiFi',why:'Resistance genes usually lie in repeat-rich mobile elements. Short reads tell you a gene is present but not what it sits on, which is exactly what matters for transmissibility.',note:'Check size selection carefully so small high-copy plasmids are not lost during bead clean-up.'},
+ {q:'Measure bulk gene expression (RNA-seq)',pick:'Illumina or Element AVITI',why:'Counting needs many reads, not long ones, and depth per pound sets the smallest fold change you can detect.',note:'Use PacBio Kinnex or direct nanopore RNA-seq when operon structure, isoforms or RNA modifications matter.'},
+ {q:'Profile single-cell or spatial RNA',pick:'Chromium / microSPLiT; Visium HD / Xenium',why:'Cell barcodes + UMIs resolve heterogeneity in eukaryotes (10x Chromium, SPLiT-seq) and bacteria (microSPLiT, PETRI-seq, ProBac-seq). Spatial capture (Visium HD, Stereo-seq) gives whole-transcriptome maps; imaging (Xenium, MERFISH) gives subcellular resolution.',note:'Pair scRNA-seq with spatial profiling when both unbiased discovery and native tissue coordinates matter.'},
+ {q:'Tn-seq or any counting screen',pick:'Illumina or Element AVITI',why:'The read only has to identify an insertion site. Everything depends on counting millions of them accurately and cheaply.',note:'Short single-end reads are usually enough; spend the budget on depth, UMIs and biological replicates.'},
+ {q:'Profile a complex microbial community',pick:'Depends on the question',why:'Short-read 16S amplicons are cheap but rarely resolve below genus. Long reads (PacBio HiFi or ONT R10.4.1) sequence full-length 16S (V1–V9) or assemble closed metagenome-assembled genomes (MAGs).',note:'Shotgun metagenomics with long reads recovers far more complete genomes and plasmids from a community.'},
+ {q:'Confirm one mutation in a clone',pick:'Sanger (or whole-plasmid nanopore)',why:'For a single amplicon Sanger is fast and trivially read by eye; for an entire plasmid, commercial R10.4.1 nanopore sequencing now checks the whole backbone for a similar price.',note:'Whole-plasmid sequencing catches unexpected rearrangements outside your Sanger primers.'},
+ {q:'Map DNA methylation across a genome',pick:'Nanopore or PacBio HiFi',why:'Both read modifications from the native molecule, with no bisulphite conversion or special library. Nanopore sees them in the current; PacBio infers 5mC, 6mA and 5hmC from polymerase kinetics.',note:'Bacterial methylomes identify restriction-modification systems and reveal epigenetic phase variation.'}];
 let taskSel=0;
 function scN14(n){
   const t=TASKS[taskSel];let s='',y=34;
   const Q=wrap(t.q,n?34:56);
   s+=G('a-fade',0,Q.map((l,i)=>T(n?16:24,y+i*22,l,'cname start')).join(''));y+=Q.length*22+10;
-  s+=G('a-fade',.3,`<rect x="${n?12:20}" y="${y-16}" width="${n?338:600}" height="30" rx="4" fill="#E7DEC9" stroke="${INK}"/>`+T(n?20:28,y+4,t.pick,'lab start '+(n?'f14':'f15')));
+  s+=G('a-fade',.3,`<rect x="${n?12:20}" y="${y-16}" width="${n?338:600}" height="30" rx="4" fill="#E7DEC9" stroke="${INK}"/>`+T(n?20:28,y+4,t.pick,'lab start '+(n?(t.pick.length>32?'f12':'f14'):'f15')));
   y+=34;
   const W=para(n?16:24,y,t.why,n?50:92,'note start f13',17,.6);
   const N=para(n?16:24,W.y+12,t.note,n?50:92,'lab start f12',16,1);
@@ -859,7 +958,7 @@ function scN14(n){
 }
 
 function scN15(n){
-  const items=[['Hybrid assembly','Long reads lay out the structure, short reads correct the bases. Still the standard route to a finished genome when HiFi is out of reach, and the usual way nanopore data is polished.'],
+  const items=[['Hybrid assembly','Long reads lay out the structure, short reads correct residual bases. Still useful when polishing low-depth nanopore assemblies, though PacBio HiFi and deep R10.4.1 Q20+ duplex often finish bacterial genomes without short reads.'],
    ['Coverage is not accuracy','Depth cures random error only. Check evenness as well as mean depth: a GC-skewed genome sequenced from a PCR library can be 100× on average and near zero where it matters.'],
    ['Contamination and barcode bleed','Index hopping, carry-over between runs and reagent contamination all put reads where they do not belong. For low-biomass metagenomics, run a blank; for outbreak work, treat a handful of reads of anything as noise until proven.'],
    ['The read is not the answer','Basecalling, trimming, mapping, assembly and variant filtering each change the result. Record the versions and parameters, because a reanalysis two years later with newer tools will not reproduce the old numbers exactly.'],
@@ -870,22 +969,24 @@ function scN15(n){
 
 const NAR='Narrator';
 const S=[
- {p:1,title:'From one read to billions',draw:scN1,text:"For thirty years, sequencing meant one reaction, one capillary, one trace. What changed after 2005 was not the chemistry of reading DNA but the scale: the reactions were miniaturised and run side by side in their millions, so that output per run rose some hundred-millionfold and the cost of a human genome fell from a hundred million dollars to a few hundred. That shift is what the term next-generation sequencing names."},
- {p:1,title:'Where it started: Sanger',draw:scN2,text:"Fred Sanger's chain-termination method reads a single template by making copies that stop at random positions, then sorting them by length. It gives long, extremely accurate reads, and it remains the right tool for checking one clone or one mutation. Its limit is throughput: ninety-six reactions at a time cannot assemble a genome."},
- {p:1,title:'The shared recipe',draw:scN3,text:"Every platform that followed runs the same five steps. Fragment the DNA and attach known adapters; spread the fragments out so each can be read separately; usually copy each one into a clonal group so its signal is detectable; cycle through the bases while recording what is added; and turn the raw signal into sequence. Platforms differ only in how they do the spreading and the detecting."},
- {p:1,title:'Preparing a library',draw:scN4,text:"The library is where most experiments are won or lost. Fragment size sets what the reads can reach; the adapters carry everything the machine needs to bind and prime; the index lets many samples share a run; and the choice to amplify or not decides how evenly the genome is covered. A poor library cannot be rescued by a good instrument."},
- {p:2,title:'Illumina: making clusters',draw:scN5,text:"Illumina's flow cell is coated with short oligonucleotides complementary to the adapters. A single strand binds, folds over to prime on a neighbour, and is copied; repeated, this bridge amplification builds a clonal cluster of about a thousand identical strands within a spot a micrometre across. Newer flow cells pre-etch the positions so clusters sit on a regular grid."},
- {p:2,title:'Illumina: reading the bases',draw:scN6,text:"All four nucleotides are added at once, each carrying a fluorescent dye and a chemical block on the 3' position, so exactly one can be incorporated. The flow cell is imaged, the dye and block are cleaved, and the cycle repeats. Reading from both ends of each fragment gives paired reads that bracket a known distance, and the gradual loss of synchrony within a cluster is what limits read length."},
- {p:2,title:'Ion Torrent: a pH meter in a well',draw:scN7,text:"Ion Torrent replaces optics with chemistry a semiconductor can sense. Beads carrying clonally amplified DNA sit in microwells over ion-sensitive transistors, and the machine floods the chip with one nucleotide at a time. Incorporation releases a proton; the voltage shifts. It is fast and cheap, but the signal from a run of identical bases scales imperfectly with its length, which produces the homopolymer indels the platform is known for."},
- {p:2,title:'DNBSEQ: nanoballs',draw:scN8,text:"The DNBSEQ platforms circularise each fragment and copy it round and round with a strand-displacing polymerase, producing a tangled ball of a few hundred tandem copies. One ball is loaded into each spot of a patterned array. Because every copy derives from the same circle rather than from cycles of PCR, duplicates and amplification bias are reduced, while the read-out chemistry remains sequencing by synthesis."},
- {p:3,title:'PacBio: watching one polymerase',draw:scN9,text:"Single-molecule real-time sequencing puts one polymerase at the bottom of a well so narrow that light cannot propagate through it, illuminating only the floor. As each nucleotide is held in the active site, its dye fluoresces, and the sequence is read from the pulses. Circularising the template lets the same insert be read many times, and averaging those passes converts an error-prone read into a highly accurate HiFi read."},
- {p:3,title:'Nanopore: reading current',draw:scN10,text:"Nanopore sequencing passes the DNA itself through a protein pore in a membrane under voltage, with a motor protein ratcheting it base by base. The bases inside the pore partly block the ionic current, and a neural network converts that fluctuating signal into sequence. Nothing is copied, so read length is set by the DNA you supply, and chemical modifications on the native strand are read directly."},
- {p:3,title:'Compare the platforms',chips:'plat',draw:scN11,text:"Pick a platform to see its typical read length, accuracy, output and run time, together with what it is good and bad at. No platform wins outright: the short-read machines buy accuracy and cost with length, and the long-read machines buy length and structure with error rate or price."},
- {p:4,title:'Why read length matters',draw:scN12,text:"A bacterial genome carries many near-identical repeats. Short reads cover them perfectly well but cannot say which copy a read came from, so the assembler stops at every one and the genome comes back in pieces. A single read that spans the repeat places it unambiguously. This, and not accuracy, is what long reads buy."},
- {p:4,title:'Not all errors are equal',draw:scN13,text:"What matters is not the error rate but whether the errors are random or systematic. Random errors vanish with coverage, so a deep consensus is essentially correct. Systematic errors, such as an indel in a long homopolymer, are made identically by every read and survive any depth, producing a confident wrong answer that looks like a real frameshift."},
- {p:4,title:'Which platform for the job?',chips:'task',draw:scN14,text:"The right platform follows from the question, not the other way round. Pick a job to see the usual choice and why, with the caveat that matters most for it."},
- {p:4,title:'Things that will bite you',draw:scN15,text:"A few practical points that apply whichever platform you use, and one warning: the numbers in this deck are a snapshot. Read lengths, accuracies and prices have changed with nearly every chemistry release, and nanopore figures in particular date fastest."}];
-const CHIPS={plat:{list:PLAT.map(p=>p.n),get:()=>platSel,set:k=>platSel=k},task:{list:['SNPs','Close a genome','Outbreak','Plasmids','RNA-seq','Tn-seq','Metagenome','One clone','Methylation'],get:()=>taskSel,set:k=>taskSel=k}};
+ {p:1,title:'From one read to billions',draw:scN1,text:"For thirty years, sequencing meant one reaction, one capillary, one trace. What changed after 2005 was not the chemistry of reading DNA but the scale: reactions were miniaturised and run side by side in their billions, raising output per run roughly a hundred-millionfold and cutting the cost of a human genome from a hundred million dollars to a few hundred. Every called base now carries a Phred quality score (Q) expressing its estimated error probability."},
+ {p:1,title:'Where it started: Sanger',draw:scN2,text:"Fred Sanger’s 1977 chain-termination method reads a single template by making copies that stop whenever a 2′,3′-dideoxynucleotide lacking a 3′-OH is incorporated, then sorting the fragments by length. It gives long, extremely accurate reads, and remains a reference for checking one amplicon or mutation. Its limit is throughput: ninety-six capillaries at a time cannot assemble a genome."},
+ {p:1,title:'The shared recipe',draw:scN3,text:"Every platform that followed runs the same five steps. Fragment the DNA and attach known adapters; spread the fragments out so each can be read separately; usually copy each one into a clonal group so its signal is detectable; cycle through the bases while recording what is added; and convert the raw signal into sequence with quality scores. Platforms differ in how they do the spreading and the detecting."},
+ {p:1,title:'Preparing a library',draw:scN4,text:"The library is where most experiments are won or lost. Fragment size sets what the reads can reach; adapters carry everything the instrument needs to bind and prime; unique dual indexes filter out index hopping and UMIs collapse PCR duplicates; and the choice to amplify or not decides how evenly AT-rich or GC-rich genomes are covered."},
+ {p:2,title:'Illumina: making clusters',draw:scN5,text:"Illumina’s flow cell is coated with short oligonucleotides complementary to the adapters. A single strand binds, folds over to prime on a neighbour, and is copied; repeated, this bridge amplification builds a clonal cluster of about a thousand identical strands within a micrometre spot. Newer patterned flow cells pre-etch billions of nanowells and seed them by kinetic exclusion amplification (ExAmp)."},
+ {p:2,title:'Illumina: SBS and XLEAP-SBS',draw:scN6,text:"All four nucleotides are added at once, each carrying a fluorescent dye and a reversible chemical block on the 3′ position, so exactly one is incorporated per cycle. The flow cell is imaged, the dye and block are cleaved, and the cycle repeats. XLEAP-SBS updates this to faster blue/green two-colour chemistry on NovaSeq X, while phasing within a cluster still caps read length near 300 bases."},
+ {p:2,title:'Element AVITI: sequencing by avidity',draw:scAvidity,text:"Avidity sequencing decouples identifying a base from extending the strand. Each fragment is circularised and rolled into a clonal polony without PCR. A dye-labelled multivalent polymer — an avidite — binds cooperatively across several identical copies at nanomolar concentration, shutting out out-of-phase strands, before a separate polymerase steps forward with an unlabelled 3′-blocked base. The result is routinely Q40+ accuracy."},
+ {p:2,title:'Ion Torrent: a pH meter in a well',draw:scN7,text:"Ion Torrent replaces optics with chemistry a semiconductor can sense. Beads carrying clonally amplified DNA sit in microwells over ion-sensitive transistors, and the chip is flooded with one nucleotide at a time. Incorporation releases a proton and shifts the voltage. It is fast and cheap, but the signal from a run of identical bases scales imperfectly with length, producing the homopolymer indels the platform is known for."},
+ {p:2,title:'DNBSEQ: nanoballs',draw:scN8,text:"The DNBSEQ platforms circularise each fragment and copy it round and round with a strand-displacing φ-29 polymerase, producing a tangled ball of roughly 300 tandem copies. One ball is loaded into each spot of a patterned array. Because every copy derives from the same original circle rather than exponential PCR cycles, duplicate stacking and index hopping are reduced, while read-out remains sequencing by synthesis."},
+ {p:3,title:'PacBio HiFi: one polymerase, many passes',draw:scN9,text:"Single-molecule real-time sequencing puts one polymerase on the floor of a zero-mode waveguide so narrow that light illuminates only the active site. Circularising a 15–20 kb insert lets the polymerase read it many times, and DeepConsensus averages the passes into a Q30+ HiFi read. Revio and benchtop Vega instruments with SPRQ chemistry also call 5mC, 6mA and 5hmC natively from polymerase kinetics."},
+ {p:3,title:'Nanopore: Q20+, duplex and direct sensing',draw:scN10,text:"Nanopore sequencing ratchets native DNA 5′ to 3′ through a dual-reader-head R10.4.1 protein pore under voltage, while a Dorado neural network converts the ionic current squiggle into bases. Kit 14 chemistry reaches Q20+ modal accuracy for simplex reads and Q30 when both strands pass sequentially as a duplex read, with native modification calling and real-time adaptive sampling."},
+ {p:3,title:'Compare the platforms',chips:'plat',draw:scN11,text:"Pick a platform to compare typical read length, accuracy, output and run time, along with its strengths and limitations. Short-read platforms now span Illumina XLEAP-SBS, Q40+ Element avidity and DNBSEQ nanoballs, while PacBio HiFi and ONT R10.4.1 Q20+ duplex have closed much of the historical accuracy gap with long reads."},
+ {p:4,title:'Why read length matters',draw:scN12,text:"Bacterial genomes carry many near-identical repeats: insertion sequences, 5–6 kb rRNA operons and prophages. Short reads cover them well but cannot say which copy a read came from, so the assembler breaks into contigs at every repeat. A single long read that spans the repeat places it unambiguously and closes the chromosome into one circle."},
+ {p:4,title:'Not all errors are equal',draw:scN13,text:"What matters is not only the raw error rate but whether errors are random or systematic. Random errors vanish with depth, so a deep consensus is essentially correct. Systematic errors, such as an indel in a long homopolymer or a biased methylated motif, survive any coverage and can masquerade as frameshifts in bacterial annotation."},
+ {p:4,title:'Single-cell and spatial transcriptomics',chips:'scsp',draw:scSpatial,text:"Adding cell barcodes and UMIs turns short-read sequencers into single-cell expression profilers, now extended to bacteria via microSPLiT, PETRI-seq, ProBac-seq and BacDrop despite the lack of poly(A) tails. To keep tissue architecture intact, spatial transcriptomics either captures mRNA on barcoded arrays (Visium HD, Stereo-seq) or decodes transcripts in situ by cyclic fluorescence imaging (Xenium, MERFISH, bacterial-MERFISH)."},
+ {p:4,title:'Which platform for the job?',chips:'task',draw:scN14,text:"The right platform follows from the biological question, not the other way round. Pick a job to see the usual choice and why, with the practical caveat that matters most for it."},
+ {p:4,title:'Things that will bite you',draw:scN15,text:"A few practical pitfalls apply whichever platform you choose, and one reminder: sequencing specifications move quickly. Basecaller models, Q-scores and per-run yields change with nearly every chemistry release, so always record software versions and verify current figures before quoting them."}];
+const CHIPS={plat:{list:PLAT.map(p=>p.n),get:()=>platSel,set:k=>platSel=k},scsp:{list:SCSP.map(x=>x.k),get:()=>scspSel,set:k=>scspSel=k},task:{list:['SNPs','Close a genome','Outbreak','Plasmids','Bulk RNA-seq','scRNA / spatial','Tn-seq','Metagenome','One clone','Methylation'],get:()=>taskSel,set:k=>taskSel=k}};
 /* cover: written by tools/covers.py */
 const COVER={"src": "cover.webp", "w": 900, "h": 542};
 if(COVER)S.unshift({p:S[0].p, title:document.title||'Plate', text:(document.querySelector('meta[name="description"]')||{}).content||'',
@@ -910,7 +1011,7 @@ function render(){
   const out=sc.draw(n);
   stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s;
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
-  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').textContent=sc.text;
+  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').innerHTML=ital(sc.text);
   stage.setAttribute('aria-label',sc.title+'. '+sc.text);
   buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
