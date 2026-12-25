@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The fts genes, Z ring, Min and nucleoid occlusion, MapZ, the septal wall, and drugs that stop division.">
+<meta name="description" content="The fts genes and the Z ring, Min and nucleoid occlusion, MapZ, FtsZ treadmilling and the two-track model, the pneumococcal septal and peripheral machines with StkP and GpsB, and the drugs that stop division.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="How Bacteria Divide">
-<meta property="og:description" content="The fts genes, Z ring, Min and nucleoid occlusion, MapZ, the septal wall, and drugs that stop division.">
+<meta property="og:description" content="The fts genes and the Z ring, Min and nucleoid occlusion, MapZ, FtsZ treadmilling and the two-track model, the pneumococcal septal and peripheral machines with StkP and GpsB, and the drugs that stop division.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/cell-division/">
 <meta name="twitter:card" content="summary">
 <title>How Bacteria Divide</title>
@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:11px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#F3EDE0}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -167,7 +167,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Protein names are from <i>E. coli</i> unless another organism is named; <i>S. pneumoniae</i> and <i>B. subtilis</i> equivalents are given where they differ. Cells and complexes are schematics, not to scale.</p>
+  <p class="foot">Protein names are from <i>E. coli</i> unless another organism is named; <i>S. pneumoniae</i> (strain D39 where stated) and <i>B. subtilis</i> equivalents are given where they differ. Years in brackets are those of the primary reports. Cells and complexes are schematics, not to scale.</p>
 </div>
 <script>
 
@@ -175,8 +175,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
-const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
+/* species and gene names: kept unbroken (no-break space) and set in italics wherever text is drawn */
+const NBS='\u00a0', SPP=['Escherichia coli','Bacillus subtilis','Streptococcus pneumoniae','Staphylococcus aureus','Caulobacter crescentus','E. coli','B. subtilis','S. pneumoniae','S. aureus','P. aeruginosa'];
+const nb=s=>SPP.reduce((t,p)=>t.split(p).join(p.replace(/ /g,NBS)),String(s));
+const IRE=new RegExp('('+SPP.map(p=>p.replace(/ /g,NBS).replace(/\./g,'\\.')).join('|')+'|Caulobacter|\\u0394?\\b(?:fts[A-Z]+|fts|min[A-Z]+|slmA|noc|sulA|ami[A-Z]+|mapZ|locZ|gpsB|stkP|phpP|pbp1a|parS|dif|envA)\\b)','g');
+const ital=(s,h)=>nb(s).replace(IRE,h?'<i>$1</i>':'<tspan font-style="italic">$1</tspan>');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* label colour on a fill: dark ink on light and mid tones, pale only on dark fills */
+const ON=f=>{const h=f.replace('#','');const v=[0,2,4].map(i=>parseInt(h.substr(i,2),16));return (.299*v[0]+.587*v[1]+.114*v[2])>125?'#2C2318':'#F3EDE0';};
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${ital(s)}</text>`;
+const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${ital(s)}</text>`;
 const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>`;
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
 const box=(x,y,w,h,fill,rx=3,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${INK}" stroke-width="1" ${extra}/>`;
@@ -184,7 +192,7 @@ const wide=h=>`0 0 640 ${h||400}`, slim=h=>`0 0 360 ${h}`;
 const ln=(x1,y1,x2,y2,c='#6A5B47',w=1,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
 const blob=(cx,cy,rx,ry,fill,extra='')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="1" class="tint" ${extra}/>`;
 function mark(x,y,ok,r=11){return ok?`<circle cx="${x}" cy="${y}" r="${r}" class="okc"/><path d="M${x-5} ${y} l3.5 3.5 l6.5 -7" class="tick"/>`:`<circle cx="${x}" cy="${y}" r="${r}" class="badc"/><path d="M${x-4.5} ${y-4.5} l9 9 m0 -9 l-9 9" class="tick"/>`;}
-function wrap(text,max){const w=text.split(' ');const L=[''];w.forEach(x=>{if((L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
+function wrap(text,max){const w=nb(text).split(' ');const L=[''];w.forEach(x=>{if((L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
 function badge(x,y,num){return `<circle cx="${x}" cy="${y}" r="8.5" fill="#2F5276"/>`+Tc(x,y+3.5,num,'#F3EDE0',10,'mono mid','600');}
 function rungs(x1,x2,y1,y2,step=7){let r='';for(let x=x1+3;x<x2;x+=step)r+=`M${x} ${y1} V${y2}`;return `<path d="${r}" stroke="${INK}" stroke-width=".9" opacity=".4"/>`;}
 function dsDNA(x1,x2,y,col=DNA,gap=8){return rungs(x1,x2,y,y+gap)+`<path d="M${x1} ${y} H${x2} M${x1} ${y+gap} H${x2}" stroke="${col}" stroke-width="2.2" fill="none"/>`;}
@@ -339,6 +347,22 @@ function cmpTable2(n,head,rows,o={}){
   return {s,y:y0+18+rows.length*dy};
 }
 /* ===================== Part I · finding the machine ===================== */
+const LX=n=>n?14:30;
+function para(n,y,t,d){const L=wrap(t,n?46:80);return {s:G('a-fade',d,L.map((l,i)=>T(LX(n),y+i*20,l,'lab start '+(n?'f13':''))).join('')),y:y+L.length*20};}
+function defs(n,y,items,d0,o={}){let s='',yy=y;const x=o.num?(n?36:46):LX(n), gap=o.gap||30;
+  items.forEach((it,i)=>{const L=wrap(it[1],(n?56:98)-(o.num?4:0));
+    s+=G('a-fade',(d0+i*.3).toFixed(1),(o.num?badge(n?20:30,yy-4,i+1):'')+T(x,yy,it[0],'cname start '+(n?'f14':''))+L.map((l,j)=>T(x,yy+18+j*17,l,'note start f13')).join(''));
+    yy+=L.length*17+gap;});
+  return {s,y:yy-gap+14};}
+function tableAt(n,y0,head,rows,c,d0=0){const xr=n?346:616, dy=26;
+  let s=G('a-fade',d0,head.map((h,i)=>T(c[i],y0-14,h,'cname start '+(n?'f13':'f14'))).join('')+ln(c[0],y0-5,xr,y0-5));
+  rows.forEach((r,i)=>{const y=y0+18+i*dy;
+    s+=G('a-fade',(d0+.15*i).toFixed(2),(i%2?'':`<rect x="${c[0]-4}" y="${y-17}" width="${xr-c[0]+6}" height="${dy}" fill="#E7DEC9" opacity=".55"/>`)
+      +r.map((v,j)=>T(c[j],y,v,(j?'note':'lab')+' start '+(n?'f12':'f13'))).join(''));});
+  return {s,y:y0+18+rows.length*dy};}
+const inhV=(x,y1,y2)=>`<path d="M${x} ${y1} V${y2} M${x-7} ${y2} H${x+7}" stroke="${AMI}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+const inhH=(x1,x2,y)=>`<path d="M${x1} ${y} H${x2} M${x2} ${y-7} V${y+7}" stroke="${AMI}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+
 function scProblem(n){
   const y=n?90:100, L=n?110:190, R=n?30:40, cr=R*.62, dL=n?.4:.5;
   const xs=n?[78,268]:[150,474], o=L*dL/2+cr+4;
@@ -346,15 +370,12 @@ function scProblem(n){
   s+=G('a-fade',.6,rodCell(xs[1]-o,y,L*dL,R,0)+rodCell(xs[1]+o,y,L*dL,R,0)+nucleoid(xs[1]-o,y,L*dL*.32,R*.5,{seed:7})+nucleoid(xs[1]+o,y,L*dL*.32,R*.5,{seed:11})+T(xs[1],y+R+(n?30:34),'two cells','note mid f12'));
   const a1=xs[0]+L/2+cr+8, a2=xs[1]-o-L*dL/2-cr-8;
   s+=G('a-fade',1,`<path d="M${FX(a1)} ${y} H${FX(a2)}" class="arrow"/>`);
-  const items=[['Pick the spot','exactly at midcell, and only once per cycle'],
-   ['Wait for the DNA','both copies clear of the site before the wall closes'],
-   ['Build inwards','new membrane and new wall, laid down as a ring that shrinks'],
-   ['Stay sealed','a cell under several atmospheres of turgor cannot afford a hole']];
-  const ty=y+R+(n?60:66);
-  let yy=ty;items.forEach((it,i)=>{const L2=wrap(it[1],n?44:76);
-    s+=G('a-fade',(1.4+i*.3).toFixed(1),badge(n?20:30,yy-4,i+1)+T(n?36:46,yy,it[0],'cname start '+(n?'f14':''))
-      +L2.map((l,j)=>T(n?36:46,yy+18+j*17,l,'note start f13')).join(''));yy+=L2.length*17+32;});
-  return {vb:n?slim(yy+8):wide(yy+10),s};
+  const d=defs(n,y+R+(n?60:66),[['Pick the spot','at midcell in a rod, at the equator of an ovococcus, and only once per cycle'],
+   ['Wait for the DNA','both copies of the chromosome clear of the site before the wall closes'],
+   ['Build inwards','new membrane and new wall, laid down as a ring that closes like an iris'],
+   ['Stay sealed','a cell under several atmospheres of turgor cannot afford a hole, so synthesis and splitting are interlocked'],
+   ['Keep in step with growth','division is triggered once the cell has added a set amount of new material, so size stays stable']],1.4,{num:1});
+  return {vb:n?slim(d.y):wide(d.y),s:s+d.s};
 }
 
 function scFts(n){
@@ -366,10 +387,13 @@ function scFts(n){
     +T(fx,fy+R+22,'42 °C: a filament','note mid f12'));
   s+=G('a-fade',1.6,T(n?14:30,fy+R+(n?48:54),'The cell keeps growing and copying its DNA, but never splits.','note start '+(n?'f12':'f13')));
   const ty=fy+R+(n?76:84);
-  const ev=[['1968','François Jacob and Yukinori Hirota collect E. coli mutants that filament when warmed and name the genes fts, for filamentation temperature sensitive'],
-   ['1980s','ftsZ, ftsA, ftsQ, ftsI and the rest are mapped to one cluster near 2 minutes on the chromosome'],
-   ['1991','Erfei Bi and Joe Lutkenhaus show by immuno-electron microscopy that FtsZ forms a ring at midcell, and that it is there before anything constricts']];
-  let yy=ty;ev.forEach((e,i)=>{const L=wrap(e[1],n?40:76);
+  const ev=[['1968','Yukinori Hirota, Antoinette Ryter and François Jacob collect E. coli mutants that filament when warmed. The genes are called fts, for filamenting temperature-sensitive'],
+   ['1980','Joe Lutkenhaus, Hans Wolf-Watz and William Donachie define ftsZ, lying between ftsA and envA in the cluster of division and wall genes near 2 minutes on the map'],
+   ['1991','Erfei Bi and Lutkenhaus show by immuno-electron microscopy that FtsZ forms a ring at midcell, and that it is there before anything constricts'],
+   ['1992','FtsZ is found to bind and hydrolyse GTP'],
+   ['1998','Jan Löwe and Linda Amos solve the structure of FtsZ: it has the fold of tubulin'],
+   ['2017','FtsZ filaments are seen to treadmill around the division site, guiding the enzymes that build the septum']];
+  let yy=ty;ev.forEach((e,i)=>{const L=wrap(e[1],n?40:70);
     s+=G('a-fade',(2+i*.4).toFixed(1),T(n?14:30,yy,e[0],'mono acc start f13')+L.map((l,j)=>T(n?70:110,yy+j*18,l,'lab start '+(n?'f13':'f14'))).join(''));yy+=L.length*18+12;});
   return {vb:n?slim(yy+8):wide(yy+10),s};
 }
@@ -381,33 +405,36 @@ function scZring(n){
   s+=G('a-fade',1,`<path d="M${cx-L/2+10} ${cy+R+(n?18:20)} H${cx+L/2-10}" stroke="#6A5B47" stroke-width="1"/>`+T(cx,cy+R+(n?34:36),'seen from the side','note mid f11'));
   const dx=n?180:470, dy=n?244:120, dr=n?42:48;
   s+=G('a-fade',1.4,`<circle cx="${dx}" cy="${dy}" r="${dr}" fill="${CYTO}" stroke="${WALLE}" stroke-width="2.4"/><circle cx="${dx}" cy="${dy}" r="${dr+3}" fill="none" stroke="${WALL}" stroke-width="5" opacity=".8"/>`);
-  let ring='';for(let i=0;i<16;i++){const a=i/16*2*Math.PI;ring+=`<rect x="${FX(dx+Math.cos(a)*(dr-7)-4)}" y="${FX(dy+Math.sin(a)*(dr-7)-4)}" width="8" height="8" rx="2" fill="${ZC}" stroke="${INK}" stroke-width=".5" transform="rotate(${FX(a*180/Math.PI)} ${FX(dx+Math.cos(a)*(dr-7))} ${FX(dy+Math.sin(a)*(dr-7))})"/>`;}
-  s+=G('a-pop',1.8,ring+T(dx,dy+dr+(n?24:26),'seen end-on','note mid f11'));
-  const ty=n?dy+dr+46:cy+R+70;
-  const L2=wrap(n?'FtsZ is a GTPase and a distant relative of tubulin. It polymerises into short filaments that gather into a discontinuous ring, which arrives first and recruits everything else.':'FtsZ is a GTPase and a distant structural relative of tubulin. It polymerises into short protofilaments that gather into a patchy, discontinuous ring at midcell. The ring arrives before any other division protein, and everything else is recruited to it, which is why it is called the Z ring.',n?46:80);
-  s+=G('a-fade',2.2,L2.map((l,i)=>T(n?14:30,ty+i*20,l,'lab start '+(n?'f13':''))).join(''));
-  return {vb:n?slim(ty+L2.length*20+14):wide(ty+L2.length*20+16),s};
+  let ring='';for(let i=0;i<16;i++){if(i===3||i===9||i===10)continue;const a=i/16*2*Math.PI;ring+=`<rect x="${FX(dx+Math.cos(a)*(dr-7)-4)}" y="${FX(dy+Math.sin(a)*(dr-7)-4)}" width="8" height="8" rx="2" fill="${ZC}" stroke="${INK}" stroke-width=".5" transform="rotate(${FX(a*180/Math.PI)} ${FX(dx+Math.cos(a)*(dr-7))} ${FX(dy+Math.sin(a)*(dr-7))})"/>`;}
+  s+=G('a-pop',1.8,ring+T(dx,dy+dr+(n?24:26),'seen end-on: clusters, with gaps','note mid f11'));
+  const d=defs(n,n?dy+dr+52:cy+R+72,[['A tubulin relative','FtsZ binds and hydrolyses GTP (1992) and has the tubulin fold (1998). Subunits stack head to tail into single protofilaments, and the GTPase site is completed only where two subunits meet, so hydrolysis is tied to assembly.'],
+   ['A patchy ring','Super-resolution microscopy shows clusters of short, overlapping protofilaments just under the membrane, not a closed hoop.'],
+   ['Never still','Subunits in the ring exchange with the cytoplasmic pool with a half-time of about 8 to 9 s in E. coli and B. subtilis (2004).'],
+   ['First to arrive','Every other division protein depends on it, directly or indirectly, which is why the structure is called the Z ring.']],2.2,{num:1});
+  return {vb:n?slim(d.y):wide(d.y),s:s+d.s};
 }
 
 function scDivisome(n){
   const y=n?60:70, h=n?26:30;
   const early=[['FtsZ',ZC],['FtsA',FTSA],['ZipA',FTSA],['FtsEX','#7FA59B']];
   const late=[['FtsK','#9C7FB0'],['FtsQ',SEDS],['FtsL',SEDS],['FtsB',SEDS],['FtsW',PBPC],['FtsI (PBP3)',PBPC],['FtsN','#B4766E']];
-  let s=G('a-fade',0,T(n?14:30,y-18,'Recruited in order, roughly two waves','cname start '+(n?'f14':'')));
+  let s=G('a-fade',0,T(n?14:30,y-18,'E. coli: recruited in order, in two waves','cname start '+(n?'f14':'')));
   let x=n?14:30;
-  early.forEach((p,i)=>{const w=n?66:92;s+=G('a-pop',(.2+i*.15).toFixed(2),`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${p[1]}" stroke="${INK}"/>`+Tc(x+w/2,y+h*.68,p[0],'#F3EDE0',n?11:12,'mono mid','600'));x+=w+6;});
+  early.forEach((p,i)=>{const w=n?66:92;s+=G('a-pop',(.2+i*.15).toFixed(2),`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${p[1]}" stroke="${INK}"/>`+Tc(x+w/2,y+h*.68,p[0],ON(p[1]),n?11:12,'mono mid','600'));x+=w+6;});
   const y2=y+(n?44:48);
   s+=G('a-fade',.9,T(n?14:30,y2-6,'early: assemble the ring and tether it to the membrane','note start f12'));
   let x2=n?14:30, y3=y2+(n?14:16);
   late.forEach((p,i)=>{const w=n?(p[0].length>5?92:60):92;
     if(x2+w>(n?350:620)){x2=n?14:30;y3+=h+6;}
-    s+=G('a-pop',(1.2+i*.12).toFixed(2),`<rect x="${x2}" y="${y3}" width="${w}" height="${h}" rx="4" fill="${p[1]}" stroke="${INK}"/>`+Tc(x2+w/2,y3+h*.68,p[0],'#F3EDE0',n?10:12,'mono mid','600'));x2+=w+6;});
+    s+=G('a-pop',(1.2+i*.12).toFixed(2),`<rect x="${x2}" y="${y3}" width="${w}" height="${h}" rx="4" fill="${p[1]}" stroke="${INK}"/>`+Tc(x2+w/2,y3+h*.68,p[0],ON(p[1]),n?10:12,'mono mid','600'));x2+=w+6;});
   const y4=y3+h+(n?22:24);
   s+=G('a-fade',1.9,T(n?14:30,y4,'late: bring in the enzymes that build the wall','note start f12'));
-  const ty=y4+(n?26:28);
-  const L=wrap(n?'In E. coli more than a dozen proteins arrive in a set order, each needing the one before it. FtsN is the last, and its arrival is the signal to start making septal wall.':'In E. coli more than a dozen proteins arrive in a defined order, each depending on the ones before it — a hierarchy mapped by depletion experiments. FtsN arrives last, and its arrival is the signal that switches on septal wall synthesis. Gram-positive bacteria use a smaller, overlapping set: there is no ZipA, and FtsA and SepF do the tethering.',n?46:80);
-  s+=G('a-fade',2.4,L.map((l,i)=>T(n?14:30,ty+i*20,l,'lab start '+(n?'f13':''))).join(''));
-  return {vb:n?slim(ty+L.length*20+14):wide(ty+L.length*20+16),s};
+  const t=tableAt(n,y4+(n?52:56),['Job','E. coli',n?'Gram-positives':'B. subtilis, S. pneumoniae'],n?
+    [['Tether FtsZ','FtsA, ZipA','FtsA, SepF, EzrA'],['Bridge','FtsQ–FtsL–FtsB','DivIB–FtsL–DivIC'],['Synthase','FtsW–FtsI','FtsW–PBP2B/2x'],['Arrive last','FtsN (trigger)','GpsB, DivIVA']]
+   :[['Tether FtsZ to the membrane','FtsA, ZipA','FtsA, SepF, EzrA'],['Bridge early to late','FtsQ–FtsL–FtsB','DivIB–FtsL–DivIC'],['Septal synthase','FtsW–FtsI (PBP3)','FtsW–PBP2B, or FtsW–PBP2x'],['Arrive last','FtsN, the trigger','GpsB, DivIVA; no FtsN']],n?[14,118,232]:[30,250,420],2.2);
+  s+=t.s;
+  const p=para(n,t.y+(n?16:20),'Each protein needs the ones before it, a hierarchy mapped by depleting one at a time and asking which others still arrive. FtsN comes last, and its arrival switches on septal wall synthesis.',2.8);
+  return {vb:n?slim(p.y+4):wide(p.y+6),s:s+p.s};
 }
 
 /* ===================== Part II · where to divide ===================== */
@@ -423,12 +450,12 @@ function scMin(n){
     const dir=phase?1:-1, xp=phase?x1:x2;
     [.1,.22,.34].forEach(f=>{const px=xp+dir*L*f;g+=`<circle cx="${FX(px)}" cy="${FX(y-R+10)}" r="3.6" fill="${MINC}" stroke="${INK}" stroke-width=".5"/><circle cx="${FX(px+dir*L*.06)}" cy="${FX(y+R-10)}" r="3.6" fill="${MINC}" stroke="${INK}" stroke-width=".5"/>`;});
     g+=`<rect x="${FX(cut-3)}" y="${FX(y-R+2)}" width="6" height="11" rx="2" fill="${MINE}" stroke="${INK}" stroke-width=".5"/><rect x="${FX(cut-3)}" y="${FX(y+R-13)}" width="6" height="11" rx="2" fill="${MINE}" stroke="${INK}" stroke-width=".5"/>`;
-    g+=Tc(phase?x1+30:x2-30,y-R-8,'MinD coat','#2F5276',12,'mono mid','600')+Tc(phase?x1+L*.3:x2-L*.3,y+R+16,'MinC',MINC,12,'mono mid','600')+Tc(cut+(phase?8:-8),y-R-8,'MinE ring','#8C6D1E',12,phase?'mono start':'mono end','600');
+    g+=Tc(phase?x1+30:x2-30,y-R-8,'MinD coat','#2F5276',12,'mono mid','600')+Tc(phase?x1+L*.3:x2-L*.3,y+R+16,'MinC','#7A4A44',12,'mono mid','600')+Tc(cut+(phase?8:-8),y-R-8,'MinE ring','#6E5516',12,phase?'mono start':'mono end','600');
     return g;};
   const r1=R+50, r2=r1+2*R+(n?72:76);
-  let s=G('a-fade',0,row(r1,1,'minA')+T(n?14:30,r1-R-32,n?'MinCD coat one pole; MinE drives it off':'MinCD coat the membrane of one half; the MinE ring drives them off','note start f12'));
+  let s=G('a-fade',0,row(r1,1,'minA')+T(n?14:30,r1-R-32,n?'MinCD coat one pole; MinE drives it off':'E. coli: MinCD coat the membrane of one half; the MinE ring drives them off','note start f12'));
   s+=G('a-fade',1,row(r2,0,'minB'));
-  s+=G('a-fade',1.6,`<path d="M${cx} ${r1+R+12} V${r2-R-26}" class="arrow"/>`+T(cx+10,(r1+r2)/2+4,'~1 min later, at the other pole','note start f12'));
+  s+=G('a-fade',1.6,`<path d="M${cx} ${r1+R+12} V${r2-R-26}" class="arrow"/>`+T(cx+10,(r1+r2)/2+4,'≈1 min later, at the other pole','note start f12'));
   const my=r2+2*R+(n?42:46);
   const x1=cx-L/2, x2=cx+L/2, ph=n?44:50, py=my+R+16+ph;
   let curve='';for(let i=0;i<=40;i++){const t=i/40, x=x1+t*L, v=.12+.88*Math.pow(2*t-1,2);curve+=(i?' L':'M')+FX(x)+' '+FX(py-v*ph);}
@@ -436,10 +463,11 @@ function scMin(n){
     +`<path d="M${x1} ${py} H${x2} M${x1} ${py} V${py-ph-4}" stroke="${INK}" stroke-width="1"/>`+`<path d="${curve}" stroke="${MINC}" stroke-width="2.4" fill="none"/>`
     +`<path d="M${cx} ${my+R+2} V${py}" stroke="${ZC}" stroke-width="1" stroke-dasharray="3 3"/>`
     +T(cx+L*.2,py-ph*.8,'time-averaged MinC','note mid f12 halo')+T(x1,py+16,'pole','note mid f12')+T(cx,py+16,'midcell','note mid f12')+T(x2,py+16,'pole','note mid f12'));
-  const ty=py+(n?44:46);
-  const L2=wrap(n?'MinC blocks FtsZ. Because MinCD oscillate from pole to pole, their average concentration is lowest exactly at midcell, so that is the only place a ring can form. Seen by Raskin and de Boer, 1999.':'MinC inhibits FtsZ assembly. Because MinC and MinD oscillate from pole to pole roughly once a minute, driven by MinE, their time-averaged concentration is highest at the poles and lowest exactly at midcell — so midcell is the only place a ring can form. The oscillation was seen by David Raskin and Piet de Boer in 1999. Bacillus subtilis has no oscillation: MinCD are held at the poles by DivIVA.',n?46:80);
-  s+=G('a-fade',2.6,L2.map((l,i)=>T(n?14:30,ty+i*20,l,'lab start '+(n?'f13':''))).join(''));
-  return {vb:n?slim(ty+L2.length*20+14):wide(ty+L2.length*20+16),s};
+  const d=defs(n,py+(n?46:48),[['MinC, the inhibitor','It binds FtsZ and breaks up its filaments, and it travels as a passenger on MinD.'],
+   ['MinD and MinE, the oscillator','MinD is an ATPase that binds the membrane as an ATP-bound dimer. MinE makes it hydrolyse ATP and let go, so the coat shrinks towards one pole and re-forms at the other. Purified MinD and MinE make travelling waves on a bare lipid bilayer (2008).'],
+   ['Seen in 1999','David Raskin and Piet de Boer watched GFP-MinD switch poles in living cells. Averaged over time, MinC is highest at the poles and lowest at midcell, the one place a ring can form.'],
+   ['B. subtilis: no oscillation','There is no MinE. DivIVA recognises the curved membrane at poles and at new septa and, through MinJ (2008), holds MinCD there.']],2.6,{num:1});
+  return {vb:n?slim(d.y):wide(d.y),s:s+d.s};
 }
 
 function scNoc(n){
@@ -452,13 +480,11 @@ function scNoc(n){
   const y2=n?206:210;
   s+=G('a-fade',1,rodCell(cx,y2,L,R,0)+nucleoid(cx-L*.26,y2,L*.19,R*.55,{seed:9})+nucleoid(cx+L*.26,y2,L*.19,R*.55,{seed:13})
     +zring(cx,y2,R-4,{n:6,w:6})+T(cx,y2-R-14,'DNA has moved aside: the ring can form','note mid f12')+mark(cx+L*.42,y2,true,9));
-  const ty=y2+R+(n?40:44);
-  const L2=wrap(n?'Nucleoid occlusion stops a septum closing on unsegregated DNA. SlmA does it in E. coli, Noc in B. subtilis — both bind sites on the chromosome and keep FtsZ off.':'Nucleoid occlusion is the second safeguard: it stops a septum closing across unsegregated DNA. SlmA in E. coli and Noc in Bacillus subtilis bind specific chromosomal sites and keep FtsZ from assembling over them. Notably, neither site is present near the replication terminus, so the region that leaves midcell last is also the last to release the block.',n?46:80);
-  s+=G('a-fade',1.8,L2.map((l,i)=>T(n?14:30,ty+i*20,l,'lab start '+(n?'f13':''))).join(''));
-  const yb=ty+L2.length*20+(n?12:14);
-  const FL=wrap(n?'Delete both Min and nucleoid occlusion and cells still divide — something else also positions the ring.':'Delete both systems and cells still divide, if poorly: something else also helps place the ring, and the search for it continues.',n?46:80);
-  s+=G('a-fade',2.4,FL.map((l,i)=>T(n?14:30,yb+i*18,l,'note start '+(n?'f12':'f13'))).join(''));
-  return {vb:n?slim(yb+FL.length*18+14):wide(yb+FL.length*18+16),s};
+  const d=defs(n,y2+R+(n?42:46),[['SlmA in E. coli (2005)','A TetR-family protein. Bound to its sites on the chromosome it becomes an antagonist of FtsZ that breaks up protofilaments (2011), so no ring can assemble over the nucleoid.'],
+   ['Noc in B. subtilis (2004)','A relative of ParB. It binds its DNA sites and the membrane at once, pulling the chromosome against the membrane and crowding the division machinery away (2015).'],
+   ['The terminus is spared','Both proteins have few sites near the replication terminus, the last region to leave midcell, so the block lifts as segregation finishes.'],
+   ['Not the whole story','Cells lacking both Min and nucleoid occlusion are sick, especially in rich medium, yet many still place rings between nucleoids. Something else also helps.']],1.8,{num:1});
+  return {vb:n?slim(d.y):wide(d.y),s:s+d.s};
 }
 
 function scOvo(n){
@@ -476,12 +502,14 @@ function scOvo(n){
     if(i===0)s+=G('a-pop',.3,mz(xs[i],hw-3));
   });
   s+=G('a-fade',1.6,`<rect x="${xs[2]+12}" y="${y+H*.75+6}" width="10" height="5" fill="${ZC}"/>`+T(xs[2]+26,y+H*.75+12,'FtsZ','note start f12'));
-  s+=G('a-fade',1.8,T(n?180:320,n?44:48,'MapZ rings mark the site before FtsZ arrives','lab mid '+(n?'f14':''))
-    +Tc(xs[0],y-H-(n?8:10),'MapZ',MAPZ,12,'mono mid','600'));
-  const ty=y+H+(n?52:60);
-  const L=wrap(n?'The pneumococcus is an ovococcus: it has no Min system and no MreB. MapZ (also called LocZ) forms a ring at the equator, splits in two as the cell grows, and the two daughter rings mark the next division sites. Fleurie and colleagues; Holečková and colleagues, 2014.':'Streptococcus pneumoniae is an ovococcus. It has no Min system, and although it keeps an elongasome it has no MreB, so neither of the E. coli positioning systems applies. Instead MapZ, also called LocZ, forms a ring at the equator early, binds peptidoglycan through its extracellular domain, splits into two rings as the cell grows, and those rings mark where the next divisions will happen. It guides FtsZ rather than inhibiting it elsewhere. Described independently by Fleurie and colleagues and by Holečková and colleagues in 2014.',n?46:80);
-  s+=G('a-fade',2.4,L.map((l,i)=>T(n?14:30,ty+i*20,l,'lab start '+(n?'f13':''))).join(''));
-  return {vb:n?slim(ty+L.length*20+14):wide(ty+L.length*20+16),s};
+  s+=G('a-fade',1.8,T(n?180:320,n?44:30,n?'S. pneumoniae: MapZ marks the site first':'S. pneumoniae: MapZ rings mark the site before FtsZ arrives','lab mid '+(n?'f14':''))
+    +Tc(xs[0],y-H-(n?8:10),'MapZ','#8A5216',12,'mono mid','600'));
+  const d=defs(n,y+H+(n?56:64),[['No Min, no nucleoid occlusion, no MreB','The pneumococcus is an ovococcus that divides in successive parallel planes, and it has none of the positioning systems of E. coli.'],
+   ['A beacon, not a brake','MapZ, also called LocZ, is a membrane protein whose extracellular domain binds peptidoglycan. Its ring forms at the equator, is split by the new wall inserted there, and the two halves ride outwards to the equators of the future daughters (2014).'],
+   ['FtsZ follows','In strain D39, nascent rings of FtsZ, FtsA and EzrA move out from the mature septum together with the MapZ rings, well before the old ring has closed (2019).'],
+   ['Tuned by a kinase','MapZ is a substrate of the Ser/Thr kinase StkP, and both its phosphorylated and unphosphorylated forms are needed for normal ring formation and dynamics.'],
+   ['Plane more than place','Without MapZ, rings are often tilted or off-centre and daughters are unequal, yet most cells still divide. MapZ may mainly set the angle of the division plane, while the segregating chromosome origins help choose the site (2017).']],2.4,{num:1});
+  return {vb:n?slim(d.y):wide(d.y),s:s+d.s};
 }
 
 function scSegregate(n){
@@ -493,25 +521,22 @@ function scSegregate(n){
   const y2=n?190:196;
   s+=G('a-fade',.8,rodCell(cx,y2,L,R,0)+nucleoid(cx-L*.24,y2,L*.2,R*.55,{seed:9})+nucleoid(cx+L*.24,y2,L*.2,R*.55,{seed:13})
     +[0,1].map(k=>`<circle cx="${cx+(k?1:-1)*L*.38}" cy="${y2}" r="6" fill="${PARB}" stroke="${INK}" stroke-width=".6"/>`).join('')
-    +T(cx,y2-R-12,'ParABS pushes them to opposite ends','note mid f12'));
+    +T(cx,y2-R-12,'ParABS moves them to opposite ends','note mid f12'));
   const y3=n?306:312;
   s+=G('a-fade',1.6,rodCell(cx,y3,L,R,.5)+tmProt(cx,y3-R+4,2*R-8,14,'#9C7FB0','',{})+Tc(cx+(n?26:30),y3,'FtsK','#3A2E22',11,'mono start','600')
     +`<path d="M${cx-54} ${y3+R-14} H${cx+54}" stroke="${DNAC}" stroke-width="2" fill="none"/>`
     +[-1,1].map(d=>`<path d="M${cx+d*10} ${y3+R-22} h${d*30}" stroke="${INK}" stroke-width="1.4" fill="none" marker-end="url(#ahp)"/>`).join('')
     +T(cx,y3+R+(n?22:24),'FtsK pumps any trapped DNA out of the closing septum','note mid f12'));
-  const ty=y3+R+(n?54:58);
-  const items=[['ParABS','ParB coats parS sites near the origin; ParA, an ATPase on the nucleoid, moves the complex to the far pole. Most bacteria have it; E. coli does not.'],
-   ['SMC / MukBEF','condenses each chromosome and helps keep the two apart'],
-   ['FtsK / SpoIIIE','a DNA translocase in the septum; its motor reads KOPS sequences and pumps the terminus region out of the way, and it also activates XerCD at dif']];
-  let yy=ty;items.forEach((it,i)=>{const L2=wrap(it[1],n?44:76);
-    s+=G('a-fade',(2.2+i*.3).toFixed(1),T(n?14:30,yy,it[0],'cname start '+(n?'f14':''))+L2.map((l,j)=>T(n?14:30,yy+18+j*17,l,'note start f13')).join(''));yy+=L2.length*17+32;});
-  return {vb:n?slim(yy+8):wide(yy+10),s};
+  const d=defs(n,y3+R+(n?54:58),[['ParABS','ParB loads at parS sites near the origin and spreads over the neighbouring DNA; ParA, an ATPase on the nucleoid, moves the complex to the far pole. Most bacteria have it; E. coli does not.'],
+   ['SMC or MukBEF','Condensins that compact each chromosome and help keep the two copies apart. In many species ParB loads SMC at the origin; E. coli uses MukBEF.'],
+   ['FtsK or SpoIIIE','A DNA translocase in the septum. Its motor reads KOPS sequences, which point towards the terminus, pumps the last DNA out of the way and activates XerCD at dif to unlink chromosome dimers.'],
+   ['Pneumococcus','S. pneumoniae keeps ParB, parS and SMC but has no ParA. Neither is essential, and losing either leaves a small fraction of cells without DNA (2011).']],2.2);
+  return {vb:n?slim(d.y):wide(d.y),s:s+d.s};
 }
 
 /* ===================== Part III · building the septum ===================== */
 function scTreadmill(n){
   const x=n?54:60, y=n?80:90, w=n?14:17;
-  const cols=i=>i<2?'#C9BFAB':ZC;
   let s=G('a-fade',0,T(n?180:320,n?34:38,'A filament that moves without moving','lab mid '+(n?'f14':'')));
   const rows=[['t = 0',0],['t = 1',1],['t = 2',2]];
   rows.forEach((r,ri)=>{const yy=y+ri*(n?48:52);
@@ -523,10 +548,31 @@ function scTreadmill(n){
   s+=G('a-fade',1.6,T(x,ay+(n?6:8),'GTP-bound subunits add at one end','note start f12')+T(x,ay+(n?24:26),'GDP subunits fall off the other','note start f12')
     +`<path d="M${x+10*(w+1)} ${ay-(n?30:34)} h${n?26:30}" stroke="${PBPC}" stroke-width="2" marker-end="url(#ahp)"/>`
     +T(x+(n?11.6:12)*(w+1)+(n?10:14),ay-(n?34:38),'net movement','note start f11'));
-  const ty=ay+(n?52:58);
-  const L=wrap(n?'The filament itself does not slide. Subunits join at one end and leave at the other, so the filament appears to travel. In 2017 two groups showed FtsZ filaments treadmill around the ring, carrying the wall-building enzymes with them and setting how fast the septum is built.':'The filament itself does not slide. Subunits add at one end and dissociate from the other, so it appears to travel: treadmilling. In 2017 the Xiao and Garner groups showed that FtsZ filaments treadmill around the division site, and that they carry the wall-building enzymes with them. The speed of treadmilling sets how evenly, and in some species how fast, the septum is built.',n?46:80);
-  s+=G('a-fade',2.2,L.map((l,i)=>T(n?14:30,ty+i*20,l,'lab start '+(n?'f13':''))).join(''));
-  return {vb:n?slim(ty+L.length*20+14):wide(ty+L.length*20+16),s};
+  const p=para(n,ay+(n?52:58),'The filament does not slide. Subunits add at one end and leave from the other, so it appears to travel at about 30 nm/s while each subunit stays put. Two groups showed this in cells in 2017. What it is for depends on the species:',2.2);
+  const d=defs(n,p.y+(n?12:14),[['E. coli','Treadmilling spreads the synthases evenly around the ring. Slowing it gives lopsided septa but does not slow closure, which is limited by wall synthesis (2016, 2017).'],
+   ['B. subtilis','Needed to condense the loose early ring and to start constriction; once the septum is under way, closure continues without it (2021).'],
+   ['S. aureus','Required only until the flippase MurJ arrives and wall synthesis takes over (2018).'],
+   ['S. pneumoniae D39','FtsZ treadmills at ≈32 nm/s, but FtsW with PBP2x circles at ≈20 nm/s, driven by wall synthesis and not by FtsZ (2019).']],2.6,{gap:26});
+  return {vb:n?slim(d.y):wide(d.y),s:s+p.s+d.s};
+}
+
+function scTracks(n){
+  const x0=n?20:60, k=n?8.6:14, IDLE='#C9BFAB';
+  const rows=[['h','E. coli'],['b','FtsZ filaments, treadmilling',30,ZC],['b','FtsW–FtsI on the Z track: carried, not building',30,IDLE],['b','FtsW–FtsI on the sPG track: building wall',8,PBPC],
+    ['h','S. pneumoniae D39'],['b','FtsZ filaments, treadmilling',32,ZC],['b','FtsW–PBP2x: one population, building wall',20,PBPC]];
+  let s='', y=n?30:34;
+  rows.forEach((r,i)=>{const d=(i*.25).toFixed(2);
+    if(r[0]==='h'){if(i)y+=8;s+=G('a-fade',d,T(x0,y,r[1],'cname start '+(n?'f14':'')));y+=24;}
+    else{s+=G('a-fade',d,T(x0,y,r[1],'note start f12')+`<rect x="${x0}" y="${y+7}" width="${FX(r[2]*k)}" height="12" rx="2" fill="${r[3]}" stroke="${INK}" stroke-width=".7"${r[3]===IDLE?' stroke-dasharray="3 2"':''}/>`
+      +Tc(FX(x0+r[2]*k+8),y+17.5,'≈'+r[2]+(n?'':' nm/s'),INK,11,'mono start','600'));y+=38;}});
+  const ax=y+2;
+  s+=G('a-fade',1.8,`<path d="M${x0} ${ax} H${FX(x0+35*k)}" class="ax"/>`+[0,10,20,30].map(v=>`<path d="M${FX(x0+v*k)} ${ax} v5" class="ax"/>`+T(FX(x0+v*k),ax+19,v,'note mid f10')).join('')
+    +T(FX(x0+17.5*k),ax+38,'speed around the division site (nm/s)','note mid f12'));
+  const d=defs(n,ax+(n?70:74),[['Z track: delivery','Synthases that are not making wall follow the ends of treadmilling FtsZ filaments at ≈30 nm/s. No motor is involved: the enzyme diffuses and is caught again by the shrinking end, a Brownian ratchet (2021).'],
+   ['sPG track: synthesis','An activated synthase leaves FtsZ and runs along the glycan strand it is making at ≈8 nm/s. Its speed is set by the supply of lipid II and by its own chemistry.'],
+   ['FtsN shifts the balance','FtsN keeps FtsW and FtsI on the slow, active track; when wall synthesis is blocked they return to the fast, idle one (2021).'],
+   ['Not universal','In S. pneumoniae D39 only one moving population of FtsW and PBP2x is seen, at ≈20 nm/s, and it depends on wall synthesis rather than on FtsZ (2019).']],2.2,{num:1});
+  return {vb:n?slim(d.y):wide(d.y),s:s+d.s};
 }
 
 function scAnchor(n){
@@ -541,145 +587,180 @@ function scAnchor(n){
   /* ZipA crosses the membrane once and reaches FtsZ through a long cytoplasmic linker */
   s+=G('a-pop',1.3,tmProt(za,y,16,8,'#D9B85A','',{})+`<path d="M${za} ${y+16} V${fz}" stroke="#D9B85A" stroke-width="2.6"/>`+Tc(za+(n?8:10),y+31,'ZipA','#3A2E22',10,'mono start','600'));
   s+=G('a-pop',1.7,tmProt(zx,y,16,22,'#7FA59B','FtsEX',{dy:14}));
-  const ty=y+(n?104:110);
-  const items=[['FtsA','an actin relative; binds FtsZ through its C-terminal tail and sits on the membrane by an amphipathic helix. Essential in E. coli and widespread, though some groups, such as the actinobacteria, lack it.'],
-   ['ZipA','a membrane protein that does the same job in E. coli and close relatives only. Either FtsA or ZipA will do; losing both is lethal.'],
-   ['FtsEX','an ABC-transporter-like complex that spans the membrane and, later, switches on the wall hydrolases that split the septum.']];
-  let yy=ty;items.forEach((it,i)=>{const L=wrap(it[1],n?44:76);
-    s+=G('a-fade',(2+i*.3).toFixed(1),T(n?14:30,yy,it[0],'cname start '+(n?'f14':''))+L.map((l,j)=>T(n?14:30,yy+18+j*17,l,'note start f13')).join(''));yy+=L.length*17+32;});
-  const L2=wrap(n?'The Z ring has no motor. It is a scaffold held just under the membrane, and the force that closes the septum comes mostly from building new wall.':'The Z ring is not a motor in the way a muscle is. It is a scaffold held just under the membrane, and the force that closes the septum comes largely from the new wall being built behind it.',n?46:80);
-  s+=G('a-fade',3.2,L2.map((l,i)=>T(n?14:30,yy+i*20,l,'lab start '+(n?'f13':''))).join(''));
-  return {vb:n?slim(yy+L2.length*20+14):wide(yy+L2.length*20+16),s};
+  const d=defs(n,y+(n?104:110),[['FtsA','An actin relative. It binds the conserved peptide at the C-terminus of FtsZ and sits on the membrane by an amphipathic helix. Later its 1C subdomain helps bring in the late proteins, FtsN among them.'],
+   ['ZipA','A single-pass membrane protein of E. coli and its close relatives that binds the same FtsZ peptide. Each tether is essential in the wild type, yet either alone is enough to form a Z ring, and the FtsA* variant (R286W) makes ZipA dispensable (2003).'],
+   ['FtsEX','An ABC-transporter-like complex that joins early and later switches on the wall hydrolases that split the septum.'],
+   ['Gram-positives','No ZipA. SepF and the membrane protein EzrA share the work with FtsA.']],2);
+  const p=para(n,d.y+(n?14:16),'The Z ring is not a contractile motor. It is a scaffold held just under the membrane, and the force that closes the septum comes largely from the new wall built behind it.',3.2);
+  return {vb:n?slim(p.y+4):wide(p.y+6),s:s+d.s+p.s};
 }
 
 function scSwitch(n){
-  const W=n?162:290, H=n?150:170, y=n?56:62;
+  const W=n?162:290, H=n?150:170, y=n?16:22;
   const panel=(x,on)=>{
-    let g=box(x,y,W,H,'#E7DEC9',4)+T(x+16,y+26,on?'ON':'OFF','cname start '+(n?'f15':''))+Tc(n?x+16:x+W-16,n?y+46:y+26,on?'septum builds':'nothing happens',on?'#4F7A3F':'#A4473A',11,n?'mono start':'mono end','600');
+    let g=box(x,y,W,H,'#E7DEC9',4)+T(x+16,y+26,on?'ON':'OFF','cname start '+(n?'f15':''))+Tc(n?x+16:x+W-16,n?y+46:y+26,on?'septum builds':'nothing happens',on?'#3F6A30':'#A4473A',11,n?'mono start':'mono end','600');
     const my=y+H-(n?44:48), cx=x+W/2;
     g+=bilayer(x+14,x+W-14,my,14);
     g+=tmProt(cx-(n?42:44),my,14,(n?26:34),SEDS,'',{})+Tc(cx-(n?42:44),my+(n?26:28),'FtsQLB','#3A2E22',9,'mono mid','600');
     g+=tmProt(cx+(n?6:22),my,14,(n?22:28),PBPC,'',{})+Tc(cx+(n?6:22),my+(n?26:28),'FtsWI','#3A2E22',9,'mono mid','600');
     if(on){g+=tmProt(cx+(n?46:72),my,14,12,'#B4766E','',{})+Tc(cx+(n?46:72),my+(n?26:28),'FtsN','#3A2E22',9,'mono mid','600');
-      g+=pgStrand(x+20,x+W-20,my-(n?16:18),PBPC,{w:3,dir:-5})+Tc(cx,my-(n?26:30),'new wall','#4F7A3F',10,'mono mid','600');}
+      g+=pgStrand(x+20,x+W-20,my-(n?16:18),PBPC,{w:3,dir:-5})+Tc(cx,my-(n?26:30),'new wall','#3F6A30',10,'mono mid','600');}
     else g+=Tc(cx-(n?18:11),my-8,'⊣','#A4473A',16,'mono mid','600')+Tc(cx-(n?18:11),my-26,n?'holds off':'holds FtsWI off','#A4473A',11,'mono mid','600');
+    if(!n)g+=T(x+W-16,my-(on?44:8),'periplasm','note end f10')+T(x+W-16,my+40,'cytoplasm','note end f10');
     return g;};
   let s=G('a-fade',0,panel(n?8:22,0))+G('a-fade',.8,panel(n?190:330,1));
   if(!n)s+=G('a-fade',1.2,`<path d="M${22+W+4} ${y+H/2} h${330-22-W-8}" class="arrow"/>`);
-  const ty=y+H+(n?26:30);
-  const L=wrap(n?'FtsQ, FtsL and FtsB form a sensor that keeps the wall-building pair FtsW and FtsI switched off until the whole divisome is present. FtsN arrives last and flips the switch, so the septum is only built once everything is ready.':'FtsQ, FtsL and FtsB form a complex that sits between the early and late proteins and keeps the wall-building pair, FtsW and FtsI, switched off. FtsN arrives last, and its arrival relieves the block. The point of this arrangement is timing: septal wall synthesis cannot begin until the whole divisome has assembled, and mutations in FtsL or FtsB that bypass the requirement for FtsN make cells divide too early.',n?46:80);
-  s+=G('a-fade',1.8,L.map((l,i)=>T(n?14:30,ty+i*20,l,'lab start '+(n?'f13':''))).join(''));
-  return {vb:n?slim(ty+L.length*20+14):wide(ty+L.length*20+16),s};
+  else s+=G('a-fade',1.2,T(180,y+H+18,'membrane drawn with the periplasm above','note mid f10'));
+  const d=defs(n,y+H+(n?46:34),[['Poised, not working','FtsQ, FtsL and FtsB sit between the early and late proteins and bring FtsW and FtsI (PBP3) to the ring, but hold the pair inactive. The 2023 cryo-EM structure of the P. aeruginosa FtsWIQBL core shows a long FtsL–FtsB coiled coil and the periplasmic contact between FtsL and FtsI, and suggests that activation needs a large movement of the periplasmic domains.'],
+   ['FtsN is the trigger','A short essential region in the periplasm acts on FtsQLB and FtsWI, and its cytoplasmic tail acts through FtsA (2015). Its SPOR domain binds glycan strands that amidases have stripped of peptides, so splitting the septum draws in more FtsN: the signal reinforces itself.'],
+   ['Proved by bypass','“Superfission” alleles of ftsL or ftsB switch the complex on without FtsN. Such cells start constricting early and divide when smaller than normal (2015).']],1.8,{num:1});
+  return {vb:n?slim(d.y):wide(d.y),s:s+d.s};
 }
 
 function scTwoMachines(n){
-  const rows=n?[['Scaffold','MreB (rods)','FtsZ'],['Glycosyl-\u200btransferase','RodA','FtsW'],['Trans-\u200bpeptidase','PBP2 / 2b','PBP3 / 2x'],['Direction','longer','septum'],['Blocked by','mecillinam','cephalexin']]
-   :[['Scaffold','MreB (actin-like) in rods','FtsZ (tubulin-like), midcell'],['Glycosyltransferase','RodA','FtsW'],['Transpeptidase','PBP2 / PBP2b','PBP3 (FtsI) / PBP2x'],['Direction','the cell gets longer','the cell gets a septum'],['Blocked by','mecillinam','cephalexin, aztreonam']];
+  const rows=n?[['Scaffold','MreB (rods)','FtsZ'],['Glycosyl-\u200btransferase','RodA','FtsW'],['Trans-\u200bpeptidase','PBP2 / PBP2b','PBP3 / PBP2x'],['Partners','MreCD, RodZ','FtsQLB'],['Makes','side wall','septum'],['Blocked by','mecillinam','cephalexin']]
+   :[['Scaffold','MreB filaments (rods only)','FtsZ filaments'],['Glycosyltransferase','RodA','FtsW'],['Transpeptidase','PBP2; PBP2b in S. pneumoniae','PBP3; PBP2x in S. pneumoniae'],['Partners','MreC, MreD, RodZ','FtsQ, FtsL, FtsB'],['Makes','side wall: the cell lengthens','septum: the cell divides'],['Blocked in E. coli by','mecillinam','cephalexin, aztreonam']];
   const t=cmpTable2(n,['','Elongasome','Divisome'],rows,{wc:[24,210,420],nc:[10,150,254]});
   let s=t.s;
   const dy=t.y+(n?18:24), L=n?120:150, R=n?30:34;
   s+=G('a-fade',1.4,rodCell(n?92:170,dy+R+6,L,R,0)+[0,1,2,3,4].map(i=>{const mx=(n?92:170)-L*.32+i*L*.16, my=dy+6+(i%2?R*1.05:R*.35);return `<path d="M${FX(mx)} ${FX(my)} l${FX(R*.12)} ${FX(R*.55)}" stroke="#C17A2C" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>`;}).join('')+T(n?92:170,dy-4,'short MreB filaments','note mid f11')
     +T(n?92:170,dy+2*R+(n?24:28),'elongation','note mid f12'));
   s+=G('a-fade',1.8,rodCell(n?258:430,dy+R+6,L,R,.35)+zring(n?258:430,dy+R+6,R-6,{n:5,w:6})+T(n?258:430,dy+2*R+(n?24:28),'division','note mid f12'));
-  const ty=dy+2*R+(n?50:56);
-  const L2=wrap(n?'Both use the same chemistry: a SEDS glycosyltransferase paired with a class B PBP. The pneumococcus has no MreB but keeps the rest of the elongasome (RodA–PBP2b, MreCD, RodZ), which works at midcell beside the divisome and lengthens the cell before the septum closes.':'Both machines use the same chemistry: a SEDS-family glycosyltransferase paired with a class B penicillin-binding protein that cross-links. In rods they work in different places. The pneumococcus has no MreB but keeps the rest of the elongasome (RodA with PBP2b, MreC, MreD and RodZ); without MreB to spread it along the side wall, it works at midcell beside the divisome, making peripheral wall that lengthens the cell while the septum forms. That is how ovococci get their oval shape. Spherical cocci such as Staphylococcus aureus grow mainly by septal synthesis.',n?46:80);
-  s+=G('a-fade',2.4,L2.map((l,i)=>T(n?14:30,ty+i*20,l,'lab start '+(n?'f13':''))).join(''));
-  return {vb:n?slim(ty+L2.length*20+14):wide(ty+L2.length*20+16),s};
+  const d=defs(n,dy+2*R+(n?54:60),[['One chemistry','Each machine pairs a SEDS glycosyltransferase with a class B penicillin-binding protein that cross-links: RodA with PBP2 for the side wall, FtsW with PBP3 for the septum.'],
+   ['Two places in a rod','MreB filaments move around the cell and place the elongasome along the side wall; FtsZ places the divisome at midcell.'],
+   ['One place in an ovococcus','The pneumococcus has no MreB but keeps PBP2b–RodA with MreC, MreD and RodZ. Both machines work at midcell, and peripheral synthesis lengthens the cell while septal synthesis closes it. In D39 MreC and MreD are essential, a requirement lifted by loss of pbp1a (2011).'],
+   ['Cocci','Spherical cocci such as S. aureus grow mainly by septal synthesis.']],2.4);
+  return {vb:n?slim(d.y):wide(d.y),s:s+d.s};
+}
+
+function scPneumo(n){
+  const cx=n?180:124, cy=n?108:114, R=n?74:82, r1=R*.46, PERI='#C17A2C';
+  const pt=(a,r)=>[cx+Math.cos(a*Math.PI/180)*r, cy+Math.sin(a*Math.PI/180)*r];
+  let ring=`<circle cx="${cx}" cy="${cy}" r="${R+3}" fill="none" stroke="${WALL}" stroke-width="5" opacity=".8"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="${PGF}" stroke="${WALLE}" stroke-width="2.4"/>`
+    +`<circle cx="${cx}" cy="${cy}" r="${FX(r1)}" fill="${CYTO}" stroke="${WALLE}" stroke-width="1.4"/>`
+    +`<circle cx="${cx}" cy="${cy}" r="${R-8}" fill="none" stroke="${PERI}" stroke-width="5" stroke-dasharray="9 5"/>`
+    +`<circle cx="${cx}" cy="${cy}" r="${FX(r1-6)}" fill="none" stroke="${ZC}" stroke-width="4.5" stroke-dasharray="8 4"/>`;
+  for(let i=0;i<8;i++){const q=pt(i*45+10,r1+1);ring+=`<circle cx="${FX(q[0])}" cy="${FX(q[1])}" r="3.6" fill="${PBPC}" stroke="${INK}" stroke-width=".6"/>`;}
+  const b1=pt(-42,R-8), b2=pt(205,r1-2), b3=pt(80,(R+r1)/2);
+  let s=G('a-fade',0,ring+T(cx,cy+R+(n?24:26),'the division plane, seen end-on','note mid f11'));
+  s+=G('a-pop',.6,badge(+FX(b1[0]),+FX(b1[1]),1)+badge(+FX(b2[0]),+FX(b2[1]),2)+badge(+FX(b3[0]),+FX(b3[1]),3));
+  const leg=[['Peripheral machine: the outer ring','PBP2b–RodA with MreC, MreD and RodZ. It inserts wall at the rim and lengthens the cell.'],
+   ['Septal machine: the inner ring','PBP2x–FtsW at the leading edge, with FtsZ, FtsA and EzrA just inside. It builds the cross-wall inwards.'],
+   ['Septal wall already laid','The two machines start as one ring at the equator and separate as the septum closes (2014).']];
+  let ly=n?cy+R+56:48;const lx=n?36:262;
+  leg.forEach((it,i)=>{const L=wrap(it[1],n?52:60);
+    s+=G('a-fade',(.9+i*.3).toFixed(1),badge(lx-16,ly-4,i+1)+T(lx,ly,it[0],'cname start '+(n?'f14':'f15'))+L.map((l,j)=>T(lx,ly+18+j*17,l,'note start f13')).join(''));ly+=L.length*17+30;});
+  /* the signalling layer: StkP (four PASTA repeats outside, kinase inside), PhpP and GpsB */
+  const top=Math.max(ly-10,n?0:cy+R+50), ym=top+112, xa=n?20:60, xb=n?344:600;
+  const gx=n?62:170, sx=n?206:380, px=sx-(n?54:66), KIN='#3E5F82', al=n?24:56;
+  s+=G('a-fade',1.9,T(LX(n),top+8,'The signalling layer','cname start '+(n?'f14':'')));
+  s+=G('a-fade',2.1,bilayer(xa,xb,ym,16)+T(xb,ym-8,'outside: wall','note end f11')+T(xb,ym+80,'cytoplasm','note end f11'));
+  let st=`<rect x="${sx-5}" y="${ym-2}" width="10" height="20" rx="3" fill="${KIN}" stroke="${INK}" stroke-width="1"/>`;
+  for(let i=0;i<4;i++)st+=`<circle cx="${sx}" cy="${ym-11-i*15}" r="7" fill="#8FB1CF" stroke="${INK}" stroke-width=".8"/>`;
+  st+=blob(sx,ym+32,n?26:30,12,KIN)+Tc(sx,ym+36,'StkP',ON(KIN),10,'mono mid','600')+T(sx+14,ym-34,n?'PASTA ×4':'four PASTA repeats','note start f11');
+  s+=G('a-pop',2.3,st);
+  s+=G('a-pop',2.6,blob(px,ym+36,n?22:26,10,'#BBA27A')+Tc(px,ym+40,'PhpP','#2C2318',10,'mono mid','600'));
+  s+=G('a-fade',2.9,`<path d="M${sx+(n?30:34)} ${ym+32} h${al}" stroke="${INK}" stroke-width="1.6" fill="none" marker-end="url(#ahp)"/>`+Tc(sx+(n?30:34)+al/2,ym+25,'+P','#2C2318',10,'mono mid','600')
+    +T(sx+(n?30:34)+al+8,ym+30,'DivIVA','lab start f12')+T(sx+(n?30:34)+al+8,ym+47,n?'MapZ':'MapZ, others','lab start f12'));
+  s+=G('a-pop',3.2,tmProt(gx,ym,16,12,PBPC,'',{})+`<path d="M${gx} ${ym} v-18" stroke="${PBPC}" stroke-width="3"/>`+blob(gx,ym-27,n?22:24,10,PBPC)+Tc(gx,ym-23,'PBP2a',ON(PBPC),10,'mono mid','600')
+    +blob(gx,ym+30,n?22:24,11,MAPZ)+Tc(gx,ym+34,'GpsB','#2C2318',10,'mono mid','600')
+    +`<path d="M${gx+(n?22:24)} ${ym+36} Q ${FX((gx+sx)/2)} ${ym+84} ${sx-8} ${ym+45}" stroke="${INK}" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>`);
+  const d=defs(n,ym+(n?112:116),[['StkP and PhpP','A membrane Ser/Thr kinase and its partner phosphatase, which removes the phosphates StkP adds. StkP phosphorylates DivIVA, MapZ and other division proteins. Of its four extracellular PASTA repeats, the three nearest the membrane are needed to activate the kinase and control the thickness of the septal wall; the outermost places StkP at the septum and, through the hydrolase LytB, allows final separation (2018).'],
+   ['GpsB','An adaptor that is essential in D39. It is found in complexes with EzrA, StkP, PBP2a, PBP2b and MreC (2017). When it is depleted, cells lengthen and enlarge with several unconstricted rings (2013), phosphorylation by StkP falls and PBP2x fails to reach the centre of the septum. Loss of PhpP restores phosphorylation and makes GpsB dispensable.'],
+   ['The model','GpsB restrains peripheral synthesis by PBP2b and promotes closure of the septal ring through StkP and PBP2x (2017). The balance of the two machines is what gives the cell its ovoid shape.']],3.4);
+  return {vb:n?slim(d.y):wide(d.y),s:s+d.s};
 }
 
 function scPG(n){
   const y=n?96:104, x1=n?20:60, x2=n?344:600;
-  let s=G('a-fade',0,T(n?14:30,n?30:34,'Lipid II arrives, is polymerised, then cross-linked','cname start '+(n?'f14':'')));
-  s+=G('a-fade',.4,bilayer(x1,x2,y,16)+T(x1,y-8,'outside','note start f11')+T(x1,y+42,'cytoplasm','note start f11'));
-  const lx=n?70:140;
-  s+=G('a-pop',.8,`<path d="M${lx} ${y+14} v-14" stroke="#E0B84A" stroke-width="3"/>`+`<rect x="${lx-7}" y="${y-13}" width="14" height="12" rx="2" fill="#3E7FC1" stroke="${INK}" stroke-width=".6"/>`
-    +T(lx,y-(n?26:24),n?'lipid II, flipped out':'lipid II, flipped out','note mid f11'));
-  const mx=n?180:320;
-  s+=G('a-pop',1.3,tmProt(mx,y,16,(n?24:30),SEDS,'',{})+Tc(n?mx:mx-60,n?y+40:y-14,'FtsW polymerises','#2E7D78',10,'mono mid','600'));
-  const px=n?268:450;
-  s+=G('a-pop',1.8,tmProt(px,y,16,14,PBPC,'',{})+`<path d="M${px} ${y} v-${n?22:26}" stroke="${PBPC}" stroke-width="3"/>`+blob(px,y-(n?30:34),n?18:21,n?10:12,PBPC)+Tc(px,y-(n?27:31),'PBP3','#F3EDE0',9,'mono mid','600'));
+  let s=G('a-fade',0,T(n?14:30,n?30:34,'Lipid II is flipped, polymerised, then cross-linked','cname start '+(n?'f14':'')));
+  s+=G('a-fade',.4,bilayer(x1,x2,y,16)+T(x1,y-8,'periplasm','note start f11')+T(x2,y+42,'cytoplasm','note end f11'));
+  const jx=n?112:150, lx=n?150:200;
+  s+=G('a-pop',.6,tmProt(jx,y,16,n?18:22,'#9C7FB0','',{})+Tc(jx,y+(n?34:36),n?'MurJ':'MurJ flippase','#3A2E22',10,'mono mid','600')
+    +`<path d="M${jx+(n?15:18)} ${y+19} V${y-4}" stroke="${INK}" stroke-width="1.4" fill="none" marker-end="url(#ahp)"/>`);
+  s+=G('a-pop',.9,`<path d="M${lx} ${y+14} v-14" stroke="#E0B84A" stroke-width="3"/>`+`<rect x="${lx-7}" y="${y-13}" width="14" height="12" rx="2" fill="#3E7FC1" stroke="${INK}" stroke-width=".6"/>`
+    +T(lx,y-(n?26:24),'lipid II','note mid f11'));
+  const mx=n?222:340;
+  s+=G('a-pop',1.3,tmProt(mx,y,16,(n?24:30),SEDS,'',{})+Tc(mx,y+(n?34:36),n?'FtsW':'FtsW polymerises','#1F5A56',10,'mono mid','600'));
+  const px=n?290:470;
+  s+=G('a-pop',1.8,tmProt(px,y,16,14,PBPC,'',{})+`<path d="M${px} ${y} v-${n?22:26}" stroke="${PBPC}" stroke-width="3"/>`+blob(px,y-(n?30:34),n?18:21,n?10:12,PBPC)+Tc(px,y-(n?27:31),'PBP3',ON(PBPC),9,'mono mid','600')
+    +(n?'':T(px+28,y-30,'cross-links','note start f11')));
   s+=G('a-fade',2.2,pgStrand(mx+(n?16:20),x2-10,y-(n?8:10),WALLE,{w:3,dir:-6})
     +[0,1,2].map(i=>`<path d="M${px-(n?30:40)+i*(n?22:28)} ${y-(n?8:10)} v-6" stroke="${PBPC}" stroke-width="2"/>`).join(''));
-  const ty=y+(n?76:82);
-  const items=[['SEDS proteins','FtsW and RodA belong to the SEDS family. They were long thought to be flippases; since 2016 they are known to be the glycosyltransferases that make the glycan chains.'],
-   ['Class B PBPs','FtsI (PBP3) and PBP2 are transpeptidases: they cross-link the peptide stems. These are the enzymes β-lactams kill.'],
-   ['Class A PBPs','PBP1a and PBP1b do both jobs and act as repair and reinforcement crews rather than as the primary builders.']];
-  let yy=ty;items.forEach((it,i)=>{const L=wrap(it[1],n?44:76);
-    s+=G('a-fade',(2.6+i*.3).toFixed(1),T(n?14:30,yy,it[0],'cname start '+(n?'f14':''))+L.map((l,j)=>T(n?14:30,yy+18+j*17,l,'note start f13')).join(''));yy+=L.length*17+32;});
-  return {vb:n?slim(yy+8):wide(yy+10),s};
+  const d=defs(n,y+(n?76:82),[['Lipid II and MurJ','The building block is a disaccharide-pentapeptide on the carrier lipid undecaprenyl phosphate. It is made on the cytoplasmic face and carried across the membrane by the flippase MurJ (2014).'],
+   ['SEDS proteins','FtsW and RodA were long thought to be the flippases. They are the glycosyltransferases that polymerise the glycan chains (2016), and FtsW works only in complex with its class B partner (2019).'],
+   ['Class B PBPs','FtsI (PBP3) and PBP2 are transpeptidases that cross-link the peptide stems. They are the lethal targets of most β-lactams.'],
+   ['Class A PBPs','PBP1a and PBP1b carry both activities. They are not the primary builders of the septum; they fill, thicken and repair.']],2.6);
+  return {vb:n?slim(d.y):wide(d.y),s:s+d.s};
 }
 
 function scSplit(n){
-  const W=n?162:196, H=n?140:158, y=n?52:58;
-  const xs=n?[8,190]:[12,218,424];
-  const panel=(x,i)=>{
+  const W=n?162:196, H=n?140:158, y0=n?14:20;
+  const pos=n?[[8,y0],[190,y0],[8,y0+H+12]]:[[12,y0],[218,y0],[424,y0]];
+  const panel=(x,y,i)=>{
     let g=box(x,y,W,H,'#E7DEC9',4)+badge(x+14,y+14,i+1);
-    const t=['Septum complete','Amidases cut','Daughters part'][i];
-    g+=T(x+28,y+19,t,'lab start f14');
+    g+=T(x+28,y+19,['Septum complete','Amidases cut','Daughters part'][i],'lab start f14');
     const cy=y+H-(n?54:60), cx=x+W/2, cw=n?58:70, R=n?26:30;
     const two=(cx,cy,cw,R)=>{const cr=R*.62,L=cw-28;return rodCell(cx-L/2-cr-4,cy,L,R,0)+rodCell(cx+L/2+cr+4,cy,L,R,0);};
     g+=i===2?two(cx,cy,cw,R):rodCell(cx,cy,cw*2,R,1);
-    if(i===0)g+=`<rect x="${cx-5}" y="${cy-R+3}" width="10" height="${2*R-6}" fill="${WALL}" stroke="${WALLE}" stroke-width="1"/>`+Tc(cx,cy+R+(n?16:18),'shared wall','#6A5B47',10,'mono mid');
+    if(i===0)g+=`<rect x="${cx-5}" y="${cy-R+3}" width="10" height="${2*R-6}" fill="${WALL}" stroke="${WALLE}" stroke-width="1"/>`+Tc(cx,cy+R+(n?16:18),'shared wall','#5A4C3A',10,'mono mid');
     if(i===1)g+=`<rect x="${cx-5}" y="${cy-R+3}" width="10" height="${2*R-6}" fill="${WALL}" stroke="${WALLE}" stroke-width="1"/>`
-      +blob(cx,cy-R-(n?12:14),n?13:15,n?9:10,AMI)+Tc(cx,cy-R-(n?9:11),'Ami','#F3EDE0',9,'mono mid','600')
+      +blob(cx,cy-R-(n?12:14),n?15:17,n?9:10,AMI)+Tc(cx,cy-R-(n?8:10),'Ami',ON(AMI),9,'mono mid','600')
       +`<path d="M${cx} ${cy-R+2} v${2*R-4}" stroke="${AMI}" stroke-width="2" stroke-dasharray="3 2"/>`;
-    if(i===2)g+=Tc(cx,cy+R+(n?16:18),'new poles','#6A5B47',10,'mono mid');
+    if(i===2)g+=Tc(cx,cy+R+(n?16:18),'new poles','#5A4C3A',10,'mono mid');
     return g;};
-  let s='';
-  if(n){s+=G('a-fade',0,panel(xs[0],0))+G('a-fade',.6,panel(xs[1],1))+G('a-fade',1.2,panel(xs[0],2).replace(`x="${xs[0]}" y="${y}"`,`x="${xs[0]}" y="${y+H+10}"`));
-    s=G('a-fade',0,panel(8,0))+G('a-fade',.6,panel(190,1));
-    const y2=y+H+12;
-    s+=G('a-fade',1.2,box(8,y2,W,H,'#E7DEC9',4)+badge(22,y2+14,3)+T(36,y2+19,'Daughters part','lab start f14')
-      +rodCell(8+W/2-15-16-4,y2+H-54,30,26,0)+rodCell(8+W/2+15+16+4,y2+H-54,30,26,0)+Tc(8+W/2,y2+H-54+42,'new poles','#6A5B47',10,'mono mid'));
-  } else s=G('a-fade',0,panel(xs[0],0))+G('a-fade',.6,panel(xs[1],1))+G('a-fade',1.2,panel(xs[2],2));
-  const ty=n?y+2*(H+12)+14:y+H+28;
-  const items=[['Amidases','AmiA, AmiB and AmiC in E. coli cut the peptide cross-links in the shared septal wall. They are kept off until FtsEX and their LytM activators switch them on, so the wall is never weakened early.'],
-   ['Tol–Pal','in Gram-negatives, pulls the outer membrane inwards so it follows the constricting wall rather than lagging behind'],
-   ['Pneumococcus','LytB trims the septal wall to separate daughters; without it cells stay in long chains, which stick better to host surfaces but are caught more easily by complement and phagocytes']];
-  let yy=ty;items.forEach((it,i)=>{const L=wrap(it[1],n?44:76);
-    s+=G('a-fade',(1.8+i*.3).toFixed(1),T(n?14:30,yy,it[0],'cname start '+(n?'f14':''))+L.map((l,j)=>T(n?14:30,yy+18+j*17,l,'note start f13')).join(''));yy+=L.length*17+32;});
-  return {vb:n?slim(yy+8):wide(yy+10),s};
+  let s=pos.map((p,i)=>G('a-fade',(i*.6).toFixed(1),panel(p[0],p[1],i))).join('');
+  const d=defs(n,n?y0+2*(H+12)+16:y0+H+30,[['Amidases','AmiA, AmiB and AmiC of E. coli are N-acetylmuramoyl-L-alanine amidases: they cut the peptide stem off the glycan strand, leaving bare glycans that are then cleared. Each is auto-inhibited until a LytM-domain activator switches it on: EnvC, itself controlled by FtsEX, for AmiA and AmiB, and NlpD for AmiC (2010).'],
+   ['Tol–Pal','In Gram-negative cells it pulls the outer membrane inwards so that it follows the constricting wall instead of lagging behind.'],
+   ['Pneumococcus','FtsEX controls a different hydrolase, the essential PcsB (2011). LytB, a glucosaminidase positioned by StkP (2018), makes the final cut; without it cells stay in long chains, which adhere better to host surfaces but are cleared more easily by complement and phagocytes.']],1.8);
+  return {vb:n?slim(d.y):wide(d.y),s:s+d.s};
 }
 
 /* ===================== Part IV · control and drugs ===================== */
 function scControl(n){
-  const items=[['Damage stops division','SOS induction makes SulA, which binds FtsZ and blocks assembly. Cells grow into filaments until the damage is repaired, then divide again. This is the filamentation you see after a quinolone or UV.'],
-   ['Growth rate sets size','Faster-growing cells are bigger. Each cell adds roughly a constant amount of mass between divisions: the adder behaviour (Jun, Taheri-Araghi and others).'],
-   ['Division waits for the chromosome','Nucleoid occlusion and FtsK make sure a septum never closes on DNA, and in fast growth several rounds of replication overlap, so a cell is born already replicating.'],
-   ['Signals and kinases','In the pneumococcus the Ser/Thr kinase StkP phosphorylates division proteins such as DivIVA and detects the state of the wall, coordinating septation with wall synthesis.']];
+  const items=[['Damage stops division','DNA damage induces the SOS gene sulA. SulA binds FtsZ and blocks its assembly, so cells grow into filaments. Once repair is done the Lon protease removes SulA and division resumes. This is the filamentation seen after a quinolone or UV.'],
+   ['Growth sets size','Faster-growing cells are bigger. Whatever its size at birth, each cell adds a roughly constant volume before it divides: the adder (2014, 2015). Deviations in size halve at every generation without any cell measuring itself.'],
+   ['Division waits for the chromosome','Nucleoid occlusion and FtsK make sure a septum does not close on DNA. In fast growth rounds of replication overlap, so a cell is born already replicating.'],
+   ['Kinase signalling','In the pneumococcus the kinase StkP, its phosphatase PhpP and the adaptor GpsB balance septal against peripheral wall synthesis. Cells lacking StkP are elongated, with several unconstricted division sites (2012).']];
   const W=n?340:300;
   let s='',yb=0;
   if(n){let y=10;items.forEach((it,i)=>{const L=wrap(it[1],44),H=58+L.length*17;
       s+=G('a-fade',(i*.4).toFixed(1),box(10,y,W,H,'#E7DEC9',4)+T(26,y+26,it[0],'cname start f15')
         +L.map((l,j)=>T(26,y+48+j*17,l,'note start f13')).join(''));y+=H+10;});yb=y;}
-  else{const H=136;items.forEach((it,i)=>{const x=10+(i%2)*312,y=20+Math.floor(i/2)*(H+14);
+  else{const Ls=items.map(it=>wrap(it[1],50)), H=58+Math.max(...Ls.map(L=>L.length))*17;items.forEach((it,i)=>{const x=10+(i%2)*312,y=20+Math.floor(i/2)*(H+14);
       s+=G('a-fade',(i*.4).toFixed(1),box(x,y,W,H,'#E7DEC9',4)+T(x+16,y+26,it[0],'cname start')
-        +wrap(it[1],44).map((l,j)=>T(x+16,y+48+j*17,l,'note start f13')).join(''));});yb=20+2*(H+14)+6;}
+        +Ls[i].map((l,j)=>T(x+16,y+48+j*17,l,'note start f13')).join(''));});yb=20+2*(H+14)+6;}
   return {vb:n?slim(yb+12):wide(yb+14),s};
 }
 
 const DRUGS=[
- {d:'Penicillin, ampicillin',t:'PBPs, broadly',at:'pbp',text:'β-lactams mimic the D-Ala-D-Ala end of the peptide stem and acylate the transpeptidase, which stops cross-linking. The cell keeps making wall it cannot stitch together, and lyses.'},
- {d:'Cephalexin',t:'PBP3 (FtsI) in E. coli',at:'pbp',text:'Selective for the division transpeptidase. Cells elongate normally but cannot build a septum, so they grow into long filaments — the classic way to show that division and elongation are separate jobs.'},
- {d:'Mecillinam',t:'PBP2 in E. coli',at:'elong',text:'The mirror image: it blocks the elongation transpeptidase, so rods stop extending and round up into spheres while still dividing.'},
- {d:'Moenomycin',t:'class A PBP glycosyltransferase',at:'pbp',text:'Binds the glycosyltransferase site and stops glycan chains being made. Highly potent against Gram-positives, but too poorly absorbed for human use; it is used in agriculture.'},
- {d:'PC190723',t:'FtsZ',at:'z',text:'Binds a pocket between the two halves of FtsZ and locks the subunit in its straight, polymerised state, so the ring cannot remodel. Active against Staphylococcus aureus, including MRSA; a proof of principle that the Z ring is druggable.'},
- {d:'Fosfomycin',t:'MurA',at:'cyto',text:'Acts far upstream, blocking the first committed step of peptidoglycan precursor synthesis in the cytoplasm, so lipid II never reaches the septum.'},
- {d:'Vancomycin',t:'lipid II substrate',at:'sub',text:'Does not inhibit an enzyme at all: it binds the D-Ala-D-Ala end of lipid II itself, hiding the substrate from both the glycosyltransferase and the transpeptidase.'}];
+ {d:'Penicillin, ampicillin',t:'the transpeptidase domains of PBPs, broadly',at:'pbp',lab:'PBPs',text:'β-Lactams mimic the D-Ala–D-Ala end of the peptide stem and acylate the active-site serine of the transpeptidase, which stops cross-linking. Glycan strands are still made but cannot be stitched in, hydrolases keep cutting, and the cell lyses.'},
+ {d:'Cephalexin',t:'PBP3 (FtsI) in E. coli',at:'pbp',lab:'PBP3',text:'Selective for the division transpeptidase, as is aztreonam. Cells elongate normally but cannot build a septum, so they grow into long filaments: the classic demonstration that division and elongation are separate jobs.'},
+ {d:'Mecillinam',t:'PBP2 in E. coli',at:'elong',lab:'PBP2',text:'The mirror image. It blocks the transpeptidase of the elongasome, the partner of RodA, so rods stop extending and round up into spheres while still dividing.'},
+ {d:'Methicillin',t:'PBP2x first, in S. pneumoniae D39',at:'pbp',lab:'PBP2x',text:'At low concentration methicillin inhibits PBP2x in preference to the other pneumococcal PBPs. Septal synthesis stops while peripheral synthesis continues, giving elongated cells with unconstricted rings: the same picture as depleting GpsB, and part of the evidence for two separable machines (2013).'},
+ {d:'Moenomycin',t:'the glycosyltransferase of class A PBPs',at:'pbp',lab:'aPBP',text:'Binds the glycosyltransferase site of class A PBPs and stops them making glycan chains. The SEDS glycosyltransferases are not inhibited, one of the clues that led to them. Potent against Gram-positive bacteria but too poorly absorbed for human use; it has been used in animal feed.'},
+ {d:'PC190723',t:'FtsZ of staphylococci',at:'z',lab:'PBP',text:'A benzamide that binds the cleft between the two domains of FtsZ and stabilises the polymer, so the ring cannot remodel. It protected mice from a lethal Staphylococcus aureus infection (2008), proof that the Z ring is druggable. TXA709, the prodrug of a successor compound, has completed phase 1 trials.'},
+ {d:'Fosfomycin',t:'MurA',at:'cyto',lab:'PBP',text:'Acts far upstream. A mimic of phosphoenolpyruvate, it covalently blocks MurA, the first committed step of peptidoglycan precursor synthesis in the cytoplasm, so lipid II never reaches the septum.'},
+ {d:'Vancomycin',t:'the lipid II substrate',at:'sub',lab:'PBP',text:'Does not inhibit an enzyme at all. It binds the D-Ala–D-Ala end of lipid II and of nascent glycan strands, hiding the substrate from both the glycosyltransferase and the transpeptidase. It is too large to cross the outer membrane of Gram-negative bacteria.'}];
 let drugSel=0;
 function scDrugs(n){
   const m=DRUGS[drugSel];
-  const y=n?92:100, x1=n?20:60, x2=n?344:600;
-  let s=G('a-fade',0,bilayer(x1,x2,y,16)+T(x1,y-8,'outside','note start f11')+T(x1,y+42,'cytoplasm','note start f11'));
-  const lx=n?84:130, mx=n?160:280, px=n?232:410, zx=n?300:520;
-  s+=G('a-pop',.1,`<path d="M${lx} ${y+14} v-14" stroke="#E0B84A" stroke-width="3"/><rect x="${lx-7}" y="${y-13}" width="14" height="12" rx="2" fill="#3E7FC1" stroke="${INK}" stroke-width=".6"/>`+T(lx+(n?24:28),y-16,'lipid II','note start f12'));
-  s+=G('a-pop',.1,tmProt(mx,y,16,(n?24:30),SEDS,'',{})+Tc(mx,y+(n?34:36),'FtsW','#3A2E22',10,'mono mid','600'));
-  s+=G('a-pop',.1,tmProt(px,y,16,14,PBPC,'',{})+`<path d="M${px} ${y} v-${n?18:21}" stroke="${PBPC}" stroke-width="3"/>`+blob(px,y-(n?26:30),n?13:15,n?9:10,PBPC)+Tc(px,y-(n?23:27),'PBP','#F3EDE0',9,'mono mid','600'));
-  s+=G('a-pop',.1,filament(zx-(n?34:40),y+(n?22:24),5,[ZC],{w:n?12:14,h:10})+T(n?zx-4:zx,y+(n?64:68),n?'FtsZ':'FtsZ, under the membrane','mono mid f11'));
-  s+=G('a-pop',.1,blob(n?64:130,y+(n?80:82),n?21:21,n?10:12,'#C9BFAB')+Tc(n?64:130,y+(n?83:85),'MurA','#3A2E22',9,'mono mid','600'));
-  const tgt={pbp:[px,y-(n?26:30)],elong:[px,y-(n?26:30)],z:[zx,y+(n?27:29)],cyto:[n?64:130,y+(n?80:82)],sub:[lx,y-7]}[m.at];
-  s+=G('a-pop',.4,`<circle cx="${tgt[0]}" cy="${tgt[1]}" r="${n?17:20}" fill="${AMI}" opacity=".3"/><circle cx="${tgt[0]}" cy="${tgt[1]}" r="${n?22:26}" fill="none" stroke="${AMI}" stroke-width="2" stroke-dasharray="4 3"/>`);
-  const ty=y+(n?132:138);
+  const y=n?114:118, x1=n?20:60, x2=n?344:600;
+  let s=G('a-fade',0,bilayer(x1,x2,y,16)+T(x2,y-8,'outside','note end f11')+T(x2,y+42,'cytoplasm','note end f11'));
+  const lx=n?84:130, mx=n?160:280, px=n?232:410, zx=n?300:520, cxm=n?64:130;
+  s+=G('a-pop',.1,`<path d="M${lx} ${y+14} v-14" stroke="#E0B84A" stroke-width="3"/><rect x="${lx-7}" y="${y-13}" width="14" height="12" rx="2" fill="#3E7FC1" stroke="${INK}" stroke-width=".6"/>`+T(lx+(n?16:20),y-8,'lipid II','note start f12'));
+  s+=G('a-pop',.1,tmProt(mx,y,16,(n?24:30),SEDS,'',{})+Tc(mx,y+(n?34:36),m.at==='elong'?'RodA':'FtsW','#3A2E22',10,'mono mid','600'));
+  s+=G('a-pop',.1,tmProt(px,y,16,14,PBPC,'',{})+`<path d="M${px} ${y} v-${n?18:21}" stroke="${PBPC}" stroke-width="3"/>`+blob(px,y-(n?26:30),n?22:24,n?9:10,PBPC)+Tc(px,y-(n?22:26),m.lab,ON(PBPC),9,'mono mid','600'));
+  s+=G('a-pop',.1,filament(zx-(n?34:40),y+(n?22:24),5,[ZC],{w:n?12:14,h:10})+Tc(zx-(n?40:46),y+(n?31:33),'FtsZ','#3A2E22',10,'mono end','600'));
+  s+=G('a-pop',.1,blob(cxm,y+(n?80:82),21,n?10:12,'#C9BFAB')+Tc(cxm,y+(n?84:86),'MurA','#3A2E22',9,'mono mid','600'));
+  const nm=(x,yy,a='mid')=>Tc(x,yy,m.d,AMI,13,'note '+a,'600');
+  let hit='';
+  if(m.at==='pbp'||m.at==='elong')hit=inhV(px,y-72,y-(n?41:46))+nm(px,y-80);
+  else if(m.at==='sub')hit=inhV(lx,y-72,y-20)+nm(lx,y-80);
+  else if(m.at==='z')hit=inhV(zx,y+86,y+(n?40:42))+nm(zx,y+102);
+  else hit=inhH(cxm+90,cxm+28,y+(n?80:82))+nm(cxm+97,y+(n?85:87),'start');
+  s+=G('a-pop',.4,hit);
+  const ty=y+(n?140:146);
   s+=G('a-fade',.6,T(n?14:30,ty,m.d,'cname start')+T(n?14:30,ty+20,'target: '+m.t,'note start '+(n?'f12':'f13')));
   const L=wrap(m.text,n?46:80);
   s+=G('a-fade',.8,L.map((l,i)=>T(n?14:30,ty+46+i*20,l,'lab start '+(n?'f13':''))).join(''));
@@ -687,43 +768,55 @@ function scDrugs(n){
 }
 
 const BREAK=[
- {g:'ftsZ',p:'the ring itself',cls:'no ring at all',col:AMI,text:'Nothing assembles, so nothing else is recruited. Cells grow into smooth filaments with evenly spaced nucleoids and eventually lyse. The original fts phenotype.'},
- {g:'ftsA',p:'membrane tether',cls:'ring, but no late proteins',col:AMI,text:'In E. coli ZipA still tethers FtsZ to the membrane, so rings form, but FtsA is needed to bring in the later divisome proteins and they never arrive. Filaments with regularly spaced rings that never constrict.'},
- {g:'ftsI (pbp3)',p:'septal transpeptidase',cls:'ring, no wall',col:'#C99A2E',text:'The divisome assembles and may even begin to constrict, but septal wall cannot be cross-linked. This is what cephalexin does chemically.'},
- {g:'ftsN',p:'the final signal',cls:'assembled but switched off',col:'#C99A2E',text:'Everything is in place and nothing happens, because the FtsQLB switch is never released. Suppressor mutations in ftsL or ftsB bypass it, which is how the switch was worked out.'},
- {g:'minCDE',p:'ring placement',cls:'minicells',col:'#7D4A98',text:'Rings form at the poles as well as midcell. Division at a pole pinches off a small, DNA-free minicell — harmless to the mother, and a classic teaching phenotype.'},
- {g:'slmA / noc',p:'nucleoid occlusion',cls:'guillotined DNA',col:'#7D4A98',text:'Alone, mild. Combined with a Min defect it is serious: E. coli lacking both SlmA and Min divides very poorly in rich medium, with FtsZ assembling over the nucleoids, and a septum that closes across a chromosome cuts it.'},
- {g:'amiABC',p:'septum splitting',cls:'chains',col:SEDS,text:'Division completes but daughters stay joined, so cells grow in chains. In the pneumococcus the equivalent loss of LytB gives exactly this.'},
- {g:'sulA (induced)',p:'SOS brake',cls:'reversible block',col:'#5E7F7A',text:'Not a mutant but a response: DNA damage switches on SulA, which sequesters FtsZ. Cells filament until repair is done, then resume. Deleting sulA removes the brake.'}];
+ {g:'ftsZ',k:'fil',r:'none',p:'the ring itself',cls:'no ring at all',col:AMI,text:'Nothing assembles, so nothing else is recruited. Cells grow into smooth filaments with evenly spaced nucleoids and eventually lyse. The original fts phenotype.'},
+ {g:'ftsA',k:'fil',r:'faint',p:'membrane tether',cls:'ring, but no late proteins',col:AMI,text:'In E. coli ZipA still tethers FtsZ to the membrane, so rings form, but FtsA is needed to bring in the later divisome proteins and they never arrive. Filaments with regularly spaced rings that never constrict.'},
+ {g:'ftsI',k:'fil',r:'full',p:'septal transpeptidase, PBP3',cls:'ring, no wall',col:'#C99A2E',text:'The divisome assembles and may even begin to constrict, but septal wall cannot be cross-linked. This is what cephalexin and aztreonam do chemically.'},
+ {g:'ftsN',k:'fil',r:'full',p:'the final signal',cls:'assembled but switched off',col:'#C99A2E',text:'Everything is in place and nothing happens, because FtsQLB and FtsWI are never activated. Superfission mutations in ftsL or ftsB bypass the need for FtsN, which is how the switch was worked out.'},
+ {g:'minCDE',k:'mini',p:'ring placement',cls:'minicells',col:'#7D4A98',text:'Rings form at the poles as well as at midcell. Division at a pole pinches off a small minicell without DNA, and the cell that is left is longer than normal. A classic teaching phenotype.'},
+ {g:'slmA / noc',k:'guill',p:'nucleoid occlusion',cls:'guillotined DNA',col:'#7D4A98',text:'Alone, mild. Combined with a Min defect it is serious: E. coli lacking both SlmA and Min divides very poorly in rich medium, with FtsZ assembling over the nucleoids, and a septum that closes across a chromosome cuts it.'},
+ {g:'amiABC',k:'chain',p:'septum splitting',cls:'chains',col:SEDS,text:'Division completes but the daughters stay joined by unsplit septal wall, so E. coli grows in chains. In the pneumococcus loss of LytB gives the same picture.'},
+ {g:'sulA (induced)',k:'fil',r:'sulA',p:'the SOS brake',cls:'reversible block',col:'#5E7F7A',text:'Not a mutant but a response: DNA damage switches on SulA, which binds FtsZ and stops it assembling. Cells filament until repair is done, then resume. Deleting sulA removes the brake.'},
+ {g:'mapZ',k:'tilt',p:'the beacon, in S. pneumoniae',cls:'tilted, misplaced rings',col:'#C99A2E',text:'Not essential. Rings still form, but many are off-centre or tilted relative to the long axis, so daughters are unequal and misshapen. FtsZ reaches the new sites by a back-up route, streaming out from the old ring (2019).'},
+ {g:'gpsB',k:'long',p:'the adaptor, in S. pneumoniae D39',cls:'rings that never close',col:AMI,text:'Essential in D39. Depleted cells become elongated and enlarged, with unsegregated nucleoids and several unconstricted rings, and finally lyse (2013). Loss of the phosphatase PhpP suppresses the requirement, and gpsB deletion is synthetically lethal with loss of pbp1a (2017).'},
+ {g:'stkP',k:'long',p:'the kinase, in S. pneumoniae',cls:'elongated cells',col:'#C99A2E',text:'Viable but misshapen. Cells are elongated, with several unconstricted division sites, and substrates such as DivIVA and MapZ are no longer phosphorylated (2012, 2014).'}];
 let brkSel=0;
 function scBreak(n){
   const m=BREAK[brkSel];
   const y=n?92:100, L=n?240:300, R=n?36:40, cx=n?180:200;
   let s='';
-  const k=m.g;
-  if(k==='ftsZ'||k==='ftsA'||k==='ftsI (pbp3)'||k==='ftsN'||k==='sulA (induced)'){
+  const k=m.k;
+  if(k==='fil'){
     s+=G('a-fade',0,rodCell(cx,y,L*1.1,R,0)+[0,1,2,3].map(i=>nucleoid(cx-L*.42+i*L*.28,y,L*.1,R*.55,{seed:3+i*5})).join(''));
-    if(k==='ftsA')s+=G('a-pop',.6,`<g opacity=".45">`+[0,1,2].map(i=>zring(cx-L*.28+i*L*.28,y,R-16,{n:3,w:5})).join('')+'</g>'+T(cx,y-R-14,'Z rings form but never constrict','note mid f12'));
-    if(k==='ftsI (pbp3)'||k==='ftsN')s+=G('a-pop',.6,[0,1,2].map(i=>zring(cx-L*.28+i*L*.28,y,R-6,{n:4,w:5})).join(''));
-    if(k==='sulA (induced)')s+=G('a-pop',.6,[0,1,2].map(i=>blob(cx-L*.28+i*L*.28,y,n?10:12,n?7:8,'#5E7F7A')).join('')+T(cx,y-R-14,'SulA holds FtsZ','note mid f11'));
+    if(m.r==='faint')s+=G('a-pop',.6,`<g opacity=".45">`+[0,1,2].map(i=>zring(cx-L*.28+i*L*.28,y,R-16,{n:3,w:5})).join('')+'</g>'+T(cx,y-R-14,'Z rings form but never constrict','note mid f12'));
+    if(m.r==='full')s+=G('a-pop',.6,[0,1,2].map(i=>zring(cx-L*.28+i*L*.28,y,R-6,{n:4,w:5})).join(''));
+    if(m.r==='sulA')s+=G('a-pop',.6,[0,1,2].map(i=>blob(cx-L*.28+i*L*.28,y,n?10:12,n?7:8,'#5E7F7A')).join('')+T(cx,y-R-14,'SulA holds FtsZ','note mid f11'));
     s+=G('a-fade',1,T(cx,y+R+(n?22:24),'a filament','note mid f12'));
-  } else if(k==='minCDE'){
+  } else if(k==='mini'){
     const cm=cx+(n?22:44);
     s+=G('a-fade',0,rodCell(cm,y,L,R,0)+nucleoid(cm,y,L*.3,R*.6,{seed:5})+zring(cm-L*.44,y,R-8,{n:4,w:5})+zring(cm,y,R-6,{n:5,w:6}));
     s+=G('a-pop',.8,`<circle cx="${cm-L*.62}" cy="${y}" r="${R*.5}" fill="${CYTO}" stroke="${WALLE}" stroke-width="2"/>`+T(cm-L*.62,y+R+(n?16:18),'minicell','note mid f11'));
     s+=G('a-fade',1,T(cm+L*.2,y+R+(n?22:24),'rings at the poles too','note mid f12'));
-  } else if(k==='slmA / noc'){
+  } else if(k==='guill'){
     s+=G('a-fade',0,rodCell(cx,y,L,R,.7)+nucleoid(cx,y,L*.26,R*.55,{seed:5})
       +`<path d="M${cx-4} ${y-R+6} v${2*R-12} M${cx+4} ${y-R+6} v${2*R-12}" stroke="${AMI}" stroke-width="2.4"/>`);
     s+=G('a-fade',1,T(cx,y+R+(n?22:24),'septum closing across the DNA','note mid f12'));
+  } else if(k==='tilt'){
+    const W=n?190:220, H=n?50:54, hw=H*.75*.9, zx=cx-W*.1;
+    s+=G('a-fade',0,ovoCell(cx,y,W,H,.1)+`<path d="M${cx} ${FX(y-hw-12)} V${FX(y+hw+12)}" stroke="${MAPZ}" stroke-width="1.6" stroke-dasharray="5 4"/>`);
+    s+=G('a-pop',.6,`<g transform="rotate(22 ${FX(zx)} ${y})">`+zring(zx,y,hw-7,{n:6,w:6})+'</g>');
+    s+=G('a-fade',1,T(cx,y+H+(n?10:12),'ring off-centre and tilted; dashed line, the true equator','note mid f12'));
+  } else if(k==='long'){
+    s+=G('a-fade',0,rodCell(cx,y,L*1.02,R*.9,0)+(m.g==='gpsB'?nucleoid(cx,y,L*.36,R*.42,{seed:7,n:7}):[0,1].map(i=>nucleoid(cx-L*.2+i*L*.4,y,L*.13,R*.45,{seed:3+i*5})).join('')));
+    s+=G('a-pop',.6,[0,1,2].map(i=>zring(cx-L*.3+i*L*.3,y,R*.9-5,{n:5,w:5})).join(''));
+    s+=G('a-fade',1,T(cx,y+R+(n?22:24),m.g==='gpsB'?'rings assemble, septa do not close':'elongated, with unconstricted division sites','note mid f12'));
   } else {
     {const w=L*.16,sp=w+2*R*.8*.62;s+=G('a-fade',0,[0,1,2,3].map(i=>rodCell(cx+(i-1.5)*sp,y,w,R*.8,0)).join(''));}
     s+=G('a-fade',1,T(cx,y+R+(n?22:24),'a chain of joined cells','note mid f12'));
   }
   const ty=y+R+(n?48:54);
-  const pw=Math.max(n?130:150,m.cls.length*8+24), inl=!n||pw+8+(m.g.length+m.p.length+3)*7.4<346, dy=inl?0:24;
-  s+=G('a-fade',.4,`<rect x="${n?14:30}" y="${ty-18}" width="${pw}" height="24" rx="12" fill="${m.col}"/>`+Tc((n?14:30)+pw/2,ty-1,m.cls,'#F3EDE0',11,'mono mid','600')
-    +(inl?T((n?14:30)+pw+(n?8:12),ty-1,m.g+' — '+m.p,'lab start '+(n?'f13':'')):T(14,ty+22,m.g+' — '+m.p,'lab start f13')));
+  const pw=Math.max(n?130:150,m.cls.length*8+24), inl=!n||pw+8+(m.g.length+m.p.length+2)*7.4<330, dy=inl?0:24;
+  s+=G('a-fade',.4,`<rect x="${n?14:30}" y="${ty-18}" width="${pw}" height="24" rx="12" fill="${m.col}"/>`+Tc((n?14:30)+pw/2,ty-1,m.cls,ON(m.col),11,'mono mid','600')
+    +(inl?T((n?14:30)+pw+(n?8:12),ty-1,m.g+': '+m.p,'lab start '+(n?'f13':'')):T(14,ty+22,m.g+': '+m.p,'lab start f13')));
   const L2=wrap(m.text,n?46:80);
   s+=G('a-fade',.7,L2.map((l,i)=>T(n?14:30,ty+dy+28+i*20,l,'lab start '+(n?'f13':'f14'))).join(''));
   return {vb:n?slim(ty+dy+28+L2.length*20+10):wide(ty+28+L2.length*20+12),s};
@@ -731,12 +824,12 @@ function scBreak(n){
 
 /* ===================== Part V · shapes ===================== */
 function scShapes(n){
-  const sh=[['Rod','E. coli, B. subtilis','elongasome along the side, then a septum at midcell'],
+  const sh=[['Rod','E. coli, B. subtilis','elongasome along the side wall, then a septum at midcell placed by Min and nucleoid occlusion'],
    ['Coccus','S. aureus','mostly septal growth; successive septa in perpendicular planes'],
-   ['Ovococcus','S. pneumoniae','elongasome without MreB, working at midcell beside the divisome'],
-   ['Stalked','Caulobacter crescentus','asymmetric division: a stalked cell and a swarmer with a flagellum'],
-   ['Acid-fast','M. tuberculosis','grows from the poles, unevenly, giving daughters of different sizes']];
-  const W=n?340:196, H=n?104:162;
+   ['Ovococcus','S. pneumoniae','septal and peripheral machines side by side at the equator; no MreB, site marked by MapZ'],
+   ['Stalked','Caulobacter crescentus','asymmetric division; a gradient of MipZ from the poles places the ring (2006)'],
+   ['Acid-fast','mycobacteria','grow at the poles, faster at the old one, so sisters differ in size and growth rate (2012)']];
+  const W=n?340:196, H=n?122:178;
   let s='';
   sh.forEach((c,i)=>{const x=n?10:10+(i%3)*210, y=n?10+i*(H+8):20+Math.floor(i/3)*(H+16);
     let g=box(x,y,W,H,'#E7DEC9',4)+T(x+16,y+24,c[0],'cname start '+(n?'f15':''))+T(x+16,y+42,c[1],'note start f12');
@@ -747,54 +840,56 @@ function scShapes(n){
     if(i===3){g+=rodCell(cx-14,cy,n?70:76,n?18:20,0);g+=`<path d="M${cx-50} ${cy} h-16" stroke="${WALLE}" stroke-width="3"/><circle cx="${cx-70}" cy="${cy}" r="4" fill="${WALLE}"/>`;
       g+=`<path d="M${cx+24} ${cy} q 6 -7 12 0 t 12 0 t 12 0 t 12 0" stroke="${WALLE}" stroke-width="1.8" fill="none"/>`;}
     if(i===4){g+=rodCell(cx,cy,n?100:110,n?17:19,0);{const L4=n?100:110,R4=n?17:19,x1=cx-L4/2,x2=cx+L4/2,cr=R4*.62;g+=`<path d="M${x1} ${cy-R4} A${FX(cr)} ${R4} 0 0 0 ${x1} ${cy+R4}" stroke="${PBPC}" stroke-width="6" fill="none"/><path d="M${x2} ${cy-R4} A${FX(cr)} ${R4} 0 0 1 ${x2} ${cy+R4}" stroke="${PBPC}" stroke-width="3" fill="none"/>`;}}
-    if(!n)g+=wrap(c[2],26).map((l,j)=>T(x+16,y+60+j*15,l,'note start f11')).join('');
-    else g+=wrap(c[2],26).map((l,j)=>T(x+16,y+62+j*15,l,'note start f11')).join('');
+    g+=wrap(c[2],26).map((l,j)=>T(x+16,y+(n?62:60)+j*15,l,'note start f11')).join('');
     s+=G('a-fade',(i*.4).toFixed(1),g);});
   const yb=n?10+5*(H+8)+12:20+2*(H+16)+10;
-  const L=wrap(n?'The same core proteins are arranged differently in each. Shape is not decoration: it sets how a cell swims, sticks, is eaten by phagocytes, and how it is seen on a Gram stain.':'The same core proteins — FtsZ, a SEDS protein, a class B PBP — are arranged differently in each. Shape is not decoration: it determines how a cell swims and sticks, whether phagocytes can engulf it, and what you see down the microscope on a Gram stain.',n?46:80);
-  s+=G('a-fade',2.4,L.map((l,i)=>T(n?14:30,yb+i*20,l,'lab start '+(n?'f13':''))).join(''));
-  return {vb:n?slim(yb+L.length*20+14):wide(yb+L.length*20+16),s};
+  const p=para(n,yb,'The same core, FtsZ with a SEDS glycosyltransferase and a class B PBP, is arranged differently in each. Shape is not decoration: it affects how a cell swims and sticks, whether phagocytes can engulf it, and what you see down the microscope on a Gram stain.',2.4);
+  return {vb:n?slim(p.y+4):wide(p.y+6),s:s+p.s};
 }
 
 /* ===================== scenes ===================== */
 const NAR='Narrator';
 const S=[
  {p:1,title:'One cell into two',draw:scProblem,
-  text:"A dividing bacterium has to solve four problems at once: find the middle, wait until both copies of the chromosome are out of the way, build new membrane and new wall inwards as a closing ring, and never let the envelope leak. A cell at several atmospheres of internal pressure cannot afford a single hole, so every step is interlocked with the next."},
+  text:"A dividing bacterium has to solve several problems at once: find the middle, wait until both copies of the chromosome are out of the way, build new membrane and new wall inwards as a closing ring, and never let the envelope leak. A cell at several atmospheres of internal pressure cannot afford a single hole, so every step is interlocked with the next, and the whole process is kept in step with growth."},
  {p:1,title:'The fts mutants',draw:scFts,
-  text:"The machinery was found by looking for cells that could not do it. In 1968 François Jacob and Yukinori Hirota collected E. coli mutants that grew normally at 30 °C but, at 42 °C, kept growing and copying their DNA without ever splitting, turning into long filaments. They called the genes fts, for filamentation temperature sensitive. Most of them turned out to lie in one cluster on the chromosome, and most encode parts of one machine."},
+  text:"The machinery was found by looking for cells that could not do it. In 1968 Yukinori Hirota, Antoinette Ryter and François Jacob collected E. coli mutants that grew normally at 30 °C but, at 42 °C, kept growing and copying their DNA without ever splitting, turning into long filaments. The genes are called fts, for filamenting temperature-sensitive. ftsZ itself was defined in 1980, in a cluster of division and wall genes near 2 minutes on the map, and most of the fts genes turned out to encode parts of one machine."},
  {p:1,title:'FtsZ makes a ring',draw:scZring,
-  text:"In 1991 Erfei Bi and Joe Lutkenhaus used immuno-electron microscopy to show that FtsZ, the product of the ftsZ gene, forms a ring around the inside of the cell at midcell, and that it is there before any constriction is visible. FtsZ is a GTPase and a distant relative of tubulin; its ring is patchy rather than continuous, built from short overlapping filaments. Everything else in the divisome is recruited to it."},
+  text:"In 1991 Erfei Bi and Joe Lutkenhaus used immuno-electron microscopy to show that FtsZ forms a ring around the inside of the cell at midcell, and that it is there before any constriction is visible. FtsZ is a GTPase with the same fold as tubulin. Its ring is patchy, built from clusters of short overlapping protofilaments, and it is never still: subunits swap with the cytoplasmic pool within seconds. Everything else in the divisome depends on it."},
  {p:1,title:'The divisome',draw:scDivisome,
-  text:"More than a dozen proteins join the ring in a defined order, worked out by depleting one at a time and asking which others still arrive. An early group assembles and anchors the ring; a late group brings the enzymes that build the wall. The last to arrive, FtsN, is the one that gives the signal to start. Gram-positive bacteria use a smaller version of the same set."},
+  text:"In E. coli more than a dozen proteins join the ring in a defined order, worked out by depleting one at a time and asking which others still arrive. An early group assembles and anchors the ring; a late group brings the enzymes that build the wall. The last to arrive, FtsN, gives the signal to start. Gram-positive bacteria run the same core under other names: DivIB, FtsL and DivIC form the bridge, SepF and EzrA work beside FtsA at the membrane, and there is no FtsN."},
  {p:2,title:'The Min system',draw:scMin,
-  text:"How does a cell find its own middle? MinC inhibits FtsZ assembly, and MinC with MinD oscillates from one pole to the other about once a minute, driven by MinE. Averaged over time, the inhibitor is abundant at the poles and scarce at midcell, which leaves exactly one place where a ring can form. The oscillation was seen directly by David Raskin and Piet de Boer in 1999. Bacillus subtilis gets the same result without oscillating: DivIVA holds MinCD at the poles."},
+  text:"How does a cell find its own middle? MinC breaks up FtsZ filaments, and it rides on MinD, which coats the membrane at one pole. MinE makes MinD hydrolyse ATP and let go, so the coat re-forms at the other pole, about once a minute. Averaged over time the inhibitor is abundant at the poles and scarce at midcell, which leaves one place where a ring can form. David Raskin and Piet de Boer saw the oscillation in 1999, and purified MinD and MinE make the same waves on a bare lipid bilayer. Bacillus subtilis gets the same result without oscillating: DivIVA, through MinJ, holds MinCD at the poles."},
  {p:2,title:'Nucleoid occlusion',draw:scNoc,
-  text:"The second safeguard makes sure the septum never closes on DNA. SlmA in E. coli and Noc in Bacillus subtilis bind specific sites scattered over the chromosome and prevent FtsZ assembling above them. As the two chromosomes separate, midcell clears and the block is lifted. Neither protein has sites near the replication terminus, so the region that leaves last does not delay division indefinitely. Cells lacking both Min and nucleoid occlusion are sick, especially in rich medium, but many still divide near midcell, so a further mechanism must exist."},
+  text:"The second safeguard makes sure the septum does not close on DNA. SlmA, bound to its sites on the E. coli chromosome, becomes an antagonist that breaks up FtsZ filaments above the nucleoid. Noc in Bacillus subtilis binds DNA and membrane at once and crowds the division machinery away. As the two chromosomes separate, midcell clears and the block is lifted; neither protein has many sites near the replication terminus, the last region to leave. Cells lacking both Min and nucleoid occlusion are sick, especially in rich medium, but many still divide between nucleoids, so a further mechanism must exist."},
  {p:2,title:'Ovococci: MapZ',draw:scOvo,
-  text:"Streptococcus pneumoniae has no Min system and no MreB, and it is not a sphere: it is an ovococcus, a slightly elongated coccus that divides in parallel planes. MapZ, also called LocZ, forms a ring at the equator early in the cycle, anchored to the wall by an extracellular domain. As the cell grows, that ring splits into two that move apart and mark where the next divisions will occur. It positions FtsZ by attracting it, not by excluding it. Described independently by two groups in 2014."},
+  text:"Streptococcus pneumoniae has no Min system, no nucleoid occlusion protein and no MreB. It is an ovococcus, a slightly elongated coccus that divides in parallel planes. MapZ, also called LocZ, forms a ring at the equator early in the cycle, anchored to the wall by its extracellular domain. New wall splits that ring into two, which move apart and mark the equators of the future daughters, and nascent rings of FtsZ, FtsA and EzrA move out with them. MapZ guides FtsZ rather than excluding it, and it is tuned by the kinase StkP. Without it, rings are tilted or misplaced, though most cells still divide."},
  {p:2,title:'Getting the DNA out of the way',draw:scSegregate,
-  text:"Division is tied to chromosome segregation. In most bacteria ParB coats parS sites near the origin and the ATPase ParA walks the complex to the far pole; E. coli manages without this system. Condensins — SMC, or MukBEF in E. coli — compact each chromosome and help keep them apart. Finally FtsK, a DNA translocase built into the septum, pumps any trapped DNA out of the closing ring, reading KOPS sequences to know which way to push, and activates XerCD to unlink chromosome dimers."},
+  text:"Division is tied to chromosome segregation. In most bacteria ParB loads at parS sites near the origin and the ATPase ParA moves the complex to the far pole; E. coli manages without this system, and the pneumococcus keeps ParB but has no ParA. Condensins, SMC in most species and MukBEF in E. coli, compact each chromosome and help keep the copies apart. Finally FtsK, a DNA translocase built into the septum, pumps any trapped DNA out of the closing ring, reading KOPS sequences to know which way to push, and activates XerCD to unlink chromosome dimers."},
  {p:3,title:'Treadmilling',draw:scTreadmill,
-  text:"FtsZ filaments do not slide. Subunits add GTP-bound at one end and leave, hydrolysed, from the other, so the filament appears to travel while each subunit stays put: treadmilling. In 2017 the Xiao and Garner groups showed that FtsZ filaments treadmill around the division site and carry the wall-building enzymes along with them, distributing new wall evenly around the ring. In Bacillus subtilis the treadmilling rate sets how fast the septum closes; in E. coli it mostly governs how evenly."},
+  text:"FtsZ filaments do not slide. Subunits add GTP-bound at one end and leave, hydrolysed, from the other, so the filament appears to travel while each subunit stays put: treadmilling. In 2017 two groups showed that FtsZ filaments treadmill around the division site at about 30 nanometres per second and guide the wall-building enzymes. What that movement is for differs by species. In Bacillus subtilis it is needed to condense the ring and start constriction; in Staphylococcus aureus only until wall synthesis takes over; in E. coli and the pneumococcus it distributes synthesis around the ring without setting its rate."},
+ {p:3,title:'Two tracks',draw:scTracks,
+  text:"Single-molecule tracking in E. coli explains how a scaffold that does not set the rate can still matter. FtsW and FtsI move around the septum in two populations. A fast one, at about 30 nanometres per second, follows the ends of treadmilling FtsZ filaments and is not making wall. A slow one, at about 8, has left FtsZ and runs on the glycan strand it is synthesising. FtsN keeps enzymes on the slow, active track. In Streptococcus pneumoniae D39 only one population is seen, at about 20 nanometres per second, and it depends on wall synthesis, not on FtsZ."},
  {p:3,title:'Anchoring the ring',draw:scAnchor,
-  text:"FtsZ is a cytoplasmic protein, so it must be held against the membrane. FtsA, an actin relative, binds FtsZ's C-terminal tail and tucks an amphipathic helix into the lipid; ZipA, found only in E. coli and its close relatives, does the same job through a transmembrane segment. Either will do, but losing both is lethal. FtsEX, which looks like an ABC transporter, joins early and later switches on the enzymes that split the septum. The Z ring is a scaffold rather than a motor: most of the force comes from the wall built behind it."},
+  text:"FtsZ is a cytoplasmic protein, so it must be held against the membrane. FtsA, an actin relative, binds FtsZ’s C-terminal peptide and tucks an amphipathic helix into the lipid; ZipA, found only in E. coli and its close relatives, binds the same peptide and spans the membrane. Each is essential in a wild-type cell, yet either alone is enough to form a ring, and a single change in FtsA makes ZipA dispensable. FtsEX, which looks like an ABC transporter, joins early and later switches on the enzymes that split the septum. The Z ring is a scaffold rather than a contractile motor: most of the force comes from the wall built behind it."},
  {p:3,title:'The switch',draw:scSwitch,
-  text:"Having the enzymes present is not the same as letting them work. FtsQ, FtsL and FtsB form a complex that sits between the early and late proteins and holds the wall-building pair FtsW and FtsI switched off. FtsN arrives last, and its arrival relieves the block, so septal wall synthesis begins only when the whole divisome is assembled. Mutations in ftsL or ftsB that switch the complex on prematurely let cells divide without FtsN, which is how the logic was worked out."},
+  text:"Having the enzymes present is not the same as letting them work. FtsQ, FtsL and FtsB sit between the early and late proteins and hold the wall-building pair FtsW and FtsI in an inactive state. FtsN arrives last and relieves the block, acting on FtsA in the cytoplasm and on FtsQLB and FtsWI in the periplasm, so septal wall synthesis begins only when the whole divisome is assembled. Its SPOR domain binds the bare glycans left by the amidases, so the first cuts draw in more FtsN. Mutations in ftsL or ftsB that switch the complex on let cells divide without FtsN, and such cells divide small."},
  {p:3,title:'Two machines, one chemistry',draw:scTwoMachines,
-  text:"A rod-shaped bacterium runs two wall-building machines. The elongasome, organised by MreB filaments, inserts wall along the side and makes the cell longer. The divisome, organised by FtsZ, inserts wall inwards and makes a septum. Both pair a SEDS glycosyltransferase with a class B penicillin-binding protein: RodA with PBP2 for elongation, FtsW with PBP3 for division. MreB is what places the elongasome along the side wall. Ovococci such as the pneumococcus have lost MreB but kept the rest of the elongasome, RodA with PBP2b and the MreC, MreD and RodZ proteins, so it works at midcell beside the divisome: peripheral synthesis lengthens the cell while septal synthesis closes it. Spherical cocci such as Staphylococcus aureus grow mainly by septal synthesis."},
+  text:"A rod-shaped bacterium runs two wall-building machines. The elongasome, organised by MreB filaments, inserts wall along the side and makes the cell longer. The divisome, organised by FtsZ, inserts wall inwards and makes a septum. Both pair a SEDS glycosyltransferase with a class B penicillin-binding protein: RodA with PBP2 for elongation, FtsW with PBP3 for division. Ovococci such as the pneumococcus have lost MreB but kept the rest of the elongasome, so both machines work at midcell: peripheral synthesis lengthens the cell while septal synthesis closes it. Spherical cocci such as Staphylococcus aureus grow mainly by septal synthesis."},
+ {p:3,title:'The pneumococcal midcell',draw:scPneumo,
+  text:"Seen end-on, a dividing pneumococcus has two concentric rings. The septal machine, FtsW with PBP2x, follows the closing edge of the cross-wall with FtsZ. The peripheral machine, RodA with PBP2b, MreC, MreD and RodZ, stays at the outer rim and lengthens the cell. A signalling layer balances the two: the membrane kinase StkP, with four PASTA repeats outside the cell, phosphorylates division proteins such as DivIVA and MapZ, the phosphatase PhpP reverses it, and the adaptor GpsB, essential in strain D39, links the kinase to the penicillin-binding proteins and is needed for the septal ring to close."},
  {p:3,title:'Building the wall',draw:scPG,
-  text:"The building block is lipid II: a disaccharide-pentapeptide carried on undecaprenyl phosphate, the same lipid carrier used for capsule and teichoic acids. It is flipped to the outer face, where the SEDS protein FtsW polymerises the sugars into glycan chains — a role shown for SEDS proteins only from 2016, having long been attributed to the class A PBPs — and the class B transpeptidase FtsI cross-links the peptide stems. Class A PBPs such as PBP1a and PBP1b do both reactions and act as a repair crew rather than the primary builders."},
+  text:"The building block is lipid II: a disaccharide-pentapeptide on the carrier lipid undecaprenyl phosphate, the same carrier used for capsule and teichoic acids. MurJ flips it to the outer face of the membrane. There the SEDS protein FtsW polymerises the sugars into glycan chains, a role shown for SEDS proteins only from 2016 and one that FtsW performs only in complex with its partner, the class B transpeptidase FtsI, which cross-links the peptide stems. Class A PBPs such as PBP1a and PBP1b carry both activities and fill, thicken and repair rather than lead."},
  {p:3,title:'Splitting the septum',draw:scSplit,
-  text:"When the septum is complete the two daughters still share one wall, and it has to be cut down the middle without breaching either cell. Amidases — AmiA, AmiB and AmiC in E. coli — hydrolyse the cross-links, and they are kept inactive until FtsEX and their LytM-domain activators switch them on. In Gram-negative cells the Tol–Pal system drags the outer membrane inwards so it keeps pace. In the pneumococcus LytB does the separating; without it, cells remain in long chains."},
+  text:"When the septum is complete the two daughters still share one wall, and it has to be split down the middle without breaching either cell. In E. coli the amidases AmiA, AmiB and AmiC strip the peptide stems from the glycan strands, and they stay inactive until their LytM-domain activators, EnvC under the control of FtsEX and NlpD, switch them on. In Gram-negative cells the Tol–Pal system draws the outer membrane inwards so it keeps pace. In the pneumococcus FtsEX controls the essential hydrolase PcsB instead, and LytB makes the final cut; without LytB, cells remain in long chains."},
  {p:4,title:'Knowing when',draw:scControl,
-  text:"Division has to be timed as well as placed. DNA damage induces SulA, which sequesters FtsZ and stops division until repair is finished — the filamentation seen after a quinolone or UV. Cell size is set by growth: each cell adds roughly a constant amount of mass between divisions, the adder behaviour described by Jun, Taheri-Araghi and colleagues, which keeps size stable without any cell having to measure itself. And signalling proteins such as the pneumococcal kinase StkP read the state of the wall and phosphorylate division proteins to keep the two in step."},
+  text:"Division has to be timed as well as placed. DNA damage induces SulA, which binds FtsZ and stops division until repair is finished: the filamentation seen after a quinolone or UV. Cell size follows growth: each cell adds a roughly constant volume between birth and division, the adder, which keeps size stable without any cell having to measure itself. And signalling proteins such as the pneumococcal kinase StkP, with its phosphatase PhpP and the adaptor GpsB, balance septal against peripheral wall synthesis."},
  {p:4,title:'Drugs that stop division',chips:'drug',draw:scDrugs,
-  text:"The division machine and the wall it builds are the target of more antibiotics than any other process in the cell, because animals have nothing like them. Pick one to see where it acts and what the cell does in response."},
+  text:"The division machine and the wall it builds are the target of more antibiotics than any other process in the cell, because animals have nothing like them. Pick one to see where it acts and what the cell does in response. The red bar marks the step that is blocked."},
  {p:4,title:'Break the divisome',chips:'break',draw:scBreak,
-  text:"Every step has a characteristic failure. Pick a gene to see what the cell looks like when it is lost, and what that tells you about the step."},
+  text:"Every step has a characteristic failure. Pick a gene to see what the cell looks like when it is lost, and what that tells you about the step. The last three are from Streptococcus pneumoniae."},
  {p:5,title:'Different shapes, same parts',draw:scShapes,
-  text:"The same core proteins are rearranged to give very different cells. Rods elongate then septate; cocci such as Staphylococcus aureus grow mainly by septal synthesis and divide in successive perpendicular planes; ovococci such as the pneumococcus have an elongasome without MreB, which works at midcell beside the divisome, so peripheral and septal synthesis run side by side. Caulobacter divides asymmetrically into a stalked cell and a swimming swarmer, and mycobacteria grow from their poles at unequal rates, which is one reason a population of them is so variable."}
+  text:"The same core proteins are rearranged to give very different cells. Rods elongate then septate; cocci such as Staphylococcus aureus grow mainly by septal synthesis and divide in successive perpendicular planes; ovococci such as the pneumococcus run septal and peripheral synthesis side by side at the equator. Caulobacter divides asymmetrically into a stalked cell and a swimming swarmer, placing its ring with a gradient of the inhibitor MipZ, and mycobacteria grow from their poles at unequal rates, which is one reason a population of them is so variable."}
 ];
 const CHIPS={drug:{list:DRUGS.map(d=>d.d),get:()=>drugSel,set:k=>drugSel=k},break:{list:BREAK.map(b=>b.g),get:()=>brkSel,set:k=>brkSel=k}};
 /* cover: written by tools/covers.py */
@@ -814,13 +909,13 @@ let cur=0, lastNarrow=null;
 S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='p'+s.p;b.setAttribute('aria-label',`Scene ${i+1}: ${s.title}`);b.onclick=()=>go(i);dots.appendChild(b);});
 function isNarrow(){return stage.parentElement.clientWidth<560;}
 function buildChips(sc){chips.innerHTML='';if(!sc.chips){chips.hidden=true;return;}const C=CHIPS[sc.chips];chips.hidden=false;
-  C.list.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',k===C.get());b.onclick=()=>{C.set(k);render();};chips.appendChild(b);});}
+  C.list.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.innerHTML=ital(esc(t),1);b.setAttribute('aria-pressed',k===C.get());b.onclick=()=>{C.set(k);render();};chips.appendChild(b);});}
 function render(){
   const sc=S[cur], n=isNarrow(); lastNarrow=n;
   const out=sc.draw(n);
   stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s;
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
-  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').textContent=sc.text;
+  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').innerHTML=ital(esc(sc.text),1);
   stage.setAttribute('aria-label',sc.title+'. '+sc.text);
   buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
