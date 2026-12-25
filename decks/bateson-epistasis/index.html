@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Bateson’s sweet-pea crosses, the 9:7 ratio, and the main kinds of epistasis.">
+<meta name="description" content="From Bateson’s sweet-pea and chicken-comb crosses (9:7, 9:3:4, 12:3:1, 15:1) to modern quantitative epistasis: buffering vs synthetic lethality, sign and reciprocal sign epistasis on fitness landscapes, and genome-wide dual Tn-seq.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Bateson’s Epistasis">
-<meta property="og:description" content="Bateson’s sweet-pea crosses, the 9:7 ratio, and the main kinds of epistasis.">
+<meta property="og:description" content="From Bateson’s sweet-pea and chicken-comb crosses (9:7, 9:3:4, 12:3:1, 15:1) to modern quantitative epistasis: buffering vs synthetic lethality, sign and reciprocal sign epistasis on fitness landscapes, and genome-wide dual Tn-seq.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/bateson-epistasis/">
 <meta name="twitter:card" content="summary">
 <title>Bateson’s Epistasis</title>
@@ -72,6 +72,7 @@ h2{margin:0;font-family:var(--plate);font-style:italic;font-weight:400;font-size
 .dots{display:flex;gap:5px;flex:1;justify-content:center;flex-wrap:wrap;min-width:0}
 .dots button{width:10px;height:10px;padding:0;border-radius:50%;border:none;background:var(--line);cursor:pointer}
 .dots button.p2{border-radius:2px}
+.dots button.p3{border-radius:2px;transform:rotate(45deg) scale(.85)}
 .dots button[aria-current="true"]{background:var(--accent)}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .foot{font-size:13px;color:var(--muted);margin:0}
@@ -87,11 +88,14 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .halo{paint-order:stroke;stroke:#EFE8D8;stroke-width:3.5px;stroke-linejoin:round}
 #stage .name{font-size:22px} #stage .nbt{font-size:19px}
 #stage .gam{font-family:var(--mono);font-size:12px;fill:var(--accent);font-weight:600}
-#stage .geno{font-family:var(--mono);font-size:9.5px;fill:var(--muted)}
+#stage .geno{font-family:var(--mono);font-size:12px;fill:var(--muted)}
 #stage .count{font-family:var(--mono);font-size:28px;font-weight:600}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .mono.cname{font-family:var(--mono);font-size:15px;font-weight:600}
-#stage .rule{font-family:var(--mono);font-size:11.5px;fill:var(--muted)}
+#stage .rule{font-family:var(--mono);font-size:12px;fill:var(--muted)}
+#stage .acc{fill:var(--accent);font-weight:600}
+#stage .it{font-style:italic}
+#stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .key{font-family:var(--mono);font-size:17px;font-weight:600;fill:var(--accent)}
 #stage .ratio{font-family:var(--display);font-size:26px;fill:var(--accent)}
 #stage .cross{font-family:var(--mono);font-size:14px;fill:var(--muted)}
@@ -135,6 +139,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
   <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#6A5B47"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2F5276"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#4F7A3F"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#A4473A"/></marker>
+  <marker id="tbar" viewBox="0 0 4 12" refX="2" refY="6" markerWidth="4" markerHeight="10" orient="auto"><line x1="2" y1="1" x2="2" y2="11" stroke="#A4473A" stroke-width="2.4"/></marker>
   <!-- Hand-tinted plate: a slight wobble in the ink line plus watercolour grain inside each shape -->
   <filter id="plate" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="warp"/>
@@ -219,11 +227,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <a class="hubback" href="../../">← All primers</a>
   <header>
     <p class="eyebrow">Genetic interactions · an animated primer</p>
-    <h1>Two genes, one trait</h1>
+    <h1>Two genes, one trait: from Bateson’s ratios to genetic interaction maps</h1>
   </header>
   <nav class="parts" aria-label="Parts">
     <button id="part1" type="button">1 · Bateson’s discovery</button>
-    <button id="part2" type="button">2 · Effects of epistasis</button>
+    <button id="part2" type="button">2 · Classical ratios</button>
+    <button id="part3" type="button">3 · Modern epistasis</button>
   </nav>
   <section class="stage" aria-live="polite">
     <div class="scene-head"><span class="scene-no" id="sceneNo"></span><h2 id="sceneTitle"></h2></div>
@@ -237,12 +246,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Use the arrow keys or the buttons to move between scenes. Built in the spirit of <a href="https://dnaftb.org" style="color:inherit">DNA from the Beginning</a>.</p>
+  <p class="foot">Research-grade primer (Pass 2: primary literature). Use the arrow keys or buttons to move between plates; built in the spirit of <a href="https://dnaftb.org" style="color:inherit">DNA from the Beginning</a>.</p>
 </div>
 
 <script>
-const WHITE='#F7F3EE', PURPLE='#7D4A98', RED='#B4473A';
-const roman=n=>[['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
+const WHITE='#F7F3EE', PURPLE='#7D4A98', RED='#A4473A', INK='#3A2E22', BLUE='#2F5276', GREEN='#4F7A3F', COMB_BAR='#B8762A';
+const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
 const MODES={
   seeds:{letters:['R','Y'],pheno:(a,b)=>a&&b?0:a?1:b?2:3,classes:[
     {sym:'seed-round',fill:'#E2C13B',name:'Round, yellow',rule:'R_ Y_'},
@@ -250,35 +259,61 @@ const MODES={
     {sym:'seed-wrinkled',fill:'#E2C13B',name:'Wrinkled, yellow',rule:'rr Y_'},
     {sym:'seed-wrinkled',fill:'#86A84E',name:'Wrinkled, green',rule:'rr yy'}]},
   comb:{letters:['R','P'],pheno:(a,b)=>a&&b?0:a?1:b?2:3,chip:'Chicken comb · 9:3:3:1',
-    desc:'Chicken comb: no class is hidden, so all four show. 9:3:3:1.',classes:[
-    {sym:'chick-walnut',fill:RED,name:'Walnut',rule:'R_ P_'},
-    {sym:'chick-rose',fill:RED,name:'Rose',rule:'R_ pp'},
-    {sym:'chick-pea',fill:RED,name:'Pea',rule:'rr P_'},
-    {sym:'chick-single',fill:RED,name:'Single',rule:'rr pp'}]},
+    desc:'Chicken comb: no class is hidden, so all four show (9:3:3:1); ectopic <i>MNR2</i> and <i>SOX5</i> co-expression creates walnut.',classes:[
+    {sym:'chick-walnut',fill:COMB_BAR,name:'Walnut',rule:'R_ P_'},
+    {sym:'chick-rose',fill:COMB_BAR,name:'Rose',rule:'R_ pp'},
+    {sym:'chick-pea',fill:COMB_BAR,name:'Pea',rule:'rr P_'},
+    {sym:'chick-single',fill:COMB_BAR,name:'Single',rule:'rr pp'}]},
   sweetpea:{letters:['C','P'],pheno:(a,b)=>a&&b?0:1,chip:'Sweet pea · 9:7',
-    desc:'Sweet pea: both genes are needed for colour, so three classes look white. 9:7.',classes:[
+    desc:'Sweet pea: both sequential anthocyanin steps are needed for purple pigment, so three classes look white (9:7).',classes:[
     {sym:'flower',fill:PURPLE,name:'Purple',rule:'C_ P_'},
     {sym:'flower',fill:WHITE,name:'White',rule:'cc or pp'}]},
   lab:{letters:['B','E'],pheno:(a,b)=>!b?2:a?0:1,chip:'Labrador · 9:3:4',
-    desc:'Labrador: ee hides whatever B says. 9:3:4.',classes:[
+    desc:'Labrador: homozygous <i>MC1R</i> loss (<i>ee</i>) masks <i>TYRP1</i> (<i>B</i>/<i>b</i>), yielding yellow coats (9:3:4).',classes:[
     {sym:'dog',fill:'#2B2724',name:'Black',rule:'B_ E_'},
     {sym:'dog',fill:'#7B4B2A',name:'Chocolate',rule:'bb E_'},
     {sym:'dog',fill:'#E0BE7E',name:'Yellow',rule:'__ ee'}]},
   squash:{letters:['W','Y'],pheno:(a,b)=>a?0:b?1:2,chip:'Squash · 12:3:1',
-    desc:'Summer squash: one W allele hides the colour gene. 12:3:1.',classes:[
+    desc:'Summer squash: a single dominant <i>W</i> allele masks the <i>Y</i>/<i>y</i> colour locus (12:3:1).',classes:[
     {sym:'squash',fill:'#EFEDE2',name:'White',rule:'W_ __'},
     {sym:'squash',fill:'#E9B52F',name:'Yellow',rule:'ww Y_'},
     {sym:'squash',fill:'#5E8A3E',name:'Green',rule:'ww yy'}]},
-  purse:{letters:['A','B'],pheno:(a,b)=>a||b?0:1,chip:"Shepherd's purse · 15:1",
-    desc:"Shepherd's purse: either gene alone is enough. 15:1.",classes:[
+  purse:{letters:['A','B'],pheno:(a,b)=>a||b?0:1,chip:'Shepherd’s purse · 15:1',
+    desc:'Shepherd’s purse (<i>Capsella bursa-pastoris</i>): duplicate homeologous loci buffer one another; either dominant allele suffices (15:1).',classes:[
     {sym:'pod-tri',fill:'#7FA35A',name:'Triangular',rule:'A_ or B_'},
     {sym:'pod-oval',fill:'#7FA35A',name:'Oval',rule:'aa bb'}]}
 };
 
 const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
 const G=(c,d,inner)=>`<g class="${c}" style="--d:${d}s">${inner}</g>`;
 const U=(id,x,y,s,f)=>`<use href="#${id}" x="${x}" y="${y}" width="${s}" height="${s}" style="--f:${f||'#888'}"/>`;
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
+const box=(x,y,w,h,fill,rx=4,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${INK}" stroke-width="1" ${extra}/>`;
+const ln=(x1,y1,x2,y2,c='#6A5B47',w=1,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+const arw=(x1,y1,x2,y2,o={})=>{const m=o.red?'ahr':o.green?'ahg':o.blue?'ahb':'ah', c=o.red?RED:o.green?GREEN:o.blue?BLUE:(o.col||'#6A5B47');
+  return `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="${o.w||1.8}" fill="none" marker-end="url(#${m})"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;};
+function wrap(text,max){const w=text.split(' ');const L=[''];w.forEach(x=>{if(L[L.length-1]&&(L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
+function badge(x,y,num){return `<circle cx="${x}" cy="${y}" r="8.5" fill="${BLUE}"/>`+Tc(x,y+3.5,num,'#F3EDE0',10,'mono mid','600');}
+function para(x,y,text,wn,cls='note start f13',lh=17,d=0){const L=wrap(text,wn);return {s:G('a-fade',d,L.map((l,j)=>T(x,y+j*lh,l,cls)).join('')),y:y+L.length*lh};}
+function bullets(x,y,items,wrapN,o={}){
+  let s='',yy=y;
+  items.forEach((it,i)=>{const L=wrap(it[1],wrapN),H=wrap(it[0],o.hw||wrapN),hh=(H.length-1)*19;
+    s+=G('a-fade',((o.d0||0)+i*.25).toFixed(2),(o.nonum?'':badge(x,yy-4,i+1))+H.map((h,k)=>T(x+(o.nonum?0:16),yy+k*19,h,'cname start '+(o.hfs||'f14'))).join('')
+      +L.map((l,j)=>T(x+(o.nonum?0:16),yy+hh+18+j*17,l,'note start '+(o.fs||'f13'))).join(''));
+    yy+=hh+L.length*17+(o.gap||26);});
+  return {s,y:yy};
+}
+function wtable(n,head,rows,cols,o={}){
+  let y=o.y0||30, s=''; const R2=o.R||(n?350:620);
+  s+=G('a-fade',o.d0||0,head.map((h,i)=>T(cols[i][0],y,h,'cname start '+(n?'f13':'f14'))).join('')+ln(cols[0][0]-4,y+7,R2,y+7));
+  y+=26;
+  rows.forEach((r,i)=>{const W=r.map((c,j)=>wrap(c,cols[j][1])); const L=Math.max(...W.map(w=>w.length)); const h=L*16+10;
+    s+=G('a-fade',((o.d0||0)+.1*i).toFixed(2),(i%2?'':`<rect x="${cols[0][0]-6}" y="${y-15}" width="${R2-cols[0][0]+8}" height="${h}" fill="#E7DEC9" opacity=".5"/>`)
+      +W.map((w,j)=>w.map((l,k)=>T(cols[j][0],y+k*16,l,(j?'note':'lab')+' start '+(n?'f12':'f13'))).join('')).join(''));
+    y+=h;});
+  return {s,y};
+}
 const wide=h=>`0 0 640 ${h||400}`, slim=h=>`0 0 360 ${h}`;
 
 function portrait(cx,cy,k){
@@ -340,7 +375,7 @@ function gt(L,a,b){const c=(a===L)+(b===L), l=L.toLowerCase();return c===2?L+L:c
 function gridScene(n,key){
   const m=MODES[key], [X,Y]=m.letters, x=X.toLowerCase(), y=Y.toLowerCase();
   const gam=[X+Y,X+y,x+Y,x+y];
-  const L=n?{x0:72,y0:46,cs:64,is:40}:{x0:64,y0:52,cs:56,is:36};
+  const L=n?{x0:72,y0:46,cs:64,is:36}:{x0:64,y0:52,cs:56,is:32};
   const counts=m.classes.map(()=>0);
   let s='';
   gam.forEach((g,i)=>{s+=T(L.x0+i*L.cs+L.cs/2,L.y0-12,g,'gam mid')+T(L.x0-12,L.y0+i*L.cs+L.cs/2+4,g,'gam end');});
@@ -349,7 +384,7 @@ function gridScene(n,key){
     const g1=gam[r], g2=gam[c];
     const idx=m.pheno(g1[0]===X||g2[0]===X, g1[1]===Y||g2[1]===Y); counts[idx]++;
     const cl=m.classes[idx], px=L.x0+c*L.cs, py=L.y0+r*L.cs;
-    s+=G('a-pop',(.15+k*.07).toFixed(2),R(px+2,py+2,L.cs-4,L.cs-4,'cell',6)+U(cl.sym,px+(L.cs-L.is)/2,py+4,L.is,cl.fill)+T(px+L.cs/2,py+L.cs-6,gt(X,g1[0],g2[0])+gt(Y,g1[1],g2[1]),'geno mid'));
+    s+=G('a-pop',(.15+k*.07).toFixed(2),R(px+2,py+2,L.cs-4,L.cs-4,'cell',6)+U(cl.sym,px+(L.cs-L.is)/2,py+3,L.is,cl.fill)+T(px+L.cs/2,py+L.cs-5,gt(X,g1[0],g2[0])+gt(Y,g1[1],g2[1]),'geno mid'));
     k++;
   }
   const het=X+x+Y+y, t0=.15+16*.07+.25, ratio=counts.join(' : '), gx=L.x0+2*L.cs;
@@ -451,38 +486,164 @@ function scPrint(n){
   return {vb:n?slim(P.h):wide(),s};
 }
 
+/* ===================== Part 3 · Modern epistasis ===================== */
+function scQuant(n){
+  let s=G('a-fade',0,T(n?16:24,28,'Quantitative epistasis: ε = W(AB) − W(A) · W(B)','cname start '+(n?'f13':'f15')));
+  const cases=[
+    {t:'No interaction',sub:'ε ≈ 0 (independent)',wa:.8,wb:.8,wab:.64,col:BLUE,tag:'W(AB) = W(A)·W(B)'},
+    {t:'Negative (synthetic lethal)',sub:'ε < 0 (parallel buffering)',wa:.9,wb:.9,wab:.04,col:RED,tag:'double mutant dies',dead:1},
+    {t:'Positive (buffering)',sub:'ε > 0 (same pathway)',wa:.6,wb:.6,wab:.58,col:GREEN,tag:'no added penalty'}
+  ];
+  const cw=n?328:188, ch=n?118:148, gap=n?14:16;
+  cases.forEach((c,i)=>{
+    const x=n?16:22+i*(cw+gap), y=n?46+i*(ch+gap):48;
+    const baseY=y+(n?84:108), maxH=n?44:62, bw=n?28:24, bx0=x+(n?24:18), sp=n?68:40;
+    const exp=c.wa*c.wb;
+    let g=box(x,y,cw,ch,'#E7DEC9',6)+T(x+cw/2,y+20,c.t,'lab strong mid f13')+T(x+cw/2,y+36,c.sub,'note mid f11');
+    const bars=[['ΔA',c.wa,'#A9C4DC'],['ΔB',c.wb,'#A9C4DC'],['Exp',exp,'#C9BFAB'],['ΔAB',c.wab,c.col]];
+    bars.forEach((b,j)=>{
+      const bx=bx0+j*sp, bh=Math.max(4,b[1]*maxH);
+      g+=`<rect x="${bx}" y="${(baseY-bh).toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="2" fill="${b[2]}" stroke="${INK}" stroke-width=".7"/>`
+        +Tc(bx+bw/2,baseY+14,b[0],'#3A2E22',10,'mono mid','600');
+      if(j===3&&c.dead)g+=Tc(bx+bw/2,baseY-10,'✕',RED,14,'mono mid','600');
+    });
+    g+=ln(bx0-4,baseY,bx0+3*sp+bw+4,baseY,'#6A5B47',1);
+    if(!n)g+=T(x+cw/2,y+ch-10,c.tag,'note mid f11');
+    s+=G('a-fade',(.25+i*.3).toFixed(2),g);
+  });
+  const yy=n?46+3*(ch+gap)+16:226;
+  const b=bullets(n?24:30,yy,[
+    ['From Bateson’s ratios to Fisher’s quantitative score','In haploid microbes and quantitative traits, epistasis is measured as deviation from multiplicative independence: ε = W(AB) − W(A)·W(B). Zero means independent genes; negative or positive deviations expose functional wiring.'],
+    ['Negative epistasis (ε < 0): synthetic sickness and synthetic lethality','When two individually viable deletions kill the cell together (W(AB) ≈ 0), the genes typically act in parallel redundant pathways or as buffering paralogs — for example Streptococcus pneumoniae penicillin-binding proteins pbp1a and pbp2a, or duplicated yeast genes.'],
+    ['Positive epistasis (ε > 0): linear-pathway buffering and suppression','When a double mutant is healthier than expected (W(AB) ≈ W(A)), both mutations often hit sequential steps in one linear pathway or subunits of one protein complex, so breaking a second step adds little extra cost.'],
+    ['Global wiring diagrams from interaction profiles','In budding yeast, Costanzo et al. (2016) scored >23 million double mutants (≈550,000 negative and ≈350,000 positive interactions): genes with correlated interaction profiles cluster hierarchically into protein complexes, pathways and organelles.']
+  ],n?44:88,{d0:1.1,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+}
+
+function scSign(n){
+  let s=G('a-fade',0,T(n?16:24,28,'Sign and reciprocal sign epistasis sculpt fitness landscapes','cname start '+(n?'f13':'f15')));
+  const panels=[
+    {t:'Magnitude epistasis',sub:'all paths uphill',nodes:{ab:'1.0',Ab:'1.4',aB:'1.3',AB:'2.2'},
+     edges:[['ab','Ab',1],['ab','aB',1],['Ab','AB',1],['aB','AB',1]]},
+    {t:'Sign epistasis',sub:'only 1 of 2 paths uphill',nodes:{ab:'1.0',Ab:'1.8',aB:'0.7',AB:'3.0'},
+     edges:[['ab','Ab',1],['ab','aB',0],['Ab','AB',1],['aB','AB',1]]},
+    {t:'Reciprocal sign',sub:'valley → two local peaks',nodes:{ab:'1.2',Ab:'0.6',aB:'0.7',AB:'2.5'},
+     edges:[['ab','Ab',0],['ab','aB',0],['Ab','AB',1],['aB','AB',1]]}
+  ];
+  const cw=n?328:188, ch=n?148:174, gap=n?14:16;
+  panels.forEach((p,i)=>{
+    const x=n?16:22+i*(cw+gap), y=n?46+i*(ch+gap):48;
+    const cx=x+cw/2, topY=y+62, midY=y+(n?98:110), botY=y+(n?126:150), dx=n?80:58;
+    const pos={ab:[cx,botY],Ab:[cx-dx,midY],aB:[cx+dx,midY],AB:[cx,topY]};
+    let g=box(x,y,cw,ch,'#E7DEC9',6)+T(cx,y+20,p.t,'lab strong mid f13')+T(cx,y+36,p.sub,'note mid f11');
+    p.edges.forEach(([u,v,up])=>{
+      const [x1,y1]=pos[u], [x2,y2]=pos[v];
+      const ang=Math.atan2(y2-y1,x2-x1), r=21;
+      g+=arw((x1+Math.cos(ang)*r).toFixed(1),(y1+Math.sin(ang)*r).toFixed(1),(x2-Math.cos(ang)*r).toFixed(1),(y2-Math.sin(ang)*r).toFixed(1),{green:up,red:!up,w:2});
+    });
+    Object.entries(pos).forEach(([k,[px,py]])=>{
+      const hi=k==='AB'||(i===2&&k==='ab');
+      g+=`<circle cx="${px}" cy="${py}" r="19" fill="${hi?'#A9C49A':'#F3EEE2'}" stroke="${INK}" stroke-width="1"/>`
+        +Tc(px,py-2,k,'#3A2E22',10,'mono mid','600')+Tc(px,py+12,p.nodes[k],'#6A5B47',10,'mono mid');
+    });
+    s+=G('a-fade',(.25+i*.3).toFixed(2),g);
+  });
+  const yy=n?46+3*(ch+gap)+16:248;
+  const b=bullets(n?24:30,yy,[
+    ['Magnitude vs sign epistasis','In magnitude epistasis, a mutation changes the size of another mutation’s effect but never its direction. In sign epistasis, the same mutation flips from deleterious (red arrow) to beneficial (green arrow) depending on the genetic background.'],
+    ['TEM-1 β-lactamase: 18 accessible paths out of 120','Weinreich et al. (2006) built all 2⁵ = 32 combinations of five mutations in plasmid-borne E. coli TEM-1 β-lactamase that together raise cefotaxime MIC ≈100,000-fold. Because stabilising substitutions such as M182T help only after active-site changes like G238S, sign epistasis blocks 102 of the 5! = 120 mutational orders, leaving just 18 selectively uphill paths.'],
+    ['Reciprocal sign epistasis creates fitness valleys','When each single mutation lowers fitness on the ancestral background yet their combination is superior, natural selection cannot cross the valley one step at a time without drift, high mutation rates or environmental shifts — creating multiple local peaks on a rugged adaptive landscape (Poelwijk et al. 2007).']
+  ],n?44:88,{d0:1.1,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+}
+
+function scDualTn(n){
+  let s=G('a-fade',0,T(n?16:24,28,'Genome-wide bacterial epistasis: dual Tn-seq logic','cname start '+(n?'f13':'f15')));
+  const steps=[
+    ['1 · Barcoded Tns','1 · Two barcoded libraries','Tn1–BC1–lox & Tn2–BC2–lox in S. pneumoniae D39W','#A9C4DC'],
+    ['2 · Double pool','2 · Pooled double mutants','Natural transformation yields ≈1.4 billion pairs','#E0C88A'],
+    ['3 · Cre–lox fuse','3 · Cre–lox barcode fusion','Cre joins distant lox sites → BC1–BC2 on one read','#C9A9D6'],
+    ['4 · Score pairs','4 · Observed vs expected','Depleted = synthetic lethal; enriched = positive','#A9C49A']
+  ];
+  if(!n){
+    steps.forEach((st,i)=>{
+      const x=20+i*154, y=48, w=138, h=90;
+      const L=wrap(st[2],18);
+      s+=G('a-fade',(.2+i*.25).toFixed(2),box(x,y,w,h,st[3],6)+Tc(x+w/2,y+20,st[0],'#3A2E22',10.8,'mono mid','600')
+        +L.map((l,j)=>T(x+w/2,y+40+j*15,l,'note mid f11')).join('')
+        +(i<3?arw(x+w+2,y+h/2,x+w+14,y+h/2,{blue:1,w:1.8}):''));
+    });
+  }else{
+    steps.forEach((st,i)=>{
+      const x=16, y=44+i*64, w=328, h=50;
+      s+=G('a-fade',(.2+i*.2).toFixed(2),box(x,y,w,h,st[3],6)+Tc(x+12,y+20,st[1],'#3A2E22',11,'mono start','600')+T(x+12,y+38,st[2],'note start f11')
+        +(i<3?arw(180,y+h+1,180,y+h+12,{blue:1,w:1.8}):''));
+    });
+  }
+  const yy=n?44+4*64+14:166;
+  const b=bullets(n?24:30,yy,[
+    ['Solving the distant-insertion bottleneck','Standard Tn-seq maps single insertions across a genome, but random double transposons sit hundreds of kilobases apart — far beyond short-read length. Dual Tn-seq (Zik, Price, Arkin, Deutschbauer & Sham, Science 2025) pairs randomly barcoded RB-TnSeq with inducible Cre–lox recombination to fuse both barcodes into one Illumina read.'],
+    ['All-by-all bacterial coverage without mutant arrays','Sequencing >10 billion fused barcodes from ≈1.4 billion Streptococcus pneumoniae D39W double mutants sampled 958,696 gene pairs (73% of all 1.3 million possible double deletions) and called 244 high-confidence interactions by comparing observed vs expected pair counts (readRatio and zStrains).'],
+    ['Illuminating bacterial “genetic dark matter”','Negative interactions recovered classic synthetic lethals (pbp1a–pbp2a, redundant Pst phosphate transporters) and assigned functions to 67 uncharacterised genes — including the cell-wall regulator yjbK (synthetic lethal with murZ) and the alternative CTP synthase pyrJ.'],
+    ['Essential × non-essential pairs via CRISPRi–TnSeq','Because transposons cannot disrupt essential genes, complementary CRISPRi–TnSeq (Jana et al. 2024) combines inducible CRISPRi knockdown of essential pneumococcal genes with genome-wide Tn-seq (≈24,000 pairs), capturing both synthetic-sick and suppressor interactions.']
+  ],n?44:88,{d0:1.1,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+}
+
+function scModCompare(n){
+  const rows=[
+    ['Classical (Bateson 1909)','Qualitative F2 ratios (9:7, 9:3:4, 12:3:1, 15:1)','Pathway order, complementation, masking of one locus by another'],
+    ['Quantitative fitness','ε = W(AB) − W(A)·W(B) (negative vs positive)','Parallel buffering / synthetic lethality (ε < 0) vs linear-pathway masking (ε > 0)'],
+    ['Evolutionary landscape','Magnitude, sign and reciprocal sign epistasis','Predicts accessible mutational paths (TEM-1: 18/120) and rugged multi-peak landscapes'],
+    ['Genome-scale mapping','Dual Tn-seq, CRISPRi–TnSeq, yeast SGA','All-by-all interaction profiles that assign functions to hypothetical genes']
+  ];
+  const t=n?wtable(n,['Framework','What it measures'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,14],[124,36]],{y0:30})
+           :wtable(n,['Framework','Metric / signature','What it reveals'],rows,[[24,18],[184,26],[390,34]],{y0:30});
+  const p=para(n?16:24,t.y+18,'In 1908 William Bateson told his Cambridge students to “treasure your exceptions”. More than a century later, deviations from genetic independence — from 9:7 sweet-pea crosses to 10-billion-read dual Tn-seq maps — remain the sharpest experimental lens for uncovering how genes wire a living cell.',n?50:92,'note start f13',17,1.2);
+  return {vb:n?slim(p.y+8):wide(p.y+10),s:t.s+p.s};
+}
+
 let exploreKey='comb';
 const S=[
- {p:1,title:"Hello, I'm William Bateson",who:'William Bateson',draw:scIntro,
-  text:"In 1900 I read a paper by an Austrian monk, Gregor Mendel. Biologists had ignored it for 34 years. I became its loudest champion, and I later gave the new science its name: genetics. But I soon found that Mendel's simple rules were only the start."},
- {p:1,title:"Mendel's two-gene ratio",who:'William Bateson',draw:scMendel,
-  text:"Mendel crossed peas that differed in two traits, seed shape and seed colour. In the second generation he counted four kinds of seed in a 9:3:3:1 ratio. Two genes, two traits. Each gene acted on its own."},
+ {p:1,title:'Hello, I’m William Bateson',who:'William Bateson',draw:scIntro,
+  text:"In 1900 I read a paper by an Austrian monk, Gregor Mendel. Biologists had ignored it for 34 years. I became its loudest champion, and in 1905 I gave the new science its name: genetics. Yet I soon found that Mendel’s simple rules were only the start."},
+ {p:1,title:'Mendel’s two-gene ratio',who:'William Bateson',draw:scMendel,
+  text:"Mendel crossed peas that differed in two traits, seed shape and seed colour. In the second generation he counted four kinds of seed in a 9:3:3:1 ratio. Two genes, two traits — each locus acted independently."},
  {p:1,title:'Three kinds of comb',who:'William Bateson',draw:scCombs,
-  text:"With Reginald Punnett I turned to chickens. Breeds differ in the fleshy comb on their heads. Leghorns have a single comb, Wyandottes a rose comb, and Brahmas a pea comb."},
+  text:"With Reginald Punnett I turned to domestic chickens (<i>Gallus gallus</i>). Breeds differ in the fleshy comb on their heads: Leghorns carry a single comb, Wyandottes a rose comb, and Brahmas a pea comb."},
  {p:1,title:'Rose × pea',who:'William Bateson',draw:n=>cross(n,['chick-rose'],['chick-pea'],['chick-walnut'],'Rose','Pea','F1: all walnut comb','a shape neither parent had'),
-  text:"We crossed a rose-comb bird with a pea-comb bird. Every chick had a walnut comb, a shape neither parent had. If comb shape were controlled by one gene, how could two parents produce a third type?"},
+  text:"We crossed a rose-comb bird with a pea-comb bird. Every chick had a walnut comb, a shape neither parent carried. If comb shape were controlled by one gene, how could two parents produce a third type?"},
  {p:1,title:'The second generation',who:'William Bateson',draw:n=>gridScene(n,'comb'),
-  text:"Then we bred the walnut birds together. Four comb types appeared, in a 9:3:3:1 ratio. That is Mendel's two-gene ratio, but for a single trait. One bird in sixteen had a single comb, which neither grandparent had shown."},
+  text:"Then we bred the walnut birds together. Four comb types appeared in a 9:3:3:1 ratio — Mendel’s two-gene ratio, but for a single trait. One bird in sixteen showed a single comb, which neither grandparent had displayed."},
  {p:1,title:'Two genes, one comb',who:'William Bateson',draw:scKey,
-  text:"The answer is that two genes shape the same comb. Gene R alone gives a rose comb. Gene P alone gives a pea comb. R and P together give walnut. With neither, the bird has the single comb of its wild ancestors. The genes were interacting."},
+  text:"Two loci shape the same comb: <i>R</i> alone gives rose, <i>P</i> alone gives pea, <i>R</i> and <i>P</i> together give walnut, and neither gives the wild-type single comb. A century later, genomics showed that <i>R</i> is a 7.4 Mb inversion causing ectopic <i>MNR2</i> expression (Imsland et al. 2012) and <i>P</i> is an intron-1 copy-number expansion driving ectopic <i>SOX5</i> expression (Wright et al. 2009); walnut emerges when both transcription factors co-express in embryonic comb mesenchyme."},
  {p:1,title:'Two whites make purple',who:'William Bateson',draw:n=>cross(n,['flower',WHITE],['flower',WHITE],['flower',PURPLE],'White strain 1','White strain 2','F1: all purple','two white parents'),
-  text:"Edith Saunders, Punnett and I found something stranger in sweet peas. We crossed two pure-breeding strains, both with white flowers. Every plant in the first generation had purple flowers."},
+  text:"Edith Saunders, Punnett and I found something even more striking in sweet peas (<i>Lathyrus odoratus</i>). Crossing two pure-breeding white-flowered strains produced an F1 generation with entirely purple flowers."},
  {p:1,title:'The 9:7 ratio',who:'William Bateson',draw:n=>gridScene(n,'sweetpea'),
-  text:"In the next generation, purple and white came back in a 9:7 ratio. A plant was purple only if it had at least one dominant copy of both genes, C and P. Missing either one was enough to make the flower white."},
+  text:"In the F2 generation, purple and white segregated in a 9:7 ratio. A plant made purple pigment only if it carried at least one dominant copy of both genes, <i>C</i> and <i>P</i>; losing either locus produced a white flower."},
  {p:1,title:'A two-step pathway',who:'Narrator',draw:scPath,
-  text:"Today we explain this as a pathway. The pigment is made in two steps, and each gene supplies the enzyme for one step. Each white parent was blocked at a different step. Their offspring inherited a working copy of both genes, so the pathway ran to the end."},
+  text:"Today we read the 9:7 cross as genetic complementation in a two-step anthocyanin biosynthetic pathway. Each white strain was blocked at a different enzymatic step; their F1 hybrid inherited a working copy of both genes, restoring flux to purple pigment."},
  {p:1,title:'Naming it: epistasis',who:'William Bateson',draw:scName,
-  text:"By 1909 I needed a word for one gene masking another. I chose epistasis, from the Greek for standing upon. The masking gene is epistatic; the gene it hides is hypostatic. This is not dominance. Dominance acts between versions of one gene. Epistasis acts between different genes."},
+  text:"In 1909 (<i>Mendel’s Principles of Heredity</i>) I coined the word epistasis, from the Greek for standing upon. The masking gene is epistatic; the masked gene is hypostatic. Unlike dominance — which acts between alleles of one locus — epistasis acts between different loci."},
  {p:2,title:'The ratio is a fingerprint',who:'Narrator',draw:scPrint,
-  text:"In a two-gene cross, the 16 boxes of the Punnett square always fall into the same four groups: 9, 3, 3 and 1. Epistasis makes some of those groups look alike. Merge them and you get a new ratio. Reading the ratio tells you how the genes interact."},
+  text:"In a dihybrid cross, the 16 boxes of the Punnett square always partition into 9, 3, 3 and 1. Epistasis merges subsets of those classes into indistinguishable phenotypes, so the modified F2 ratio is a fingerprint of the underlying genetic architecture."},
  {p:2,title:'Recessive epistasis · 9:3:4',who:'Narrator',draw:n=>gridScene(n,'lab'),
-  text:"In Labrador retrievers, gene B makes black pigment and its recessive form b makes chocolate. Gene E lets that pigment into the hair. A dog with two copies of e is yellow, whatever it carries at B. Two recessive alleles of one gene mask the other gene."},
+  text:"In Labrador retrievers, <i>B</i> encodes <i>TYRP1</i> (black vs chocolate eumelanin) and <i>E</i> encodes the melanocortin-1 receptor <i>MC1R</i>. Homozygous loss of <i>MC1R</i> (<i>ee</i>) prevents eumelanin deposition in hair, leaving the coat yellow regardless of <i>TYRP1</i> genotype — classic recessive epistasis (9:3:4)."},
  {p:2,title:'Dominant epistasis · 12:3:1',who:'Narrator',draw:n=>gridScene(n,'squash'),
-  text:"In summer squash, a single dominant W allele blocks pigment and makes the fruit white. Only ww plants show the colour set by the second gene: yellow with Y, green when yy. One dominant allele is enough to mask the other gene."},
+  text:"In summer squash, a single dominant <i>W</i> allele inhibits pigment accumulation and yields white fruit. Only <i>ww</i> plants reveal the hypostatic colour locus (yellow <i>Y_</i> or green <i>yy</i>), merging 9 and 3 into 12:3:1."},
  {p:2,title:'Duplicate genes · 15:1',who:'Narrator',draw:n=>gridScene(n,'purse'),
-  text:"In shepherd's purse, either of two genes can make the seed capsule triangular, and one working copy of either is enough. Only aabb plants, 1 in 16, have an oval capsule. George Shull described this cross in 1914."},
+  text:"In shepherd’s purse (<i>Capsella bursa-pastoris</i>), an allotetraploid carrying duplicated homeologous loci, a single dominant copy of either <i>A</i> or <i>B</i> suffices for a triangular seed capsule. Only <i>aabb</i> (1 in 16) is oval — George Shull’s 1914 demonstration of genetic redundancy."},
  {p:2,title:'Try it yourself',who:'William Bateson',explore:true,draw:n=>gridScene(n,exploreKey),
-  text:"Pick a cross. The Punnett square stays the same; only the way the genes read it changes. Exceptions to Mendel's ratios led us here. As I told my students: treasure your exceptions."}
+  text:"Pick a cross. The 16-cell Punnett square never changes; only how the two genes interact to read it changes. As I told my students in 1908: treasure your exceptions."},
+ {p:3,title:'Buffering vs synthetic lethality',who:'Narrator',draw:scQuant,
+  text:"Modern genetics quantifies epistasis as deviation from multiplicative fitness: ε = W(AB) − W(A)·W(B). Negative epistasis (ε < 0, peaking at synthetic lethality) reveals parallel redundant buffering (such as <i>S. pneumoniae pbp1a</i>–<i>pbp2a</i>), whereas positive epistasis (ε > 0) typically marks sequential steps in one pathway or complex."},
+ {p:3,title:'Sign and reciprocal sign epistasis',who:'Narrator',draw:scSign,
+  text:"When a mutation flips from harmful to beneficial depending on another locus (sign epistasis), evolutionary paths are pruned: in <i>E. coli</i> TEM-1 β-lactamase, Weinreich et al. (2006) showed that only 18 of 120 mutational orders reach high cefotaxime resistance uphill. Reciprocal sign epistasis carves fitness valleys and multi-peaked landscapes."},
+ {p:3,title:'Dual Tn-seq logic',who:'Narrator',draw:scDualTn,
+  text:"Dual Tn-seq (Zik et al., <i>Science</i> 2025) couples randomly barcoded transposons with inducible Cre–<i>lox</i> barcode fusion in <i>S. pneumoniae</i> D39W, scoring 73% of 1.3 million possible double deletions in one pooled experiment — revealing 244 interactions, the cell-wall regulator <i>yjbK</i> and the CTP synthase <i>pyrJ</i>, alongside CRISPRi–TnSeq for essential genes."},
+ {p:3,title:'From 1909 to systems genetics',who:'Narrator',draw:scModCompare,
+  text:"Whether read as a 9:7 sweet-pea ratio, a synthetic lethal score ε, a rugged β-lactamase fitness landscape or a 10-billion-read dual Tn-seq map, epistasis turns deviations from independence into a blueprint of cellular pathways."}
 ];
 
 /* cover: written by tools/covers.py */
@@ -501,7 +662,7 @@ const stage=$('stage'), chips=$('chips'), dots=$('dots');
 let cur=0, lastNarrow=null;
 try{const h=location.hash.replace('#','');const k=parseInt(h.replace('scene',''),10);if(k>=1&&k<=S.length)cur=k-1;}catch(e){}
 
-S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className=s.p===2?'p2':'';b.setAttribute('aria-label',`Scene ${i+1}: ${s.title}`);b.onclick=()=>go(i);dots.appendChild(b);});
+S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className=s.p===2?'p2':s.p===3?'p3':'';b.setAttribute('aria-label',`Scene ${i+1}: ${s.title}`);b.onclick=()=>go(i);dots.appendChild(b);});
 ['comb','sweetpea','lab','squash','purse'].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=MODES[k].chip;b.dataset.k=k;b.onclick=()=>{exploreKey=k;render();};chips.appendChild(b);});
 
 function isNarrow(){return stage.parentElement.clientWidth<560;}
@@ -514,17 +675,17 @@ function render(){
   $('sceneTitle').textContent=sc.title;
   $('speaker').textContent=sc.who;
   const txt=sc.explore?sc.text+' '+MODES[exploreKey].desc:sc.text;
-  $('narr').textContent=txt;
-  stage.setAttribute('aria-label',sc.title+'. '+txt);
+  $('narr').innerHTML=txt;
+  stage.setAttribute('aria-label',sc.title+'. '+txt.replace(/<[^>]+>/g,''));
   chips.hidden=!sc.explore;
   [...chips.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===exploreKey));
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
-  $('part1').setAttribute('aria-current',sc.p===1);$('part2').setAttribute('aria-current',sc.p===2);
+  $('part1').setAttribute('aria-current',sc.p===1);$('part2').setAttribute('aria-current',sc.p===2);$('part3').setAttribute('aria-current',sc.p===3);
   $('prev').disabled=cur===0;$('next').disabled=cur===S.length-1;
 }
 function go(i){cur=Math.max(0,Math.min(S.length-1,i));render();}
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('replay').onclick=render;
-$('part1').onclick=()=>go(0);$('part2').onclick=()=>go(S.findIndex(s=>s.p===2));
+$('part1').onclick=()=>go(0);$('part2').onclick=()=>go(S.findIndex(s=>s.p===2));$('part3').onclick=()=>go(S.findIndex(s=>s.p===3));
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
   if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(e.key==='Home'){e.preventDefault();go(0);}else if(e.key==='End'){e.preventDefault();go(S.length-1);}});
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(isNarrow()!==lastNarrow)render();},150);});
