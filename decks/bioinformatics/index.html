@@ -748,7 +748,7 @@ function scI5(n){
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 function scI6(n){
-  const N=n?{c:{x:180,y:28,w:140,t:'contigs / pangenome'},g:{x:180,y:96,w:220,t:'gene calling|(Prodigal, Bakta, ggCaller)',f:PAL.gold},h:{x:90,y:178,w:160,t:'pairwise|BLAST, DIAMOND',f:PAL.blue},m:{x:270,y:178,w:160,t:'profile HMMs|HMMER, Pfam',f:PAL.lilac},a:{x:180,y:258,w:230,t:'annotated genome|(GFF3, GenBank)',f:PAL.green}}
+  const N=n?{c:{x:180,y:28,w:176,t:'contigs / pangenome'},g:{x:180,y:96,w:240,t:'gene calling|(Prodigal, Bakta, ggCaller)',f:PAL.gold},h:{x:90,y:178,w:160,t:'pairwise|BLAST, DIAMOND',f:PAL.blue},m:{x:270,y:178,w:160,t:'profile HMMs|HMMER, Pfam',f:PAL.lilac},a:{x:180,y:258,w:230,t:'annotated genome|(GFF3, GenBank)',f:PAL.green}}
     :{c:{x:66,y:110,w:96,t:'contigs'},g:{x:212,y:68,w:160,t:'gene calling|Prodigal / ggCaller',f:PAL.gold},r:{x:212,y:182,w:170,t:'tRNA, rRNA|tRNAscan, barrnap'},h:{x:402,y:38,w:164,t:'pairwise|BLAST, DIAMOND',f:PAL.blue},m:{x:402,y:110,w:164,t:'profile HMMs|HMMER, Pfam',f:PAL.lilac},a:{x:568,y:110,w:112,t:'annotated|genome',f:PAL.green}};
   const E=n?[['c','g',''],['g','h',''],['g','m',''],['h','a',''],['m','a','']]:[['c','g',''],['c','r',''],['g','h',''],['g','m',''],['h','a',''],['m','a',''],['r','a','']];
   let s=G('a-fade',0,flow(N,E));
@@ -766,10 +766,9 @@ function scI6b(n){
   const fML=x=>0.88/(1+Math.exp(-(x-33)/7))+0.03;
   const fBlast=x=>0.86/(1+Math.exp(-(x-42)/7))+0.02;
   s+=G('a-fade',.4,curve(A,fFold,{col:BLUE,w:2.2})+curve(A,fML,{col:GREEN,w:2})+curve(A,fBlast,{col:'#6A5B47',w:1.6,dash:'5 3'}));
-  s+=G('a-fade',.8,
-    T(FX(A.px(n?42:46)),FX(A.py(fFold(n?42:46))-10),'Foldseek (3Di + AA)','note mid f11 halo')
-    +T(FX(A.px(n?62:60)),FX(A.py(fML(n?62:60))-8),'CLEAN / DeepFRI','note mid f11 halo')
-    +T(FX(A.px(n?66:68)),FX(A.py(fBlast(n?66:68))+15),'BLASTp','note mid f11 halo'));
+  const lx=FX(A.px(n?46:58)), ly=FX(A.py(0.36));
+  const leg=[[BLUE,2.2,'','Foldseek (3Di + AA)'],[GREEN,2,'','CLEAN / DeepFRI'],['#6A5B47',1.6,'5 3','BLASTp']];
+  s+=G('a-fade',.8,leg.map(([c,w,d,lab],i)=>{const y=Number(ly)+i*18;return ln(Number(lx),y-4,Number(lx)+20,y-4,c,w,d)+T(Number(lx)+26,y,lab,'note start f11');}).join(''));
   const b=bullets(n?24:30,A.y+A.h+58,[
     ['Foldseek and the 3Di alphabet','Tertiary folds stay conserved long after sequence diverges. Foldseek (van Kempen et al., 2024) discretises each residue’s nearest 3D tertiary contact into a 20-state structural alphabet (3Di) and searches with MMseqs2 — four to five orders of magnitude faster than Dali or TM-align at ≈86–88% sensitivity across AlphaFold DB.'],
     ['DeepFRI and CLEAN','DeepFRI (Gligorijević et al., 2021) pairs a protein language model with a residue-contact graph network; CLEAN (Yu et al., 2023) uses contrastive learning on ESM-1b embeddings to assign EC numbers. Both outperform BLAST near known families, yet drop steeply below 30% sequence identity when no close training prototype exists.'],
