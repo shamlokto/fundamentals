@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Anthrax and serial passage, solid media and pure culture, tuberculosis, and the postulates tested against real diseases.">
+<meta name="description" content="Koch’s anthrax life cycle and serial passage (1876), plate technique, agar and the Petri dish (1881–87), the tubercle bacillus (1882), the three Henle–Koch conditions and the diseases that break them, Falkow’s molecular postulates and sequence-based causation.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Koch and the Pure Culture">
-<meta property="og:description" content="Anthrax and serial passage, solid media and pure culture, tuberculosis, and the postulates tested against real diseases.">
+<meta property="og:description" content="Koch’s anthrax life cycle and serial passage (1876), plate technique, agar and the Petri dish (1881–87), the tubercle bacillus (1882), the three Henle–Koch conditions and the diseases that break them, Falkow’s molecular postulates and sequence-based causation.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/koch/">
 <meta name="twitter:card" content="summary">
 <title>Koch and the Pure Culture</title>
@@ -148,7 +148,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <a class="hubback" href="../../">← All primers</a>
   <header>
     <p class="eyebrow">History · Robert Koch</p>
-    <h1>One microbe, one disease</h1>
+    <h1>One microbe, one disease: Koch’s standard of proof and its limits</h1>
   </header>
   <nav class="parts" aria-label="Parts">
     <button id="part1" type="button">I · Anthrax</button>
@@ -167,7 +167,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Apparatus and organisms are schematic. Dates and attributions are as usually given in historical accounts and are worth checking against primary sources before teaching.</p>
+  <p class="foot">Research-grade primer (Pass 2). Dates and attributions were checked against Koch’s papers of 1876, 1881, 1882 and 1890 and the historical literature (Bulloch 1938; Evans 1976; Carter 1985; Fredricks and Relman 1996). Apparatus and organisms are schematic.</p>
 </div>
 <script>
 
@@ -448,14 +448,18 @@ function field(cx,cy,R,inner,o={}){return `<circle cx="${cx}" cy="${cy}" r="${R}
 function potato(cx,cy,w,cols){let s=`<path d="M${cx-w/2} ${cy} q${w*.08} ${-w*.26} ${w/2} ${-w*.28} q${w*.42} ${w*.02} ${w/2} ${w*.28} q${-w*.1} ${w*.22} ${-w/2} ${w*.2} q${-w*.42} ${-w*.02} ${-w/2} ${-w*.2}z" fill="#E7D49A" stroke="#8C6D46" stroke-width="1.6"/>`;
   cols.forEach(c=>s+=`<circle cx="${FX(cx+c[0])}" cy="${FX(cy+c[1])}" r="${c[2]}" fill="${c[3]||COLC}" stroke="${INK}" stroke-width=".5"/>`);return s;}
 
+/* Taxon names are set in italics after each plate is drawn (labels are wrapped first, so the layout does not change). */
+const TAXA=/(Mycobacterium[ \u00A0]tuberculosis|M\.[ \u00A0]tuberculosis|\b(?:Bacillus|anthracis|Mycobacterium|leprae|Vibrio|cholerae|Helicobacter|pylori|Streptococcus|pneumoniae|Salmonella|Campylobacter)\b)/g;
+const ital=s=>s.replace(/(<text[^>]*>)([^<]*)(<\/text>)/g,(m,a,b,c)=>a+b.replace(TAXA,'<tspan font-style="italic">$1</tspan>')+c);
+
 function scK1(n){return titlePlate(n,{name:'Robert Koch',dates:'1843–1910',glasses:true,q:'How do you prove that a particular microbe causes a particular disease?',
-  belief:'Microbes were seen in diseased tissue, but they could be a result of disease rather than its cause, and many physicians still blamed miasmas or the state of the body itself.',
-  items:['Anthrax and the logic of serial passage','Solid media and the pure culture','Tuberculosis','The postulates, and the diseases that break them','Molecular Koch’s postulates']});}
+  belief:'Rods had been seen in anthrax blood since 1850, and Davaine argued from 1863 that they were the cause. But blood could infect when no rods were seen, the rods might be a product of disease rather than its cause, and many physicians still blamed miasmas or the state of the body itself.',
+  items:['Anthrax, 1876: life cycle and serial passage','Plate technique, agar and the Petri dish','The tubercle bacillus, 1882','The postulates, and the diseases that break them','Molecular and sequence-based postulates']});}
 
 function scK2(n){
   const cx=n?180:200, R=n?92:100, cy=R+78;
   const ang=[-90,30,150], P=a=>[cx+R*Math.cos(a*Math.PI/180),cy+R*Math.sin(a*Math.PI/180)];
-  const lab=[['in the blood of a dying animal','rods multiply, long chains'],['in soil, outside the body','rods form tough spores'],['in a new host','spores germinate']];
+  const lab=[['in the blood of a dying animal','rods multiply, long chains'],['outside the body, in air','threads form tough spores'],['in a new host','spores germinate']];
   let s=G('a-fade',0,`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${AXC}" stroke-width="1" stroke-dasharray="4 4"/>`);
   ang.forEach((a,i)=>{const [x,y]=P(a);
     let pic=i===0?field(x,y,32,chainRods(x-24,y-6,4,0)+chainRods(x-14,y+10,3,0)):i===1?field(x,y,32,[[-12,-8],[6,-10],[14,8],[-6,10],[-16,6]].map(q=>spore(x+q[0],y+q[1])).join(''),{bg:'#E3D6B4'}):`<circle cx="${x}" cy="${y}" r="32" fill="#F4EFE2" stroke="${INK}" stroke-width="1.6"/>`+mouse(x-8,y+4,.95);
@@ -464,57 +468,61 @@ function scK2(n){
   const arc=(a1,a2)=>{const [x1,y1]=P(a1),[x2,y2]=P(a2);return `<path d="M${FX(x1)} ${FX(y1)} A${R} ${R} 0 0 1 ${FX(x2)} ${FX(y2)}" stroke="#6A5B47" stroke-width="1.6" fill="none" marker-end="url(#ahp)"/>`;};
   s+=G('a-fade',2,arc(-90+24,30-24)+arc(30+24,150-24)+arc(150+24,270-24));
   const y=n?cy+R+70:cy+R+60;
-  const b=n?bullets(24,y,[['A country doctor’s lab','In Wollstein in 1876 Koch grew anthrax bacilli in drops of aqueous humour from an ox’s eye, on a warmed slide, and watched them for days.'],['Spores explain the epidemiology','Fields where anthrax animals were buried stayed dangerous for years: the spores waited in the soil.']],44,{d0:2.4,gap:26})
-    :bullets(400,48,[['A country doctor’s lab','In Wollstein in 1876 Koch grew anthrax bacilli in drops of aqueous humour from an ox’s eye, on a warmed slide, and watched them for days.'],['Spores explain the epidemiology','Fields where anthrax animals were buried stayed dangerous for years: the spores waited in the soil.']],30,{d0:2.4,gap:26});
-  return {vb:n?slim(b.y-6):wide(Math.max(b.y-6,cy+R+80)),s:s+b.s};
+  const it=[['Wollstein, 1876','As district physician, Koch grew Bacillus anthracis in hanging drops of ox aqueous humour or blood serum on a warmed slide, and watched rods grow into threads, threads form spores, and spores germinate.'],
+   ['Spores explain the epidemiology','Spores form only outside the body, with air and warmth, and stay alive for years: fields where anthrax carcasses lay stayed dangerous.']];
+  const b=n?bullets(24,y,it,44,{d0:2.4,gap:26}):bullets(400,48,it,30,{d0:2.4,gap:26});
+  const py=n?b.y-4:Math.max(b.y-6,cy+R+64);
+  const p=para(n?16:24,py,'Shown to Ferdinand Cohn and Julius Cohnheim in Breslau, 30 April to 3 May 1876, and printed that year in Cohn’s Beiträge zur Biologie der Pflanzen (2: 277–310). It was the first full life cycle of a bacterial pathogen, but it left one objection open: something else in the blood might travel with the rods.',n?50:92,'note start f13',17,3);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+b.s+p.s};
 }
 
 function scK3(n){
   const N=n?4:8, x0=n?36:44, dx=n?56:60, y0=n?60:66;
   let s=G('a-fade',0,mouse(x0,y0,0.9,{dead:true})+T(x0,y0+34,'anthrax blood','note mid f11'));
-  for(let i=0;i<N;i++){const x=x0+50+i*dx;s+=G('a-fade',(.3+i*.25).toFixed(2),arw(x-30,y0,x-16,y0,{w:1.2})+field(x+8,y0,18,chainRods(x-6,y0,2,0))+Tc(x+8,y0+32,n?['1','2','…','last'][i]:i===N-1?'last':i===N-2?'…':String(i+1),'#2F5276',10,'mono mid','600'));}
+  for(let i=0;i<N;i++){const x=x0+50+i*dx;s+=G('a-fade',(.3+i*.25).toFixed(2),arw(x-30,y0,x-16,y0,{w:1.2})+field(x+8,y0,18,chainRods(x-6,y0,2,0))+Tc(x+8,y0+32,n?['1','2','…','8'][i]:String(i+1),'#2F5276',10,'mono mid','600'));}
   const xe=x0+50+N*dx;
   s+=G('a-fade',(.4+N*.25).toFixed(2),arw(xe-26,y0,xe-10,y0)+mouse(xe+18,y0,.9,{dead:true}));
-  const y=y0+70;
-  const rows=[['If the cause were a poison in the blood','Each transfer dilutes it. After a series of transfers, essentially none of the original blood is left, so the last drop should be harmless.','harmless'],
-   ['If the cause were a living organism','It multiplies in every drop, so the last culture is as strong as the first.','still lethal']];
+  s+=G('a-fade',2.4,T(n?180:320,y0+54,n?'eight cultures, each seeded from the last':'eight successive hanging-drop cultures, each seeded with a trace of the one before','note mid f11'));
+  const y=y0+82;
+  const rows=[['If the cause were a soluble poison in the blood','Each transfer dilutes it. After a series of transfers essentially none of the original blood is left, so the last culture should be harmless.','harmless'],
+   ['If the cause were a living organism','It multiplies afresh in every drop, so the last culture is as virulent as the first.','still lethal']];
   let yy=y;
   rows.forEach((r,i)=>{const L=wrap(r[1],n?50:80);s+=G('a-fade',(2.6+i*.4).toFixed(1),T(n?16:24,yy,r[0],'cname start f14')+L.map((l,j)=>T(n?16:24,yy+18+j*16,l,'note start f12')).join('')+mark(n?338:606,yy-4,i===1,8));yy+=24+L.length*16+12;});
-  const OL=n?['Observed: the last culture killed mice','just like the original blood.']:['Observed: the last culture killed mice just like the original blood.'];
+  const OL=n?['Observed: the eighth culture killed mice','just like the original blood.']:['Observed: the eighth culture killed mice just like the original blood.'];
   s+=G('a-fade',3.6,`<rect x="${n?10:18}" y="${yy-14}" width="${n?340:604}" height="${8+OL.length*18}" rx="3" fill="#E7DEC9" stroke="${INK}"/>`+OL.map((l,i)=>T(n?16:24,yy+4+i*18,l,'lab start '+(n?'f12':'f13'))).join(''));
   yy+=(OL.length-1)*18;
-  const p=para(n?16:24,yy+40,'Serial passage turns dilution into an argument. The same logic was used again by Beijerinck for tobacco mosaic in 1898, and it is the reasoning behind every passage experiment since.',n?50:92,'note start f13',17,4);
+  const p=para(n?16:24,yy+40,'Serial passage turns dilution into an argument. Koch also carried anthrax from mouse to mouse through twenty generations. Pasteur and Joubert (30 April 1877) pushed the logic to its limit in flasks of neutral urine: after a hundred transfers of a drop into a hundred volumes, the first drop is diluted by 1 followed by 200 zeros, yet the culture still killed, while a filtrate freed of rods was harmless. Beijerinck reasoned the same way for tobacco mosaic in 1898.',n?50:92,'note start f13',17,4);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
 function scK4(n){
-  const C=[['Potato slices, 1881','A cut, steamed potato, as Joseph Schröter had used in 1872 for pigmented bacteria. Colonies stay apart.',(cx,cy)=>potato(cx,cy+6,110,[[-26,-2,5],[0,-8,4],[22,0,6,'#B4766E'],[-8,10,4],[30,12,3,'#9DB4AE']])],
-   ['Gelatin plates','Nutrient gelatin on glass. But it melts at body temperature, and many bacteria digest it.',(cx,cy)=>`<rect x="${cx-56}" y="${cy-18}" width="112" height="44" rx="3" fill="${GLASSF}" stroke="${GLASSE}" stroke-width="1.4"/><path d="M${cx-48} ${cy+12} q20 -16 40 -4 q20 12 50 -6 v18 h-90z" fill="#E9DDB8" opacity=".9"/>`+T(cx,cy+40,'liquid at 37 °C','note mid f11')],
-   ['Agar, 1881–82','Fanny Hesse suggested the jelly she used in her kitchen. Agar stays solid at 37 °C and few microbes eat it.',(cx,cy)=>dish(cx,cy+4,36,colonySet(10,4,36))],
-   ['Petri’s dish, 1887','Julius Petri’s shallow lidded dish. Streaked out, single cells give single colonies: a pure culture.',(cx,cy)=>dish(cx,cy+4,36,[[-18,-14,2.4],[-10,-8,2.6],[-2,-2,2.8],[6,4,3],[14,10,3.6],[22,16,3]].concat(colonySet(5,9,10).map(c=>[c[0]-20,c[1]-16,1.6])))]];
+  const C=[['Potato slices, 1881','Boiled potato cut with a flamed knife, as Joseph Schroeter had used for pigment bacteria in 1872. Colonies stay apart, but few pathogens will grow.',(cx,cy)=>potato(cx,cy+6,110,[[-26,-2,5],[0,-8,4],[22,0,6,'#B4766E'],[-8,10,4],[30,12,3,'#9DB4AE']])],
+   ['Nutrient gelatin, 1881','Broth set with gelatin and poured on glass plates: clear, and one germ gives one colony. But it melts near body heat and many bacteria liquefy it.',(cx,cy)=>`<rect x="${cx-56}" y="${cy-18}" width="112" height="44" rx="3" fill="${GLASSF}" stroke="${GLASSE}" stroke-width="1.4"/><path d="M${cx-48} ${cy+12} q20 -16 40 -4 q20 12 50 -6 v18 h-90z" fill="#E9DDB8" opacity=".9"/>`+T(cx,cy+40,'liquid at 37 °C','note mid f11')],
+   ['Agar, 1881–82','Fanny Hesse proposed the agar-agar of her kitchen jellies to her husband Walther. It stays solid at 37 °C and few microbes digest it.',(cx,cy)=>dish(cx,cy+4,36,colonySet(10,4,36))],
+   ['Petri’s dish, 1887','Julius Petri’s ‘small modification’: a shallow lidded dish in place of plates under a bell jar. Streaked out, single cells give pure colonies.',(cx,cy)=>dish(cx,cy+4,36,[[-18,-14,2.4],[-10,-8,2.6],[-2,-2,2.8],[6,4,3],[14,10,3.6],[22,16,3]].concat(colonySet(5,9,10).map(c=>[c[0]-20,c[1]-16,1.6])))]];
   let s='',y;
-  if(!n){C.forEach((c,i)=>{const cx=88+i*156;s+=G('a-fade',(i*.6).toFixed(1),c[2](cx,86)+T(cx,152,c[0],'cname mid f13')+wrap(c[1],24).map((l,j)=>T(cx,172+j*16,l,'note mid f12')).join(''));});y=262;}
+  if(!n){let mx=0;C.forEach((c,i)=>{const cx=88+i*156,L=wrap(c[1],24);mx=Math.max(mx,L.length);s+=G('a-fade',(i*.6).toFixed(1),c[2](cx,86)+T(cx,152,c[0],'cname mid f13')+L.map((l,j)=>T(cx,172+j*16,l,'note mid f12')).join(''));});y=172+mx*16+8;}
   else{y=24;C.forEach((c,i)=>{const L=wrap(c[1],30);s+=G('a-fade',(i*.6).toFixed(1),T(16,y,c[0],'cname start f14')+L.map((l,j)=>T(16,y+20+j*15,l,'note start f12')).join('')+c[2](280,y+24));y+=Math.max(96,28+L.length*15)+14;});}
-  const p=para(n?16:24,y+6,'A colony grown from a single cell is a population of one genotype. Pure culture made it possible to ask what one kind of microbe does, which is the foundation of all the microbiology that followed.',n?50:92,'note start f13',17,2.6);
+  const p=para(n?16:24,y+6,'Koch published the plate technique in 1881 (Zur Untersuchung von pathogenen Organismen) and showed it that August in Lister’s laboratory at the London congress, where Pasteur called it a great advance. A colony grown from one cell is a population of one genotype: pure culture made it possible to ask what one kind of microbe does.',n?50:92,'note start f13',17,2.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
 function scK5(n){
-  const steps=[['Stain','Alkaline methylene blue for a day, then a brown counterstain: thin blue rods stand out in brown tissue.',(cx,cy)=>field(cx,cy,34,`<circle cx="${cx}" cy="${cy}" r="33" fill="#D9B98C" opacity=".5"/>`+[[-14,-6,30],[6,-12,-20],[10,8,50],[-6,12,10],[18,-2,80]].map(q=>rod(cx+q[0],cy+q[1],12,3,q[2],'#3E5F82')).join(''))],
-   ['Culture','On coagulated blood serum at body temperature. Nothing visible for about two weeks, then small dry scales.',(cx,cy)=>tube(cx-14,cy+34,{h:64,w:20,fill:'#D8B9A0',full:.6})+tube(cx+14,cy+34,{h:64,w:20,fill:'#D8B9A0',full:.6})+[[-14,4],[14,0],[14,10]].map(q=>`<circle cx="${cx+q[0]}" cy="${cy+q[1]}" r="2.2" fill="#EEE5CF" stroke="${INK}" stroke-width=".5"/>`).join('')],
-   ['Inoculate','Cultures injected into guinea pigs and rabbits produce tuberculosis.',(cx,cy)=>syringe(cx-48,cy-24,22,30)+guineaPig(cx+8,cy+6,1.0)],
-   ['Re-isolate','The same bacilli are seen in, and grown again from, the inoculated animals.',(cx,cy)=>field(cx,cy,34,[[-14,-6,30],[6,-12,-20],[10,8,50]].map(q=>rod(cx+q[0],cy+q[1],12,3,q[2],'#3E5F82')).join(''))]];
+  const steps=[['Stain','Alkaline methylene blue for about a day, then brown vesuvin: thin blue rods stand out in brown tissue.',(cx,cy)=>field(cx,cy,34,`<circle cx="${cx}" cy="${cy}" r="33" fill="#D9B98C" opacity=".5"/>`+[[-14,-6,30],[6,-12,-20],[10,8,50],[-6,12,10],[18,-2,80]].map(q=>rod(cx+q[0],cy+q[1],12,3,q[2],'#3E5F82')).join(''))],
+   ['Culture','On heat-coagulated blood serum at body temperature. Nothing shows for 10 to 15 days, then small dry scales.',(cx,cy)=>tube(cx-14,cy+34,{h:64,w:20,fill:'#D8B9A0',full:.6})+tube(cx+14,cy+34,{h:64,w:20,fill:'#D8B9A0',full:.6})+[[-14,4],[14,0],[14,10]].map(q=>`<circle cx="${cx+q[0]}" cy="${cy+q[1]}" r="2.2" fill="#EEE5CF" stroke="${INK}" stroke-width=".5"/>`).join('')],
+   ['Inoculate','Cultures carried for months outside the body still give guinea pigs tuberculosis.',(cx,cy)=>syringe(cx-48,cy-24,22,30)+guineaPig(cx+8,cy+6,1.0)],
+   ['Re-isolate','The same bacilli are seen in, and grown again from, the tubercles of the inoculated animals.',(cx,cy)=>field(cx,cy,34,[[-14,-6,30],[6,-12,-20],[10,8,50]].map(q=>rod(cx+q[0],cy+q[1],12,3,q[2],'#3E5F82')).join(''))]];
   let s='',y;
-  if(!n){steps.forEach((st,i)=>{const cx=88+i*156;s+=G('a-fade',(i*.6).toFixed(1),badge(cx-58,28,i+1)+T(cx-44,32,st[0],'cname start f14')+st[2](cx,96)+wrap(st[1],24).map((l,j)=>T(cx,160+j*16,l,'note mid f12')).join(''));if(i<3)s+=G('a-fade',(i*.6+.3).toFixed(1),arw(cx+50,96,cx+104,96));});y=266;}
+  if(!n){let mx=0;steps.forEach((st,i)=>{const cx=88+i*156,L=wrap(st[1],24);mx=Math.max(mx,L.length);s+=G('a-fade',(i*.6).toFixed(1),badge(cx-58,28,i+1)+T(cx-44,32,st[0],'cname start f14')+st[2](cx,96)+L.map((l,j)=>T(cx,160+j*16,l,'note mid f12')).join(''));if(i<3)s+=G('a-fade',(i*.6+.3).toFixed(1),arw(cx+50,96,cx+104,96));});y=160+mx*16+10;}
   else{y=24;steps.forEach((st,i)=>{const L=wrap(st[1],30);s+=G('a-fade',(i*.6).toFixed(1),badge(24,y-4,i+1)+T(40,y,st[0],'cname start f14')+L.map((l,j)=>T(16,y+20+j*15,l,'note start f12')).join('')+st[2](280,y+30));y+=Math.max(100,28+L.length*15)+12;});}
-  const p=para(n?16:24,y+6,'Announced in Berlin on 24 March 1882, now World Tuberculosis Day. The difficulties were real: the bacillus takes up ordinary stains poorly and, once stained, resists acid decolourisation, which is why it is called acid-fast, and it divides only about once a day.',n?50:92,'note start f13',17,2.6);
+  const p=para(n?16:24,y+6,'Read to the Berlin Physiological Society on 24 March 1882, now World Tuberculosis Day, and printed in the Berliner klinische Wochenschrift (19: 221–230). Paul Ehrlich, who heard the lecture, published a faster stain in May and showed that the stained bacillus resists acid; Ziehl (1882) and Neelsen refined it into the acid-fast stain still in use. The bacillus divides only about once a day.',n?50:92,'note start f13',17,2.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
-const POST=[['Found in every case','The microbe is present in every case of the disease, and not in healthy hosts.'],
- ['Grown in pure culture','It can be isolated from the diseased host and grown on its own.'],
- ['Causes the disease','The pure culture causes the same disease when given to a healthy, susceptible host.'],
- ['Recovered again','The same microbe is re-isolated from the newly diseased host.']];
+const POST=[['Found in every case','The microbe is in every case of the disease, and is not a chance guest in health or in other diseases.'],
+ ['Grown in pure culture','It is isolated from the diseased host and grown repeatedly on its own.'],
+ ['Causes the disease','The pure culture induces the same disease anew in a healthy, susceptible host.'],
+ ['Recovered again','The same microbe is re-isolated from that host: a later textbook addition.']];
 function postPic(i,cx,cy){
   if(i===0)return mouse(cx-4,cy+10,1.05,{dead:true})+field(cx+30,cy-22,14,chainRods(cx+21,cy-22,2,0));
   if(i===1)return dish(cx,cy+2,30,[[-12,-8,2.4],[-4,-2,2.6],[4,4,2.8],[12,10,3]]);
@@ -522,34 +530,35 @@ function postPic(i,cx,cy){
   return dish(cx,cy+2,30,[[-12,-8,2.4],[-4,-2,2.6],[4,4,2.8],[12,10,3]]);}
 function scK6(n){
   let s='',y;
-  if(!n){POST.forEach((p,i)=>{const cx=88+i*156;s+=G('a-fade',(i*.6).toFixed(1),badge(cx,22,i+1)+T(cx,50,p[0],'cname mid f13')+postPic(i,cx,100)+wrap(p[1],24).map((l,j)=>T(cx,156+j*16,l,'note mid f12')).join(''));if(i<3)s+=G('a-fade',(i*.6+.3).toFixed(1),arw(cx+52,100,cx+102,100));});y=248;}
+  if(!n){let mx=0;POST.forEach((p,i)=>{const cx=88+i*156,L=wrap(p[1],24);mx=Math.max(mx,L.length);s+=G('a-fade',(i*.6).toFixed(1),badge(cx,22,i+1)+T(cx,50,p[0],'cname mid f13')+postPic(i,cx,100)+L.map((l,j)=>T(cx,156+j*16,l,'note mid f12')).join(''));if(i<3)s+=G('a-fade',(i*.6+.3).toFixed(1),arw(cx+52,100,cx+102,100));});y=156+mx*16+12;}
   else{y=24;POST.forEach((p,i)=>{const L=wrap(p[1],30);s+=G('a-fade',(i*.6).toFixed(1),badge(24,y-4,i+1)+T(40,y,p[0],'cname start f14')+L.map((l,j)=>T(16,y+20+j*15,l,'note start f12')).join('')+postPic(i,280,y+26));y+=Math.max(90,28+L.length*15)+12;});}
-  const p=para(n?16:24,y+6,'The criteria are usually called Koch’s postulates, but Friedrich Loeffler set them out most explicitly in his 1884 paper on diphtheria, and Jakob Henle, Koch’s teacher, had argued along similar lines in 1840. Koch himself treated them as a standard of evidence, not a rigid rule.',n?50:92,'note start f13',17,2.6);
+  const p=para(n?16:24,y+6,'Koch himself gave three conditions (Berlin congress, 1890): the parasite occurs in every case, under circumstances that account for the disease; it occurs in no other disease as a chance, harmless parasite; and, isolated and grown repeatedly in pure culture, it induces the disease anew. Loeffler had listed three in his 1884 diphtheria paper. Jakob Henle (1840) and, more directly, Edwin Klebs had argued for similar criteria (Carter, 1985). Re-isolation was added by later writers.',n?50:92,'note start f13',17,2.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
 const CASES=[
- {n:'Anthrax',m:[1,1,1,1],t:'The model case: found in every animal that dies of it, easily grown, lethal in mice, and recovered again. Koch, 1876.'},
- {n:'Tuberculosis',m:[0,1,1,1],t:'Postulates 2 to 4 were satisfied in guinea pigs, with great effort (1882). But many people carry Mycobacterium tuberculosis in latent infection without disease, which the strict first postulate (absent from healthy hosts) cannot accommodate.'},
- {n:'Cholera',m:[0,1,0,0],t:'Koch found the comma bacillus in every patient in Egypt and Calcutta (1883–84) and grew it, but could not make animals ill, so there was nothing to re-isolate, and healthy carriers also harboured it. Max von Pettenkofer drank a culture in 1892 to prove Koch wrong and had only mild diarrhoea.'},
- {n:'Leprosy',m:[1,0,0,0],t:'Gerhard Armauer Hansen saw the bacillus in 1873, before Koch’s anthrax work, but Mycobacterium leprae has never been grown in culture. It multiplies in mouse footpads and nine-banded armadillos.'},
- {n:'Viral diseases',m:[1,0,0,0],t:'Viruses cannot be grown on media at all; they need living cells. Thomas Rivers proposed modified postulates for viruses in 1937.'},
- {n:'Helicobacter pylori',m:[0,1,1,1],t:'Robin Warren and Barry Marshall grew it from gastric biopsies in 1982. In 1984 Marshall drank a culture, developed gastritis, and the organism was recovered from his stomach: postulates 2 to 4 in a human volunteer. The first fails strictly, since most people colonised never develop ulcers.'},
- {n:'Pneumococcus',m:[0,1,1,1],t:'Streptococcus pneumoniae is easily grown and kills mice, but it fails the first postulate: it colonises the nasopharynx of many healthy children without causing disease. Whether it does harm depends on host, serotype and circumstance.'}];
+ {n:'Anthrax',m:[1,1,1,1],t:'The model case (Koch, 1876): rods in every animal that dies of it, grown through successive hanging-drop cultures, lethal in mice, and seen again in their blood and spleen. Even here the rods do not carry the disease between hosts: the spores do.'},
+ {n:'Tuberculosis',m:[0,1,1,1],t:'Conditions 2 to 4 were met in guinea pigs, with great effort (1882). But most people infected with Mycobacterium\u00A0tuberculosis contain it for life without disease, which the strict first condition (no chance presence in health) cannot accommodate.'},
+ {n:'Cholera',m:[0,1,0,0],t:'Koch saw the comma bacillus in every case in Alexandria (1883) and grew it in Calcutta (report of 7 January 1884), thirty years after Filippo Pacini had described it. No animal fell ill, so there was nothing to re-isolate, and in the epidemic of 1892–93 Koch himself recognised healthy carriers. On 7 October 1892 Max von Pettenkofer drank a culture to refute him and had only diarrhoea.'},
+ {n:'Leprosy',m:[1,0,0,0],t:'Gerhard Armauer Hansen saw the bacillus in 1873, before Koch’s anthrax work, but Mycobacterium leprae has never been grown on artificial media. It multiplies only in animals: the mouse footpad (Shepard, 1960) and the nine-banded armadillo (Kirchheimer and Storrs, 1971).'},
+ {n:'Viral diseases',m:[1,0,0,0],t:'Viruses multiply only in living cells, so the pure-culture condition fails as written. Thomas Rivers (presidential address of 1936, printed 1937) proposed two conditions instead: the virus is found with the disease with a degree of regularity, and it is shown to be its cause rather than an incidental finding. Blind adherence to Koch, he warned, can hinder as well as help.'},
+ {n:'Peptic ulcer',h:'Peptic ulcer: Helicobacter pylori',m:[0,1,1,1],t:'Robin Warren and Barry Marshall grew it from gastric biopsies in 1982. In 1984 Marshall swallowed a culture, developed gastritis, and the organism was recovered from his stomach (Marshall and others, Medical Journal of Australia, 1985): conditions 2 to 4 in a human volunteer. The first fails strictly, since most colonised people never develop ulcers. Nobel Prize, 2005.'},
+ {n:'Pneumococcus',m:[0,1,1,1],t:'Streptococcus pneumoniae is easily grown and kills mice, but it fails the first condition: it is carried in the nasopharynx of many healthy children without causing disease. Whether it does harm depends on capsule serotype, host and circumstance.'},
+ {n:'Sequence only',h:'Agents first known only as sequences',m:[1,0,0,0],t:'The agents of Whipple’s disease, hepatitis C, hantavirus pulmonary syndrome and Kaposi’s sarcoma were first identified as nucleic-acid sequences in diseased tissue, with nothing in culture. Fredricks and Relman (1996) proposed sequence-based guidelines: the sequence is found in most cases and in the affected tissue, is rare or absent in health, and its copy number falls as the disease resolves.'}];
 let caseSel=0;
 function scK7(n){
   const c=CASES[caseSel];
   let s='',y=30;
-  s+=G('a-fade',0,T(n?16:24,y,c.n,'cname start')+ln(n?16:24,y+10,n?344:616,y+10));
+  s+=G('a-fade',0,T(n?16:24,y,c.h||c.n,'cname start')+ln(n?16:24,y+10,n?344:616,y+10));
   y+=36;
-  POST.forEach((p,i)=>{s+=G('a-fade',(.2+i*.25).toFixed(2),mark(n?28:36,y-4,c.m[i]===1,9)+T(n?46:56,y,(i+1)+'. '+p[0],'lab start '+(n?'f13':'f14'))+T(n?46:56,y+17,c.m[i]?'satisfied':'not satisfied','note start f12'));y+=42;});
+  POST.forEach((p,i)=>{s+=G('a-fade',(.2+i*.25).toFixed(2),mark(n?28:36,y-4,c.m[i]===1,9)+T(n?46:56,y,(i+1)+'. '+(i?p[0]:'In every case, and not in health'),'lab start '+(n?'f13':'f14'))+T(n?46:56,y+17,c.m[i]?'satisfied':'not satisfied','note start f12'));y+=42;});
   const p=para(n?16:24,y+6,c.t,n?50:92,'note start f13',17,1.3);
-  const q=para(n?16:24,p.y+16,'The postulates are sufficient, not necessary: a microbe that meets them is almost certainly a cause, but one that fails them may still be one.',n?50:92,'lab start f13',17,1.6);
+  const q=para(n?16:24,p.y+16,'The postulates are sufficient, not necessary. Koch said so himself in 1890: where a parasite is found regularly and exclusively in a disease, as in typhoid, diphtheria, leprosy, relapsing fever and cholera, the causal link stands even if no animal can be infected.',n?50:92,'lab start f13',17,1.6);
   return {vb:n?slim(q.y+6):wide(q.y+8),s:s+p.s+q.s};
 }
 
 function scK8(n){
-  const rows=[['Wild type','virulence gene intact',1,0],['Gene knocked out','virulence lost',0,1],['Gene put back','virulence restored',1,2]];
+  const rows=[['Wild type','virulence gene intact',1,0],['Gene inactivated','virulence reduced',0,1],['Allele restored','virulence restored',1,2]];
   let s='',y=40;const gx=n?20:60, mx=n?296:420;
   s+=G('a-fade',0,T(gx,y-14,'Molecular Koch’s postulates (Stanley Falkow, 1988)','cname start '+(n?'f13':'f14')));
   y+=14;
@@ -560,29 +569,31 @@ function scK8(n){
     if(i===2)gene+=`<path d="M${gx+(n?120:170)} ${yy} h44 l8 8 l-8 8 h-44z" fill="#E3B26B" stroke="${INK}"/>`+T(gx+(n?132:196),yy+28,'copy supplied','note mid f11');
     s+=G('a-fade',(.4+i*.6).toFixed(1),gene+T(gx,yy-8,r[0],'lab start f13')+mouse(mx,yy+10,.9,{dead:r[2]===1})+T(mx+(n?0:60),yy+(n?36:14),r[1],'note '+(n?'mid':'start')+' f12'));});
   y+=3*62+32;
-  const b=bullets(n?24:30,y,[['The gene, not just the microbe','The trait is found in pathogenic strains and not in harmless relatives; inactivating the gene reduces virulence; restoring it restores virulence.'],
-   ['Genome-wide versions','Transposon screens such as Tn-seq apply the same logic to every gene at once, by counting which mutants are lost during infection.']],n?44:88,{d0:2,gap:26});
+  const b=bullets(n?24:30,y,[['The gene, not just the microbe','The trait or its gene is found in pathogenic strains and not in harmless relatives; inactivating the gene measurably reduces virulence; restoring the wild-type allele restores it (Falkow, Reviews of Infectious Diseases, 1988).'],
+   ['Genome-wide versions','Signature-tagged mutagenesis (Hensel and others, 1995; Salmonella in mice) and Tn-seq (van Opijnen, Bodi and Camilli, 2009; Streptococcus pneumoniae) apply the same logic to every gene at once, by counting which mutants are lost from a pool, in culture or during infection.'],
+   ['What a single knockout misses','Redundant factors, genes essential for growth, and traits that matter only in one host or niche can all escape the test. Falkow revisited the postulates himself in 2004.']],n?44:88,{d0:2,gap:26});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 function scK9(n){
-  const rows=[['1876','anthrax','Koch'],['1879','gonorrhoea','Neisser'],['1880','typhoid','Eberth; grown by Gaffky, 1884'],['1882','tuberculosis','Koch'],['1883','cholera','Koch'],['1883','diphtheria','Klebs; grown by Loeffler, 1884'],['1884','tetanus','Nicolaier; grown by Kitasato, 1889'],['1886','pneumococcus','Fraenkel, after Pasteur and Sternberg, 1881'],['1894','plague','Yersin; Kitasato'],['1905','syphilis','Schaudinn and Hoffmann']];
+  const rows=[['1873','leprosy','Hansen; still not grown on artificial media'],['1876','anthrax','Koch'],['1879','gonorrhoea','Neisser'],['1880','typhoid','Eberth; grown by Gaffky, 1884'],['1882','tuberculosis','Koch'],['1883','cholera','Koch, 1883–84; seen by Pacini, 1854'],['1883','diphtheria','Klebs; grown by Loeffler, 1884'],['1884','tetanus','Nicolaier; grown by Kitasato, 1889'],['1886','pneumococcus','Fraenkel, after Pasteur and Sternberg, 1881'],['1894','plague','Yersin; Kitasato'],['1905','syphilis','Schaudinn and Hoffmann']];
   const t=wtable(n,['Year','Disease','Agent described by'],rows.map(r=>[r[0],r[1],r[2]]),n?[[12,6],[60,14],[160,30]]:[[24,6],[100,22],[280,50]],{y0:30});
-  const p=para(n?16:24,t.y+14,'The golden age of bacteriology followed directly from pure culture. Koch’s own later claim, that tuberculin cured tuberculosis (1890), failed badly; tuberculin survived as a diagnostic skin test. He received the Nobel Prize in 1905.',n?50:92,'note start f13',17,1.6);
+  const p=para(n?16:24,t.y+14,'The golden age of bacteriology followed directly from staining and pure culture, and Gaffky, Loeffler and Kitasato all worked in Koch’s laboratory. The remedy he announced at the Berlin congress of 1890, tuberculin, failed as a cure for tuberculosis and survived as a diagnostic skin test. He received the 1905 Nobel Prize for his work on tuberculosis.',n?50:92,'note start f13',17,1.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 
 const NAR='Narrator';
 const S=[
- {p:1,title:'Robert Koch',draw:scK1,text:"Koch was a country doctor in Wollstein, in what is now Poland, when he began working on anthrax in a corner of his house. Within a decade he had founded the methods of medical bacteriology: pure culture on solid media, staining, photomicrography, and a standard of evidence for blaming a disease on a microbe."},
- {p:1,title:'Anthrax',draw:scK2,text:"Anthrax rods had been seen in the blood of dying sheep and cattle since the 1850s. Koch showed in 1876 that the rods multiply in the blood, form spores outside the body, and that the spores survive in soil and germinate again in a new host. The life cycle explained why some fields stayed dangerous for years."},
- {p:1,title:'Poison or organism?',draw:scK3,text:"Could something else in the blood be the cause? Koch transferred a drop from one culture to the next, again and again. By the end, the original blood was diluted out of existence, yet the last culture killed mice as surely as the first. Only something that multiplies could do that. Pasteur and Joubert made the argument explicit in 1877, with a long series of cultures."},
- {p:2,title:'Solid media',draw:scK4,text:"Liquid cultures mix everything together. Koch's laboratory moved to solid surfaces where each cell grows into a separate colony: potato slices, then gelatin, then agar, suggested by Fanny Hesse, the wife of a colleague, who used it in her kitchen. Julius Petri's dish followed in 1887."},
- {p:2,title:'Tuberculosis',draw:scK5,text:"Tuberculosis killed about one in seven people in nineteenth-century Europe. Its bacillus was hard to stain and slow to grow, which is why it took a new staining method, cultures on coagulated serum kept for weeks, and animal inoculation before Koch could announce, in March 1882, that he had found the cause."},
- {p:3,title:'The postulates',draw:scK6,text:"The logic of the anthrax and tuberculosis work was set out as four criteria. The microbe must be found in every case; it must be grown in pure culture; the culture must cause the disease in a healthy host; and it must be recovered again. They remain the clearest statement of what it means to show causation in infectious disease."},
- {p:3,title:'Testing the postulates',chips:'case',draw:scK7,text:"The postulates are a strong test, and many genuine pathogens fail parts of it. Pick a disease to see which postulates it satisfies, and why the exceptions matter."},
- {p:3,title:'Molecular Koch’s postulates',draw:scK8,text:"A century later, Stanley Falkow restated the same logic for genes. A gene is a virulence gene if it is associated with disease-causing strains, if knocking it out reduces virulence, and if putting it back restores virulence. Complementation is the modern version of re-isolation."},
- {p:3,title:'The golden age',draw:scK9,text:"Pure culture opened the floodgates. Within thirty years the causes of most of the great bacterial diseases had been identified, many of them by Koch's own students and visitors."}];
+ {p:1,title:'Robert Koch',draw:scK1,text:"Koch was district physician in Wollstein, now Wolsztyn in Poland, when he began working on anthrax in a corner of his house. Within a decade, from 1880 at the Imperial Health Office in Berlin, he had founded the methods of medical bacteriology: pure culture on solid media, staining, photomicrography, and a standard of evidence for blaming a disease on a microbe. This primer follows his own papers and what historians have since made of them."},
+ {p:1,title:'Anthrax',draw:scK2,text:"Rayer and Davaine saw rods in the blood of sheep dead of anthrax in 1850, and from 1863 Davaine argued that the rods were the cause. What nobody could explain was how the disease lingered in a pasture for years. Koch’s 1876 paper, ‘founded on the developmental history of Bacillus anthracis’, supplied the missing stage: outside the body, with air and warmth, the rods grow into threads that form spores, and the spores germinate in a new host."},
+ {p:1,title:'Poison or organism?',draw:scK3,text:"Could something else in the blood be the cause? Koch seeded each fresh drop of aqueous humour with a trace of the last, eight times over, and carried the disease from mouse to mouse through twenty generations. The rods bred true, and the last culture killed as surely as the first. Critics still held that a soluble agent travelled with the rods, so in 1877 Pasteur and Joubert repeated the argument with a hundred flask cultures and added a filtration control."},
+ {p:2,title:'Solid media',draw:scK4,text:"Liquid cultures mix everything together, and purity could only be approached by dilution. Koch’s laboratory moved to solid surfaces where each cell grows into a separate colony: potato slices, then nutrient gelatin poured on glass plates, then agar, suggested by Fanny Hesse, who worked beside her husband Walther as his assistant and illustrator. Koch first mentioned agar in print in the tuberculosis paper of 1882. Julius Petri’s dish followed in 1887."},
+ {p:2,title:'Tuberculosis',draw:scK5,text:"Koch opened his lecture with the statistic that one-seventh of all human beings die of tuberculosis, and a third or more of those in the productive middle years. Villemin had shown in 1865 that the disease could be passed to rabbits, but no agent had been seen. The bacillus was hard to stain and slow to grow, which is why it took a new staining method, cultures on coagulated serum kept for weeks, and animal inoculation before Koch could announce, on 24 March 1882, that he had found the cause."},
+ {p:3,title:'The postulates',draw:scK6,text:"The logic of the anthrax and tuberculosis work is usually taught as four criteria. The microbe must be found in every case; it must be grown in pure culture; the culture must cause the disease in a healthy host; and it must be recovered again. Koch’s own statement, in 1890, had three conditions, and the fourth is a later addition. They remain the clearest statement of what it means to show causation in infectious disease, and Koch never treated them as a rigid rule."},
+ {p:3,title:'Testing the postulates',chips:'case',draw:scK7,text:"The postulates are a strong test, and many genuine pathogens fail parts of it. Pick a disease to see which postulates it satisfies, and why the exceptions matter: carriers, organisms that cannot be cultured, diseases with no animal model, and agents known only from their sequences."},
+ {p:3,title:'Molecular Koch’s postulates',draw:scK8,text:"A century later, Stanley Falkow restated the same logic for genes. A gene is a virulence gene if it is associated with disease-causing strains, if inactivating it measurably reduces virulence, and if restoring it restores virulence. Complementation is the modern version of re-isolation, and transposon sequencing runs the test on every gene in the genome at once."},
+ {p:3,title:'The golden age',draw:scK9,text:"Staining and pure culture opened the floodgates. Within thirty years of the anthrax paper the causes of most of the great bacterial diseases had been identified, several of them by Koch’s own assistants and pupils. Several entries carry two names, because seeing an organism and growing it were often separate achievements."}];
+S.forEach(sc=>{const d=sc.draw;sc.draw=n=>{const o=d(n);return {vb:o.vb,s:ital(o.s)};};});
 const CHIPS={case:{list:CASES.map(c=>c.n),get:()=>caseSel,set:k=>caseSel=k}};
 /* cover: written by tools/covers.py */
 const COVER=null;
