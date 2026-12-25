@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The fluctuation test, bacterial mating, replica plating and transduction.">
+<meta name="description" content="Mutation before selection (the fluctuation test, replica plating, sib selection), conjugation with F, Hfr and F′ donors, mapping by interrupted mating, and transduction by P22 and lambda, 1943–1959.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Lederberg and Bacterial Genetics">
-<meta property="og:description" content="The fluctuation test, bacterial mating, replica plating and transduction.">
+<meta property="og:description" content="Mutation before selection (the fluctuation test, replica plating, sib selection), conjugation with F, Hfr and F′ donors, mapping by interrupted mating, and transduction by P22 and lambda, 1943–1959.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/lederberg/">
 <meta name="twitter:card" content="summary">
 <title>Lederberg and Bacterial Genetics</title>
@@ -79,7 +79,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:11px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#F3EDE0}
+#stage .sp{font-style:italic}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -153,6 +154,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <nav class="parts" aria-label="Parts">
     <button id="part1" type="button">I · Mutation</button>
     <button id="part2" type="button">II · Gene exchange</button>
+    <button id="part3" type="button">III · Transduction</button>
   </nav>
   <section class="stage" aria-live="polite">
     <div class="scene-head"><span class="scene-no" id="sceneNo"></span><h2 id="sceneTitle"></h2></div>
@@ -166,7 +168,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Cells, plates and apparatus are schematic; colony counts are illustrative. Dates are as usually given in historical accounts and are worth checking against primary sources before teaching.</p>
+  <p class="foot">Cells, plates and apparatus are schematic. Colony counts in the fluctuation plates, and the means and variances plotted, are from Luria and Delbrück (Genetics 28:491, 1943); times of entry and plateaus in the interrupted-mating plot are from Wollman, Jacob and Hayes (1956), with schematic curve shapes. Dates and strain names follow the original papers.</p>
 </div>
 <script>
 
@@ -174,8 +176,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
-const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
+/* {name} marks a species or gene name: set in italics in plate text, captions and titles */
+const SPX=s=>String(s).replace(/\{([^{}]*)\}/g,'<tspan class="sp">$1</tspan>');
+const plain=s=>String(s).replace(/[{}]/g,''), rich=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\{([^{}]*)\}/g,'<i>$1</i>');
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${SPX(s)}</text>`;
+const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${SPX(s)}</text>`;
 const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>`;
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
 const box=(x,y,w,h,fill,rx=3,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${INK}" stroke-width="1" ${extra}/>`;
@@ -183,7 +188,7 @@ const wide=h=>`0 0 640 ${h||400}`, slim=h=>`0 0 360 ${h}`;
 const ln=(x1,y1,x2,y2,c='#6A5B47',w=1,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
 const blob=(cx,cy,rx,ry,fill,extra='')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="1" class="tint" ${extra}/>`;
 function mark(x,y,ok,r=11){return ok?`<circle cx="${x}" cy="${y}" r="${r}" class="okc"/><path d="M${x-5} ${y} l3.5 3.5 l6.5 -7" class="tick"/>`:`<circle cx="${x}" cy="${y}" r="${r}" class="badc"/><path d="M${x-4.5} ${y-4.5} l9 9 m0 -9 l-9 9" class="tick"/>`;}
-function wrap(text,max){const w=text.split(' ');const L=[''];w.forEach(x=>{if((L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
+function wrap(text,max){const w=text.replace(/\{[^{}]*\}/g,m=>m.replace(/ /g,'\u00a0')).split(' ');const L=[''];w.forEach(x=>{if((L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
 function badge(x,y,num){return `<circle cx="${x}" cy="${y}" r="8.5" fill="#2F5276"/>`+Tc(x,y+3.5,num,'#F3EDE0',10,'mono mid','600');}
 function rungs(x1,x2,y1,y2,step=7){let r='';for(let x=x1+3;x<x2;x+=step)r+=`M${x} ${y1} V${y2}`;return `<path d="${r}" stroke="${INK}" stroke-width=".9" opacity=".4"/>`;}
 function dsDNA(x1,x2,y,col=DNA,gap=8){return rungs(x1,x2,y,y+gap)+`<path d="M${x1} ${y} H${x2} M${x1} ${y+gap} H${x2}" stroke="${col}" stroke-width="2.2" fill="none"/>`;}
@@ -454,42 +459,95 @@ function utube(cx,by,o={}){const w=o.w||110,h=o.h||90;
   return s;}
 function countDish(cx,cy,R,k,seed){const c=colonySet(Math.min(k,30),seed,R).map(q=>[q[0],q[1],Math.min(q[2],3.2)]);return dish(cx,cy,R,c)+Tc(cx,cy+R+14,String(k),'#2F5276',11,'mono mid','600');}
 function scL1(n){return titlePlate(n,{name:'Joshua Lederberg',dates:'1925–2008',q:'Do bacteria have genes that mutate and recombine, like those of other organisms?',
-  belief:'Bacteria seemed too simple for genetics: no visible nucleus, no sex. Many thought they adapted to new conditions directly, the environment inducing the useful change.',
-  items:['Luria and Delbrück’s fluctuation test','Lederberg and Tatum: bacteria mate','Contact, DNA or phage?','Replica plating','Transduction']});}
+  belief:'Bacteria seemed to lie outside genetics: no visible nucleus, no chromosomes, no sexual cycle. Many bacteriologists read their quick adaptation to phage or drugs as a change that the agent itself induced in the cells.',
+  items:['Luria and Delbrück’s fluctuation test, 1943','Replica plating and indirect selection','Lederberg and Tatum: bacteria mate','F, Hfr and mapping by interrupted mating','Transduction: P22 and lambda']});}
 
-const IND=[4,3,5,4,2,6,4,3,5,4], SPN=[0,0,1,0,23,2,0,0,107,1], ONE=[16,14,19,15,17,13,18,16,15,17];
+/* Counts of T1-resistant colonies from Luria and Delbrück, Genetics 28:491 (1943): Table 2, experiment 16 (20 parallel
+   0.2 mL cultures; mean 11.35, variance 694) and Table 1, experiment 10a (10 samples of one culture; mean 16.7, variance 15).
+   INDX is an illustrative prediction only. */
+const EXP16=[1,0,3,0,0,5,0,5,0,6,107,0,0,0,1,0,0,64,0,35], EXP10A=[14,15,13,21,15,14,26,16,20,13], INDX=[11,9,14,12,8,13,10,12,11,13];
 function scL2(n){
-  const R=n?13:18, gap=n?33:46, x0=n?28:60;
-  let s='';const rows=[['If resistance were induced by the phage',IND,'similar counts in every culture'],['If mutations arose at random, before the phage',SPN,'mostly none, a few “jackpots”'],['Samples from one large culture (control)',ONE,'similar counts either way']];
-  let y=34;
-  rows.forEach((r,i)=>{s+=G('a-fade',(i*.8).toFixed(1),T(n?16:24,y,r[0],'cname start '+(n?'f13':'f14'))+r[1].map((k,j)=>countDish(x0+j*gap,y+R+12,R,k,j*7+i+1)).join('')+T(n?16:24,y+2*R+48,r[2],'note start f12'));y+=2*R+74;});
-  s+=G('a-fade',2.6,`<rect x="${n?10:18}" y="${y-14}" width="${n?340:604}" height="${n?60:44}" rx="3" fill="#E7DEC9" stroke="${INK}"/>`+(n?['Observed: huge variation between separate','cultures, far more than between samples of','one culture: random mutation']:['Observed: huge variation between separate cultures,','far more than between samples of one culture: random mutation']).map((l,i)=>T(n?16:24,y+4+i*16,l,'lab start '+(n?'f12':'f13'))).join(''));
-  const p=para(n?16:24,y+(n?68:52),'Salvador Luria and Max Delbrück, 1943, with E. coli and phage T1. A mutation early in the growth of one culture leaves many resistant descendants; one that happens late leaves few; most cultures have none. That distribution, not the average, is the evidence.',n?50:92,'note start f13',17,3);
+  const R=n?13:18, gap=n?33:46, x0=n?28:60, tx=n?16:24, pitch=2*R+30;
+  const rows=[['If the phage induced resistance (a prediction, not data)',INDX,'every culture alike: variance about equal to the mean'],
+    ['Observed: 20 parallel cultures of 0.2 mL (experiment 16)',EXP16,'mean 11.35, variance 694: mostly none, with jackpots of 35, 64 and 107'],
+    ['Control: 10 samples of one culture (experiment 10a)',EXP10A,'mean 16.7, variance 15: sampling error only']];
+  let s='', y=30;
+  rows.forEach((r,i)=>{const TL=wrap(r[0],n?44:84), NL=wrap(r[2],n?58:100), nr=Math.ceil(r[1].length/10);
+    let g=TL.map((l,j)=>T(tx,y+j*17,l,'cname start '+(n?'f12':'f14'))).join(''); const yd=y+(TL.length-1)*17;
+    r[1].forEach((k,j)=>{g+=countDish(x0+(j%10)*gap,yd+R+12+Math.floor(j/10)*pitch,R,k,j*7+i+1);});
+    const yb=yd+(nr-1)*pitch+2*R+48;
+    g+=NL.map((l,j)=>T(tx,yb+j*16,l,'note start f12')).join('');
+    s+=G('a-fade',(i*.8).toFixed(1),g); y=yb+(NL.length-1)*16+30;});
+  const BL=n?['Parallel cultures vary far more than','samples of one culture: mutation came','first, at random times; then selection']:['Parallel cultures vary far more than samples of one culture:','resistance arose by mutation before the phage was added, at random times'];
+  s+=G('a-fade',2.6,`<rect x="${n?10:18}" y="${y-16}" width="${n?340:604}" height="${BL.length*16+14}" rx="3" fill="#E7DEC9" stroke="${INK}"/>`+BL.map((l,i)=>T(tx,y+2+i*16,l,'lab start '+(n?'f12':'f13'))).join(''));
+  const p=para(tx,y+BL.length*16+22,'Salvador Luria and Max Delbrück, Genetics 28:491 (1943): {E. coli} B challenged with phage α, later named T1. A mutation in an early generation leaves a large clone of resistant descendants, a jackpot; a late one leaves a few; many cultures have none at all. The distribution, not the average, is the evidence.',n?58:100,'note start f13',17,3);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
+}
+
+/* mean and variance of each experiment in Tables 1 and 2 of the 1943 paper (variance corrected for sampling, as printed) */
+const LDV={one:[[16.7,15],[51.4,27],[3.3,3.8]],sep:[[26.8,1217],[23.8,84],[62,3498],[26.2,2178],[11.35,694],[30,6620],[3.8,40.8]]};
+function scL3(n){
+  const X0=n?62:86, X1=n?340:600, Y0=24, Y1=n?244:264, lg=Math.log10, tx=n?16:24;
+  const px=v=>X0+lg(v)/2*(X1-X0), py=v=>Y1-lg(v)/4*(Y1-Y0);
+  let a=`<path d="M${X0} ${Y0} V${Y1} H${X1}" stroke="#6A5B47" stroke-width="1.3" fill="none"/>`;
+  [1,10,100].forEach(v=>{a+=ln(FX(px(v)),Y1,FX(px(v)),Y1+5,'#6A5B47',1.3)+T(FX(px(v)),Y1+19,String(v),'note mid f10');});
+  [[1,'1'],[10,'10'],[100,'100'],[1000,'1,000'],[10000,'10,000']].forEach(v=>{a+=ln(X0-5,FX(py(v[0])),X0,FX(py(v[0])),'#6A5B47',1.3)+T(X0-8,FX(py(v[0])+4),v[1],'note end f10');});
+  a+=T((X0+X1)/2,Y1+38,'mean resistant colonies per sample (log scale)','note mid f12')
+    +`<text transform="translate(${n?14:26} ${(Y0+Y1)/2}) rotate(-90)" class="note mid f12">variance (log scale)</text>`;
+  let s=G('a-fade',0,a);
+  s+=G('a-fade',.5,ln(FX(px(1)),FX(py(1)),FX(px(100)),FX(py(100)),'#6A5B47',1.2,'5 4')+T(FX(px(100)-4),FX(py(100)-8),'variance = mean','note end f12 halo'));
+  s+=G('a-pop',1,LDV.one.map(p=>`<circle cx="${FX(px(p[0]))}" cy="${FX(py(p[1]))}" r="5" fill="${PAPER}" stroke="${INK}" stroke-width="1.6"/>`).join(''));
+  s+=G('a-pop',1.6,LDV.sep.map(p=>`<circle cx="${FX(px(p[0]))}" cy="${FX(py(p[1]))}" r="5" fill="${BLUE}" stroke="${INK}" stroke-width=".8"/>`).join(''));
+  const ly=Y1+62;
+  s+=G('a-fade',1.8,`<circle cx="${tx+6}" cy="${ly-4}" r="5" fill="${BLUE}" stroke="${INK}" stroke-width=".8"/>`+T(tx+18,ly,n?'parallel cultures (7 experiments)':'parallel cultures (experiments 1, 10, 11, 15, 16, 17 and 21a)','note start f12')
+    +`<circle cx="${tx+6}" cy="${ly+14}" r="5" fill="${PAPER}" stroke="${INK}" stroke-width="1.6"/>`+T(tx+18,ly+18,n?'samples of one culture (3 experiments)':'repeated samples of one culture (experiments 3, 10a and 11a)','note start f12'));
+  const p=para(tx,ly+46,'Each point is one experiment from Tables 1 and 2 of the 1943 paper. Repeated samples of a single culture fall on the dashed line expected from sampling error alone. Parallel cultures lie from about 3 to about 200 times above it, because the number of mutants depends on how early, in the history of each culture, the first mutation happened.',n?58:100,'note start f13',17,2.2);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
+}
+
+function scL4(n){
+  const y=60, R=n?38:46, xs=n?[60,180,300]:[100,320,540];
+  let s=G('a-fade',0,dish(xs[0],y+40,R,colonySet(16,5,R))+T(xs[0],y+40+R+18,'master plate, no phage','note mid f11'));
+  s+=G('a-fade',.6,`<rect x="${xs[1]-R}" y="${y+20}" width="${2*R}" height="34" rx="4" fill="#B4766E" stroke="${INK}"/><path d="M${xs[1]-R} ${y+50} h${2*R}" stroke="#7A4A44" stroke-width="5" stroke-dasharray="2 2"/>`+T(xs[1],y+80,'velveteen on a block','note mid f11')+arw(xs[0]+R+6,y+40,xs[1]-R-6,y+40)+arw(xs[1]+R+6,y+40,xs[2]-R-6,y+40));
+  const res=colonySet(16,5,R).filter((c,i)=>i===3||i===11);
+  s+=G('a-fade',1.2,dish(xs[2],y+40,R,res,{agar:'#D9DED8'})+T(xs[2],y+40+R+18,'replica on phage plate','note mid f11'));
+  const y2=y+160;
+  s+=G('a-fade',1.8,res.map(c=>`<circle cx="${FX(xs[0]+c[0])}" cy="${FX(y+40+c[1])}" r="${FX(c[2]+4)}" fill="none" stroke="${BLUE}" stroke-width="1.8"/>`).join(''));
+  const q=para(n?16:24,y2,'Resistant colonies recur at the same positions on successive replicas. Growth taken from those positions on the master plate, which never met the phage, is enriched for resistant cells; about four rounds of this give a pure resistant culture.',n?50:92,'lab start f13',17,1.9);
+  s+=q.s;
+  const p=para(n?16:24,q.y+14,'Joshua and Esther Lederberg, J. Bacteriol. 63:399 (1952), with {E. coli} and phage T1 or streptomycin: squares of sterile velveteen on a 9 cm block carry the pattern of a plate to a series of others. Indirect selection isolates resistant mutants that were never exposed to the agent, so the mutation must come before the selection. Esther Lederberg had reported phage lambda in 1950 and, with Joshua and Luca Cavalli-Sforza, described the F factor in 1952.',n?58:100,'note start f13',17,2.2);
+  const cm=cameo(n,n?16:24,p.y+10,'esther','Esther Lederberg','1922–2006','Microbial geneticist at Wisconsin and later Stanford, and co-inventor of replica plating.');
+  return {vb:n?slim(cm.s?cm.y:p.y+6):wide(cm.s?cm.y:p.y+8),s:s+p.s+cm.s};
 }
 
 const INDTEST={dh:120,dhn:120,
  hyps:[['Exposure induces resistance','induced'],['Resistant mutants arise at random, before exposure','spontaneous']],
  conds:[
-  {n:'Many separate cultures',d:'Twenty small cultures, each started from a few cells, are each plated on phage.',draw:(cx,y)=>[0,1,2,3,4].map(j=>countDish(cx-140+j*70,y+50,26,SPN[j+4],j+9)).join(''),
-   pred:[['similar counts','each cell has the same small chance on exposure'],['jackpots','timing of mutation varies between cultures']],obs:['jackpots','variance far larger than the mean']},
-  {n:'Samples of one culture',d:'Twenty samples from one large culture, plated the same way.',draw:(cx,y)=>[0,1,2,3,4].map(j=>countDish(cx-140+j*70,y+50,26,ONE[j],j+3)).join(''),
-   pred:[['similar counts','same chance on exposure'],['similar counts','all share one history']],obs:['similar counts','variance close to the mean']},
-  {n:'Replica-plate onto phage',d:'Colonies grown without phage are printed onto several phage plates with velvet.',draw:(cx,y)=>dish(cx-110,y+56,40,colonySet(14,5,40))+[0,1].map(j=>dish(cx+20+j*100,y+56,40,[[-14,-10,4],[12,14,4]])).join('')+arw(cx-62,y+56,cx-24,y+56),
+  {n:'Many separate cultures',d:'Luria and Delbrück, 1943: twenty 0.2 mL cultures, each grown from a small inoculum, are each plated with phage T1 (five of them shown).',draw:(cx,y)=>[0,1,2,3,4].map(j=>countDish(cx-140+j*70,y+50,26,EXP16[j+7],j+9)).join(''),
+   pred:[['similar counts','each cell has the same small chance on exposure'],['jackpots','the time of the first mutation differs between cultures']],obs:['jackpots','variance 694 against a mean of 11.35']},
+  {n:'Samples of one culture',d:'Ten samples from one large culture, plated the same way (five shown).',draw:(cx,y)=>[0,1,2,3,4].map(j=>countDish(cx-140+j*70,y+50,26,EXP10A[j],j+3)).join(''),
+   pred:[['similar counts','same chance on exposure'],['similar counts','all share one history']],obs:['similar counts','variance 15 against a mean of 16.7']},
+  {n:'Respread the lawn',d:'Howard Newcombe, 1949: sensitive {E. coli} is spread on plates and allowed a few hours of growth; the growth on some plates is then respread before phage T1 is added to all.',
+   draw:(cx,y)=>dish(cx-90,y+50,38,[[-12,-8,4],[10,12,4],[14,-16,4]],{label:'left undisturbed'})+dish(cx+90,y+50,38,colonySet(16,8,38),{label:'respread first'}),
+   pred:[['same count','spreading cannot create resistant cells'],['more colonies','each resistant microcolony is scattered into many cells']],obs:['more colonies','many times more on the respread plates']},
+  {n:'Replica-plate onto phage',d:'Lederberg and Lederberg, 1952: growth on a plate without phage is printed onto several phage plates with velveteen.',draw:(cx,y)=>dish(cx-110,y+56,40,colonySet(14,5,40))+[0,1].map(j=>dish(cx+20+j*100,y+56,40,colonySet(14,5,40).filter((c,i)=>i===3||i===11),{agar:'#D9DED8'})).join('')+arw(cx-62,y+56,cx-24,y+56),
    pred:[['different positions','resistance appears wherever exposure happens'],['same positions','resistant cells were already there']],obs:['same positions','resistant colonies at matching spots']},
-  {n:'Pick from the unexposed plate',d:'Cells are taken from the master plate at the spot matching a resistant colony, never having met the phage.',draw:(cx,y)=>dish(cx-80,y+56,40,colonySet(14,5,40))+`<circle cx="${cx-94}" cy="${y+46}" r="7" fill="none" stroke="${LESU}" stroke-width="2"/>`+arw(cx-36,y+56,cx+20,y+56)+tube(cx+70,y+100,{h:70,w:22,turbid:1}),
-   pred:[['not enriched','no exposure, no resistance'],['enriched for resistance','the mutants were already there']],obs:['enriched for resistance','repeating gives a pure resistant culture']}]};
+  {n:'Pick from the unexposed plate',d:'Cells are taken from the master plate at the spot matching a resistant colony, never having met the phage.',draw:(cx,y)=>dish(cx-80,y+56,40,colonySet(14,5,40))+(c=>`<circle cx="${FX(cx-80+c[0])}" cy="${FX(y+56+c[1])}" r="${FX(c[2]+4)}" fill="none" stroke="${BLUE}" stroke-width="2"/>`)(colonySet(14,5,40)[3])+arw(cx-36,y+56,cx+20,y+56)+tube(cx+70,y+100,{h:70,w:22,turbid:1}),
+   pred:[['not enriched','no exposure, no resistance'],['enriched for resistance','the mutants were already there']],obs:['enriched for resistance','about four rounds give a pure resistant culture']},
+  {n:'Sib selection in broth',d:'Cavalli-Sforza and Lederberg, 1956: a broth culture is split into many small subcultures; a sample of each is tested on streptomycin, and only the subculture richest in resistant cells is carried on.',
+   draw:(cx,y)=>[0,1,2,3,4].map(j=>tube(cx-150+j*32,y+92,{h:62,w:18,turbid:1,seed:j+2})).join('')+`<rect x="${cx-98}" y="${y+22}" width="28" height="78" rx="6" fill="none" stroke="${BLUE}" stroke-width="2"/>`
+     +T(cx+8,y+46,'sample each on drug;','note start f12')+T(cx+8,y+62,'keep the richest tube','note start f12')+T(cx+8,y+78,'and subdivide again','note start f12'),
+   pred:[['no enrichment','unexposed sister cells have nothing to inherit'],['enrichment','resistant clones exist before any exposure']],obs:['enrichment','a pure resistant line after 14 cycles, never exposed']}]};
 let indSel=0;
-function scL3(n){return predictPlate(n,INDTEST,indSel);}
-
-function scL4(n){
+function scL5(n){return predictPlate(n,INDTEST,indSel);}
+function scL6(n){
   const cx=n?[90,270]:[150,470], y=40;
   const st=[['Y-10','needs threonine, leucine, thiamine'],['Y-24','needs biotin, phenylalanine, cystine']];
   let s='';
   st.forEach((t,i)=>{s+=G('a-fade',(i*.5).toFixed(1),T(cx[i],y,t[0],'cname mid f15')+wrap(t[1],n?22:30).map((l,j)=>T(cx[i],y+18+j*15,l,'note mid f12')).join('')+dish(cx[i],y+90,n?38:44,[])+(n?T(cx[i],y+150,'alone on minimal','note mid f11')+T(cx[i],y+164,'medium: nothing','note mid f11'):T(cx[i],y+150,'alone on minimal medium: nothing','note mid f11')));});
   const mx=n?180:310, my=y+(n?236:220);
-  s+=G('a-fade',1.4,arw(cx[0]+30,y+(n?172:160),mx-30,my-50)+arw(cx[1]-30,y+(n?172:160),mx+30,my-50)+dish(mx,my,n?44:50,colonySet(6,11,n?44:50))+T(mx,my+(n?62:68),'mixed: prototrophs, about 1 in 10 million','lab mid f12'));
-  const p=para(n?16:24,my+(n?90:96),'Lederberg, a medical student of 21 working with Edward Tatum at Yale, 1946. Using two strains that each needed three nutrients made reversion essentially impossible: all three defects would have to revert in one cell. Prototrophs therefore had to combine genes from both parents.',n?50:92,'note start f13',17,2.4);
+  s+=G('a-fade',1.4,arw(cx[0]+30,y+(n?172:160),mx-30,my-50)+arw(cx[1]-30,y+(n?172:160),mx+30,my-50)+dish(mx,my,n?44:50,colonySet(6,11,n?44:50))+T(mx,my+(n?62:68),'mixed: prototrophs, about 1 cell in a million','lab mid f12'));
+  const p=para(n?16:24,my+(n?90:96),'Joshua Lederberg, a 21-year-old medical student on leave from Columbia, with Edward Tatum at Yale (Nature 158:558, 19 October 1946). Each parent of {E. coli} K-12 needed three nutrients, so reversion would take three mutations in one cell. They were lucky in their strain: only about one {E. coli} isolate in twenty proved fertile when tested, and K-12 carries the fertility factor F, which strain B, the phage workers’ standard, lacks.',n?58:100,'note start f13',17,2.4);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
@@ -500,57 +558,139 @@ const MATE={dh:132,dhn:132,
    pred:[['prototrophs','reversion needs no partner'],['none','no donor DNA'],['none','no partner to feed it'],['none','no partner']],obs:['none','no colonies']},
   {n:'Pick and regrow',d:'Colonies from the mixed plate are grown on their own on minimal medium.',draw:(cx,y)=>dish(cx-70,y+56,42,colonySet(5,11,42))+arw(cx-20,y+56,cx+20,y+56)+tube(cx+70,y+100,{h:70,w:22,turbid:1}),
    pred:[['stable prototrophs',''],['stable prototrophs',''],['no stable growth','they still need a partner'],['stable prototrophs','']],obs:['stable prototrophs','they breed true']},
-  {n:'U-tube with a filter',d:'Strains on either side of a filter that passes medium and molecules but not cells (Bernard Davis, 1950).',draw:(cx,y)=>utube(cx,y+114,{w:130,h:80,labels:['Y-10','Y-24']}),
-   pred:[['none','reversion rate is nil'],['prototrophs','DNA passes the filter'],['none','no stable change'],['none','no contact']],obs:['none','no prototrophs']},
-  {n:'Add DNase to the mixture',d:'The two strains mixed in the presence of DNA-degrading enzyme.',draw:(cx,y)=>dish(cx,y+56,46,colonySet(6,11,46))+T(cx+60,y+30,'+ DNase','note start f12'),
-   pred:[['none','reversion rate is nil'],['none','DNA destroyed'],['none','no stable change'],['prototrophs','DNase cannot reach inside cells']],obs:['prototrophs','recombinants still appear']}]};
+  {n:'U-tube with a filter',d:'Bernard Davis, 1950: strains Y-10 and 58-161 grow on either side of a fritted-glass filter that passes medium but not cells, with the broth pumped back and forth.',draw:(cx,y)=>utube(cx,y+114,{w:130,h:80,labels:['Y-10','58-161']}),
+   pred:[['prototrophs','reversion needs no partner'],['prototrophs','DNA passes the filter'],['none','each arm is plated without its partner'],['none','no contact']],obs:['none','none in either arm; 58 colonies from the mixed control']},
+  {n:'Add DNase to the mixture',d:'Lederberg, 1947: strains Y-40 and Y-53 mixed and plated with Maclyn McCarty’s deoxyribonuclease, 0.05 mg per mL.',draw:(cx,y)=>dish(cx,y+56,46,colonySet(6,11,46))+T(cx+60,y+30,'+ DNase','note start f12'),
+   pred:[['prototrophs','reversion does not involve free DNA'],['none','the enzyme destroys free DNA'],['prototrophs','feeding does not involve DNA'],['prototrophs','DNase cannot reach inside cells']],obs:['prototrophs','as many recombinants as without the enzyme']},
+  {n:'Mix three strains',d:'Lederberg, 1947: three differently marked strains are mixed, and the recombinants are scored for every marker.',draw:(cx,y)=>dish(cx,y+56,46,colonySet(7,4,46))+T(cx+60,y+30,'three parents','note start f12'),
+   pred:[['parental types only','reversion makes no new combinations'],['three-parent types','DNA from all three would mix in the medium'],['parental types only','feeding makes no new combinations'],['two-parent types only','cells pair two at a time']],obs:['two-parent types only','each recombinant combines markers of just two strains']}]};
 let mateSel=0;
-function scL5(n){return predictPlate(n,MATE,mateSel);}
+function scL7(n){return predictPlate(n,MATE,mateSel);}
 
-function scL6(n){
-  const y=60, R=n?38:46, xs=n?[60,180,300]:[100,320,540];
-  let s=G('a-fade',0,dish(xs[0],y+40,R,colonySet(16,5,R))+T(xs[0],y+40+R+18,'master plate, no phage','note mid f11'));
-  s+=G('a-fade',.6,`<rect x="${xs[1]-R}" y="${y+20}" width="${2*R}" height="34" rx="4" fill="#B4766E" stroke="${INK}"/><path d="M${xs[1]-R} ${y+50} h${2*R}" stroke="#7A4A44" stroke-width="5" stroke-dasharray="2 2"/>`+T(xs[1],y+80,'velvet on a block','note mid f11')+arw(xs[0]+R+6,y+40,xs[1]-R-6,y+40)+arw(xs[1]+R+6,y+40,xs[2]-R-6,y+40));
-  const res=colonySet(16,5,R).filter((c,i)=>i===3||i===11);
-  s+=G('a-fade',1.2,dish(xs[2],y+40,R,res,{agar:'#D9DED8'})+T(xs[2],y+40+R+18,'replica on phage plate','note mid f11'));
-  const y2=y+160;
-  s+=G('a-fade',1.8,res.map(c=>`<circle cx="${FX(xs[0]+c[0])}" cy="${FX(y+40+c[1])}" r="${FX(c[2]+4)}" fill="none" stroke="${LESU}" stroke-width="1.8"/>`).join('')
-    );
-  const q=para(n?16:24,y2,'The resistant colonies on every replica sit at the same positions. Cells taken from those positions on the master plate, which never met the phage, give resistant cultures.',n?50:92,'lab start f13',17,1.9);
-  s+=q.s;
-  const p=para(n?16:24,q.y+14,'Joshua and Esther Lederberg, 1952. Indirect selection: resistant bacteria were isolated without ever being exposed to the agent they resisted, which proves that the mutations came first. Esther Lederberg devised much of the technique, and also discovered phage lambda (1951) and, with Joshua, the F factor.',n?50:92,'note start f13',17,2.2);
-  const cm=cameo(n,n?16:24,p.y+10,'esther','Esther Lederberg','1922–2006','Microbial geneticist at Wisconsin and later Stanford, and co-inventor of replica plating.');
-  return {vb:n?slim(cm.s?cm.y:p.y+6):wide(cm.s?cm.y:p.y+8),s:s+p.s+cm.s};
+/* F⁺, Hfr and F′ donors: one thing changes, what crosses the bridge */
+const FST=[
+ {k:'F⁺ × F⁻',don:['F⁺ donor','F free in the cell'],rec:'becomes F⁺',arrow:'a copy of F',rows:[
+   ['What moves','A copy of the F plasmid, as a single DNA strand that enters 5′ end first; each cell then makes the complementary strand.'],
+   ['Recipient','Becomes F⁺. Fertility is infectious and spreads through a mixed culture, while F⁻ × F⁻ crosses are sterile.'],
+   ['Chromosomal genes','Rarely transferred: about one recombinant per million cells, the yield that Lederberg and Tatum saw in 1946.'],
+   ['Shown by','Lederberg, Cavalli and Lederberg (1952); Hayes (1952), who found that streptomycin-killed cells still serve as donors but not as recipients.']]},
+ {k:'Hfr × F⁻',don:['Hfr donor','F in the chromosome'],rec:'stays F⁻',arrow:'chromosome, in order',rows:[
+   ['What moves','The chromosome itself, led by part of the integrated F, in a fixed order from a fixed origin. The whole would take about 100 minutes.'],
+   ['Recipient','Usually stays F⁻: the rest of F enters last, and mating pairs nearly always break before then.'],
+   ['Chromosomal genes','Frequent for markers near the origin, roughly a thousand times the F⁺ yield, falling with distance.'],
+   ['Shown by','Cavalli-Sforza (1950) and Hayes (1953) isolated Hfr strains; Wollman and Jacob (1955) showed that transfer is oriented.']]},
+ {k:'F′ × F⁻',don:['F′ donor','F carrying {lac}'],rec:'becomes F′',arrow:'F′ with {lac}',rows:[
+   ['What moves','An F plasmid that left the chromosome imprecisely and now carries the neighbouring genes, here {lac}.'],
+   ['Recipient','Becomes F′ and a partial diploid, with two copies of the carried genes; it can pass the plasmid on.'],
+   ['Chromosomal genes','The carried genes arrive on the plasmid at high frequency; no recombination is needed.'],
+   ['Shown by','Jacob and Adelberg (1959); Adelberg and Burns (1960). Such partial diploids let Jacob and Monod test dominance in the {lac} operon.']]}];
+let fSel=0;
+function scL8(n){
+  const st=FST[fSel], W=n?360:640, cw=n?132:200, ch=n?72:84, y=38, xd=n?12:50, xr=W-xd-cw, my=y+ch/2, tx=n?16:24;
+  const rx=n?28:40, ry=n?19:24;
+  const cell=x=>`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="${ch/2}" fill="#E4E8D4" stroke="${INK}" stroke-width="1.5"/>`;
+  const chrom=cx=>`<ellipse cx="${cx}" cy="${my}" rx="${rx}" ry="${ry}" fill="none" stroke="${DNA}" stroke-width="2.2"/>`;
+  const fpl=cx=>`<circle cx="${cx}" cy="${my}" r="9" fill="none" stroke="${BLUE}" stroke-width="2.8"/>`;
+  const fprime=cx=>fpl(cx)+`<path d="M${cx-9} ${my} A9 9 0 0 1 ${cx+9} ${my}" fill="none" stroke="${DNA}" stroke-width="2.8"/>`;
+  const dcx=xd+cw*.42, dpx=xd+cw*.82, rcx=xr+cw*.6, rpx=xr+cw*.2;
+  let don=cell(xd)+chrom(dcx), rec=cell(xr)+chrom(rcx), inc='';
+  if(fSel===0){don+=fpl(dpx);inc=fpl(rpx);}
+  if(fSel===1){don+=`<path d="M${FX(dcx+rx*.77)} ${FX(my-ry*.64)} A${rx} ${ry} 0 0 1 ${FX(dcx+rx*.77)} ${FX(my+ry*.64)}" fill="none" stroke="${BLUE}" stroke-width="4"/>`;
+    inc=`<path d="M${xr+8} ${my} H${FX(rpx+12)}" stroke="${DNA}" stroke-width="2.2"/><path d="M${FX(rpx+4)} ${my} H${FX(rpx+12)}" stroke="${BLUE}" stroke-width="4"/>`;}
+  if(fSel===2){don+=fprime(dpx);inc=fprime(rpx);}
+  let s=G('a-fade',0,don+rec+`<path d="M${xd+cw} ${my-5} H${xr} M${xd+cw} ${my+5} H${xr}" stroke="${INK}" stroke-width="1.2"/>`
+    +T(xd+cw/2,y+ch+18,st.don[0],'lab mid f12')+T(xd+cw/2,y+ch+34,st.don[1],'note mid f11')+T(xr+cw/2,y+ch+18,'F⁻ recipient','lab mid f12'));
+  s+=G('a-fade',.6,arw(xd+cw+5,my,xr-6,my,{blue:1})+T(W/2,y-12,st.arrow,'note mid f12'));
+  s+=G('a-fade',1.4,inc+T(xr+cw/2,y+ch+34,st.rec,'note mid f11'));
+  let yy=y+ch+66; const wn=n?58:100;
+  st.rows.forEach((r,i)=>{const L=wrap(r[1],wn), mL=Math.max(...FST.map(q=>wrap(q.rows[i][1],wn).length));
+    s+=G('a-fade',(.4+i*.25).toFixed(2),T(tx,yy,r[0],'mono acc start f11')+L.map((l,j)=>T(tx,yy+19+j*17,l,'note start f13')).join(''));
+    yy+=19+mL*17+11;});
+  return {vb:n?slim(yy-8):wide(yy-8),s};
 }
 
-function scL7(n){
+/* interrupted mating, Hfr H × F⁻: time of entry (min) and plateau (% of thr⁺ leu⁺ recombinants) from
+   Wollman, Jacob and Hayes, Cold Spring Harb. Symp. Quant. Biol. 21:141 (1956); the shape of each curve is schematic */
+const IMK=[['azi',9,90],['ton',10,75],['lac',18,45],['gal',25,28]];
+function scL9(n){
+  const X0=n?52:76, X1=n?262:520, Y0=26, Y1=n?226:246, tx=n?16:24;
+  const px=t=>X0+t/50*(X1-X0), py=v=>Y1-v/100*(Y1-Y0);
+  let a=`<path d="M${X0} ${Y0} V${Y1} H${X1}" stroke="#6A5B47" stroke-width="1.3" fill="none"/>`;
+  [0,10,20,30,40,50].forEach(t=>{a+=ln(FX(px(t)),Y1,FX(px(t)),Y1+5,'#6A5B47',1.3)+T(FX(px(t)),Y1+19,String(t),'note mid f10');});
+  [0,25,50,75,100].forEach(v=>{a+=ln(X0-5,FX(py(v)),X0,FX(py(v)),'#6A5B47',1.3)+T(X0-8,FX(py(v)+4),String(v),'note end f10');});
+  a+=T((X0+X1)/2,Y1+38,'minutes of mating before blending','note mid f12')
+    +`<text transform="translate(${n?14:26} ${(Y0+Y1)/2}) rotate(-90)" class="note mid f12">recombinants with the Hfr allele (%)</text>`;
+  let s=G('a-fade',0,a);
+  IMK.forEach((m,i)=>{let d='';for(let t=m[1];t<=50;t+=.5){const v=m[2]*(1-Math.exp(-(t-m[1])/5));d+=(d?' L':'M')+FX(px(t))+' '+FX(py(v));}
+    s+=G('a-fade',(.5+i*.4).toFixed(1),`<path d="${d}" stroke="#6A5B47" stroke-width="2" fill="none"/>`+T(X1+7,FX(py(m[2])+4),'{'+m[0]+'} ≈ '+m[2]+'%','mono start f10')
+      +`<circle cx="${FX(px(m[1]))}" cy="${Y1}" r="4" fill="${BLUE}" stroke="${INK}" stroke-width=".7"/>`);});
+  const oy=Y1+62, O=n?['entry (min): {thr} {leu} 8 · {azi} 9 ·','{ton} 10 · {lac} 18 · {gal} 25']:['time of entry (min): {thr} {leu} 8 · {azi} 9 · {ton} 10 · {lac} 18 · {gal} 25'];
+  s+=G('a-fade',2.2,`<circle cx="${tx+5}" cy="${oy-4}" r="4" fill="${BLUE}" stroke="${INK}" stroke-width=".7"/>`+O.map((l,i)=>T(tx+16,oy+i*17,l,'mono start f10')).join(''));
+  const p=para(tx,oy+O.length*17+12,'Élie Wollman and François Jacob (1955) mixed Hfr H with an F⁻ strain, broke the mating pairs in a Waring blender at intervals, and selected {thr}⁺ {leu}⁺ streptomycin-resistant recombinants. The other Hfr markers, sensitivity to azide ({azi}) and to phage T1 ({ton}) and the ability to ferment lactose ({lac}) and galactose ({gal}), each first appear at their own time and level off lower the later they enter. Entry times and plateaus are from Wollman, Jacob and Hayes (1956); the curve shapes are schematic. Time became map distance, and Hfr strains with other origins and directions showed that the linkage map is a circle.',n?58:100,'note start f13',17,2.6);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
+}
+
+function scL10(n){
   const cx=n?180:180, by=n?170:180;
   let s=G('a-fade',0,utube(cx,by,{w:150,h:100,fb:26,labels:['strain LT-22','strain LT-2']}));
   s+=G('a-fade',.8,`<g transform="translate(${cx} ${by-47}) scale(.6)"><path d="M0 -24 l10 6 v12 l-10 6 l-10 -6 v-12z" fill="#C9A9D6" stroke="${INK}"/><rect x="-2" y="0" width="4" height="12" fill="#D6CDB8" stroke="${INK}"/></g>`+arw(cx-34,by-66,cx+34,by-66,{blue:1})+arw(cx+34,by-32,cx-34,by-32,{blue:1})+T(cx,by-78,'P22 crosses both ways','note mid f11'));
-  const b=n?bullets(24,by+70,[['Contact not needed','With Norton Zinder (1952), Lederberg found Salmonella recombinants even across the U-tube filter, and the agent was resistant to DNase.'],['A phage carried the genes','The agent was the temperate phage P22, carried by LT-22. It grew on LT-2, and a few particles packaged LT-2 DNA instead of their own and carried it back to LT-22: generalised transduction.'],['Three routes','Transformation (free DNA), conjugation (contact) and transduction (phage) are still the three ways bacteria exchange genes.']],44,{d0:1.4,gap:24})
-    :bullets(330,44,[['Contact not needed','With Norton Zinder (1952), Lederberg found Salmonella recombinants even across the U-tube filter, and the agent was resistant to DNase.'],['A phage carried the genes','The agent was the temperate phage P22, carried by LT-22. It grew on LT-2, and a few particles packaged LT-2 DNA instead of their own and carried it back to LT-22: generalised transduction.'],['Three routes','Transformation (free DNA), conjugation (contact) and transduction (phage) are still the three ways bacteria exchange genes.']],40,{d0:1.4,gap:24});
+  const items=[['A filter does not stop it','Norton Zinder and Lederberg (1952) grew two auxotrophs of {Salmonella typhimurium}, from strains LT-22 and LT-2, in the arms of a Davis U-tube. Prototrophs still arose, but only on the LT-22 side.'],
+    ['A phage carries the genes','LT-22 is lysogenic for phage PLT-22, now P22. The phage crosses the filter and grows on LT-2; a few particles package LT-2 DNA instead of their own and carry it back. The filterable agent survived DNase, RNase and trypsin, and gave any one cell only a single trait.'],
+    ['Generalised transduction','Any gene can be carried, each to about one recipient in a million. With transformation (free DNA) and conjugation (contact), this completes the three classical routes of gene exchange.']];
+  const b=n?bullets(24,by+70,items,44,{d0:1.4,gap:24}):bullets(330,44,items,40,{d0:1.4,gap:24});
   return {vb:n?slim(b.y-6):wide(Math.max(b.y-6,by+50)),s:s+b.s};
 }
 
-function scL8(n){
-  const ev=[['1943','Luria and Delbrück: mutations are random'],['1946','Lederberg and Tatum: bacterial recombination'],['1951','Esther Lederberg discovers phage lambda'],['1952','Zinder and Lederberg: transduction. Lederberg coins “plasmid”. William Hayes shows gene transfer is one-way'],
-   ['1952','Replica plating'],['1953','The F (fertility) factor identified'],['1955','Élie Wollman and François Jacob map genes by interrupting mating in a blender'],['1958','Nobel Prize to Lederberg, with George Beadle and Edward Tatum']];
-  const t=n?timeline(14,30,ev,42,'f13',46,10,0):timeline(24,32,ev,66,'f13',54,10,0);
-  const p=para(n?16:24,t.y+8,'Within fifteen years bacteria went from organisms without genetics to the main experimental system of genetics, and conjugation, plasmids and transduction became the basis of molecular biology’s tools — and of the spread of antibiotic resistance.',n?50:92,'note start f13',17,3);
+/* lambda beside gal: exact and faulty excision (Morse, Lederberg and Lederberg 1956; Campbell 1962) */
+function lmap(x,y,w,segs,line=true){
+  const tot=segs.reduce((a,g)=>a+g[1],0), W=w*.9; let xx=x+w*.05, s=line?ln(x,y+9,x+w,y+9,DNA,2.2):'';
+  segs.forEach(g=>{const gw=W*g[1]/tot; if(g[2])s+=`<rect x="${FX(xx)}" y="${y}" width="${FX(gw)}" height="18" rx="3" fill="${g[2]}" stroke="${INK}" stroke-width="1"/>`+(g[0]?Tc(FX(xx+gw/2),y+13,g[0],'#3A2E22',11,'mono mid','600'):''); xx+=gw;});
+  return s;}
+function phead(x,y,gal){return `<path d="M${x} ${y-8} l7 4 v8 l-7 4 l-7 -4 v-8z" fill="${E6}" stroke="${INK}" stroke-width=".9"/><path d="M${x} ${y+8} v7" stroke="${INK}" stroke-width="1.6"/>`+(gal?`<circle cx="${x}" cy="${y}" r="3.2" fill="${E5}" stroke="${INK}" stroke-width=".7"/>`:'');}
+function scL11(n){
+  const GAL=['{gal}',1,E5], BIO=['{bio}',1,E3];
+  const steps=[
+   {h:'A prophage beside {gal}',t:'{E. coli} K-12 carries lambda as a prophage. By crosses, Esther and Joshua Lederberg (1953) placed lysogeny next to the {gal} genes.',dh:22,
+    d:(x,y,w)=>lmap(x,y,w,[GAL,['λ prophage',2.4,E6],BIO])},
+   {h:'Exact excision',t:'On induction nearly every prophage is cut out exactly, and the particle carries lambda DNA alone.',dh:58,
+    d:(x,y,w)=>lmap(x,y+8,w,[GAL,['λ prophage',2.4,E6],BIO])+cut(x+w*.05+w*.9/4.4,y+8)+cut(x+w*.05+w*.9*3.4/4.4,y+8)+lmap(x,y+40,w,[['',1,null],['λ',2.4,E6],['',1,null]],false)},
+   {h:'Rare faulty excision',t:'About one particle in a million is cut out of register: it takes {gal} and leaves some lambda genes behind. This is the defective λd{gal}.',dh:58,
+    d:(x,y,w)=>lmap(x,y+8,w,[GAL,['λ prophage',2.4,E6],BIO])+cut(x+w*.05,y+8)+cut(x+w*.05+w*.9*2.7/4.4,y+8)+lmap(x,y+40,w,[GAL,['λ (part)',1.7,E6],['',1.7,null]],false)},
+   {h:'High-frequency lysates',t:'A {gal}⁻ cell given λd{gal} becomes an unstable Gal⁺ partial diploid, losing {gal}⁺ about once in a thousand divisions. Induced again, it yields a lysate rich in transducing particles.',dh:62,
+    d:(x,y,w)=>[0,1,2,3,4,5,6].map(j=>phead(x+12+j*22,y+10,false)).join('')+T(x+172,y+14,'first lysate: ≈ 1 in a million','note start f12')
+      +[0,1,2,3,4,5,6].map(j=>phead(x+12+j*22,y+44,j%2===0)).join('')+T(x+172,y+48,'second lysate: many carry {gal}','note start f12')}];
+  const st=stepsLad(n,steps,{y0:30,wn:36});
+  const p=para(n?16:24,st.y+2,'Morse, Lederberg and Lederberg (Genetics 41:142, 1956): lambda transduces only the {gal} genes, and only when it comes from an induced lysogen, never from lytic growth. Allan Campbell’s model of 1962 explained why: the prophage enters the chromosome by one crossover and leaves by another. Red marks show where the DNA is cut.',n?58:100,'note start f13',17,2.6);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:st.s+p.s};
+}
+
+function scL12(n){
+  const ev=[['1943','Luria and Delbrück: the fluctuation test; mutation comes before selection'],['1946','Lederberg and Tatum: recombination in {E. coli} K-12'],['1949','Newcombe: the respreading experiment'],
+   ['1950','Esther Lederberg reports phage lambda in K-12. Davis’s U-tube: mating needs contact'],
+   ['1952','Replica plating (J. and E. Lederberg). Transduction by P22 (Zinder and Lederberg). The F factor (Lederberg, Cavalli and Lederberg; Hayes). Joshua Lederberg coins “plasmid”'],
+   ['1953','E. and J. Lederberg map lambda lysogeny beside {gal}. Hayes describes an Hfr strain'],['1955','Wollman and Jacob: interrupted mating and a map in minutes'],
+   ['1956','Morse, Lederberg and Lederberg: lambda transduces only {gal}'],['1958','Nobel Prize: half to Joshua Lederberg, half shared by George Beadle and Edward Tatum'],['1959','Jacob and Adelberg: F-{lac}, the first F′ plasmid']];
+  const t=n?timeline(14,30,ev,44,'f13',46,10,0):timeline(24,32,ev,84,'f13',54,10,0);
+  const p=para(n?16:24,t.y+8,'Within fifteen years bacteria went from organisms thought to lack genetics to its main experimental system. Conjugation, plasmids and transduction became the working tools of molecular biology, and they are also the routes by which antibiotic resistance spreads. Esther Lederberg shared in the work on lambda, F, replica plating and specialised transduction, but not in the prize.',n?58:100,'note start f13',17,3);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 
 const NAR='Narrator';
 const S=[
- {p:1,title:'Joshua Lederberg',draw:scL1,text:"In the early 1940s, bacteria were thought to be outside genetics. They had no obvious nucleus, no sexual cycle, and many microbiologists believed their variation was a direct, adaptive response to the environment. Within a decade a handful of experiments, several by Joshua and Esther Lederberg, changed that."},
- {p:1,title:'The fluctuation test',draw:scL2,text:"Luria and Delbrück asked whether phage-resistant bacteria arise because the phage induces resistance, or because resistant mutants appear at random before the phage arrives. The two ideas predict different distributions. Induction gives similar numbers in every culture; random mutation gives mostly none and occasional jackpots, depending on when the mutation happened."},
- {p:1,title:'Induced or spontaneous?',chips:'ind',draw:scL3,text:"Pick a test to see what each hypothesis predicts. The fluctuation test was statistical; replica plating, nine years later, made the same point directly, by isolating resistant bacteria that had never been exposed."},
- {p:2,title:'Bacteria mate',draw:scL4,text:"Lederberg and Tatum mixed two E. coli K-12 strains, each unable to make three different nutrients, and plated them on minimal medium. Neither grew alone. Mixed, about one cell in ten million gave a colony that could make everything: a recombinant carrying the working genes of both parents."},
- {p:2,title:'Contact, DNA or nutrients?',chips:'mate',draw:scL5,text:"The prototrophs could have other explanations. Pick a test to see what each predicts. Only cell-to-cell contact survives: the recombinants are stable, need no free DNA, and do not form when the strains are kept apart by a filter."},
- {p:2,title:'Replica plating',draw:scL6,text:"Joshua and Esther Lederberg pressed a velvet pad onto a plate of colonies and printed the pattern onto fresh plates containing phage or antibiotic. Resistant colonies appeared at the same positions on every replica. Cells from those positions on the original plate, never exposed, were already resistant."},
- {p:2,title:'Transduction',draw:scL7,text:"Looking for mating in Salmonella, Lederberg and Norton Zinder found recombinants even when the strains were separated by a filter, and DNase did not stop it. The carrier turned out to be a phage, P22, which sometimes packages pieces of its host's chromosome and delivers them to the next cell."},
- {p:2,title:'Bacterial genetics',draw:scL8,text:"These experiments made bacteria the model organisms of genetics. Lederberg shared the 1958 Nobel Prize at the age of 33. The mechanisms he and others found — conjugation, plasmids and transduction — are both the tools of molecular biology and the routes by which antibiotic resistance spreads."}];
-const CHIPS={ind:{list:INDTEST.conds.map((c,i)=>(i+1)+'. '+c.n),get:()=>indSel,set:k=>indSel=k},mate:{list:MATE.conds.map((c,i)=>(i+1)+'. '+c.n),get:()=>mateSel,set:k=>mateSel=k}};
+ {p:1,title:'Joshua Lederberg',draw:scL1,text:"In the early 1940s bacteria were thought to lie outside genetics. They had no visible nucleus and no sexual cycle, and their variation was widely read as a direct, adaptive response to the environment. Within fifteen years a series of experiments, many by Joshua and Esther Lederberg, made {E. coli} the main organism of genetics."},
+ {p:1,title:'The fluctuation test',draw:scL2,text:"Luria and Delbrück asked whether phage-resistant bacteria arise because the phage induces resistance, or because resistant mutants appear at random before the phage arrives. Induction predicts similar numbers in every culture; random mutation predicts mostly none, with occasional jackpots. The counts are their own, from Genetics, 1943. Luria took the idea from watching a colleague play a slot machine at a faculty dance in Bloomington in February 1943."},
+ {p:1,title:'Variance against the mean',draw:scL3,text:"The argument is statistical. If every cell has the same small chance of becoming resistant on exposure, counts follow Poisson’s law and the variance equals the mean. Samples of one culture do; parallel cultures exceed it by one or two orders of magnitude. From the averages Luria and Delbrück estimated about 2.5 mutations per hundred million bacteria per unit of time."},
+ {p:1,title:'Replica plating',draw:scL4,text:"Nine years later Joshua and Esther Lederberg made the same point without statistics. A velveteen pad printed the growth on one plate onto fresh plates containing phage or streptomycin. Resistant colonies appeared at the same positions on every replica, and cells from those positions on the original plate, never exposed, were already resistant."},
+ {p:1,title:'Induced or spontaneous?',chips:'ind',draw:scL5,text:"Pick a test to see what each hypothesis predicts. Six tests over thirteen years gave the same answer: in these cases the mutation precedes the selection. The claim is about these lethal selections; later work on stressed, non-growing cells reopened the question of mutation under selection, without overturning this result."},
+ {p:2,title:'Bacteria mate',draw:scL6,text:"Lederberg and Tatum mixed two {E. coli} K-12 strains, each unable to make three different nutrients, and plated them on minimal medium. Neither grew alone. Mixed, about one cell in a million gave a colony that could make everything: a recombinant carrying the working genes of both parents."},
+ {p:2,title:'Contact, DNA or nutrients?',chips:'mate',draw:scL7,text:"The prototrophs could have other explanations. Pick a test to see what each predicts. Only cell-to-cell contact survives: the recombinants are stable, are unaffected by DNase, combine the markers of just two parents, and do not form when the strains are kept apart by a filter."},
+ {p:2,title:'One-way transfer',chips:'fdon',draw:scL8,text:"Lederberg first pictured a fusion of two equal cells. In 1952 William Hayes in London, and Lederberg, Cavalli-Sforza and Esther Lederberg, showed instead a donor and a recipient, the difference lying in a transmissible fertility factor, F. Pick a donor to see what crosses the bridge."},
+ {p:2,title:'Mapping by interrupted mating',draw:scL9,text:"Because an Hfr donor transfers its chromosome in a fixed order, the time at which a gene first enters the recipient gives its position. Wollman and Jacob separated mating pairs in a kitchen blender at intervals and asked which donor genes had already crossed. The {E. coli} map is still measured in minutes."},
+ {p:3,title:'Transduction',draw:scL10,text:"Looking for mating in {Salmonella}, Norton Zinder and Lederberg found recombinants even when the strains were separated by a filter, and DNase did not stop it. The carrier was a phage, P22, which now and then packages a piece of its host’s chromosome and delivers it to the next cell."},
+ {p:3,title:'Lambda carries only {gal}',draw:scL11,text:"Esther Lederberg found phage lambda in 1950 as a silent passenger of {E. coli} K-12 itself. Unlike P22, lambda transduces only the genes beside its resting place in the chromosome. Specialised transduction showed that a prophage is physically part of the chromosome, and transducing phages later gave the first means of isolating a single bacterial gene."},
+ {p:3,title:'Bacterial genetics, 1943–1959',draw:scL12,text:"Lederberg shared the 1958 Nobel Prize at the age of 33, for discoveries concerning genetic recombination and the organisation of the genetic material of bacteria. The mechanisms found in these years, conjugation, plasmids and transduction, are both the tools of molecular biology and the routes by which antibiotic resistance spreads."}];
+const CHIPS={ind:{list:INDTEST.conds.map((c,i)=>(i+1)+'. '+c.n),get:()=>indSel,set:k=>indSel=k},mate:{list:MATE.conds.map((c,i)=>(i+1)+'. '+c.n),get:()=>mateSel,set:k=>mateSel=k},
+  fdon:{list:FST.map(s=>s.k),get:()=>fSel,set:k=>fSel=k}};
 /* cover: written by tools/covers.py */
 const COVER=null;
 if(COVER)S.unshift({p:S[0].p, title:document.title||'Plate', text:(document.querySelector('meta[name="description"]')||{}).content||'',
@@ -566,17 +706,17 @@ const $=id=>document.getElementById(id);
 const stage=$('stage'), chips=$('chips'), dots=$('dots');
 const NPARTS=Math.max(...S.map(s=>s.p));
 let cur=0, lastNarrow=null;
-S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='p'+s.p;b.setAttribute('aria-label',`Scene ${i+1}: ${s.title}`);b.onclick=()=>go(i);dots.appendChild(b);});
+S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='p'+s.p;b.setAttribute('aria-label',`Scene ${i+1}: ${plain(s.title)}`);b.onclick=()=>go(i);dots.appendChild(b);});
 function isNarrow(){return stage.parentElement.clientWidth<560;}
 function buildChips(sc){chips.innerHTML='';if(!sc.chips){chips.hidden=true;return;}const C=CHIPS[sc.chips];chips.hidden=false;
-  C.list.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',k===C.get());b.onclick=()=>{C.set(k);render();};chips.appendChild(b);});}
+  C.list.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=plain(t);b.setAttribute('aria-pressed',k===C.get());b.onclick=()=>{C.set(k);render();};chips.appendChild(b);});}
 function render(){
   const sc=S[cur], n=isNarrow(); lastNarrow=n;
   const out=sc.draw(n);
   stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s;
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
-  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').textContent=sc.text;
-  stage.setAttribute('aria-label',sc.title+'. '+sc.text);
+  $('sceneTitle').innerHTML=rich(sc.title); $('speaker').textContent=NAR; $('narr').innerHTML=rich(sc.text);
+  stage.setAttribute('aria-label',plain(sc.title+'. '+sc.text));
   buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
   for(let k=1;k<=NPARTS;k++)$('part'+k).setAttribute('aria-current',sc.p===k);

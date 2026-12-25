@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="16S rRNA as a molecular clock, oligonucleotide catalogues, the archaea, and the three domains.">
+<meta name="description" content="16S rRNA as a molecular clock, oligonucleotide catalogues, the archaebacteria of 1977, three cell plans, the rooted three-domain tree, and the eocyte and Asgard challenge to it.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Woese and the Tree of Life">
-<meta property="og:description" content="16S rRNA as a molecular clock, oligonucleotide catalogues, the archaea, and the three domains.">
+<meta property="og:description" content="16S rRNA as a molecular clock, oligonucleotide catalogues, the archaebacteria of 1977, three cell plans, the rooted three-domain tree, and the eocyte and Asgard challenge to it.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/woese/">
 <meta name="twitter:card" content="summary">
 <title>Woese and the Tree of Life</title>
@@ -79,7 +79,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:11px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#F3EDE0}
+#stage .sp{font-style:italic}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -153,6 +154,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <nav class="parts" aria-label="Parts">
     <button id="part1" type="button">I · The method</button>
     <button id="part2" type="button">II · Archaea</button>
+    <button id="part3" type="button">III · The tree</button>
   </nav>
   <section class="stage" aria-live="polite">
     <div class="scene-head"><span class="scene-no" id="sceneNo"></span><h2 id="sceneTitle"></h2></div>
@@ -166,7 +168,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Molecules, fingerprints and similarity values are schematic or illustrative. Dates are as usually given in historical accounts and are worth checking against primary sources before teaching.</p>
+  <p class="foot">Molecules, fingerprints and trees are schematic, and branch lengths are not to scale. Similarity coefficients are from Table 1 of Woese and Fox (PNAS 74:5088, 1977). Dates follow the original papers. The position of the eukaryotes relative to the Asgard archaea was still unsettled in 2025.</p>
 </div>
 <script>
 
@@ -174,8 +176,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
-const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
+/* {name} marks a species or gene name: set in italics in plate text, captions and titles */
+const SPX=s=>String(s).replace(/\{([^{}]*)\}/g,'<tspan class="sp">$1</tspan>');
+const plain=s=>String(s).replace(/[{}]/g,''), rich=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\{([^{}]*)\}/g,'<i>$1</i>');
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${SPX(s)}</text>`;
+const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${SPX(s)}</text>`;
 const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>`;
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
 const box=(x,y,w,h,fill,rx=3,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${INK}" stroke-width="1" ${extra}/>`;
@@ -183,7 +188,7 @@ const wide=h=>`0 0 640 ${h||400}`, slim=h=>`0 0 360 ${h}`;
 const ln=(x1,y1,x2,y2,c='#6A5B47',w=1,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
 const blob=(cx,cy,rx,ry,fill,extra='')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="1" class="tint" ${extra}/>`;
 function mark(x,y,ok,r=11){return ok?`<circle cx="${x}" cy="${y}" r="${r}" class="okc"/><path d="M${x-5} ${y} l3.5 3.5 l6.5 -7" class="tick"/>`:`<circle cx="${x}" cy="${y}" r="${r}" class="badc"/><path d="M${x-4.5} ${y-4.5} l9 9 m0 -9 l-9 9" class="tick"/>`;}
-function wrap(text,max){const w=text.split(' ');const L=[''];w.forEach(x=>{if((L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
+function wrap(text,max){const w=text.replace(/\{[^{}]*\}/g,m=>m.replace(/ /g,'\u00a0')).split(' ');const L=[''];w.forEach(x=>{if((L[L.length-1]+' '+x).trim().length>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
 function badge(x,y,num){return `<circle cx="${x}" cy="${y}" r="8.5" fill="#2F5276"/>`+Tc(x,y+3.5,num,'#F3EDE0',10,'mono mid','600');}
 function rungs(x1,x2,y1,y2,step=7){let r='';for(let x=x1+3;x<x2;x+=step)r+=`M${x} ${y1} V${y2}`;return `<path d="${r}" stroke="${INK}" stroke-width=".9" opacity=".4"/>`;}
 function dsDNA(x1,x2,y,col=DNA,gap=8){return rungs(x1,x2,y,y+gap)+`<path d="M${x1} ${y} H${x2} M${x1} ${y+gap} H${x2}" stroke="${col}" stroke-width="2.2" fill="none"/>`;}
@@ -439,14 +444,17 @@ function fingerprint(x,y,w,h,seed){const r=rnd(seed);let s=`<rect x="${x}" y="${
     +T(x+46,y+h+14,'1st dimension','note start f11')+`<text transform="translate(${x-16} ${y+h-55}) rotate(-90)" class="note mid f11">2nd dimension</text>`;}
 function scWo1(n){return titlePlate(n,{name:'Carl Woese',dates:'1928–2012',q:'How are all living things related, and where do bacteria fit?',
   belief:'Life was divided into prokaryotes and eukaryotes (Roger Stanier and Cornelis van Niel, 1962). Bacteria were classified by shape, staining and metabolism, which could not reveal ancestry. Many thought a bacterial phylogeny was impossible.',
-  items:['A molecule as a clock','Oligonucleotide catalogues','Methanogens: bacteria or not?','Three domains and a root','The uncultured majority, and the Asgard debate']});}
+  items:['A molecule as a clock','Oligonucleotide catalogues','Methanogens: bacteria or not?','Three cell plans compared','Urkingdoms, eocytes, domains and Asgard','Rooting the tree','The uncultured majority']});}
 
 function scWo2(n){
-  const crit=[['In every cell','All cellular life has ribosomes, so every organism can be compared with every other.'],['Same job everywhere','Its function is ancient and conserved, so its sequence changes for neutral reasons, not new roles.'],
-   ['Changes slowly, and unevenly','Some regions barely change, others change faster: one molecule can compare both close and distant relatives.'],['Long enough','About 1,500 nucleotides in the bacterial 16S rRNA: plenty of information.'],['Rarely swapped','As part of the core of the ribosome, it is seldom transferred between lineages.']];
+  const crit=[['In every cell','All cellular life has ribosomes, so any organism can be compared with any other. Zuckerkandl and Pauling had argued in 1965 that sequences are documents of evolutionary history.'],
+   ['Same job everywhere','Its function is ancient and unchanged, so most changes that survive are neutral and build up roughly with time.'],
+   ['Fast and slow regions','Conserved stretches can be aligned across all life; nine variable regions separate close relatives.'],
+   ['Long enough, not too long','About 1,540 nucleotides, against 120 in 5S rRNA and 2,900 in 23S rRNA: ample information in a molecule that could still be handled.'],
+   ['Rarely swapped','Genes for parts of large complexes are seldom transferred between lineages, though {E. coli} itself carries seven slightly different copies.']];
   let s='';const x0=n?20:28, x1=n?340:284, k=(x1-x0)/1542, by=n?70:110;
   const V=[[69,99],[137,242],[433,497],[576,682],[822,879],[986,1043],[1117,1173],[1243,1294],[1435,1465]];
-  let bar=(n?T(x0,by-40,'the 16S rRNA gene of E. coli, about 1,540 nucleotides','note start f12'):T(x0,by-56,'the 16S rRNA gene of E. coli,','note start f12')+T(x0,by-40,'about 1,540 nucleotides','note start f12'))
+  let bar=(n?T(x0,by-40,'the 16S rRNA gene of {E. coli}, 1,542 nucleotides','note start f12'):T(x0,by-56,'the 16S rRNA gene of {E. coli},','note start f12')+T(x0,by-40,'1,542 nucleotides','note start f12'))
     +`<rect x="${x0}" y="${by-8}" width="${FX(x1-x0)}" height="16" rx="3" fill="#D8D2C2" stroke="${INK}" stroke-width="1"/>`;
   V.forEach((v,i)=>{const a=x0+v[0]*k, w=Math.max(3,(v[1]-v[0])*k), cx=a+w/2;
     bar+=`<rect x="${FX(a)}" y="${by-8}" width="${FX(w)}" height="16" fill="${RNAC}" opacity=".85"/>`
@@ -461,85 +469,234 @@ function scWo2(n){
 }
 
 function scWo3(n){
-  const steps=[['Label','Grow cells with ³²P-phosphate and purify the 16S rRNA.'],['Cut','RNase T1 cuts after every G, giving a set of oligonucleotides.'],['Separate','Two-dimensional electrophoresis spreads them into a fingerprint on X-ray film.'],['Sequence','Each spot of six or more nucleotides is sequenced: the list is the catalogue.'],['Compare','For organisms A and B: SAB = 2NAB / (NA + NB), the fraction of sequences they share.']];
+  const steps=[['Label','Grow cells with ³²P-phosphate and purify the 16S rRNA.'],['Cut','Ribonuclease T1 cuts after every G, giving oligonucleotides that each end in G.'],['Separate','Two-dimensional electrophoresis (Sanger, Brownlee and Barrell, 1965) spreads them into a fingerprint on X-ray film.'],['Sequence','Each spot is cut again with other nucleases and read; the sequences of six or more nucleotides are the catalogue.'],['Compare','SAB = 2NAB / (NA + NB): the nucleotides in oligonucleotides common to A and B, over those in both catalogues. 1 means identical.']];
   let s='';const x0=n?16:24;let y=30;
   steps.forEach((st,i)=>{const L=wrap(st[1],n?52:50);s+=G('a-fade',(i*.4).toFixed(1),badge(x0+8,y-4,i+1)+T(x0+24,y,st[0],'cname start f14')+L.map((l,j)=>T(x0+24,y+18+j*16,l,'note start f12')).join(''));y+=26+L.length*16+10;});
   const fx=n?110:420, fy=n?y+20:50;
-  s+=G('a-fade',1,`<path d="M${fx-60} ${fy+6} h170" stroke="${RNAC}" stroke-width="2.4"/>`+T(fx-66,fy+10,'5′','mono end f11')+T(fx+116,fy+10,'3′','mono start f11')+'AUCGGACUAGGCUUGACG'.split('').map((c,i)=>Tc(fx-56+i*9.6,fy,c,c==='G'?'#A4473A':'#6A5B47',9,'mono mid','600')+(c==='G'?`<path d="M${fx-51+i*9.6} ${fy-10} v20" stroke="#A4473A" stroke-width="1" stroke-dasharray="2 2"/>`:'')).join(''));
+  s+=G('a-fade',1,`<path d="M${fx-60} ${fy+6} h192" stroke="${RNAC}" stroke-width="2.4"/>`+T(fx-66,fy+10,'5′','mono end f11')+T(fx+138,fy+10,'3′','mono start f11')+'AUCGGACUAGGCUUGACG'.split('').map((c,i)=>Tc(FX(fx-54+i*10.6),fy,c,c==='G'?'#A4473A':'#6A5B47',9,'mono mid','600')+(c==='G'?`<path d="M${FX(fx-48.7+i*10.6)} ${fy-10} v20" stroke="#A4473A" stroke-width="1" stroke-dasharray="2 2"/>`:'')).join(''));
   s+=G('a-fade',1.6,fingerprint(fx-30,fy+30,140,110,7)+T(fx+40,fy+174,'fingerprint of T1 fragments','note mid f11'));
-  const p=para(n?16:24,Math.max(y,n?fy+196:y)+8,'Painstaking work: each catalogue took weeks, and the comparisons were done by hand. Woese, with George Fox, Linda Magrum, Mitchell Sogin and others, had catalogued dozens of bacteria by the mid-1970s.',n?50:92,'note start f13',17,2.2);
+  const p=para(n?16:24,Math.max(y,n?fy+196:y)+8,'Painstaking work: each catalogue took weeks, and the comparisons were done by hand. By 1976 Woese, with George Fox, Linda Magrum, Mitchell Sogin, Kenneth Pechman and others, had catalogued about 60 bacteria. Red marks the bonds that ribonuclease T1 cuts.',n?58:100,'note start f13',17,2.2);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
+/* SAB ranges for each class of comparison, from all 13 entries of Table 1 of Woese and Fox, PNAS 74:5088 (1977) */
+const SABR=[['among bacteria',.19,.34,BACC],['among methanogens',.24,.51,ARCC],['methanogen to bacterium',.06,.14,'#C9BFAB'],['bacterium to eukaryote',.05,.11,'#C9BFAB']];
 const METHTEST={dh:112,dhn:112,
  hyps:[['Methanogens are unusual bacteria','bacteria'],['Methanogens are a separate primary group of life','a third group']],
  conds:[
-  {n:'16S rRNA catalogues',d:'SAB between methanogens and typical bacteria, compared with values within bacteria.',draw:(cx,y,n)=>[['bacteria vs bacteria',.3,BACC],['methanogen vs bacteria',.1,ARCC],['bacteria vs eukaryote',.08,EUKC]].map((r,i)=>`<rect x="${cx-60+(n?36:0)}" y="${y+14+i*26}" width="${FX(r[1]*500)}" height="16" fill="${r[2]}" stroke="${INK}" stroke-width=".7"/>`+T(cx-70+(n?36:0),y+26+i*26,r[0],'note end f11')).join(''),
-   pred:[['similar to within bacteria','they share bacterial sequences'],['as low as to eukaryotes','an independent line']],obs:['as low as to eukaryotes','about 0.1, no closer than bacteria are to eukaryotes']},
-  {n:'Membrane lipids',d:'The chemistry of the lipids that make the membrane.',draw:(cx,y)=>{
+  {n:'16S rRNA catalogues',d:'SAB values from Woese and Fox (1977): the range found for each kind of comparison.',draw:(cx,y,n)=>{const k=n?230:300, bx=cx-60+(n?36:0);
+     return SABR.map((r,i)=>`<rect x="${FX(bx+r[1]*k)}" y="${y+10+i*25}" width="${FX((r[2]-r[1])*k)}" height="15" fill="${r[3]}" stroke="${INK}" stroke-width=".7"/>`+ln(bx,y+17.5+i*25,FX(bx+r[1]*k),y+17.5+i*25,'#6A5B47',.8,'2 3')
+       +T(bx-8,y+22+i*25,r[0],'note end f11')+T(FX(bx+r[2]*k+6),y+22+i*25,r[1].toFixed(2)+'–'+r[2].toFixed(2),'mono start f10')).join('')+ln(bx,y+6,bx,y+108,'#6A5B47',1.3);},
+   pred:[['similar to within bacteria','they would share bacterial sequences'],['as low as to eukaryotes','an independent line of descent']],obs:['as low as to eukaryotes','0.06–0.14 to bacteria, against 0.19–0.34 among bacteria']},
+  {n:'Membrane lipids',d:'The lipids of the membrane, analysed by Thomas Tornabene and Thomas Langworthy (1979).',draw:(cx,y)=>{
     /* glycerol backbone with two hydrocarbon tails: ester bonds and straight fatty acids (bacteria); ether bonds and branched isoprenoids (methanogens) */
     const zig=(x0,yy,branch,col)=>{let d=`M${x0} ${yy}`,t='';for(let k=1;k<=10;k++){const x=x0+k*9,yv=yy+(k%2?-4:4);d+=` L${x} ${yv}`;if(branch&&k%2===0)t+=`<path d="M${x} ${yv} l0 7" stroke="${col}" stroke-width="1.6"/>`;}return `<path d="${d}" stroke="${col}" stroke-width="2" fill="none"/>`+t;};
     const lip=(gx,col,ester,branch)=>{let o=`<rect x="${gx-9}" y="${y+10}" width="18" height="50" rx="4" fill="#EFE6D2" stroke="${INK}" stroke-width="1"/>`+`<text transform="translate(${gx+4} ${y+35}) rotate(-90)" class="note mid f12">glycerol</text>`;
       [22,52].forEach(dy=>{o+=ln(gx+9,y+dy,gx+16,y+dy,INK,1.4)+Tc(gx+20,y+dy+4,'O','#3A2E22',11,'mono mid','600');
-        if(ester)o+=ln(gx+25,y+dy,gx+36,y+dy,INK,1.4)+`<path d="M${gx+34.5} ${y+dy} v-8 M${gx+37.5} ${y+dy} v-8" stroke="#A4473A" stroke-width="1.3"/>`+Tc(gx+36,y+dy-11,'O','#A4473A',11,'mono mid','600');
+        if(ester)o+=ln(gx+25,y+dy,gx+36,y+dy,INK,1.4)+`<path d="M${gx+34.5} ${y+dy} v-8 M${gx+37.5} ${y+dy} v-8" stroke="${INK}" stroke-width="1.3"/>`+Tc(gx+36,y+dy-11,'O','#3A2E22',11,'mono mid','600');
         o+=zig(gx+(ester?38:26),y+dy,branch,col);});
       return o;};
     return lip(cx-150,BACC,1,0)+lip(cx+14,ARCC,0,1)
       +T(cx-80,y+76,'bacteria: ester bonds,','note mid f12')+T(cx-80,y+90,'straight fatty acids','note mid f12')
       +T(cx+80,y+76,'methanogens: ether bonds,','note mid f12')+T(cx+80,y+90,'branched isoprenoids','note mid f12');},
-   pred:[['ester-linked fatty acids','like other bacteria'],['something different','a separate line could differ in basics']],obs:['something different','ether-linked isoprenoid lipids']},
-  {n:'Cell wall',d:'Is there peptidoglycan, with muramic acid?',draw:(cx,y)=>T(cx,y+50,'no muramic acid; pseudomurein or protein layers instead','note mid f12'),
-   pred:[['peptidoglycan','the universal bacterial wall'],['something different','']],obs:['something different','no peptidoglycan']},
-  {n:'RNA polymerase',d:'The subunit structure of the RNA polymerase.',draw:(cx,y)=>T(cx,y+50,'many subunits, more like eukaryotic polymerases (Wolfram Zillig)','note mid f12'),
-   pred:[['bacterial type','like E. coli’s'],['something different','']],obs:['something different','complex, eukaryote-like']},
+   pred:[['ester-linked fatty acids','like other bacteria'],['something different','a separate line could differ in basics']],obs:['something different','phytanyl chains ether-linked to glycerol, as in the extreme halophiles']},
+  {n:'Cell wall',d:'Is there peptidoglycan, with muramic acid? Otto Kandler’s laboratory looked in 1977 and 1978.',draw:(cx,y)=>{
+    const wb=(bx,head,l1,l2,f)=>box(bx-73,y+12,146,66,f,5)+T(bx,y+31,head,'lab mid f12')+T(bx,y+49,l1,'note mid f12')+T(bx,y+66,l2,'note mid f12');
+    return wb(cx-80,'murein (bacteria)','NAG–NAM, β(1→4) links','D- and L-amino acids','#E7DEC9')+wb(cx+80,'pseudomurein','NAG–NAT, β(1→3) links','L-amino acids only','#E7DEC9')
+      +T(cx,y+98,'NAM: N-acetylmuramic acid · NAT: N-acetyltalosaminuronic acid','note mid f10');},
+   pred:[['peptidoglycan','the wall of nearly all bacteria'],['something different','']],obs:['something different','no muramic acid: pseudomurein in {Methanobacterium}, other polymers or protein in the rest']},
+  {n:'RNA polymerase',d:'The subunits of the DNA-dependent RNA polymerase, purified by Wolfram Zillig and Karl Stetter from 1978.',draw:(cx,y)=>{
+    const sub=(x,yy,r,f)=>`<circle cx="${x}" cy="${yy}" r="${r}" fill="${f}" stroke="${INK}" stroke-width="1"/>`;
+    return sub(cx-104,y+38,17,POLC)+sub(cx-72,y+38,17,POLC)+sub(cx-96,y+62,8,POLD)+sub(cx-80,y+62,8,POLD)+sub(cx-88,y+18,6,POLD)+`<ellipse cx="${cx-46}" cy="${y+56}" rx="12" ry="7" fill="${SIG}" stroke="${INK}" stroke-width="1"/>`
+      +sub(cx+72,y+38,17,POLC)+sub(cx+104,y+38,17,POLC)+[[52,22],[66,14],[84,12],[102,14],[118,22],[124,44],[60,60],[76,64],[94,64],[112,60]].map(p=>sub(cx+p[0],y+p[1],6,POLD)).join('')
+      +T(cx-80,y+92,'bacteria: α₂ββ′ω and σ','note mid f12')+T(cx+84,y+92,'archaebacteria: 10 or more','note mid f12');},
+   pred:[['bacterial type','like the enzyme of {E. coli}'],['something different','']],obs:['something different','ten or more subunits, like eukaryotic nuclear polymerases']},
+  {n:'Elongation factor',d:'Diphtheria toxin stops translation by ADP-ribosylating eukaryotic EF-2; bacterial EF-G is untouched. Kessel and Klink tested archaebacteria in 1980.',draw:(cx,y,n)=>{
+    const g=n?112:150, w=n?104:124, pb=(bx,l1,l2,hit)=>box(bx-w/2,y+22,w,44,'#E7DEC9',5)+T(bx,y+40,l1,'note mid f12')+T(bx,y+57,l2,'lab mid f12')
+      +(hit?Tc(bx,y+86,'toxin ⊣ EF-2','#A4473A',11,'note mid'):T(bx,y+86,'no effect','note mid f11'));
+    return pb(cx-g,'bacteria','EF-G',0)+pb(cx,'archaebacteria','EF-2',1)+pb(cx+g,'eukaryotes','EF-2',1);},
+   pred:[['not modified','like EF-G of other bacteria'],['something different','']],obs:['something different','ADP-ribosylated and blocked, like eukaryotic EF-2']},
   {n:'No nucleus',d:'Methanogens, like bacteria, have no nucleus or organelles.',draw:(cx,y)=>pneumo(cx,y+50,1.6,false,'#E3C29A'),
    pred:[['no nucleus','bacteria lack one'],['no nucleus','the ancestral state, not evidence of kinship']],obs:['no nucleus','prokaryotic cell plan']}]};
 let methSel=0;
 function scWo4(n){return predictPlate(n,METHTEST,methSel);}
 
+/* SAB values copied from Table 1 of Woese and Fox (1977): entries 4, 6, 10, 13, 1 and 2 */
 function scWo5(n){
-  const org=['E. coli','Bacillus','Methanobacterium','Methanococcus','yeast','duckweed'], grp=[BACC,BACC,ARCC,ARCC,EUKC,EUKC];
-  const M=[[1,.32,.09,.08,.07,.06],[.32,1,.1,.09,.07,.07],[.09,.1,1,.33,.1,.08],[.08,.09,.33,1,.09,.09],[.07,.07,.1,.09,1,.29],[.06,.07,.08,.09,.29,1]];
-  const x0=n?126:170, y0=n?84:96, c=n?36:56;
-  let s=G('a-fade',0,org.map((o,i)=>Tc(x0-8,y0+i*c+c/2+4,o,grp[i],n?10:12,'mono end','600')+`<text transform="translate(${x0+i*c+c/2} ${y0-8}) rotate(-35)" class="mono start" style="fill:${grp[i]};font-size:${n?9:11}px;font-weight:600">${o}</text>`).join(''));
+  const org=['{E. coli}','{Bacillus firmus}','{Methanobacterium}','{Methanosarcina}','yeast, 18S','{Lemna}, 18S'], grp=[BACC,BACC,ARCC,ARCC,EUKC,EUKC],
+    col=['{E. coli}','{B. firmus}','{M. therm.}','{M. barkeri}','yeast','{Lemna}'];
+  const M=[[1,.25,.11,.12,.05,.10],[.25,1,.11,.12,.08,.06],[.11,.11,1,.30,.11,.10],[.12,.12,.30,1,.08,.07],[.05,.08,.11,.08,1,.29],[.10,.06,.10,.07,.29,1]];
+  const x0=n?126:170, y0=n?92:96, c=n?34:56;
+  let s=G('a-fade',0,org.map((o,i)=>Tc(x0-8,y0+i*c+c/2+4,o,grp[i],n?10:12,'mono end','600')+`<text transform="translate(${x0+i*c+c/2} ${y0-8}) rotate(-35)" class="mono start" style="fill:${grp[i]};font-size:12px;font-weight:600">${SPX(col[i])}</text>`).join(''));
   M.forEach((r,i)=>r.forEach((v,j)=>{if(i===j)return;s+=G('a-fade',(.2+.03*(i*6+j)).toFixed(2),`<rect x="${x0+j*c}" y="${y0+i*c}" width="${c-2}" height="${c-2}" fill="${v>.2?grp[i]:'#C9BFAB'}" opacity="${FX(.25+v*2,2)}"/>`+Tc(x0+j*c+c/2-1,y0+i*c+c/2+4,v.toFixed(2),'#3A2E22',n?9:11,'mono mid','600'));}));
   const y=y0+6*c+24;
-  const p=para(n?16:24,y,'Illustrative SAB values of the kind reported by Woese and Fox (1977). Within each group, catalogues share far more than between groups, and the methanogens are no closer to bacteria than either is to eukaryotes. The pattern divides life into three, not two.',n?50:92,'note start f13',17,2.2);
+  const p=para(n?16:24,y,'SAB values from Table 1 of Woese and Fox (PNAS 74:5088, 1977), for six of its thirteen entries: {E. coli}, {Bacillus firmus}, {Methanobacterium thermoautotrophicum}, {Methanosarcina barkeri}, and the 18S rRNAs of yeast and of the duckweed {Lemna minor}. Within a group the catalogues share 0.25 to 0.30; between groups only 0.05 to 0.12, and the methanogens are no closer to bacteria than either is to the eukaryotes. The pattern divides life into three, not two.',n?58:100,'note start f13',17,2.2);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
+}
+/* three cell plans: the usual condition in each domain, feature by feature */
+const PLAN=[
+ {k:'Membrane lipids',c:['Fatty acids joined by ester bonds to glycerol 3-phosphate, forming a bilayer.',
+   'Isoprenoid chains joined by ether bonds to glycerol 1-phosphate, the mirror-image backbone. Many are membrane-spanning tetraethers, forming a monolayer.',
+   'Fatty acids joined by ester bonds to glycerol 3-phosphate, as in bacteria, with sterols added.'],
+  v:'Archaea stand alone. Eukaryotes have lipids of the bacterial type, a gap known as the lipid divide.'},
+ {k:'Cell wall',c:['Murein (peptidoglycan) in nearly all: glycan strands of NAG and NAM cross-linked by short peptides. The target of penicillin and of lysozyme.',
+   'No murein. Most have a surface layer of protein; {Methanobacterium} and its relatives have pseudomurein. Penicillin finds no target.',
+   'None in animals. Cellulose in plants and chitin in fungi, made by unrelated pathways.'],
+  v:'No shared wall: each group builds its envelope differently, which is why antibiotics aimed at murein spare archaea and eukaryotes.'},
+ {k:'Transcription',c:['One RNA polymerase with a core of five subunits, α₂ββ′ω. A sigma factor recognises the promoter.',
+   'One RNA polymerase of about twelve subunits, built like eukaryotic polymerase II. The factors TBP and TFB recognise a TATA box.',
+   'Three nuclear RNA polymerases of twelve or more subunits. TBP and TFIIB recognise the promoter for polymerase II.'],
+  v:'Archaea resemble eukaryotes in the machinery, although their genes lie in operons and are regulated largely by proteins of the bacterial type.'},
+ {k:'Translation',c:['70S ribosomes. The first amino acid is formyl-methionine. Elongation factors EF-Tu and EF-G. Blocked by streptomycin and chloramphenicol.',
+   '70S ribosomes. The first amino acid is methionine. Elongation factors EF-1α and EF-2; diphtheria toxin modifies the EF-2.',
+   '80S ribosomes. The first amino acid is methionine. Elongation factors EF-1α and EF-2; diphtheria toxin modifies the EF-2.'],
+  v:'A mosaic: the archaeal ribosome is bacterial in size and eukaryotic in its initiation and elongation factors.'},
+ {k:'Chromosome',c:['Circular, with one origin of replication. Initiator DnaA and helicase DnaB. DNA is packed by small proteins such as HU.',
+   'Circular, with one origin or several; {Sulfolobus} has three. Initiator Orc1/Cdc6 and helicase MCM. Many have histones.',
+   'Linear chromosomes in a nucleus, each with many origins. Initiator ORC and helicase MCM. DNA is wrapped on histone octamers.'],
+  v:'Archaeal chromosomes look bacterial, but they are copied by a simpler version of the eukaryotic machinery.'}];
+let planSel=0;
+function scWo6(n){
+  const st=PLAN[planSel], nm=[['Bacteria',BACC],['Archaea',ARCC],['Eukarya',EUKC]], tx=n?16:24;
+  let s='', y=24;
+  const card=(x,yy,w,h,i,L)=>box(x,yy,w,h,'#E7DEC9',5)+`<circle cx="${x+17}" cy="${yy+19}" r="6" fill="${nm[i][1]}" stroke="${INK}" stroke-width=".7"/>`
+    +T(x+30,yy+24,nm[i][0],'cname start f14')+L.map((l,j)=>T(x+12,yy+46+j*16,l,'note start f12')).join('');
+  if(n){st.c.forEach((t,i)=>{const L=wrap(t,54), mL=Math.max(...PLAN.map(q=>wrap(q.c[i],54).length)), h=38+mL*16+6;
+      s+=G('a-fade',(i*.3).toFixed(1),card(10,y,340,h,i,L)); y+=h+10;});}
+  else{const w=194, mL=Math.max(...PLAN.map(q=>Math.max(...q.c.map(t=>wrap(t,32).length)))), h=38+mL*16+6;
+    st.c.forEach((t,i)=>{s+=G('a-fade',(i*.3).toFixed(1),card(20+i*203,y,w,h,i,wrap(t,32)));}); y+=h+10;}
+  const wn=n?48:86, V=wrap(st.v,wn), mV=Math.max(...PLAN.map(q=>wrap(q.v,wn).length));
+  y+=22;
+  s+=G('a-fade',1.1,T(tx,y,'Verdict','mono acc start f11')+V.map((l,j)=>T(tx,y+20+j*17,l,'lab start f13')).join(''));
+  y+=20+mV*17+8;
+  const p=para(tx,y+6,'By 1990 comparisons like these, begun in the laboratories of Otto Kandler, Wolfram Zillig, Thomas Langworthy and others, had shown that archaea are neither odd bacteria nor small eukaryotes. Each card gives the usual condition; there are exceptions in all three groups.',n?58:100,'note start f13',17,1.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
-function scWo6(n){
-  const cx=n?180:170, ry=n?40:44;
-  const tip=(x,y,l,col)=>`<circle cx="${x}" cy="${y}" r="6" fill="${col}"/>`+Tc(x,y-12,l,col,12,'mono mid','600');
-  let s='';
-  const by=n?220:230, rx=cx, rootY=by;
-  const B=[cx-(n?110:125),ry+40], A=[cx+(n?20:30),ry+40], E=[cx+(n?120:160),ry+40], AE=[cx+(n?70:100),by-70];
-  s+=G('a-fade',0,`<path d="M${rx} ${rootY} L${B[0]} ${B[1]+8} M${rx} ${rootY} L${AE[0]} ${AE[1]} L${A[0]} ${A[1]+8} M${AE[0]} ${AE[1]} L${E[0]} ${E[1]+8}" stroke="${INK}" stroke-width="2.2" fill="none"/>`
-    +tip(B[0],B[1],'Bacteria',BACC)+tip(A[0],A[1],'Archaea',ARCC)+tip(E[0],E[1],'Eukarya',EUKC)+`<circle cx="${rx}" cy="${rootY}" r="5" fill="${LESU}"/>`+T(rx,rootY+20,'root','note mid f12'));
-  const b=n?bullets(24,by+50,[['Three domains, 1990','Woese, Otto Kandler and Mark Wheelis named Bacteria, Archaea and Eukarya, replacing “prokaryote” as a taxonomic group.'],['Rooting the tree','A tree from one gene has no root. Naoyuki Iwabe and Peter Gogarten’s groups (1989) used genes duplicated before the last common ancestor, (EF-Tu and EF-G; two ATP synthase subunits), to root it between Bacteria and the rest.'],['The consequence','Archaea are the closer relatives of eukaryotes, despite looking like bacteria.']],44,{d0:1,gap:24})
-    :bullets(390,44,[['Three domains, 1990','Woese, Otto Kandler and Mark Wheelis named Bacteria, Archaea and Eukarya, replacing “prokaryote” as a taxonomic group.'],['Rooting the tree','A tree from one gene has no root. Naoyuki Iwabe and Peter Gogarten’s groups (1989) used genes duplicated before the last common ancestor, (EF-Tu and EF-G; two ATP synthase subunits), to root it between Bacteria and the rest.'],['The consequence','Archaea are the closer relatives of eukaryotes, despite looking like bacteria.']],34,{d0:1,gap:24});
-  return {vb:n?slim(b.y-6):wide(Math.max(b.y-6,by+40)),s:s+b.s};
+/* horizontal cladogram: a leaf is [label, colour]; a node is {k:[children], m:'dup'|'root'} */
+function dendro(t,x0,x1,y0,dy,o={}){
+  let i=0, s='', m='';
+  const dep=q=>Array.isArray(q)?0:1+Math.max(...q.k.map(dep)), dx=(x1-x0)/dep(t);
+  const walk=q=>{
+    if(Array.isArray(q)){const y=y0+(i++)*dy;
+      s+=`<circle cx="${x1}" cy="${FX(y)}" r="5" fill="${q[1]}" stroke="${INK}" stroke-width=".7"/>`+Tc(x1+11,FX(y+4.5),q[0],q[1],12,'lab start','600');return {x:x1,y};}
+    const ch=q.k.map(walk), x=x1-dep(q)*dx, y=(ch[0].y+ch[ch.length-1].y)/2;
+    s=`<path d="M${FX(x)} ${FX(ch[0].y)} V${FX(ch[ch.length-1].y)} ${ch.map(c=>`M${FX(x)} ${FX(c.y)} H${FX(c.x)}`).join(' ')}" stroke="${INK}" stroke-width="2" fill="none"/>`+s;
+    if(q.m==='dup')m+=`<rect x="${FX(x-5)}" y="${FX(y-5)}" width="10" height="10" fill="${BLUE}" stroke="${INK}" stroke-width=".7"/>`;
+    if(q.m==='root')m+=`<circle cx="${FX(x)}" cy="${FX(y)}" r="4.5" fill="${PAPER}" stroke="${INK}" stroke-width="1.6"/>`;
+    return {x,y};};
+  const r=walk(t);
+  if(o.root)s=`<path d="M${FX(r.x-18)} ${FX(r.y)} H${FX(r.x)}" stroke="${INK}" stroke-width="2"/>`+s+T(FX(r.x-18),FX(r.y-8),'root','note start f10');
+  return {s:s+m,y:y0+(i-1)*dy,rx:r.x,ry:r.y};
+}
+function utip(x,y,l,col,below,sub){const ly=below?y+21:y-12;
+  return `<circle cx="${x}" cy="${y}" r="5" fill="${col}" stroke="${INK}" stroke-width=".7"/>`+Tc(x,ly,l,col,12,'lab mid','600')+(sub?T(x,ly+15,sub,'note mid f10'):'');}
+
+const TREES=[
+ {k:'1977 · Urkingdoms',note:'unrooted; branch lengths are not to scale',
+  draw:(cx,cy)=>`<path d="M${cx} ${cy+10} V${cy-62} M${cx} ${cy+10} L${cx-92} ${cy+56} M${cx} ${cy+10} L${cx+92} ${cy+56}" stroke="${INK}" stroke-width="2" fill="none"/>`
+    +utip(cx,cy-62,'archaebacteria',ARCC,false)+utip(cx-92,cy+56,'eubacteria',BACC,true)+utip(cx+92,cy+56,'urkaryotes',EUKC,true,'(the eukaryotic cytoplasm)'),
+  rows:['Three primary kingdoms of equal rank, which Woese and Fox called urkingdoms: the eubacteria, the archaebacteria and the urkaryotes, the last surviving as the cytoplasm of eukaryotic cells.',
+   'Oligonucleotide catalogues of 16S and 18S rRNA from thirteen organisms (Woese and Fox, 1977).',
+   'The prokaryotes are not one natural group. The tree has no root, so the catalogues cannot say which lineage split off first.']},
+ {k:'1984 · Eocytes',note:'unrooted; branch lengths are not to scale',
+  draw:(cx,cy)=>`<path d="M${cx-40} ${cy} H${cx+40} M${cx-85} ${cy-50} L${cx-40} ${cy} L${cx-85} ${cy+46} M${cx+85} ${cy-50} L${cx+40} ${cy} L${cx+85} ${cy+46}" stroke="${INK}" stroke-width="2" fill="none"/>`
+    +utip(cx-85,cy-50,'eubacteria',BACC,false)+utip(cx-85,cy+46,'archaebacteria',ARCC,true,'(methanogens, halophiles)')
+    +utip(cx+85,cy-50,'eukaryotes',EUKC,false)+utip(cx+85,cy+46,'eocytes',ARCC,true,'({Sulfolobus} and relatives)'),
+  rows:['James Lake and colleagues split the archaebacteria. The sulphur-dependent thermophiles, which they named eocytes, are the nearest relatives of the eukaryotes.',
+   'The shapes of ribosomal subunits in electron micrographs (Lake and colleagues, 1984); later an insert of eleven amino acids in EF-1α, shared only by eocytes and eukaryotes (Rivera and Lake, 1992).',
+   'If so, the archaebacteria are not one group, and eukaryotes are sisters of only some of them. The idea was set aside for two decades and returned with trees built from many genes (Cox and colleagues, 2008).']},
+ {k:'1990 · Three domains',note:'rooted; branch lengths are not to scale',
+  tree:{k:[['Bacteria',BACC],{k:[{k:[['Archaea: Euryarchaeota',ARCC],['Archaea: Crenarchaeota',ARCC]]},['Eucarya',EUKC]]}]},dy:36,
+  rows:['Woese, Otto Kandler and Mark Wheelis proposed a rank above the kingdom, the domain: Bacteria, Archaea and Eucarya, with the Archaea divided into Euryarchaeota and Crenarchaeota.',
+   'Complete rRNA sequences, and a root placed by genes that duplicated before the last common ancestor (Iwabe and colleagues, 1989; Gogarten and colleagues, 1989).',
+   'The Archaea are one group and the sister of the eukaryotes. The new names drop the word bacteria from the archaea to mark the distance. Eucarya is now usually spelt Eukarya.']},
+ {k:'2015– · Asgard',note:'rooted; branch lengths are not to scale',
+  tree:{k:[['Bacteria',BACC],{k:[['Euryarchaeota',ARCC],{k:[['TACK archaea',ARCC],{k:[['other Asgard archaea',ARCC],{k:[['Heimdallarchaeia',ARCC],['Eukarya',EUKC]]}]}]}]}]},dy:30,
+  rows:['Two primary domains, Bacteria and Archaea. The eukaryotes branch within the Archaea, beside or inside the Asgard class Heimdallarchaeia.',
+   'Genomes assembled from sediment DNA (Spang and colleagues, 2015; Zaremba-Niedzwiedzka and colleagues, 2017), and trees of many concatenated proteins under site-heterogeneous models (Williams and colleagues, 2013).',
+   'The eukaryotic cell began as a partnership between an archaeal host related to the Asgard archaea and the bacterial ancestor of the mitochondrion. The exact branch point is still debated.']}];
+let treeSel=0;
+function scWo7(n){
+  const st=TREES[treeSel], tx=n?16:24, cx=n?180:320, cy=118, wn=n?58:100;
+  let g;
+  if(st.tree){const k=st.tree, nt=JSON.stringify(k).split('["').length-1, y0=cy-(nt-1)*st.dy/2; g=dendro(k,n?44:150,n?168:330,y0,st.dy,{root:1}).s;}
+  else g=st.draw(cx,cy);
+  let s=G('a-fade',0,g)+G('a-fade',.4,T(tx,226,st.note,'note start f10'));
+  let y=254;
+  ['Proposed','Evidence','Reading'].forEach((h,i)=>{const L=wrap(st.rows[i],wn), mL=Math.max(...TREES.map(q=>wrap(q.rows[i],wn).length));
+    s+=G('a-fade',(.6+i*.3).toFixed(1),T(tx,y,h,'mono acc start f11')+L.map((l,j)=>T(tx,y+19+j*17,l,'note start f13')).join(''));
+    y+=19+mL*17+11;});
+  return {vb:n?slim(y-6):wide(y-6),s};
 }
 
-function scWo7(n){
-  const items=[['The uncultured majority','From the mid-1980s Norman Pace and others sequenced 16S rRNA genes straight from environmental DNA. Most of the microbes they found had never been grown, and many belonged to entirely unknown phyla.'],
-   ['A tree mostly of microbes','Genome-based trees, such as Laura Hug and colleagues’ in 2016, show that bacteria and archaea, many known only from DNA, make up most of the diversity of life.'],
-   ['The Asgard debate','Asgard archaea, found in 2015 and first grown in 2020, carry many genes once thought unique to eukaryotes. Many now argue that eukaryotes arose from within the Archaea, which would leave two primary domains rather than three. The details are still argued.'],
-   ['The method lasts','Whatever the final shape of the tree, the 16S rRNA gene remains the standard tool for identifying bacteria and surveying microbial communities.']];
-  const b=bullets(n?24:30,36,items,n?44:88,{gap:26});
-  return {vb:n?slim(b.y-6):wide(b.y-6),s:b.s};
+/* rooting with anciently duplicated genes: Iwabe et al., PNAS 86:9355 (1989); Gogarten et al., PNAS 86:6661 (1989) */
+function scWo8(n){
+  const sub=(a,b,c)=>({m:'root',k:[['Bacteria · '+a,BACC],{k:[['Archaea · '+b,ARCC],['Eukarya · '+c,EUKC]]}]});
+  const k={m:'dup',k:[sub('EF-Tu','EF-1α','EF-1α'),sub('EF-G','EF-2','EF-2')]}, x0=n?40:36, x1=n?178:160, y0=44, dy=30;
+  const d=dendro(k,x0,x1,y0,dy);
+  let s=G('a-fade',0,d.s);
+  const ly=d.y+34, lx=n?16:24;
+  s+=G('a-fade',.6,`<rect x="${lx}" y="${ly-10}" width="10" height="10" fill="${BLUE}" stroke="${INK}" stroke-width=".7"/>`+T(lx+18,ly,'duplication before the last common ancestor','note start f12')
+    +`<circle cx="${lx+5}" cy="${ly+14}" r="4.5" fill="${PAPER}" stroke="${INK}" stroke-width="1.6"/>`+T(lx+18,ly+18,'root of the organismal tree, found twice','note start f12'));
+  const items=[['A tree needs an outgroup','A tree of all life made from one gene cannot be rooted, because nothing lies outside it to show which branch is the oldest.'],
+   ['Use an old duplication','A gene that duplicated before the last common ancestor is present twice in every genome. The tree of each copy is the outgroup for the other, an approach set out by Robert Schwartz and Margaret Dayhoff in 1978.'],
+   ['The result, 1989','Naoyuki Iwabe and colleagues used the elongation factors EF-Tu and EF-G, and the α and β subunits of the F₁-ATPase; Peter Gogarten and colleagues used ATPase subunits. Each time the root fell between the Bacteria and the rest.'],
+   ['What it cannot show','Such trees place the Archaea with the eukaryotes, but have too few sites to tell whether eukaryotes branch beside the Archaea or within them. That question needed many genes.']];
+  const b=n?bullets(24,ly+56,items,44,{d0:1,gap:24}):bullets(318,40,items,50,{d0:1,gap:24});
+  return {vb:n?slim(b.y-6):wide(Math.max(b.y-6,ly+40)),s:s+b.s};
+}
+
+function scWo9(n){
+  const st=[['Sample','water, soil, sediment or gut'],['Extract','total DNA or RNA; nothing is cultured'],['Copy','rRNA genes, cloned or amplified with universal primers'],['Sequence','each gene is read'],['Place','each sequence is placed on the reference tree']];
+  let s='', y=24;
+  if(n){st.forEach((b,i)=>{const L=wrap(b[1],34), h=L.length*16+14;
+      s+=G('a-fade',(i*.3).toFixed(1),box(10,y,340,h,'#E7DEC9',5)+badge(26,y+h/2,i+1)+T(42,y+h/2+5,b[0],'cname start f13')+L.map((l,j)=>T(118,y+20+j*16,l,'note start f12')).join('')
+        +(i<st.length-1?arw(180,y+h+2,180,y+h+12):''));y+=h+16;});y+=12;}
+  else{const w=112, gp=12, mL=Math.max(...st.map(b=>wrap(b[1],16).length)), h=34+mL*16+8;
+    st.forEach((b,i)=>{const x=16+i*(w+gp);
+      s+=G('a-fade',(i*.3).toFixed(1),box(x,y,w,h,'#E7DEC9',5)+badge(x+15,y+17,i+1)+T(x+29,y+22,b[0],'cname start f13')+wrap(b[1],16).map((l,j)=>T(x+10,y+44+j*16,l,'note start f12')).join('')
+        +(i<st.length-1?arw(x+w+1,y+h/2,x+w+gp-1,y+h/2):''));});y+=h+30;}
+  const ev=[['1984','David Stahl, David Lane, Gary Olsen and Norman Pace identify the sulphur-oxidising symbionts of hydrothermal-vent animals from 5S rRNA, without growing them'],
+   ['1985','Lane and colleagues read 16S rRNA directly with reverse transcriptase and primers to conserved sites'],
+   ['1990','Stephen Giovannoni and colleagues amplify 16S rRNA genes from Sargasso Sea plankton and find SAR11, abundant and never cultured'],
+   ['1992','Edward DeLong finds archaea in cold coastal sea water, up to 2% of the rRNA: not only extremophiles'],
+   ['1996','The first archaeal genome, {Methanococcus jannaschii}: 1.66 million base pairs and 1,738 genes, of which 38% could be given a function'],
+   ['2016','Laura Hug and colleagues build a tree of life from genomes, including more than 1,000 from organisms never cultured']];
+  const t=n?timeline(14,y,ev,42,'f13',46,8,1.2):timeline(24,y,ev,80,'f13',54,8,1.2);
+  const p=para(n?16:24,t.y+8,'Woese’s method outgrew its first purpose. Most microbial lineages are known only from their sequences, and the 16S rRNA gene remains the standard marker for identifying bacteria and for surveying microbial communities.',n?58:100,'note start f13',17,3.4);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
+}
+
+function scWo10(n){
+  const R=[['1984','Lake and colleagues','The eocyte tree: sulphur-dependent thermophiles are the sister group of the eukaryotes.'],
+   ['2008','Cox and colleagues','Fifty-three genes analysed with models that allow composition to vary favour the eocyte tree over three domains.'],
+   ['2015','Spang and colleagues','Lokiarchaeota, assembled from Arctic deep-sea sediment: archaea that carry many eukaryotic signature proteins and group with eukaryotes.'],
+   ['2017','Zaremba-Niedzwiedzka and colleagues','Thor-, Odin- and Heimdallarchaeota join Lokiarchaeota in the Asgard superphylum. Da Cunha and colleagues dissent, recovering three domains.'],
+   ['2020','Imachi and colleagues','The first culture, after more than a decade of enrichment: {Candidatus} Prometheoarchaeum syntrophicum, a coccus 550 nm across with long protrusions, which grows only with partner microbes.'],
+   ['2023','Rodrigues-Oliveira and colleagues','{Candidatus} Lokiarchaeum ossiferum: an actin cytoskeleton seen by cryo-electron tomography.'],
+   ['2023','Eme and colleagues','Eukaryotes placed inside the Heimdallarchaeia, as the sister of the order Hodarchaeales.'],
+   ['2025','Zhang and colleagues','With more genomes, eukaryotes branch beside all the Heimdallarchaeia, not within them.']];
+  const t=n?wtable(n,['Year','Finding'],R.map(r=>[r[0],r[1]+': '+r[2]]),[[16,5],[62,54]],{y0:30})
+    :wtable(n,['Year','Who','Finding'],R,[[24,5],[76,21],[232,66]],{y0:30});
+  const p=para(n?16:24,t.y+16,'Settled: the Archaea are a distinct lineage, and the eukaryotic host cell is related to them more closely than to the Bacteria. Open: exactly where the eukaryotes attach, and whether the result should be called two domains or three. The answer has moved with each new set of genomes and each change of model.',n?58:100,'note start f13',17,1.4);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 
 const NAR='Narrator';
 const S=[
- {p:1,title:'Carl Woese',draw:scWo1,text:"Woese, a physicist by training, spent most of his career at the University of Illinois trying to work out how the genetic code and the ribosome evolved. That question led him to compare ribosomal RNA across organisms, and to a new picture of the tree of life."},
- {p:1,title:'A molecule as a clock',draw:scWo2,text:"To build a tree of all life you need a molecule that every organism has, that does the same job everywhere, and that changes slowly enough to compare even the most distant relatives. Woese chose the RNA of the small ribosomal subunit, 16S rRNA in bacteria."},
- {p:1,title:'Oligonucleotide catalogues',draw:scWo3,text:"In the early 1970s whole RNAs could not be sequenced. Woese's group cut radioactively labelled 16S rRNA with an enzyme that cuts after every G, separated the fragments into a two-dimensional fingerprint, and sequenced each fragment. Comparing the lists between organisms gave a measure of relatedness."},
- {p:2,title:'Bacteria, or something else?',chips:'meth',draw:scWo4,text:"In 1976 Woese and George Fox catalogued methanogens, supplied by Ralph Wolfe's laboratory. They expected unusual bacteria. Pick a test to see what each hypothesis predicts. The catalogues came first; lipids, cell walls and RNA polymerase, studied by others, agreed."},
- {p:2,title:'Three kinds of catalogue',draw:scWo5,text:"Placed side by side, the similarity values fall into three blocks. Bacteria resemble bacteria, methanogens resemble methanogens, and eukaryotes resemble eukaryotes, but across the blocks the values are uniformly low. Woese and Fox called the third group archaebacteria in 1977."},
- {p:2,title:'Three domains, and a root',draw:scWo6,text:"In 1990 Woese, Otto Kandler and Mark Wheelis proposed three domains: Bacteria, Archaea and Eukarya. Genes that had duplicated before the last common ancestor allowed the tree to be rooted, and placed the archaea as the sister group of the eukaryotes."},
- {p:2,title:'What followed',draw:scWo7,text:"Woese's method outgrew its first purpose. Sequencing 16S rRNA genes directly from the environment revealed that most microbes had never been cultured. And newly discovered archaea have reopened the question of where eukaryotes came from, a debate that continues."}];
-const CHIPS={meth:{list:METHTEST.conds.map((c,i)=>(i+1)+'. '+c.n),get:()=>methSel,set:k=>methSel=k}};
+ {p:1,title:'Carl Woese',draw:scWo1,text:"Woese trained in biophysics at Yale and moved to the University of Illinois in 1964, where he stayed until his death in 2012. He wanted to know how the genetic code and the ribosome had evolved. That question led him to compare ribosomal RNA across organisms, and to a new picture of the tree of life."},
+ {p:1,title:'A molecule as a clock',draw:scWo2,text:"To build a tree of all life you need a molecule that every organism has, that does the same job everywhere, and that changes slowly enough to compare even the most distant relatives. Woese chose the RNA of the small ribosomal subunit, 16S rRNA in bacteria and 18S rRNA in eukaryotes."},
+ {p:1,title:'Oligonucleotide catalogues',draw:scWo3,text:"In the early 1970s whole RNAs could not be sequenced. Woese’s group cut radioactively labelled 16S rRNA with ribonuclease T1, which cuts after every G, separated the fragments into a two-dimensional fingerprint, and sequenced each fragment. The fraction of sequence shared between two catalogues gave a measure of relatedness."},
+ {p:2,title:'Bacteria, or something else?',chips:'meth',draw:scWo4,text:"In 1976 Woese and George Fox catalogued methanogens grown in Ralph Wolfe’s laboratory, using William Balch’s pressurised culture tubes. They expected unusual bacteria. Pick a test to see what each hypothesis predicts. The catalogues came first; lipids, cell walls, RNA polymerase and an elongation factor, studied by others, agreed."},
+ {p:2,title:'Three kinds of catalogue',draw:scWo5,text:"Placed side by side, the similarity values fall into three blocks. Bacteria resemble bacteria, methanogens resemble methanogens, and eukaryotes resemble eukaryotes, but across the blocks the values are uniformly low. In November 1977 Woese and Fox named the third group the archaebacteria."},
+ {p:2,title:'Three cell plans',chips:'plan',draw:scWo6,text:"A single molecule could mislead, so the claim was tested against the rest of the cell. Pick a feature. In their envelopes archaea are unique; in handling information they resemble eukaryotes; in size and gene organisation they resemble bacteria. No two-way division of life fits all of this."},
+ {p:3,title:'Four trees of life',chips:'tree',draw:scWo7,text:"The shape of the tree has been redrawn several times. Pick a year. The catalogues of 1977 gave three unrooted lineages. Lake’s eocyte tree of 1984 broke up the archaebacteria. The three domains of 1990 added a root. Since 2015 the Asgard archaea have brought a version of the eocyte tree back."},
+ {p:3,title:'Rooting the tree',draw:scWo8,text:"An rRNA tree shows three groups but not the order in which they parted. In 1989 two laboratories rooted it with pairs of genes that had duplicated before the last common ancestor. Both placed the root on the bacterial branch, which made the archaea the closer relatives of the eukaryotes."},
+ {p:3,title:'The uncultured majority',draw:scWo9,text:"If a gene sequence can place an organism on the tree, the organism need not be grown. From the mid-1980s Norman Pace and others read rRNA genes straight from the environment. Most of the microbes they found had never been cultured, and many belonged to lineages that nobody had suspected."},
+ {p:3,title:'Two domains or three?',draw:scWo10,text:"Asgard archaea carry genes once thought to belong only to eukaryotes, including actins and parts of the membrane-remodelling machinery. Most recent analyses place the eukaryotes among the Asgard archaea, inside or beside the Heimdallarchaeia, which leaves two primary domains. As of 2025 the exact position is still argued."}];
+const CHIPS={meth:{list:METHTEST.conds.map((c,i)=>(i+1)+'. '+c.n),get:()=>methSel,set:k=>methSel=k},
+  plan:{list:PLAN.map(s=>s.k),get:()=>planSel,set:k=>planSel=k},tree:{list:TREES.map(s=>s.k),get:()=>treeSel,set:k=>treeSel=k}};
 /* cover: written by tools/covers.py */
 const COVER=null;
 if(COVER)S.unshift({p:S[0].p, title:document.title||'Plate', text:(document.querySelector('meta[name="description"]')||{}).content||'',
@@ -555,17 +712,17 @@ const $=id=>document.getElementById(id);
 const stage=$('stage'), chips=$('chips'), dots=$('dots');
 const NPARTS=Math.max(...S.map(s=>s.p));
 let cur=0, lastNarrow=null;
-S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='p'+s.p;b.setAttribute('aria-label',`Scene ${i+1}: ${s.title}`);b.onclick=()=>go(i);dots.appendChild(b);});
+S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='p'+s.p;b.setAttribute('aria-label',`Scene ${i+1}: ${plain(s.title)}`);b.onclick=()=>go(i);dots.appendChild(b);});
 function isNarrow(){return stage.parentElement.clientWidth<560;}
 function buildChips(sc){chips.innerHTML='';if(!sc.chips){chips.hidden=true;return;}const C=CHIPS[sc.chips];chips.hidden=false;
-  C.list.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',k===C.get());b.onclick=()=>{C.set(k);render();};chips.appendChild(b);});}
+  C.list.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=plain(t);b.setAttribute('aria-pressed',k===C.get());b.onclick=()=>{C.set(k);render();};chips.appendChild(b);});}
 function render(){
   const sc=S[cur], n=isNarrow(); lastNarrow=n;
   const out=sc.draw(n);
   stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s;
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
-  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').textContent=sc.text;
-  stage.setAttribute('aria-label',sc.title+'. '+sc.text);
+  $('sceneTitle').innerHTML=rich(sc.title); $('speaker').textContent=NAR; $('narr').innerHTML=rich(sc.text);
+  stage.setAttribute('aria-label',plain(sc.title+'. '+sc.text));
   buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
   for(let k=1;k<=NPARTS;k++)$('part'+k).setAttribute('aria-current',sc.p===k);
