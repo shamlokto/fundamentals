@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Bacterial promoter elements, 5′ and 3′ UTRs, Shine–Dalgarno and leaderless translation, intrinsic and Rho-dependent termination, operons, expressome coupling versus runaway transcription, and polar effects.">
+<meta name="description" content="Bacterial promoter elements, 5′ and 3′ UTRs, riboswitches and small RNAs, Shine–Dalgarno and leaderless translation, intrinsic and Rho-dependent termination, operons, coupled versus runaway transcription, and the causes of polar effects in E. coli, B. subtilis and S. pneumoniae.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Anatomy of a Prokaryotic Gene">
-<meta property="og:description" content="Bacterial promoter elements, 5′ and 3′ UTRs, Shine–Dalgarno and leaderless translation, intrinsic and Rho-dependent termination, operons, expressome coupling versus runaway transcription, and polar effects.">
+<meta property="og:description" content="Bacterial promoter elements, 5′ and 3′ UTRs, riboswitches and small RNAs, Shine–Dalgarno and leaderless translation, intrinsic and Rho-dependent termination, operons, coupled versus runaway transcription, and the causes of polar effects in E. coli, B. subtilis and S. pneumoniae.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/prokaryotic-gene/">
 <meta name="twitter:card" content="summary">
 <title>Anatomy of a Prokaryotic Gene</title>
@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#3A2E22}
 #stage .it{font-style:italic}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
@@ -118,6 +118,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <defs>
   <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#6A5B47"/></marker>
   <marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#3A2E22"/></marker>
+  <marker id="tbar" viewBox="0 0 4 14" refX="2" refY="7" markerWidth="4" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 0 V14" stroke="#A4473A" stroke-width="2.4"/></marker>
   <filter id="plate" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="warp"/>
     <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="wob"/>
@@ -153,11 +154,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Research-grade primer (Pass 2). Consensus elements are for <i>E. coli</i> σ⁷⁰ promoters; organism differences (<i>E. coli</i>, <i>B. subtilis</i>, <i>S. pneumoniae</i> D39, <i>M. tuberculosis</i>) are noted on the plates. Expression levels in the polar-effect scenes are schematic.</p>
+  <p class="foot">Research-grade primer (Pass 2). Consensus elements are for <i>E. coli</i> σ⁷⁰ promoters, and mechanisms are for <i>E. coli</i> unless another species is named; organism differences (<i>E. coli</i>, <i>B. subtilis</i>, <i>S. pneumoniae</i> D39, <i>M. tuberculosis</i>) are noted on the plates. Expression levels in the polar-effect scenes are schematic.</p>
 </div>
 
 <script>
-const INK='#3A2E22', PROM='#7D4A98', SDC='#2E7D78', STARTC='#4F7A3F', CDS='#3E5F82', STOPC='#A4473A', TERMC='#8C6D46',
+const INK='#3A2E22', PROM='#7D4A98', SDC='#2E7D78', STARTC='#4F7A3F', CDS='#A9C4DC', GENB='#A9C49A', GENC='#E0C88A', PROMF='#C9A9D6', STOPC='#A4473A', RED='#A4473A', STOPN='#6E5230', RFC='#D9B85A', TERMC='#8C6D46',
       MR='#C17A2C', RNAPC='#9DB4AE', SIG='#E0B84A', RIB1='#E2D3A8', RIB2='#BBA27A', RHO='#7D3F5A', REP='#5E7F7A', OPC='#A79F8C',
       GREY='#C9BFAB', PAPER='#EFE8D8';
 const roman=n=>[['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
@@ -180,6 +181,32 @@ function rho(cx,cy,k=1){let s='';for(let i=0;i<6;i++){const a=i*Math.PI/3;s+=`<c
 function hairpin(x,y,h,w,c=MR){let rungs='';for(let yy=y-4;yy>y-h+3;yy-=5)rungs+=`M${x} ${yy} H${x+w}`;return `<path d="${rungs}" stroke="${INK}" stroke-width=".8" opacity=".6"/><path d="M${x} ${y} V${y-h} a${w/2} ${w/2} 0 1 1 ${w} 0 V${y}" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;}
 function termIcon(x,y,k=1){return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0 V-12 a6 6 0 1 1 12 0 V0" stroke="${TERMC}" stroke-width="2.4" fill="none"/><path d="M-6 -4 H6 M-6 -8 H6" stroke="${TERMC}" stroke-width="1"/></g>`;}
 function chars(str,x0,dx,y,col,fs,w=''){let s='';for(let i=0;i<str.length;i++)s+=Tc(x0+i*dx+dx/2,y,str[i],col,fs,'mono mid',w);return s;}
+const FX=(v,d=1)=>Number(v).toFixed(d);
+function wrap(text,max){const w=text.split(' ');const L=[''];const len=s=>s.replace(/<\/?i>/g,'').length;w.forEach(x=>{if(L[L.length-1]&&len((L[L.length-1]+' '+x).trim())>max)L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});
+  let open=false;return L.map(l=>{let r=(open?'<i>':'')+l;open=(r.match(/<i>/g)||[]).length>(r.match(/<\/i>/g)||[]).length;return open?r+'</i>':r;});}  // lengths ignore <i> tags; a tag open at a line break is closed and reopened
+function badge(x,y,num){return `<circle cx="${x}" cy="${y}" r="8.5" fill="#2F5276"/>`+Tc(x,y+3.5,num,'#F3EDE0',10,'mono mid','600');}
+function bullets(x,y,items,wrapN,o={}){
+  let s='',yy=y;
+  items.forEach((it,i)=>{const L=wrap(it[1],wrapN),H=wrap(it[0],wrapN-6),hh=(H.length-1)*19;
+    s+=G('a-fade',((o.d0||0)+i*.3).toFixed(1),badge(x,yy-4,i+1)+H.map((h,k)=>T(x+16,yy+k*19,h,'cname start f14')).join('')
+      +L.map((l,j)=>T(x+16,yy+hh+18+j*17,l,'note start f13')).join(''));
+    yy+=hh+L.length*17+(o.gap||30);});
+  return {s,y:yy};
+}
+function wtable(n,head,rows,cols,o={}){
+  let y=o.y0||30, s=''; const R2=o.R||(n?350:620);
+  s+=G('a-fade',o.d0||0,head.map((h,i)=>T(cols[i][0],y,h,'cname start '+(n?'f13':'f14'))).join('')+ln(cols[0][0]-4,y+7,R2,y+7));
+  y+=26;
+  rows.forEach((r,i)=>{const W=r.map((c,j)=>wrap(c,cols[j][1])); const h=Math.max(...W.map(w=>w.length))*16+10;
+    s+=G('a-fade',((o.d0||0)+.1*i).toFixed(2),(i%2?'':`<rect x="${cols[0][0]-6}" y="${y-15}" width="${R2-cols[0][0]+8}" height="${h}" fill="#E7DEC9" opacity=".5"/>`)
+      +W.map((w,j)=>w.map((l,k)=>T(cols[j][0],y+k*16,l,(j?'note':'lab')+' start '+(n?'f12':'f13'))).join('')).join(''));
+    y+=h;});
+  return {s,y};
+}
+/* inhibition: a red line ending in a perpendicular bar at (x2,y2), as in tools/base_helpers.js */
+function inh(x1,y1,x2,y2,o={}){return `<path d="M${FX(x1)} ${FX(y1)} L${FX(x2)} ${FX(y2)}" stroke="${RED}" stroke-width="${o.w||1.8}" fill="none" marker-end="url(#tbar)"/>`;}
+/* a drawing with numbered notes beneath it */
+const noted=(draw,items,d0=1.6)=>n=>{const r=draw(n), H=+r.vb.split(' ')[3], b=bullets(n?24:30,H+14,items,n?44:88,{d0,gap:26});return {vb:n?slim(b.y-6):wide(b.y-6),s:r.s+b.s};};
 function brk(x1,x2,y,label,up=false,cls='note mid'){const d=up?-6:6;return `<path d="M${x1} ${y} v${d} H${x2} v${-d}" stroke="#6A5B47" fill="none"/>`+T((x1+x2)/2,y+(up?-12:22),label,cls);}
 
 /* ===== Part I · Anatomy ===== */
@@ -187,14 +214,14 @@ function scMap(n){
   if(!n){
     const y=140;
     let s=G('a-fade',0,dsDNA(36,604,y,INK,9)+T(31,y+2,'5′','mono end f10')+T(609,y+2,'3′','mono start f10')+T(31,y+16,'3′','mono end f10')+T(609,y+16,'5′','mono start f10'));
-    s+=G('a-pop',.3,box(62,y-6,44,21,PROM)+T(84,y-20,'−35','mono mid f12'));
-    s+=G('a-pop',.6,box(134,y-6,44,21,PROM)+T(156,y-20,'−10','mono mid f12'));
+    s+=G('a-pop',.3,box(62,y-6,44,21,PROMF)+T(84,y-20,'−35','mono mid f12'));
+    s+=G('a-pop',.6,box(134,y-6,44,21,PROMF)+T(156,y-20,'−10','mono mid f12'));
     s+=G('a-fade',.9,bend(196,y-8)+T(196,y-38,'+1','mono acc mid f13'));
     s+=G('a-fade',1.1,brk(62,200,y-58,'promoter',true,'lab mid'));
     s+=G('a-pop',1.5,box(234,y-6,36,21,SDC)+T(252,y+42,'RBS','lab mid')+T(252,y+58,'Shine–Dalgarno','note mid f12'));
-    s+=G('a-pop',1.9,arrowGene(286,y-8,226,25,CDS,'coding sequence'));
+    s+=G('a-pop',1.9,arrowGene(286,y-8,226,25,CDS,'coding sequence','lab mid f13'));
     s+=G('a-pop',2.1,box(286,y-8,22,25,STARTC,2)+T(297,y-20,'start','note mid f12')+T(297,y-34,'ATG','mono mid f12'));
-    s+=G('a-pop',2.3,box(480,y-8,22,25,STOPC,2)+T(491,y-20,'stop','note mid f12')+T(491,y-34,'TAA','mono mid f12'));
+    s+=G('a-pop',2.3,box(480,y-8,22,25,RFC,2)+T(491,y-20,'stop','note mid f12')+T(491,y-34,'TAA','mono mid f12'));
     s+=G('a-pop',2.6,termIcon(560,y-2,1.4)+T(560,y-38,'terminator','lab mid'));
     const my=y+92;
     s+=G('a-fade',3.0,wave(196,566,my)+T(190,my+4,'5′','mono end f12')+T(572,my+4,'3′','mono start f12')+T(168,my+4,'mRNA','note end'));
@@ -205,8 +232,8 @@ function scMap(n){
   }
   const y=86; const pts=[['−35',32],['−10',68],['+1',90],['RBS',111],['start codon',134],['coding sequence',200],['stop codon',268],['terminator',314]];
   let s=G('a-fade',0,dsDNA(20,340,y,INK,8)+T(17,y+2,'5′','mono end f10')+T(343,y+2,'3′','mono start f10'));
-  s+=G('a-pop',.3,box(22,y-6,24,20,PROM))+G('a-pop',.5,box(56,y-6,26,20,PROM))+G('a-fade',.7,bend(90,y-6,18,14));
-  s+=G('a-pop',.9,box(102,y-6,18,20,SDC))+G('a-pop',1.1,arrowGene(128,y-7,152,22,CDS,''))+G('a-pop',1.2,box(128,y-7,12,22,STARTC,2)+box(262,y-7,12,22,STOPC,2))+G('a-pop',1.4,termIcon(314,y-2,1.1));
+  s+=G('a-pop',.3,box(22,y-6,24,20,PROMF))+G('a-pop',.5,box(56,y-6,26,20,PROMF))+G('a-fade',.7,bend(90,y-6,18,14));
+  s+=G('a-pop',.9,box(102,y-6,18,20,SDC))+G('a-pop',1.1,arrowGene(128,y-7,152,22,CDS,''))+G('a-pop',1.2,box(128,y-7,12,22,STARTC,2)+box(262,y-7,12,22,RFC,2))+G('a-pop',1.4,termIcon(314,y-2,1.1));
   pts.forEach((p,i)=>s+=G('a-pop',(1.6+i*.08).toFixed(2),`<circle cx="${p[1]}" cy="${y-38}" r="8.5" fill="#2F5276"/>`+Tc(p[1],y-34.5,i+1,'#F3EDE0',10,'mono mid','600')+ln(p[1],y-29,p[1],y-10,'#6A5B47',.8)));
   const my=y+50;
   s+=G('a-fade',2.3,wave(90,318,my)+T(84,my+4,'5′','mono end f11')+T(324,my+4,'3′','mono start f11')+T(204,my+24,'mRNA: 5′ UTR · coding · 3′ UTR','note mid f12'));
@@ -219,8 +246,8 @@ function scPromoter(n){
   const P=n?{x1:22,x2:338,y:124,b35:[30,94],b10:[176,240],p1:290,bw:64,fs:12,sc:.95,H:336}:{x1:30,x2:610,y:124,b35:[80,168],b10:[330,418],p1:480,bw:88,fs:15,sc:1.25,H:348};
   const {y}=P;
   let s=G('a-fade',0,dsDNA(P.x1,P.x2,y,INK,9));
-  s+=G('a-pop',.3,box(P.b35[0],y-7,P.bw,23,PROM)+Tc((P.b35[0]+P.b35[1])/2,y+9,'TTGACA','#F3EDE0',P.fs,'mono mid','600')+T((P.b35[0]+P.b35[1])/2,y-16,'−35','mono mid f12'));
-  s+=G('a-pop',.6,box(P.b10[0],y-7,P.bw,23,PROM)+Tc((P.b10[0]+P.b10[1])/2,y+9,'TATAAT','#F3EDE0',P.fs,'mono mid','600')+T((P.b10[0]+P.b10[1])/2,y-16,'−10','mono mid f12'));
+  s+=G('a-pop',.3,box(P.b35[0],y-7,P.bw,23,PROMF)+Tc((P.b35[0]+P.b35[1])/2,y+9,'TTGACA',INK,P.fs,'mono mid','600')+T((P.b35[0]+P.b35[1])/2,y-16,'−35','mono mid f12'));
+  s+=G('a-pop',.6,box(P.b10[0],y-7,P.bw,23,PROMF)+Tc((P.b10[0]+P.b10[1])/2,y+9,'TATAAT',INK,P.fs,'mono mid','600')+T((P.b10[0]+P.b10[1])/2,y-16,'−10','mono mid f12'));
   s+=G('a-fade',.9,brk(P.b35[1]+4,P.b10[0]-4,y+26,'17 bp spacer (15–19)'));
   s+=G('a-fade',1.1,bend(P.p1,y-8,24,20)+T(P.p1,y-40,'+1','mono acc mid f13')+brk(P.b10[1]+4,P.p1-2,y+26,n?'≈7 bp':'≈7 bp to start'));
   const cx=(P.b35[0]+P.p1)/2+(n?6:10), cy=y-(n?52:60);
@@ -240,16 +267,16 @@ function scPromoter(n){
 
 function scOperator(n){
   const P=n?{x1:10,x2:350,r1:72,r2:200,b35:16,b10:66,bw:40,op:[104,148],p1:116,txt:328,H:322}:{x1:30,x2:610,r1:84,r2:220,b35:110,b10:200,bw:56,op:[250,320],p1:270,txt:600,H:336};
-  const row=(y,label)=>T(P.x1+2,y-48,label,'cname start')+dsDNA(P.x1,P.x2,y,INK,8)+box(P.b35,y-6,P.bw,20,PROM)+box(P.b10,y-6,P.bw,20,PROM)+box(P.op[0],y-6,P.op[1]-P.op[0],20,OPC)+T((P.op[0]+P.op[1])/2,y+34,'operator','note mid f12')+bend(P.p1,y-6,16,14);
+  const row=(y,label)=>T(P.x1+2,y-48,label,'cname start')+dsDNA(P.x1,P.x2,y,INK,8)+box(P.b35,y-6,P.bw,20,PROMF)+box(P.b10,y-6,P.bw,20,PROMF)+box(P.op[0],y-6,P.op[1]-P.op[0],20,OPC)+T((P.op[0]+P.op[1])/2,y+34,'operator','note mid f12')+bend(P.p1,y-6,16,14);
   const rep=(cx,cy)=>`<g class="tint"><ellipse cx="${cx-12}" cy="${cy}" rx="16" ry="12" fill="${REP}" stroke="${INK}"/><ellipse cx="${cx+12}" cy="${cy}" rx="16" ry="12" fill="${REP}" stroke="${INK}"/></g>`;
   let s=G('a-fade',0,row(P.r1,'Repressed'));
   const oc=(P.op[0]+P.op[1])/2;
   s+=G('a-drop',.5,rep(oc,P.r1-14)+T(oc+(n?36:40),P.r1-24,'repressor','note start f12'));
-  s+=G('a-pop',.9,rnap((P.b35+P.b10+P.bw)/2,P.r1-22,n?.9:1.1,true))+G('a-pop',1.3,mark(P.p1+(n?54:70),P.r1+4,false));
+  s+=G('a-pop',.9,rnap((P.b35+P.b10+P.bw)/2,P.r1-22,n?.9:1.1,true)+inh(oc-(n?27:29),P.r1-18,(P.b35+P.b10+P.bw)/2+(n?33:40),P.r1-18))+G('a-pop',1.3,mark(P.p1+(n?54:70),P.r1+4,false));
   s+=G('a-fade',1.6,row(P.r2,'Induced'));
   s+=G('a-fade',1.9,`<g class="a-out" style="--d:2.4s;--dx:0px;--dy:-26px">${rep(oc,P.r2-14)}<circle cx="${oc-12}" cy="${P.r2-26}" r="4" fill="#E0B84A" stroke="${INK}"/><circle cx="${oc+12}" cy="${P.r2-26}" r="4" fill="#E0B84A" stroke="${INK}"/></g>`+T(oc,P.r2-44,'+ inducer','note mid f12'));
   s+=G('a-slow',2.8,rnap(P.op[1]+(n?60:120),P.r2-22,n?.9:1.1,false),`--dx:${-(P.op[1]+(n?60:120)-(P.b35+P.b10+P.bw)/2)}px`)+G('a-fade',3.6,wave(P.p1,P.op[1]+(n?30:90),P.r2-6,MR,2.2));
-  s+=G('a-fade',3.8,T(n?180:320,P.H-14,n?'Activators contact αCTD or σ⁴; LacI loops O1–O2/O3':'Activators recruit RNAP via αCTD or σ⁴; tetrameric repressors (LacI) loop auxiliary operators','note mid f12'));
+  s+=G('a-fade',3.8,T(n?180:320,P.H-14,n?'Activators contact αCTD or σ₄; LacI loops O1–O2/O3':'Activators recruit RNAP via αCTD or σ region 4; tetrameric repressors (LacI) loop auxiliary operators','note mid f12'));
   return {vb:n?slim(P.H):wide(P.H),s};
 }
 
@@ -270,7 +297,7 @@ function scRBS(n){
     +T(X(6),y2+(n?24:30),n?'3′ end of 16S rRNA (30S)':'3′ end of 16S rRNA, in the 30S subunit','note mid f12'));
   const ty=y2+(n?72:86);
   s+=G('a-drop',2.4,`<path d="M${X(17)} ${y+8} V${ty-34}" stroke="${STARTC}" stroke-width="2" stroke-dasharray="3 3"/>`+box(X(17)-dx*1.5,ty-34,dx*3,22,'#D9CDB2')+Tc(X(17),ty-19,'UAC','#3A2E22',n?11:13,'mono mid','600')
-    +T(X(17)+dx*1.5+6,ty-19,'fMet-tRNA','note start f12'));
+    +T(X(17)+dx*1.5+6,ty-19,n?'fMet-tRNA':'initiator fMet-tRNA','note start f12')+T(X(17)-dx*1.5-6,ty-19,'anticodon 3′→5′','note end f12'));
   s+=G('a-fade',3.1,T(n?180:320,ty+(n?14:18),n?'Base-pairing positions AUG in the P site':'Base-pairing positions the AUG in the ribosome’s P site; then the 50S joins','lab mid')
     +T(n?180:320,ty+(n?34:38),n?'Leaderless (no SD): 9% <i>S. pneumoniae</i>, ≈26% <i>M. tb</i>':'Leaderless mRNAs (no 5′ UTR): 9% of operons in <i>S. pneumoniae</i> D39; ≈26% in <i>M. tuberculosis</i>','note mid f12'));
   return {vb:n?slim(ty+48):wide(ty+54),s};
@@ -278,19 +305,21 @@ function scRBS(n){
 
 const CODONS=[['AUG','Met','M'],['GCU','Ala','A'],['AAA','Lys','K'],['GAC','Asp','D'],['CUG','Leu','L'],['UUC','Phe','F'],['GGU','Gly','G'],['UAA','stop','']];
 function scCDS(n){
-  const per=n?40:66, x0=n?20:46, y=n?150:164, fs=n?12:16;
-  let s=T(x0-4,y,'5′','mono end f12')+T(x0+CODONS.length*per+4,y,'3′','mono start f12');
+  const per=n?40:66, x0=n?20:46, y=n?158:176, fs=n?12:16;
+  let s=T(x0-4,y,'5′','mono end f12')+T(x0+CODONS.length*per+(n?4:12),y,'3′','mono start f12');
   CODONS.forEach((c,i)=>{const x=x0+i*per, last=i===CODONS.length-1;
-    s+=`<rect x="${x+2}" y="${y-fs-4}" width="${per-4}" height="${fs+10}" rx="3" fill="${last?STOPC:i===0?STARTC:(i%2?CDS:'#6F8BA8')}" opacity="${last||i===0?.22:.14}"/>`+Tc(x+per/2,y,c[0],last?STOPC:i===0?STARTC:INK,fs,'mono mid','600');
+    s+=`<rect x="${x+2}" y="${y-fs-4}" width="${per-4}" height="${fs+10}" rx="3" fill="${last?RFC:i===0?STARTC:(i%2?CDS:'#C9BFAB')}" opacity="${last?.55:i===0?.22:.45}"/>`+Tc(x+per/2,y,c[0],last?STOPN:i===0?STARTC:INK,fs,'mono mid','600');
     s+=T(x+per/2,y+(n?20:24),c[1],'note mid f12');});
   s=G('a-fade',0,s);
-  const steps=CODONS.length-1, rx=x0+per*1, ry=y-fs-2;
-  s+=G('a-slow',.6,`<g opacity=".85">${ribo(x0+per*(CODONS.length-1),ry-(n?10:14),n?1.1:1.5)}</g>`,`--dx:${-(per*(CODONS.length-2))}px`);
-  let beads='';for(let i=0;i<7;i++){beads+=G('a-pop',(.6+i*.32).toFixed(2),`<circle cx="${(n?40:80)+i*(n?18:24)}" cy="${n?48:50}" r="${n?7:9}" fill="${['#4F7A3F','#3E5F82','#7D4A98','#C17A2C','#2E7D78','#8C6D46','#5E7F7A'][i]}" stroke="${INK}" class="tint"/>`+Tc((n?40:80)+i*(n?18:24),(n?52:54),CODONS[i][2],'#F3EDE0',n?8:10,'mono mid','600'));}
+  const steps=CODONS.length-1, ry=y-fs-2;
+  /* ribosome over codons 6 to 8 at the end: E on the left (5′ side), then P, then A; stop codon in A */
+  const rcx=x0+per*6.5, rk=n?1.3:1.55, slot=(k,t)=>`<rect x="${FX(rcx+k*per-(n?9:12))}" y="${y-fs-(n?34:42)}" width="${n?18:24}" height="${n?22:28}" rx="3" fill="#D9CDB2" stroke="${INK}" stroke-width=".8"/>`+Tc(FX(rcx+k*per),y-fs-(n?19:23),t,INK,12,'mono mid','600');
+  s=G('a-slow',.6,`<ellipse cx="${rcx}" cy="${y-fs-(n?24:30)}" rx="${FX(per*(rk-.08))}" ry="${n?22:30}" fill="${RIB2}" stroke="${INK}" class="tint"/><ellipse cx="${rcx}" cy="${y-(n?5:6)}" rx="${FX(per*rk)}" ry="${n?14:18}" fill="${RIB1}" stroke="${INK}" class="tint"/>`+slot(-1,'E')+slot(0,'P')+slot(1,'A'),`--dx:${-(per*6)}px`)+s;
+  let beads='';for(let i=0;i<7;i++){beads+=G('a-pop',(.6+i*.32).toFixed(2),`<circle cx="${(n?40:80)+i*(n?18:24)}" cy="${n?48:50}" r="${n?7:9}" fill="${['#A9C49A','#A9C4DC','#C9A9D6','#E0C88A','#9DB4AE','#E7DEC9','#D8D2C2'][i]}" stroke="${INK}" class="tint"/>`+Tc((n?40:80)+i*(n?18:24),(n?52:54),CODONS[i][2],INK,n?8:10,'mono mid','600'));}
   s+=beads+G('a-fade',.4,T(n?14:40,n?24:22,n?'growing polypeptide (N → C)':'growing polypeptide, N-terminus first','note start f12'));
-  s+=G('a-pop',3.2,box(x0+per*7+per/2-(n?16:22),ry-(n?44:58),n?32:44,18,STOPC)+Tc(x0+per*7+per/2,ry-(n?31:45),'RF','#F3EDE0',11,'mono mid','600')+T(x0+per*7+per/2,ry-(n?50:64),'release factor','note mid f12'));
+  s+=G('a-pop',3.2,box(x0+per*7+per/2-(n?16:22),ry-(n?66:84),n?32:44,18,RFC)+Tc(x0+per*7+per/2,ry-(n?53:71),'RF',INK,11,'mono mid','600')+T(x0+per*7+per/2+(n?16:22),ry-(n?72:90),'release factor','note end f12'));
   s+=G('a-fade',3.6,n?T(180,y+50,'RF1: UAA/UAG · RF2: UAA/UGA','lab mid')+T(180,y+70,'<i>E. coli</i> starts: AUG ≈83%, GUG ≈14%, UUG ≈3%','note mid f12')
-    :T(320,y+54,'RF1 reads UAA/UAG; RF2 reads UAA/UGA — no tRNA matches a stop codon','lab mid')+T(320,y+74,'<i>E. coli</i> starts: AUG ≈83%, GUG ≈14%, UUG ≈3% (all initiated with fMet)','note mid f12'));
+    :T(320,y+54,'RF1 reads UAA/UAG; RF2 reads UAA/UGA; no tRNA matches a stop codon','lab mid')+T(320,y+74,'<i>E. coli</i> starts: AUG ≈83%, GUG ≈14%, UUG ≈3% (all initiated with fMet)','note mid f12'));
   return {vb:n?slim(y+84):wide(y+90),s};
 }
 
@@ -321,9 +350,9 @@ function scTerm(n){
 function lacMap(n,y,opts={}){
   const P=n?{x1:10,x2:350,p:20,o:44,z:[64,164],yy:[168,238],a:[242,302],t:322,h:22}:{x1:20,x2:620,p:40,o:84,z:[120,330],yy:[334,470],a:[474,566],t:592,h:26};
   const dim=opts.dim||{}, lbl=opts.lbl||['lacZ','lacY','lacA'];
-  let s=dsDNA(P.x1,P.x2,y,INK,8)+box(P.p,y-6,P.o-P.p-4,20,PROM)+box(P.o,y-6,n?16:30,20,OPC)+bend(P.p+6,y-6,16,12)
+  let s=dsDNA(P.x1,P.x2,y,INK,8)+box(P.p,y-6,P.o-P.p-4,20,PROMF)+box(P.o,y-6,n?16:30,20,OPC)+bend(P.p+6,y-6,16,12)
     +T((P.p+P.o)/2-2,y+34,'P','mono mid f12')+T(P.o+(n?8:15),y+34,'O','mono mid f12');
-  [[P.z,CDS,lbl[0]],[P.yy,'#5B7B40',lbl[1]],[P.a,'#7D4A98',lbl[2]]].forEach(([r,c,l],i)=>{s+=`<g style="opacity:${dim[i]?'.3':'1'}">${arrowGene(r[0],y-(P.h-8)/2-4,r[1]-r[0],P.h,c,l)}</g>`;});
+  [[P.z,CDS,lbl[0]],[P.yy,GENB,lbl[1]],[P.a,GENC,lbl[2]]].forEach(([r,c,l],i)=>{s+=`<g style="opacity:${dim[i]?'.3':'1'}">${arrowGene(r[0],y-(P.h-8)/2-4,r[1]-r[0],P.h,c,l)}</g>`;});
   s+=termIcon(P.t,y-2,n?1:1.3);
   return {s,P};
 }
@@ -337,7 +366,7 @@ function scOperon(n){
   s+=G('a-fade',1.9,T(rbs[0]+(n?5:7),my+28,'RBS','note mid f12')+T(rbs[1]+(n?5:7),my+28,'RBS','note mid f12')+T(rbs[2]+(n?5:7),my+28,'RBS','note mid f12'));
   const prot=n?[['β-gal',(P.z[0]+P.z[1])/2],['permease',(P.yy[0]+P.yy[1])/2],['acetylase',(P.a[0]+P.a[1])/2]]:[['β-galactosidase',(P.z[0]+P.z[1])/2],['permease',(P.yy[0]+P.yy[1])/2],['transacetylase',(P.a[0]+P.a[1])/2]];
   const py=my+(n?70:80);
-  prot.forEach((p,i)=>s+=G('a-pop',(2.3+i*.25).toFixed(2),ribo(p[1],my-2,n?.8:1)+`<path d="M${p[1]} ${my+16} V${py-24}" class="arrow"/>`+`<circle cx="${p[1]}" cy="${py-10}" r="${n?9:11}" fill="${[CDS,'#5B7B40','#7D4A98'][i]}" stroke="${INK}" class="tint"/>`+T(p[1],py+12,p[0],'lab mid '+(n?'f13':''))));
+  prot.forEach((p,i)=>s+=G('a-pop',(2.3+i*.25).toFixed(2),ribo(p[1],my-2,n?.8:1)+`<path d="M${p[1]} ${my+16} V${py-24}" class="arrow"/>`+`<circle cx="${p[1]}" cy="${py-10}" r="${n?9:11}" fill="${[CDS,GENB,GENC][i]}" stroke="${INK}" class="tint"/>`+T(p[1],py+12,p[0],'lab mid '+(n?'f13':''))));
   s+=G('a-fade',3.2,T(n?180:320,py+(n?36:40),n?'One promoter, one mRNA, three proteins':'One promoter, one polycistronic mRNA, three proteins','lab mid')
     +T(n?180:320,py+(n?56:60),n?'Many operons add internal TSSs & partial terminators':'Many bacterial operons are complex, with internal promoters and partial terminators (sub-operons)','note mid f12'));
   return {vb:n?slim(py+70):wide(py+76),s};
@@ -358,6 +387,87 @@ function scCoupled(n){
   return {vb:n?slim(y+94):wide(y+84),s};
 }
 
+/* ===== The 5′ leader as a sensor: B. subtilis thiamine (TPP) riboswitch, transcription termination ===== */
+const LEAD=['No TPP','TPP bound'];let leadSel=1;
+function scLeader(n){
+  const on=leadSel===0, X=v=>n?16+(v-30)*.565:v, y=n?120:128, dy=y+(n?56:62), L=X(30), R=X(610);
+  const g0=X(420), g1=X(600), ap=X(120), at=X(250), te=X(330);
+  let s=G('a-fade',0,dsDNA(L,R,dy,INK,8)+box(X(40),dy-6,n?22:36,20,PROMF)+bend(X(88),dy-6,14,12)
+    +arrowGene(g0,dy-9,g1-g0,26,CDS,n?'genes':'thiamine genes')+T(X(40)+(n?11:18),dy+30,'P','mono mid f12'));
+  if(on){
+    s+=G('a-fade',.3,wave(X(88),ap,y)+hairpin(ap,y,22,14)+wave(ap+14,at,y)+hairpin(at,y,44,16)+wave(at+16,X(480)-26,y)
+      +`<path d="M${FX(X(480)-28)} ${y} Q${FX(X(480)-8)} ${y} ${FX(X(480)-6)} ${dy-6}" stroke="${MR}" stroke-width="2.4" fill="none"/>`);
+    s+=G('a-pop',.6,rnap(X(480),dy+4,n?.75:1,false)+mark(X(480)+(n?36:48),dy-26,true,10));
+    s+=G('a-fade',.9,T(ap+7,y-(n?42:44),n?'aptamer':'aptamer, empty','note mid f12')+T(at+8,y-(n?66:68),'antiterminator','note mid f12')
+      +T(R,y-(n?22:18),n?'reads on':'polymerase reads on into the genes','note end f12'));
+  }else{
+    s+=G('a-fade',.3,wave(X(88),ap-6,y)+hairpin(ap-6,y,34,12)+`<path d="M${FX(ap+6)} ${y} h8" stroke="${MR}" stroke-width="2.6"/>`+hairpin(ap+14,y,34,12)+wave(ap+26,te,y)+hairpin(te,y,44,14)
+      +Tc(te+16,y+4,'UUUUU',MR,12,'mono start','600'));
+    s+=G('a-pop',.6,`<path d="M${FX(ap+10)} ${y-32} l9 9 l-9 9 l-9 -9 z" fill="${SIG}" stroke="${INK}"/>`)+T(ap+10,y-(n?52:54),n?'TPP':'TPP in the folded aptamer','note mid f12');
+    s+=G('a-fade',.9,T(te+7,y-(n?66:68),'terminator','note mid f12')+rnap(te+(n?28:56),dy-(n?20:20),n?.65:.9,false)+mark(te+(n?28:56),dy+4,false,9)
+      +T(te+(n?56:94),dy-(n?20:22),n?'released':'polymerase released','note start f12'));
+  }
+  s+=G('a-fade',.2,T(X(88)-6,y+4,'5′','mono end f12')+T(n?180:320,dy+(n?52:50),on?'Vitamin scarce: the genes are transcribed':n?'Vitamin plentiful: stop in the leader':'Vitamin plentiful: transcription stops in the leader','lab mid'));
+  return {vb:n?slim(dy+66):wide(dy+64),s};
+}
+/* ===== Anatomy of a small RNA ===== */
+const SRNAS=[
+ {k:'RyhB (E. coli)',name:'RyhB',tgt:'sodB',hfq:1},
+ {k:'csRNAs (S. pneumoniae)',name:'csRNA',tgt:'comC',hfq:0}];
+let srnaSel=0;
+function scSRNA(n){
+  const c=SRNAS[srnaSel], X=v=>n?16+(v-30)*.565:v, y=n?100:104, L=X(40), R=X(606);
+  const a=X(300), b=X(420), y2=y+17, yb=y+(n?88:84);
+  let s=G('a-fade',0,wave(L,X(480),y)+arrowGene(X(480),y-11,X(600)-X(480),22,CDS,c.tgt)+T(L-4,y+4,'5′','mono end f12')
+    +box(X(330),y-8,n?16:26,16,SDC,2)+box(X(392),y-8,n?14:20,16,STARTC,2)
+    +T(X(330)+(n?5:13),y-15,'RBS','mono '+(n?'end':'mid')+' f12')+T(X(392)+(n?9:10),y-15,'AUG','mono '+(n?'start':'mid')+' f12')+T(L,y-16,n?'mRNA 5′ UTR':'target mRNA, 5′ UTR','note start f12'));
+  let rg='';for(let x=a+3;x<b;x+=n?6:8)rg+=`M${FX(x)} ${y+4} v10`;
+  /* the sRNA runs antiparallel: its 5′ end lies to the right */
+  const hx=X(150), hw=14;
+  s+=G('a-drop',.5,`<path d="${rg}" stroke="${INK}" stroke-width=".9" opacity=".6"/>`+wave(a,b,y2+1,RHO,2.6,2.5)
+    +`<path d="M${FX(a)} ${y2+1} C ${FX(a-24)} ${y2+1}, ${FX(a-10)} ${yb}, ${FX(a-40)} ${yb} H${FX(hx+hw)}" stroke="${RHO}" stroke-width="2.6" fill="none"/>`
+    +hairpin(hx,yb,30,hw,RHO)+Tc(hx-3,yb+4,n?'UUUU':'UUUUUUU',RHO,12,'mono end','600')
+    +T(b+6,y2+7,'5′','mono start f12')+T(hx-(n?42:66),yb+4,'3′','mono end f12'));
+  s+=G('a-fade',.9,T((a+b)/2+(n?32:14),y2+(n?20:22),n?'seed pairs here':'seed pairs with the mRNA','note mid f12')+T(hx+7,yb+20,'terminator, U-tail','note mid f12')
+    +T(n?X(330):X(330),yb+4,c.name,'cname start'));
+  if(c.hfq)s+=G('a-pop',1.2,rho(X(235),yb,n?.95:1.15).split(RHO).join(PAPER)+T(X(235)+(n?14:0),yb+36,n?'Hfq':'Hfq binds AU-rich RNA','note mid f12'))
+    +G('a-pop',1.6,`<text x="${FX(X(450))}" y="${y+6}" class="mid" style="fill:${STOPC};font-size:18px">✂</text>`+T(X(450)+(n?0:6),y+(n?-34:-34),n?'RNase E':'RNase E degrades both','note '+(n?'start':'start')+' f12'));
+  else s+=G('a-fade',1.2,T(X(235)+(n?16:0),yb+(n?38:38),n?'no Hfq: Cbf1 trims the 3′ end':'no Hfq here: Cbf1 trims and stabilises the 3′ end','note mid f12'));
+  /* 30S subunit kept off */
+  const sx=X(360), sy=n?26:24;
+  s+=G('a-pop',1.4,`<ellipse cx="${FX(sx)}" cy="${sy}" rx="${n?26:32}" ry="12" fill="${RIB1}" stroke="${INK}" class="tint"/>`+Tc(FX(sx),sy+4,'30S',INK,12,'mono mid','600')+inh(sx,y-10,sx,sy+17)
+    +T(sx+(n?32:40),sy+4,n?'kept off':'cannot bind the masked site','note start f12'));
+  return {vb:n?slim(yb+52):wide(yb+50),s};
+}
+/* ===== Operon architecture: internal promoters and terminators ===== */
+function scArch(n){
+  const X=v=>n?14+(v-20)*.553:v, y=n?70:74, L=X(20), R=X(620);
+  const g=[[84,196,CDS,'A'],[206,318,GENB,'B'],[366,466,GENC,'C'],[476,576,'#9DB4AE','D']];
+  let s=G('a-fade',0,dsDNA(L,R,y,INK,8)+box(X(36),y-6,n?16:26,20,PROMF)+bend(X(44),y-6,14,12)+T(X(44)+(n?0:4),y-34,'P1','mono mid f12')
+    +g.map(q=>arrowGene(X(q[0]),y-9,X(q[1])-X(q[0]),26,q[2],q[3])).join('')
+    +termIcon(X(328),y-2,n?.8:1)+T(X(328),y+32,n?'leaky':'leaky terminator','note mid f12')
+    +box(X(340),y-6,n?11:18,20,PROMF)+bend(X(348),y-6,n?24:20,12)+T(X(348)+(n?-4:0),y-(n?36:34),'P2','mono '+(n?'start':'mid')+' f12')+termIcon(X(594),y-2,n?.9:1.2));
+  const t=[[44,592,'full-length, from P1'],[44,326,'short, stops at the leaky terminator'],[348,592,'internal, from P2']];
+  t.forEach((q,i)=>{const yy=y+62+i*(n?38:34);s+=G('a-fade',(.6+i*.35).toFixed(2),wave(X(q[0]),X(q[1]),yy)+T(X(q[0])-4,yy+4,'5′','mono end f12')
+    +T(q[0]>100?X(q[0]):X(q[0]),yy+18,n&&i===1?'short, from P1':q[2],'note start f12'));});
+  const ye=y+62+2*(n?38:34)+44;
+  s+=G('a-fade',1.8,T(n?180:320,ye,n?'One set of genes, three transcripts':'One set of genes, three transcripts: C and D can outrun A and B','lab mid'));
+  return {vb:n?slim(ye+14):wide(ye+14),s};
+}
+/* ===== Three species, three rule books ===== */
+function scSpecies(n){
+  const rows=[['Polymerase and ribosome','coupled in many genes; NusG can bridge the two','polymerase runs about twice as fast as the first ribosome','coupling cannot matter for Rho, because there is none'],
+   ['Rho','essential','present but dispensable; acts at selected sites','absent; all mapped terminators are intrinsic'],
+   ['Early stop codon in an operon','strongly polar, through Rho','no Rho polarity in <i>lacZ</i> or in 8 pseudogenes tested','no Rho polarity possible; RNA decay and coupling still can act'],
+   ['Hfq','the main small-RNA chaperone','present; loss has little effect on growth','absent, yet at least 112 small RNAs are made'],
+   ['Main endonuclease of mRNA decay','RNase E','RNase Y; no RNase E','has RNase Y; no RNase E'],
+   ['Promoters','−35 and −10 hexamers, 17 bp apart; a TG extension can stand in for −35','σA, same hexamers','extended −10 (TG) common: 22 of 36 surveyed']];
+  let t;
+  if(n)t=wtable(n,['Feature','<i>Ec</i>, <i>Bs</i> and <i>Sp</i>'],rows.flatMap(r=>[[r[0],'<i>Ec</i>: '+r[1]],['','<i>Bs</i>: '+r[2]],['','<i>Sp</i>: '+r[3]]]),[[12,15],[124,36]],{y0:28,R:354});
+  else t=wtable(n,['Feature','<i>E. coli</i>','<i>B. subtilis</i>','<i>S. pneumoniae</i>'],rows,[[24,18],[150,23],[306,24],[470,24]],{y0:30,R:620});
+  return {vb:n?slim(t.y+12):wide(t.y+2),s:t.s+(n?G('a-fade',.6,T(12,t.y+2,'<i>Ec</i> E. coli, <i>Bs</i> B. subtilis, <i>Sp</i> S. pneumoniae','note start f12')):'')};
+}
+
 /* ===== Part III · Polar effects ===== */
 function scPolar(n){
   const groups=[['Wild type',[100,100,100]],['Nonsense early in <i>lacZ</i>',[0,8,10]]];
@@ -367,9 +477,9 @@ function scPolar(n){
     s+=G('a-fade',(gi*.8).toFixed(1),T(ox+P.gw/2-(n?4:0),P.top-24,g[0],'cname mid '+(n?'f15':'')));
     ['Z','Y','A'].forEach((nm,i)=>{const v=g[1][i],x=ox+i*(P.bw+P.gap)+(n?4:20),h=(P.base-P.top)*v/100;
       s+=`<rect x="${x}" y="${P.top}" width="${P.bw}" height="${P.base-P.top}" rx="3" fill="${GREY}" opacity=".35"/>`;
-      s+=G('a-grow',(gi*.8+.3+i*.15).toFixed(2),`<rect x="${x}" y="${(P.base-h).toFixed(1)}" width="${P.bw}" height="${h.toFixed(1)}" rx="3" fill="${[CDS,'#5B7B40','#7D4A98'][i]}" stroke="${INK}" class="tint"/>`);
+      s+=G('a-grow',(gi*.8+.3+i*.15).toFixed(2),`<rect x="${x}" y="${(P.base-h).toFixed(1)}" width="${P.bw}" height="${h.toFixed(1)}" rx="3" fill="${[CDS,GENB,GENC][i]}" stroke="${INK}" class="tint"/>`);
       s+=T(x+P.bw/2,P.base+18,'<i>lac'+nm+'</i>','mono mid f12')+G('a-fade',(gi*.8+.8).toFixed(1),T(x+P.bw/2,P.base-h-6,v+'%','mono mid f11'));
-      if(gi===1&&i===0)s+=G('a-pop',1.4,mark(x+P.bw/2,P.base-16,false,10));});
+      if(gi===1&&i===0)s+=G('a-pop',1.4,mark(x+P.bw/2,P.base-34,false,10));});
     s+=ln(ox+(n?-2:14),P.base,ox+(n?3*(P.bw+P.gap)+2:3*(P.bw+P.gap)+26),P.base,'#6A5B47',1.4);});
   s+=G('a-fade',2.0,T(n?180:320,P.H-30,n?'<i>lacY</i> and <i>lacA</i> fall, though their DNA is intact':'<i>lacY</i> and <i>lacA</i> fall, although their own DNA is untouched','lab mid')
     +T(n?180:320,P.H-10,n?'Gradient of polarity (Newton et al., 1965)':'Gradient of polarity depends on distance to the <i>lacZ</i>–<i>lacY</i> boundary (Newton et al., 1965)','note mid f12'));
@@ -380,7 +490,7 @@ function scRho(n){
   const y=n?70:80, L=lacMap(n,y,{dim:{1:true,2:true}}), P=L.P;
   let s=G('a-fade',0,L.s);
   const stopx=P.z[0]+(P.z[1]-P.z[0])*(n?.3:.3);
-  s+=G('a-pop',.4,`<path d="M${stopx} ${y-18} v34" stroke="${STOPC}" stroke-width="2.4"/>`+Tc(stopx,y-22,'UAG','#A4473A',n?11:12,'mono mid','600'));
+  s+=G('a-pop',.4,`<path d="M${stopx} ${y-18} v34" stroke="${STOPC}" stroke-width="2.4"/>`+Tc(stopx,y-22,'TAG','#A4473A',n?11:12,'mono mid','600'));
   const my=y+(n?60:70), rnapx=P.yy[0]-(n?12:16);
   s+=G('a-fade',.8,wave(P.p+16,rnapx-26,my)+T(P.p+12,my+4,'5′','mono end f11'));
   s+=G('a-pop',.6,rnap(rnapx,y+4,n?.8:1,false)+`<path d="M${rnapx-26} ${my} Q${rnapx-12} ${my} ${rnapx-8} ${y+16}" stroke="${MR}" stroke-width="2.2" fill="none"/>`);
@@ -416,8 +526,8 @@ function scInsert(n){
 function scCoupling(n){
   const P=n?{x1:14,x2:346,r1:96,r2:236,ax:[14,170],bx:[196,346],hp:188,H:346}:{x1:30,x2:610,r1:104,r2:244,ax:[30,310],bx:[340,610],hp:326,H:354};
   const row=(y,title,open)=>{
-    let s=T(P.x1,y-62,title,'cname start')+`<rect x="${P.ax[0]}" y="${y+12}" width="${P.ax[1]-P.ax[0]}" height="6" rx="2" fill="${CDS}" opacity=".5"/>`+T((P.ax[0]+P.ax[1])/2,y+34,'gene A','mono mid f11')
-      +`<rect x="${P.bx[0]}" y="${y+12}" width="${P.bx[1]-P.bx[0]}" height="6" rx="2" fill="#5B7B40" opacity=".5"/>`+T((P.bx[0]+P.bx[1])/2,y+34,'gene B','mono mid f11');
+    let s=T(P.x1,y-62,title,'cname start')+`<rect x="${P.ax[0]}" y="${y+12}" width="${P.ax[1]-P.ax[0]}" height="6" rx="2" fill="${CDS}"/>`+T((P.ax[0]+P.ax[1])/2,y+34,'gene A','mono mid f11')
+      +`<rect x="${P.bx[0]}" y="${y+12}" width="${P.bx[1]-P.bx[0]}" height="6" rx="2" fill="${GENB}"/>`+T((P.bx[0]+P.bx[1])/2,y+34,'gene B','mono mid f11');
     if(open){s+=wave(P.x1,P.x2,y)+`<rect x="${P.hp-10}" y="${y-8}" width="20" height="16" rx="2" fill="${SDC}" stroke="${INK}" stroke-width=".8"/>`;}
     else{s+=wave(P.x1,P.hp-12,y)+hairpin(P.hp-12,y,34,24)+wave(P.hp+12,P.x2,y)+`<rect x="${P.hp-16}" y="${y-30}" width="8" height="14" rx="2" fill="${SDC}" stroke="${INK}" stroke-width=".6"/>`;}
     return s;};
@@ -433,10 +543,10 @@ function scCoupling(n){
 
 function abcMap(n,y,opt={}){
   const P=n?{x1:10,x2:350,p:20,A:[44,160],B:[170,250],C:[260,330],t:342,h:22}:{x1:20,x2:620,p:40,A:[84,300],B:[314,446],C:[460,580],t:600,h:26};
-  let s=dsDNA(P.x1,P.x2,y,INK,8)+box(P.p,y-6,(n?18:34),20,PROM)+bend(P.p+5,y-6,14,10);
+  let s=dsDNA(P.x1,P.x2,y,INK,8)+box(P.p,y-6,(n?18:34),20,PROMF)+bend(P.p+5,y-6,14,10);
   s+=`<g style="opacity:${opt.dimA?'.25':'1'}">${arrowGene(P.A[0],y-(P.h-8)/2-4,P.A[1]-P.A[0],P.h,CDS,'gene A')}</g>`;
   if(opt.dimA)s+=`<rect x="${P.A[0]}" y="${y-(P.h-8)/2-6}" width="${P.A[1]-P.A[0]}" height="${P.h+4}" fill="none" stroke="${STOPC}" stroke-dasharray="4 3"/>`+T((P.A[0]+P.A[1])/2,y-18,'deleted','note mid f12');
-  s+=arrowGene(P.B[0],y-(P.h-8)/2-4,P.B[1]-P.B[0],P.h,'#5B7B40','B')+arrowGene(P.C[0],y-(P.h-8)/2-4,P.C[1]-P.C[0],P.h,'#7D4A98','C')+termIcon(P.t,y-2,n?.9:1.2);
+  s+=arrowGene(P.B[0],y-(P.h-8)/2-4,P.B[1]-P.B[0],P.h,GENB,'B')+arrowGene(P.C[0],y-(P.h-8)/2-4,P.C[1]-P.C[0],P.h,GENC,'C')+termIcon(P.t,y-2,n?.9:1.2);
   return {s,P};
 }
 function cassette(cx,y,iw,kind){
@@ -449,7 +559,7 @@ function cassette(cx,y,iw,kind){
 }
 function exprBars(n,vals,top,base,d0=.3){
   const nums=vals.filter(v=>typeof v==='number'), over=Math.max(100,...nums)>100, max=over?400:100;
-  const bw=n?62:88, gap=n?40:70, x0=n?44:150, cols=[CDS,'#5B7B40','#7D4A98'], xe=x0+3*bw+2*gap;
+  const bw=n?62:88, gap=n?40:70, x0=n?44:150, cols=[CDS,GENB,GENC], xe=x0+3*bw+2*gap;
   let s='';
   vals.forEach((v,i)=>{const x=x0+i*(bw+gap);
     s+=`<rect x="${x}" y="${top}" width="${bw}" height="${base-top}" rx="3" fill="${GREY}" opacity=".35"/>`;
@@ -466,27 +576,27 @@ function exprBars(n,vals,top,base,d0=.3){
 const MUTS=[
  {k:'wt',label:'Wild type',v:[100,100,100],text:'All three genes are transcribed on one polycistronic mRNA and translated from their own RBSs.'},
  {k:'mis',label:'Missense',v:['made, inactive',100,100],pos:.7,text:'Gene A’s protein is full-length but inactive. Ribosomes still track behind RNAP: no polar effect.'},
- {k:'ens',label:'Early nonsense',v:['truncated',8,10],pos:.15,text:'Ribosomes drop off early, freeing NusG and exposing bare RNA for Rho: strongly polar (Newton et al., 1965).'},
+ {k:'ens',label:'Early nonsense',v:['truncated',8,10],pos:.15,text:'Ribosomes drop off early, freeing NusG and exposing bare RNA for Rho: strongly polar in <i>E. coli</i> (Newton et al., 1965). <i>S. pneumoniae</i> has no Rho.'},
  {k:'lns',label:'Late nonsense',v:['truncated',75,80],pos:.9,text:'Ribosomes translate nearly to the end of gene A, leaving little bare RNA before B: weakly polar.'},
  {k:'rho',label:'Early nonsense, rho mutant',v:['truncated',65,65],pos:.15,text:'With <i>rho</i> impaired (classic <i>suA</i> suppressor), RNAP reads past the bare stretch: polarity is largely relieved.'},
  {k:'tn',label:'Insertion with terminator',v:['disrupted',2,2],pos:.45,text:'The cassette’s intrinsic terminator stops RNAP inside gene A, silencing B and C even without Rho.'},
  {k:'del',label:'In-frame deletion',v:['deleted',100,100],text:'Gene A is removed cleanly in-frame (e.g. markerless deletion); downstream RBS and spacing stay intact: non-polar.'},
  {k:'cas',label:'Non-polar cassette',v:['disrupted',90,90],pos:.45,text:'A promoter-matched, terminator-less marker allows read-through into B and C: little or no polar effect.'},
  {k:'out',label:'Cassette, read-out promoter',v:['disrupted',380,340],pos:.45,text:'The cassette’s outward-facing promoter drives constitutive overexpression of B and C, bypassing native regulation.'},
- {k:'anti',label:'Backwards cassette in B',v:[30,'disrupted',75],pos:.5,gene:'B',text:'The reversed cassette in gene B drives antisense transcription across gene A: RNAP collisions and RNase III duplex cleavage lower A.'}];
+ {k:'anti',label:'Backwards cassette in B',v:[30,'disrupted',75],pos:.5,gene:'B',text:'The reversed cassette in gene B drives antisense transcription across gene A: RNAP collisions and RNase III duplex cleavage lower A.'},
+ {k:'cri',label:'CRISPRi on gene A',v:[5,8,8],pos:.15,text:'dCas9 bound in gene A blocks RNA polymerase. No DNA is changed, but B and C lie on the same transcript and fall with it: polar.'}];
 let mutSel=2;
 function scExplore(n){
   const m=MUTS[mutSel], y=n?40:44, M=abcMap(n,y,{dimA:m.k==='del'}), P=M.P;
   let s=M.s;
   if(m.pos!=null){const r=m.gene==='B'?P.B:P.A, mx=r[0]+(r[1]-r[0]-10)*m.pos;
     if(['tn','cas','out','anti'].includes(m.k))s+=G('a-drop',.1,cassette(mx,y,n?40:60,m.k));
-    else s+=G('a-pop',.1,`<path d="M${mx} ${y-14} v28" stroke="${m.k==='mis'?'#C99A2E':STOPC}" stroke-width="2.6"/>`+Tc(mx,y-18,m.k==='mis'?'GCU→GAU':'UAA',m.k==='mis'?'#8A6A1E':STOPC,11,'mono mid','600'));}
+    else if(m.k==='cri')s+=G('a-drop',.1,`<ellipse cx="${FX(mx)}" cy="${y+4}" rx="${n?13:24}" ry="15" fill="#D8D2C2" stroke="${INK}" class="tint"/>`+T(mx,y-18,'dCas9','mono mid f12'))+G('a-pop',.5,mark(mx+(n?0:0),y+4,false,8));
+    else s+=G('a-pop',.1,`<path d="M${mx} ${y-14} v28" stroke="${m.k==='mis'?'#C99A2E':STOPC}" stroke-width="2.6"/>`+Tc(mx,y-18,m.k==='mis'?'GCT→GAT':'TAA',m.k==='mis'?'#8A6A1E':STOPC,11,'mono mid','600'));}
   const top=y+56, base=top+(n?104:120);
   s+=exprBars(n,m.v,top,base);
   const ty=base+(n?40:44);
-  const len=t=>t.replace(/<\/?i>/g,'').length;
-  const words=m.text.split(' ');let lines=[''],max=n?46:80;words.forEach(w=>{if(lines[lines.length-1]&&len((lines[lines.length-1]+' '+w).trim())>max)lines.push(w);else lines[lines.length-1]=(lines[lines.length-1]+' '+w).trim();});
-  let open=false;lines=lines.map(l=>{let r=(open?'<i>':'')+l;open=(r.match(/<i>/g)||[]).length>(r.match(/<\/i>/g)||[]).length;return open?r+'</i>':r;});
+  const lines=wrap(m.text,n?46:80);
   s+=G('a-fade',.4,lines.map((l,i)=>T(n?180:320,ty+i*20,l,'lab mid '+(n?'f14':''))).join(''));
   return {vb:n?slim(ty+lines.length*20+6):wide(ty+lines.length*20+8),s};
 }
@@ -531,37 +641,93 @@ function scAntisense(n){
   return {vb:n?slim(base+56):wide(base+58),s};
 }
 
+/* numbered notes under each drawing; facts checked against the cited papers */
+const N={
+ map:[['Counting starts at +1','The first transcribed base is +1 and the base before it is −1; there is no zero. Everything between +1 and the start codon is the 5′ UTR, or leader, and everything between the stop codon and the end of the RNA is the 3′ UTR.'],
+  ['The ends can now be mapped genome-wide','In <i>S. pneumoniae</i> D39V, sequencing of primary transcripts and of 3′ ends gave 1,015 start sites and 748 termination sites, with many internal, secondary and antisense promoters (Slager et al., 2018).'],
+  ['Untranslated does not mean unused','Leaders carry ribosome binding sites, riboswitches and small-RNA targets; 3′ ends carry the terminator that also protects the RNA from exonucleases.']],
+ prom:[['σ reads the −10 bases on one flipped strand','Pribnow described the −10 sequence in 1975. In crystal structures, the A at −11 and the T at −7 of the coding strand are flipped out into pockets of σ, so recognising the −10 element and melting it are one step (Feklistov and Darst, 2011).'],
+  ['Two more elements tune strength','An AT-rich UP element upstream of −35 is bound by the α subunits and raises <i>rrnB</i> P1 transcription about 30-fold (Ross et al., 1993). The discriminator between −10 and +1 sets the stability of the open complex; a GC-rich one makes a promoter sensitive to ppGpp.'],
+  ['The pneumococcus often extends the −10','A TG one base upstream of TATAAT can replace the −35 element: the <i>dpnM</i> promoter needs no −35. The full extension was found in 61% of 36 <i>S. pneumoniae</i> promoters (Sabelnikov et al., 1995).']],
+ oper:[['Negative and positive control','A repressor over or next to the promoter keeps polymerase from binding or from leaving. An activator does the reverse: CAP–cAMP, centred at −61.5 of <i>lac</i>, touches the α subunit and recruits polymerase to a weak promoter.'],
+  ['The inducer acts on the protein','Jacob and Monod proposed the operator and repressor in 1961. The inducer never touches the DNA: it binds the repressor and lowers its affinity for the operator. In other systems the small molecule is a co-repressor, as tryptophan is for TrpR, and the logic is reversed.']],
+ lead:[['A sensor made of RNA','A riboswitch is an aptamer joined to a switch. TPP riboswitches were described in 2002: in <i>B. subtilis</i> TPP makes the leader fold a terminator (Mironov et al.), and in <i>E. coli</i> it hides the ribosome binding site (Winkler, Nahvi and Breaker).'],
+  ['Attenuation reads the ribosome instead','In the <i>E. coli trp</i> leader, a ribosome stalled at tryptophan codons lets an antiterminator form; a ribosome that does not stall leaves the terminator to fold (Yanofsky, 1981). This needs tight coupling of transcription and translation.'],
+  ['Leaders matter in infection','In <i>S. pneumoniae</i> TIGR4 the <i>pyrR</i> leader element is needed for colonisation and infection in mice (Warrier et al., 2018).']],
+ rbs:[['Found in 1974','Shine and Dalgarno read the 3′ end of <i>E. coli</i> 16S rRNA and saw that ACCUCC could pair with the ribosome binding sites of phage mRNAs.'],
+  ['Structure matters as much as sequence','A strong Shine–Dalgarno sequence buried in a hairpin is a weak site. This is the point at which RNA thermometers, translational riboswitches and small RNAs act.'],
+  ['Some mRNAs have no leader at all','In a leaderless mRNA the transcript starts at the start codon. Pneumococcal <i>dpnM</i> was an early example (Sabelnikov et al., 1995). Such mRNAs lack a Shine–Dalgarno sequence and need only a 5′-terminal AUG.']],
+ cds:[['Three sites, in order','A charged tRNA enters at A, holds the chain at P and leaves from E. With mRNA drawn 5′ to 3′, E is on the left and the ribosome moves to the right.'],
+  ['A protein reads the stop','No tRNA pairs with a stop codon. RF1 or RF2 enters the empty A site instead, and the finished chain is cut from the tRNA in the P site.'],
+  ['The reading frame is all that holds it together','One inserted or deleted base shifts every codon after it and usually brings a stop codon into frame. That is why most frameshifts behave like nonsense mutations.']],
+ term:[['The drawing shows the classical Rho model','Roberts purified Rho in 1969. In the classical view it loads on a <i>rut</i> site and pursues the polymerase. Cryo-EM structures suggest another order: Rho binds the polymerase with NusA and NusG first, takes up the RNA later and inactivates the complex in place (Said et al.; Hao et al., both 2021). Which route dominates in cells is still debated.'],
+  ['Rho is not universal','It is found in more than 90% of sequenced bacterial genomes, but not in cyanobacteria, mycoplasmas or some Firmicutes (D’Heygère et al., 2013). <i>S. pneumoniae</i> has none, so its termination relies on intrinsic terminators.']],
+ opr:[['One message, unequal products','Reading frames on one mRNA can be translated at rates up to 100-fold apart. Each folds as its own structural unit, and the structure predicts how well it is translated (Burkhardt et al., 2017).'],
+  ['Why group genes at all','A single promoter switches a pathway on as one unit, and proteins that work together are made in the same place. The cost is the subject of Part III: whatever breaks the message breaks it for everyone downstream.']],
+ arch:[['Many operons are not one unit','In <i>E. coli</i> K-12, 1,510 operons were defined with a mean of 1.98 genes each; 36% have internal promoters or terminators, and in 43% the genes are not expressed equally (Conway et al., 2014).'],
+  ['The same holds in the pneumococcus','In TIGR4, internal start and stop sites give different transcripts from one operon in different conditions (Warrier et al., 2018).'],
+  ['Why it matters for a mutant','A gene with its own internal promoter can escape a polar mutation upstream. Check a transcript map before calling a phenotype polar, or before ruling polarity out.']],
+ coup:[['The two machines can touch','In 2020 cryo-EM structures of <i>E. coli</i> complexes showed the transcription factor NusG bridging polymerase and the leading ribosome (Webster et al.; Wang et al.). With too short an RNA between them the two collide.'],
+  ['The mRNA is already dying','Decay often begins while translation goes on. In <i>E. coli</i> RppH trims the 5′ triphosphate to a monophosphate, which stimulates RNase E to cut within the RNA (Deana et al., 2008).']],
+ srna:[['Three parts','A typical Hfq-dependent small RNA has a base-pairing seed, an Hfq-binding site and an intrinsic terminator; its poly(U) tail is itself essential for binding Hfq (Otaka et al., 2011).'],
+  ['RyhB saves iron','Fur represses <i>ryhB</i>. When iron is scarce RyhB is made, and mRNAs for iron-using proteins such as SodB are degraded along with it, by RNase E (Massé and Gottesman, 2002; Massé et al., 2003).'],
+  ['They can also activate','DsrA, RprA and ArcZ pair with the <i>rpoS</i> leader and open a hairpin that hides its ribosome binding site (Soper et al., 2010).'],
+  ['The pneumococcus does it without Hfq','Strain D39 has at least 112 small RNAs but no Hfq or ProQ (Sinha et al., 2019). Five csRNAs, all driven by CiaR, repress <i>comC</i> and so competence (Halfmann et al., 2007; Schnorpfeil et al., 2013). The exonuclease Cbf1 trims and stabilises them (Hör et al., 2020).']],
+ polar:[['Two separate questions','Is the downstream RNA made, and is it translated? Rho and terminators act on the first, buried ribosome binding sites on the second, and RNA decay on both.'],
+  ['Polar in one direction, with exceptions','The classical effect runs downstream from the mutation. Antisense transcription from a cassette, shown later in this part, can run upstream.']],
+ rho:[['The suppressors were <i>rho</i> mutants','<i>E. coli suA</i> mutations relieve polarity. In 1975 Richardson, Grimley and Lowery showed that the Rho protein of <i>suA</i> strains is altered or scarce: <i>suA</i> is <i>rho</i>.'],
+  ['An <i>E. coli</i> mechanism','In <i>B. subtilis</i>, <i>lacZ</i> mRNA with a premature stop is as abundant as the normal one, with or without Rho (Johnson et al., 2020). <i>S. pneumoniae</i> has no Rho, so a nonsense mutation there cannot be polar by this route.']],
+ ins:[['Read the design of the element','The pneumococcal Tn-seq transposon <i>magellan6</i> was built without a transcription terminator, to let transcription read through. In 37 operons with an essential downstream gene, upstream insertions had no severe fitness defect (van Opijnen, Bodi and Camilli, 2009).'],
+  ['CRISPRi is polar by nature','dCas9 bound inside a gene blocks elongation, so every gene behind it in the operon falls too. A knockdown phenotype belongs to the transcript until complementation says otherwise.']],
+ cpl:[['Measured in <i>trp</i>','<i>trpE</i> polar mutations hit <i>trpD</i> about 10 times harder than <i>trpC</i>, <i>trpB</i> or <i>trpA</i>. The <i>trpE</i> stop and <i>trpD</i> start codons overlap, and TrpE and TrpD form a complex (Oppenheim and Yanofsky, 1980).'],
+  ['Works without Rho','Coupling depends only on RNA structure and ribosomes, so it can make a nonsense mutation polar in any species. The enzymes of decay differ: RNase E in <i>E. coli</i>, RNase Y in <i>B. subtilis</i> and <i>S. pneumoniae</i>.']],
+ out:[['Common in pneumococcal genetics','The Janus cassette (<i>kan</i>–<i>rpsL</i>⁺; Sung et al., 2001) and a spectinomycin cassette used for Tn-seq both lack a terminator, so their promoters can raise the genes downstream.'],
+  ['Read-out can be put to use','In Sup-seq, barcoded insertions that drive a downstream gene reveal suppressors that act by overexpression, next to those that act by loss (Ng et al., 2026). The orientation of each insertion says which it is.']],
+ anti:[['The same insertion, two readings','In one orientation the cassette raises gene C; in the other it lowers gene A. Comparing both orientations at one site separates loss of B from effects on its neighbours.'],
+  ['Antisense is also natural','Pneumococcal transcript maps include many antisense promoters (Slager et al., 2018). Most have no known function, so a new antisense transcript is a hypothesis and not yet a mechanism.']],
+ sp:[['How to use the table','Before explaining a downstream phenotype by polarity, ask which route exists in your species. The strong Rho effect taught from <i>E. coli</i> <i>lac</i> is one case, not a law of bacteria.'],
+  ['Sources','Johnson et al., 2020 (coupling, Rho in <i>B. subtilis</i>); D’Heygère et al., 2013, and Slager et al., 2018 (Rho); Rochat et al., 2015 (Hfq in <i>B. subtilis</i>); Sinha et al., 2019 and 2021 (small RNAs and RNase Y in D39); Sabelnikov et al., 1995 (promoters).']]
+};
+
 const NAR='Narrator';
 const S=[
- {p:1,title:'A gene, end to end',draw:scMap,
+ {p:1,title:'A gene, end to end',draw:noted(scMap,N.map),
   text:"A bacterial gene is far more than its coding sequence. Upstream, a promoter directs RNA polymerase to the +1 transcription start site. The 5′ untranslated region (5′ UTR) carries the ribosome binding site and often houses riboswitches, RNA thermometers or small-RNA (sRNA) target sites. Downstream of the coding sequence, the 3′ UTR ends at a terminator that can also stabilise the transcript or be processed into a <i>trans</i>-acting sRNA."},
- {p:1,title:'The promoter',draw:scPromoter,
+ {p:1,title:'The promoter',draw:noted(scPromoter,N.prom),
   text:"Housekeeping promoters in <i>E. coli</i> are recognised by RNA polymerase carrying σ⁷⁰, whose regions 4.2 and 2.4 bind the −35 (TTGACA) and −10 (TATAAT) hexamers separated by an optimal 17 bp spacer. Three auxiliary elements tune strength and regulation: an AT-rich UP element (−40 to −60) contacted by the polymerase αCTD, an extended −10 motif (TGn) that can compensate for a weak −35 box, and the discriminator (−6 to −1), where a GC-rich sequence renders rRNA promoters sensitive to ppGpp and DksA."},
- {p:1,title:'Switching it on and off',draw:scOperator,
-  text:"Operators place transcription factors directly at or near the promoter. A repressor overlapping the core promoter sterically excludes RNA polymerase or blocks open-complex formation; tetrameric repressors such as LacI also loop DNA between a primary operator (O1) and auxiliary sites (O2 or O3) to raise repression from ≈20-fold to ≈1,000-fold. Activators bind upstream and recruit polymerase by contacting the αCTD (Class I) or domain 4 of σ⁷⁰ (Class II)."},
- {p:1,title:'The ribosome binding site',draw:scRBS,
-  text:"In canonical bacterial mRNAs, the purine-rich Shine–Dalgarno motif (consensus AGGAGG) base-pairs with the anti-Shine–Dalgarno sequence at the 3′ end of 16S rRNA in the 30S subunit, positioning the start codon in the P site across a 5–9 nt spacer. Yet Shine–Dalgarno recruitment is not universal: leaderless mRNAs lacking any 5′ UTR account for 9% of operons in <i>S. pneumoniae</i> D39 (Slager et al., 2018) and ≈26% of primary transcription start sites in <i>M. tuberculosis</i> (Cortes et al., 2013)."},
- {p:1,title:'The coding sequence',draw:scCDS,
+ {p:1,title:'Switching it on and off',draw:noted(scOperator,N.oper),
+  text:"Operators place transcription factors directly at or near the promoter. A repressor overlapping the core promoter sterically excludes RNA polymerase or blocks open-complex formation; tetrameric repressors such as LacI also loop DNA between a primary operator (O1) and auxiliary sites (O2 or O3) to raise repression from ≈20-fold to ≈1,000-fold. Activators bind upstream and recruit polymerase by contacting the αCTD (Class I) or domain 4 of σ⁷⁰ (Class II). The red bar marks inhibition here and on every later plate."},
+ {p:1,title:'A leader that listens',chips:'lead',draw:noted(scLeader,N.lead),
+  text:"The 5′ UTR can decide whether the gene is read at all. This is the thiamine leader of <i>B. subtilis</i>. Without thiamine pyrophosphate (TPP) an antiterminator forms and the polymerase reads on. When TPP binds the aptamer, the RNA refolds, a terminator hairpin appears and transcription stops before the genes. Switch between the two states with the chips."},
+ {p:1,title:'The ribosome binding site',draw:noted(scRBS,N.rbs),
+  text:"In canonical bacterial mRNAs, the purine-rich Shine–Dalgarno motif (consensus AGGAGG) base-pairs with the anti-Shine–Dalgarno sequence at the 3′ end of 16S rRNA in the 30S subunit, positioning the start codon in the P site across a 5–9 nt spacer. Yet Shine–Dalgarno recruitment is not universal: leaderless mRNAs lacking any 5′ UTR account for 9% of operons in <i>S. pneumoniae</i> D39 (Slager et al., 2018) and for ≈26% of genes with a mapped start site in <i>M. tuberculosis</i> (Cortes et al., 2013)."},
+ {p:1,title:'The coding sequence',draw:noted(scCDS,N.cds),
   text:"Ribosomes decode the open reading frame in triplets from 5′ to 3′, synthesising the polypeptide from N- to C-terminus. In <i>E. coli</i>, AUG initiates ≈83% of genes, GUG ≈14% and UUG ≈3%, all decoded as formylmethionine at initiation. Translation ends when class-I release factors enter the A site: RF1 recognises UAA and UAG, whereas RF2 recognises UAA and UGA, hydrolysing the peptidyl-tRNA ester bond."},
- {p:1,title:'Two ways to stop transcription',draw:scTerm,
-  text:"Intrinsic terminators pair a GC-rich RNA hairpin with a 7–8 nt U-tract whose weak rU–dA hybrid lets RNA and polymerase dissociate, aided by the elongation factor NusA. In enterics, processed 3′ UTR stem-loops are also a rich reservoir of Hfq-dependent sRNAs such as CpxQ from <i>cpxP</i> (Chao and Vogel, 2016). Rho-dependent termination uses a hexameric ATP-driven helicase that loads onto C-rich, ribosome-free <i>rut</i> sites and is recruited to RNA polymerase by NusG; Rho is essential in <i>E. coli</i> but dispensable in <i>B. subtilis</i>."},
- {p:2,title:'Operons',draw:scOperon,
+ {p:1,title:'Two ways to stop transcription',draw:noted(scTerm,N.term),
+  text:"Intrinsic terminators pair a GC-rich RNA hairpin with a 7–8 nt U-tract whose weak rU–dA hybrid lets RNA and polymerase dissociate, aided by the elongation factor NusA. In enterics, processed 3′ UTR stem-loops are also a rich reservoir of Hfq-dependent sRNAs such as CpxQ from <i>cpxP</i> (Chao and Vogel, 2016). Rho-dependent termination uses a hexameric ATP-driven helicase that loads onto C-rich, ribosome-free <i>rut</i> sites and is recruited to RNA polymerase by NusG; Rho is essential in <i>E. coli</i> but dispensable in <i>B. subtilis</i>, and <i>S. pneumoniae</i> has no Rho at all."},
+ {p:2,title:'Operons',draw:noted(scOperon,N.opr),
   text:"Classical operons such as <i>E. coli</i> <i>lacZYA</i> co-transcribe pathway genes from one promoter onto a single polycistronic mRNA, with each coding sequence retaining its own ribosome binding site. High-resolution transcriptome mapping (e.g. PneumoBrowse in <i>S. pneumoniae</i> D39, Slager et al., 2018; Warrier et al., 2018 in TIGR4) shows that many operons are actually complex: internal promoters and partial terminators generate condition-dependent sub-operons so individual genes can be tuned independently."},
- {p:2,title:'Transcription and translation together',draw:scCoupled,
-  text:"Without a nucleus, translation can begin on nascent mRNA. In <i>E. coli</i>, the leading ribosome tracks closely behind RNA polymerase and can physically bridge to it via NusG binding ribosomal protein S10 (the “expressome”; Webster et al., 2020), shielding nascent RNA from Rho. Tight coupling is not universal, however: in <i>B. subtilis</i>, RNA polymerase moves roughly twice as fast as the ribosome (“runaway transcription”; Johnson et al., 2020), explaining why Rho plays a minor role and why 5′ UTR riboswitches and RNA-binding proteins dominate in Firmicutes."},
- {p:3,title:'The polar effect',draw:scPolar,
-  text:"In 1965, Newton, Beckwith, Zipser and Brenner showed that nonsense mutations in <i>E. coli</i> <i>lacZ</i> sharply depress expression of downstream <i>lacY</i> and <i>lacA</i> even though their DNA is intact. The strength of polarity follows a gradient: the greater the distance from the premature stop codon to the <i>lacZ</i>–<i>lacY</i> boundary, the stronger the loss of downstream expression. Polarity acts strictly downstream in <i>cis</i>."},
- {p:3,title:'Cause 1: Rho on bare RNA',draw:scRho,
-  text:"When a premature stop codon releases ribosomes early in <i>lacZ</i>, the nascent transcript ahead of the next ribosome binding site becomes bare, and NusG is no longer sequestered by the leading ribosome’s S10 protein. Free NusG recruits the Rho hexamer, which loads onto exposed <i>rut</i> sites and terminates transcription before RNA polymerase reaches <i>lacY</i> and <i>lacA</i>. Mutations in <i>rho</i> (historically <i>suA</i> suppressors) relieve this transcriptional polarity."},
- {p:3,title:'Cause 2: insertions that end transcription',draw:scInsert,
-  text:"Transposons and antibiotic-resistance cassettes often carry intrinsic terminators and stop codons in all three reading frames, terminating transcription inside the disrupted gene and silencing every gene downstream. In knockout and Tn-seq screens, an “essential” call on an upstream gene can actually reflect polarity on a downstream essential gene. Avoid this with markerless in-frame deletions (such as Sweet Janus in <i>S. pneumoniae</i> or λ Red/FRT in <i>E. coli</i>) and always verify by complementing the first gene alone in <i>trans</i>."},
- {p:3,title:'Cause 3: translational coupling',draw:scCoupling,
+ {p:2,title:'One operon, several messages',draw:noted(scArch,N.arch),
+  text:"An internal promoter adds a second start, and a leaky terminator ends some transcripts early, so one stretch of DNA gives several messages. The genes of one operon therefore need not be expressed equally, and a gene with its own promoter can escape a break upstream."},
+ {p:2,title:'Transcription and translation together',draw:noted(scCoupled,N.coup),
+  text:"Without a nucleus, translation can begin on nascent mRNA. In <i>E. coli</i>, the leading ribosome tracks closely behind RNA polymerase and can physically bridge to it via NusG binding ribosomal protein S10 (the “expressome”; Webster et al., 2020), shielding nascent RNA from Rho. Tight coupling is not universal, however: in <i>B. subtilis</i>, RNA polymerase moves roughly twice as fast as the ribosome (“runaway transcription”; Johnson et al., 2020), explaining why Rho plays a minor role and why 5′ UTR riboswitches and RNA-binding proteins are common in Firmicutes."},
+ {p:2,title:'Anatomy of a small RNA',chips:'srna',draw:noted(scSRNA,N.srna),
+  text:"Small RNAs regulate messages by pairing with them, often around the ribosome binding site. The small RNA lies antiparallel to its target, so its 5′ end is on the right. Pairing keeps the 30S subunit off. In <i>E. coli</i> the chaperone Hfq helps, and RNase E then degrades both RNAs. The pneumococcus has no Hfq, yet five related small RNAs repress <i>comC</i> and hold competence back. Pick an example with the chips."},
+ {p:3,title:'The polar effect',draw:noted(scPolar,N.polar),
+  text:"In 1965, Newton, Beckwith, Zipser and Brenner showed that nonsense mutations in <i>E. coli</i> <i>lacZ</i> sharply depress expression of downstream <i>lacY</i> and <i>lacA</i> even though their DNA is intact. The strength of polarity follows a gradient: the greater the distance from the premature stop codon to the <i>lacZ</i>–<i>lacY</i> boundary, the stronger the loss of downstream expression. This classical polarity acts only downstream and in <i>cis</i>."},
+ {p:3,title:'Cause 1: Rho on bare RNA',draw:noted(scRho,N.rho),
+  text:"When a premature stop codon releases ribosomes early in <i>lacZ</i>, the nascent transcript ahead of the next ribosome binding site becomes bare, and NusG is no longer sequestered by the leading ribosome’s S10 protein. Free NusG recruits the Rho hexamer, which loads onto exposed <i>rut</i> sites and terminates transcription before RNA polymerase reaches <i>lacY</i> and <i>lacA</i>. Mutations in <i>rho</i> (historically <i>suA</i> suppressors) relieve this transcriptional polarity. All of this describes <i>E. coli</i>: a species without Rho, such as <i>S. pneumoniae</i>, cannot be polar by this route."},
+ {p:3,title:'Cause 2: insertions that end transcription',draw:noted(scInsert,N.ins),
+  text:"Many transposons and antibiotic-resistance cassettes carry intrinsic terminators and stop codons in all three reading frames, terminating transcription inside the disrupted gene and silencing every gene downstream. In knockout and Tn-seq screens, an “essential” call on an upstream gene can reflect polarity on a downstream essential gene. Avoid this with markerless in-frame deletions (such as Sweet Janus in <i>S. pneumoniae</i> or λ Red/FRT in <i>E. coli</i>) and always verify by complementing the first gene alone in <i>trans</i>."},
+ {p:3,title:'Cause 3: translational coupling',draw:noted(scCoupling,N.cpl),
   text:"In translationally coupled gene pairs, the downstream ribosome binding site is sequestered in an mRNA secondary structure that only a ribosome finishing the upstream coding sequence can unwind. A premature stop upstream leaves the hairpin closed and gene B untranslated. Stripped of translating ribosomes, the exposed mRNA is also rapidly cleaved by the decay-initiating endonuclease: RNase E in <i>E. coli</i>, or the functionally convergent RNase Y together with the 5′→3′ exonuclease RNase J1 in <i>B. subtilis</i> (Shahbabian et al., 2009)."},
- {p:3,title:'Polar, but upward: read-out promoters',draw:scReadout,
+ {p:3,title:'Polar, but upward: read-out promoters',draw:noted(scReadout,N.out),
   text:"An insertion can also cause upward polarity. Resistance cassettes and engineered transposons (such as outward-promoter <i>mariner</i> or Tn5 derivatives) often drive transcription out of their 3′ end if no terminator follows the marker. Downstream genes B and C are then constitutively overexpressed, uncoupled from the operon’s native regulators, so a mutant phenotype can arise from toxic overexpression of B rather than loss of A."},
- {p:3,title:'Backwards: antisense from a cassette',draw:scAntisense,
+ {p:3,title:'Backwards: antisense from a cassette',draw:noted(scAntisense,N.anti),
   text:"Reverse the orientation of a promoter-bearing cassette in gene B and it transcribes antisense RNA back across gene A. Convergent RNA polymerases collide and stall (transcriptional interference), while the <i>cis</i>-antisense transcript pairs with gene A’s mRNA to occlude its ribosome binding site or create a double-stranded substrate for RNase III cleavage. Gene A drops even though the insertion lies downstream in gene B; always verify cassette orientation or use a markerless deletion."},
- {p:3,title:'Try it yourself',chips:true,draw:scExplore,
+ {p:3,title:'Three species, three rule books',draw:noted(scSpecies,N.sp),
+  text:"Most of this was worked out in <i>E. coli</i>. <i>B. subtilis</i> and <i>S. pneumoniae</i> keep the same parts but change the rules: the polymerase may outrun the ribosome, Rho may be optional or missing, small RNAs may work without Hfq, and a different enzyme makes the first cut. Read across a row before carrying a conclusion from one species to another."},
+ {p:3,title:'Try it yourself',chips:'mut',draw:scExplore,
   text:"Choose a mutation in a three-gene operon and compare the expression of genes A, B and C. Polar effects can run downstream as loss (Rho or terminator) or gain (read-out promoter), and even upstream via antisense interference. For a clean loss-of-function allele, build an in-frame markerless deletion and confirm complementation in <i>trans</i>."}
 ];
 
@@ -576,12 +742,14 @@ if(COVER){document.head.insertAdjacentHTML('beforeend','<style>.narr:has(#narr:e
   // History decks redraw their portrait plate when the photo loads, but only if it is plate 1; it is now plate 2
   if(typeof PHOTO!=='undefined'&&PHOTO.src){const im=new Image();im.onload=()=>{if(typeof cur!=='undefined'&&cur===1)render();};im.src=PHOTO.src;}}
 /* /cover */
+const CHIPS={mut:{list:MUTS.map(m=>m.label),get:()=>mutSel,set:k=>mutSel=k},lead:{list:LEAD,get:()=>leadSel,set:k=>leadSel=k},srna:{list:SRNAS.map(c=>c.k),get:()=>srnaSel,set:k=>srnaSel=k}};
 const $=id=>document.getElementById(id);
 const stage=$('stage'), chips=$('chips'), dots=$('dots');
 let cur=0, lastNarrow=null;
 S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className=s.p>1?'p'+s.p:'';b.setAttribute('aria-label',`Scene ${i+1}: ${s.title}`);b.onclick=()=>go(i);dots.appendChild(b);});
-MUTS.forEach((m,k)=>{const b=document.createElement('button');b.type='button';b.textContent=m.label;b.onclick=()=>{mutSel=k;render();};chips.appendChild(b);});
 function isNarrow(){return stage.parentElement.clientWidth<560;}
+function buildChips(sc){chips.innerHTML='';if(!sc.chips){chips.hidden=true;return;}const C=CHIPS[sc.chips];chips.hidden=false;
+  C.list.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',k===C.get());b.onclick=()=>{C.set(k);render();};chips.appendChild(b);});}
 function render(){
   const sc=S[cur], n=isNarrow(); lastNarrow=n;
   const out=sc.draw(n);
@@ -589,8 +757,7 @@ function render(){
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
   $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').innerHTML=sc.text;
   stage.setAttribute('aria-label',(sc.title+'. '+sc.text).replace(/<[^>]+>/g,''));
-  chips.hidden=!sc.chips;
-  [...chips.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===mutSel));
+  buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
   [1,2,3].forEach(k=>$('part'+k).setAttribute('aria-current',sc.p===k));
   $('prev').disabled=cur===0; $('next').disabled=cur===S.length-1;
