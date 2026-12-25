@@ -174,8 +174,17 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
+/* species names in upright text and in the caption are set in italics (note text is already italic) */
+const SPP=/\b(Streptococcus pneumoniae|Bacillus subtilis|Staphylococcus aureus|Vibrio cholerae|Enterococcus faecalis|Pseudomonas aeruginosa|Escherichia coli|Agrobacterium tumefaciens|Bacillus thuringiensis|Bacillus anthracis|Streptococcus agalactiae|(?:S|E|B|V|P)\. (?:pneumoniae|coli|subtilis|aureus|cholerae|faecalis|mitis|agalactiae|aeruginosa)|Salmonella|Shigella|(?:com|pbp|dex|ali|cps|ssb|dpr|cbp|cib)[A-Z0-9][A-Za-z0-9]*)\b/g;
+const ITAL=s=>String(s).replace(SPP,'<tspan font-style="italic">$1</tspan>');
+/* inhibition: red line ending in a perpendicular bar at (x2,y2) */
+function inhb(x1,y1,x2,y2,b=6){const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+  return `<path d="M${FX(x1)} ${FX(y1)} L${FX(x2)} ${FX(y2)} M${FX(x2-uy*b)} ${FX(y2+ux*b)} L${FX(x2+uy*b)} ${FX(y2-ux*b)}" stroke="${RED}" stroke-width="2" fill="none"/>`;}
+/* lipid bilayer band: heads as dots on both faces */
+function memb(x1,x2,y,h=18){let d='';for(let x=x1+4;x<x2;x+=8)d+=`<circle cx="${FX(x)}" cy="${y+2.5}" r="2.5" fill="#D9B85A" stroke="${INK}" stroke-width=".4"/><circle cx="${FX(x)}" cy="${y+h-2.5}" r="2.5" fill="#D9B85A" stroke="${INK}" stroke-width=".4"/>`;
+  return `<rect x="${x1}" y="${y}" width="${x2-x1}" height="${h}" fill="#E7DEC9"/>`+d;}
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${/note|mono/.test(c)?s:ITAL(s)}</text>`;
 const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
 const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>`;
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
@@ -534,6 +543,59 @@ function scH1(n){
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
+/* interactive: the competence circuit, with one part removed at a time.  m = early genes, late genes, strand enters, transformants */
+const COMPS=[
+ {k:'wild type',x:'',off:[],m:[1,1,1,1],h:'D39, circuit intact',t:'D39 carries comC1 and makes CSP-1. Bound CSP makes the kinase ComD phosphorylate ComE. ComE-P switches on the early genes, among them comCDE and comAB (the positive loop) and both copies of comX. ComX, stabilised by ComW, directs RNA polymerase to the late genes. One of these, dprA, ends the response: DprA binds ComE-P and stops early transcription (Mirouze et al. 2013).'},
+ {k:'ΔcomC',x:'comc',off:['csp','come','comx','late','dpra','up'],m:[0,0,0,0],h:'No pheromone',t:'Without comC there is no CSP, so the loop never starts. The receptor is intact, so adding synthetic CSP of the matching type restores competence. This is why laboratory protocols often use a comC deletion with added CSP: every cell then responds at a known time.'},
+ {k:'ΔcomE',x:'come',off:['comx','late','dpra','up'],m:[0,0,0,0],h:'Deaf to the signal',t:'ComE is the only route from the receptor to the early promoters. The mutant does not respond even to added CSP, which separates it from ΔcomC.'},
+ {k:'ΔcomX',x:'comx',off:['late','dpra','up'],m:[1,0,0,0],h:'Early genes on, late genes silent',t:'Both copies, comX1 and comX2, must go. Early genes are still induced by CSP but late genes are not, and the early genes are then not shut off promptly (Peterson et al. 2000). That fits the later finding that the shut-off protein, DprA, is itself a late gene product.'},
+ {k:'ΔcomEC',x:'up',off:[],m:[1,1,0,0],h:'Bound and cut, but not imported',t:'ComEC is the channel through the membrane. DNA still binds and EndA still degrades one strand, but the surviving strand is not pulled into the cell (Bergé et al. 2002). Binding, cutting and import are therefore separate steps.'},
+ {k:'ΔendA',x:'up',off:[],m:[1,1,0,0],h:'Bound, but not converted to a single strand',t:'EndA is made all the time and is not part of the com regulon; ComEA recruits it at competence. Mutants with less than about 1% of the nuclease activity still bind DNA outside the cell but are defective in its entry (Lacks et al. 1975).'},
+ {k:'ΔdprA',x:'dpra',off:[],m:[1,1,1,0],h:'The strand enters and is destroyed',t:'Uptake is normal, but the new single strand is degraded at once and no recombinants form; a recA mutant behaves in the same way (Bergé et al. 2003). DprA has a second job here: without it ComE-P is not restrained, competence is not shut off properly and growth suffers.'},
+ {k:'ΔssbB',x:'late',off:[],m:[1,1,1,1],h:'A smaller reservoir',t:'Transformation falls only about 3- to 5-fold. A competent cell holds about 70,000 SsbB molecules, enough to coat roughly 1.15 Mb of single strand, half a genome (Attaiech et al. 2011). SsbB matters most when DNA is plentiful, and it works against plasmid transformation.'}];
+let compSel=0;
+function scHC(n){
+  const c=COMPS[compSel],TE='#9DB4AE',LI='#C9A9D6',GR='#A9C49A';
+  const my=n?86:86, ry=n?186:192;
+  const N=n?{comc:[52,ry,72,32],comab:[52,my,60,40],comd:[158,my,60,40],come:[158,ry,72,32],comx:[158,ry+76,72,32],up:[276,my,136,40],late:[176,ry+160,320,60],dpra:[272,ry+76,64,32]}
+    :{comc:[84,ry,84,34],comab:[84,my,72,42],comd:[262,my,72,42],come:[262,ry,84,34],comx:[408,ry,84,34],up:[542,my,164,42],late:[542,ry,164,68],dpra:[408,ry+84,84,34]};
+  const L={comc:'pre-CSP',comab:'ComAB',comd:'ComD',come:'ComE-P',comx:'ComX',up:'ComEA–EndA–ComEC',dpra:'DprA'};
+  const F={comc:'#E0C88A',comab:TE,comd:TE,come:LI,comx:SIG,up:TE,late:GR,dpra:GR};
+  const op=k=>c.off.includes(k)?.3:1, g=(k,s)=>`<g opacity="${op(k)}">${s}</g>`;
+  const node=k=>{const [x,y,w,h]=N[k];return g(k,box(FX(x-w/2),FX(y-h/2),w,h,F[k],k==='comx'?14:5)+(L[k]?Tc(x,y+4,L[k],INK,11,'mono mid','600'):''))+(c.x===k?mark(FX(x+w/2-2)*1,FX(y-h/2)*1,false,9):'');};
+  const X=k=>N[k][0],Y=k=>N[k][1],top=k=>N[k][1]-N[k][3]/2,bot=k=>N[k][1]+N[k][3]/2,lf=k=>N[k][0]-N[k][2]/2,rt=k=>N[k][0]+N[k][2]/2;
+  let s=G('a-fade',0,memb(n?8:20,n?352:628,my-9)+T(n?176:22,n?130:122,'cytoplasm','note start f12')+T(n?10:22,n?58:58,'outside','note start f12'));
+  // signal
+  s+=G('a-fade',.4,`<g opacity="${c.off.includes('comc')||c.x==='comc'?.3:1}">`+arw(X('comc'),top('comc')-2,X('comab'),bot('comab')+3,{blue:1})+'</g>'
+    +`<g opacity="${op('csp')}">`+arw(X('comab')+8,top('comab')-3,X('comd')-6,top('comd')-3,{blue:1,q:[(X('comab')+X('comd'))/2,n?22:14]})
+    +(n?[86,104,122]:[142,172,202]).map((x,i)=>`<circle cx="${x}" cy="${i===1?56:62}" r="3.6" fill="${SIG}" stroke="${INK}" stroke-width=".7"/>`).join('')
+    +T((X('comab')+X('comd'))/2,n?28:26,'CSP','note mid f12')+'</g>');
+  s+=G('a-fade',.7,g('come',arw(X('comd'),bot('comd')+2,X('come'),top('come')-3,{blue:1}))+(n?'':g('come',T(X('come')+8,146,'phosphate relay','note start f12'))));
+  // positive loop
+  s+=G('a-fade',1,g('come',arw(lf('come')-2,ry,rt('comc')+3,ry,{blue:1})+T((X('comc')+X('come'))/2,ry+(n?32:34),n?'positive loop':'comCDE, comAB:','note mid f12')+(n?'':T((X('comc')+X('come'))/2,ry+49,'positive loop','note mid f12'))));
+  if(n)s+=G('a-fade',1.2,g('comx',arw(X('come'),bot('come')+2,X('comx'),top('comx')-3,{blue:1})));
+  else s+=G('a-fade',1.2,g('comx',arw(rt('come')+2,ry,lf('comx')-3,ry,{blue:1})+T((X('come')+X('comx'))/2,ry-8,'early','note mid f12')));
+  if(n)s+=G('a-fade',1.4,g('late',arw(X('comx'),bot('comx')+2,X('comx'),top('late')-3,{blue:1})));
+  else s+=G('a-fade',1.4,g('late',arw(rt('comx')+2,ry,lf('late')-3,ry,{blue:1})));
+  // late products
+  const LT=n?['late: comG, comEA, comEC, ssbB,','dprA, recA, cbpD, cibAB, lytA']:['late genes','comG, comEA, comEC,','ssbB, dprA, recA, cbpD'];
+  s+=G('a-fade',1.6,node('late')+g('late',LT.map((l,i)=>T(X('late'),Y('late')+(n?-4:-15)+i*18,l,'note mid f12')).join('')));
+  s+=G('a-fade',1.8,g('up',n?arw(344,top('late')-2,332,bot('up')+3,{}):arw(X('late'),top('late')-2,X('up'),bot('up')+3,{}))
+    +(n?`<path d="M236 38 H316 M236 45 H316" stroke="${RECC}" stroke-width="2.6"/>`+T(276,29,'donor DNA','note mid f12')+arw(276,48,276,top('up')-3,{}):`<path d="M496 38 H588 M496 45 H588" stroke="${RECC}" stroke-width="2.6"/>`+T(542,29,'donor DNA','note mid f12')+arw(542,48,542,top('up')-3,{})));
+  const dead=c.off.includes('dpra')||c.x==='dpra';
+  s+=G('a-fade',2,`<g opacity="${dead?.3:1}">`+(n?arw(272,top('late')-2,272,bot('dpra')+3,{}):arw(X('late')-20,bot('late')+2,rt('dpra')+3,Y('dpra'),{q:[X('late')-24,Y('dpra')]}))
+    +(n?inhb(lf('dpra')+10,top('dpra')-2,rt('come')+3,bot('come')+2):inhb(lf('dpra')-2,Y('dpra')-6,X('come')+22,bot('come')+6))+'</g>'
+    +(n?'':`<g opacity="${dead?.3:1}">`+T(300,ry+94,'shut-off','note mid f12')+'</g>'));
+  s+=['comc','comab','comd','come','comx','up','dpra'].map((k,i)=>G('a-pop',(.2+i*.15).toFixed(2),node(k))).join('');
+  // outcome
+  let y=n?ry+216:ry+134;
+  const lab=['early genes on','late genes on','strand enters','transformants'];
+  s+=G('a-fade',2.2,lab.map((l,i)=>{const x=n?24+(i%2)*170:36+i*152,yy=y+(n?Math.floor(i/2)*26:0);return mark(x,yy-4,!!c.m[i],8)+T(x+14,yy,l+(c.k==='ΔssbB'&&i===3?', fewer':''),'lab start f12');}).join(''));
+  y+=n?60:34;
+  s+=G('a-fade',.2,T(n?16:28,y,c.h,'cname start f15'));
+  const p=para(n?16:28,y+22,c.t,n?50:92,'note start f13',17,.4);
+  return {vb:n?slim(p.y+4):wide(p.y+6),s:s+p.s};
+}
 function scH2(n){
   let s='', y;
   /* donor duplex (top 5′→3′, bottom 3′←5′) -> EndA degrades bottom strand 5′→3′; top strand enters 3′ end first via ComEA/ComEC -> SsbB / DprA / RecA -> chromosomal heteroduplex */
@@ -574,7 +636,7 @@ function scH2(n){
       +Tc(326,198,'cytoplasm','#6A5B47',12,'note end'));
     s+=G('a-fade',1,`<path d="M99 120 V152 H106" stroke="#3E7FA8" stroke-width="3" fill="none"/>`+recA(106,154,152)
       +Tc(158,156,'3′','#2F5276',11,'mono start','600')
-      +T(132,134,'SsbB / DprA / RecA','note mid f12')
+      +T(108,136,'SsbB / DprA / RecA','note start f12')
       +Tc(26,228,'3′→5′ entry via ComEC; EndA','#6A5B47',12,'note start')
       +Tc(26,244,'degrades the other strand 5′→3′','#6A5B47',12,'note start'));
     s+=G('a-fade',1.3,arw(172,152,190,152,{blue:1}));
@@ -583,7 +645,7 @@ function scH2(n){
       +Tc(258,180,'heteroduplex patch','#6A5B47',12,'note mid'));
     y=272;
   }
-  s+=G('a-fade',1.6,T(n?16:24,y,'Natural competence in Streptococcus pneumoniae D39','cname start f14'));y+=22;
+  s+=G('a-fade',1.6,T(n?16:24,y,n?'Natural competence in S. pneumoniae D39':'Natural competence in Streptococcus pneumoniae D39','cname start f14'));y+=22;
   const q=para(n?16:24,y,'In S. pneumoniae D39, comC encodes a 17-residue competence-stimulating peptide (CSP), processed and exported by ComAB. Extracellular CSP activates the ComD histidine kinase, which phosphorylates ComE (ComE-P). ComE-P switches on ≈24 early com genes — including comCDE, comAB, the immunity gene comM, comW and two copies of comX (encoding the alternative sigma factor σX). Stabilised by ComW, σX drives ≈80 late com genes for ≈20 minutes, building the ComGC type IV pilus, ComEA/ComEC–ComFA/ComFC uptake pore, EndA nuclease, SsbB, DprA and RecA.',n?50:92,'note start f13',17,1.8);
   const b=bullets(n?24:30,q.y+12,[['DprA: RecA loader and polar shut-off switch','Once ssDNA enters 3′ end first, SsbB coats and stores up to half a genome equivalent as a protective reservoir. Dimeric DprA loads RecA onto SsbB-bound ssDNA and — targeted to the cell pole with σX — binds ComE-P to shut off early com transcription and establish a CSP-refractory period.'],
    ['Fratricide with ComM immunity','Early ComE-P induces the membrane immunity protein ComM ≈5 minutes before late σX expresses the murein hydrolase CbpD (aided by LytA, LytC and CibAB bacteriocins). Competent cells lyse non-competent siblings to harvest homologous DNA while remaining immune.'],
@@ -639,7 +701,7 @@ function scH3(n){
   else{for(let r=0;r<2;r++){const a=boxItem(24,y,288,steps[2*r][0],steps[2*r][1],{num:2*r+1}),bb=boxItem(328,y,288,steps[2*r+1][0],steps[2*r+1][1],{num:2*r+2}),h=Math.max(a.h,bb.h);
     s+=G('a-fade',(1.6+r*.4).toFixed(1),boxItem(24,y,288,steps[2*r][0],steps[2*r][1],{num:2*r+1,H:h}).s+boxItem(328,y,288,steps[2*r+1][0],steps[2*r+1][1],{num:2*r+2,H:h}).s);y+=h+11;}}
   const b2=bullets(n?24:30,y+18,[['Conjugative, mobilisable, or oriT-only','Conjugative plasmids encode oriT, relaxase, T4CP and T4SS (typically >30 kb). Mobilisable plasmids encode oriT and a MOB-family relaxase and hijack a co-resident T4SS; some small resistance plasmids carry only a mimic oriT and borrow even the relaxase.'],
-   ['Gram-positive conjugation uses adhesins, not pili','In Enterococcus and Streptococcus (e.g. pCF10, pIP501, Tn916), mating pairs form via pheromone-induced aggregation substances or surface adhesins and peptidoglycan hydrolases rather than a retractile pilus, while preserving the oriT–relaxase–T4SS core.']],n?44:88,{d0:2.6,gap:24});
+   ['Gram-positive conjugation has no F-type pilus','pCF10 of Enterococcus faecalis joins cells through a pheromone-induced surface adhesin, but pIP501 encodes no known adhesin. Both keep the relaxase, coupling protein and membrane channel, and use a peptidoglycan hydrolase to open the thick wall.']],n?44:88,{d0:2.6,gap:24});
   return {vb:n?slim(b2.y-6):wide(b2.y-6),s:s+b2.s};
 }
 
@@ -764,8 +826,8 @@ function scH7(n){
   let y=ry+(n?84:84);
   const b=bullets(n?24:30,y,[['Dual phage–plasmid lifestyle','An ICE replicates passively as part of the chromosome. Upon induction, its integrase (Int) and recombination directionality factor (Xis) excise attL/attR into a circular attP molecule that transfers as ssDNA via its own T4SS (often replicating transiently by rolling-circle synthesis) and re-integrates in the recipient.'],
    ['More abundant than conjugative plasmids','Genomic surveys show ICEs outnumber conjugative plasmids across bacterial phyla, carrying 20–500 kb of resistance, catabolic or symbiosis cargo. Model ICEs include SOS-induced SXT/R391 in Vibrio cholerae and quorum/SOS-regulated ICEBs1 in Bacillus subtilis.'],
-   ['Tn916–Tn1545 in Streptococcus pneumoniae','The ≈18 kb Tn916 family uses tetracycline-regulated transcriptional attenuation upstream of tetM to derepress downstream int, xis and tra genes — so the antibiotic directly stimulates transfer. In clinical pneumococci, Tn916-like elements sit inside larger composite ICEs (Tn2009, Tn2010) carrying tetM plus ermB or mefE.'],
-   ['tRNA hotspots and IMEs','Most ICEs integrate into the 3′ end of a tRNA gene, reconstructing the intact tRNA on insertion. Smaller integrative and mobilisable elements (IMEs) encode Int/Xis and oriT/relaxase but borrow a co-resident ICE’s T4SS to move.']],n?44:88,{d0:2,gap:24});
+   ['Tn916–Tn1545 in Streptococcus pneumoniae','The ≈18 kb Tn916 family uses tetracycline-regulated transcriptional attenuation upstream of tetM to derepress downstream int, xis and tra genes — so the antibiotic directly stimulates transfer. In clinical pneumococci, Tn916-like elements also carry other resistance genes: Tn2009 has tetM and mefE, and Tn2010 adds ermB. Neither could be transferred by conjugation in the laboratory, so they probably spread by transformation or with the clone.'],
+   ['tRNA hotspots and IMEs','Many ICEs integrate into the 3′ end of a tRNA gene and restore it on insertion (ICEBs1, in a tRNA-Leu gene). Others do not: SXT uses prfC, and Tn916 inserts at many AT-rich sites. Smaller integrative and mobilisable elements (IMEs) encode Int/Xis and oriT/relaxase but borrow a co-resident ICE’s T4SS to move.']],n?44:88,{d0:2,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 /* ===================== Part III · barriers and consequences ===================== */
@@ -773,7 +835,7 @@ function scH8(n){
   const rows=[['Getting there','ecological and contact barrier','Co-occurrence in a niche/biofilm, phage receptor specificity, or TraN–OMP mating-pair specificity (e.g. OmpA, OmpK36, OmpW, OmpF) in F-like plasmids.'],
    ['Getting in','envelope and entry filters','Uptake-sequence filters (DUS in Neisseria, USS in Haemophilus), capsule steric hindrance of ComGC pili in S. pneumoniae, and plasmid surface/entry exclusion (TraT/TraS).'],
    ['Surviving','innate and adaptive defences','Restriction–modification, CRISPR–Cas, CBASS and abortive infection cut or halt invaders — countered by plasmid leading-region anti-defence (ardA, psiB) and S. pneumoniae competence-induced DpnA ssDNA methylation.'],
-   ['Being kept','homology or autonomous origin','RecA integration drops exponentially with sequence divergence because mismatch repair (MutSL; HexAB in S. pneumoniae) aborts heteroduplexes; non-homologous DNA needs an origin or integrase.'],
+   ['Being kept','homology or autonomous origin','Integration falls roughly exponentially as sequences diverge, mainly because RecA needs well-matched DNA. Mismatch repair adds to this, but HexAB explains only about a third of the effect in S. pneumoniae and saturates when much DNA enters; non-homologous DNA needs an origin or integrase.'],
    ['Being tolerated','expression cost and silencing','AT-rich incoming DNA is silenced by xenogeneic silencers (H-NS in enterics, Rok in B. subtilis, Lsr2 in actinobacteria); costly cargo is purged or compensated within hundreds of generations.']];
   const t=n?wtable(n,['Step','The barrier, and what it does'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,10],[98,41]],{y0:30})
           :wtable(n,['Step','Barrier','What it does'],rows,[[24,13],[140,22],[340,42]],{y0:30});
@@ -782,20 +844,59 @@ function scH8(n){
 }
 
 function scH9(n){
-  let s=G('a-fade',0,T(n?16:24,28,'Not all genes move equally well','cname start f14'));
-  const bars=[['Ribosomal proteins',0.6,CORE],['RNA polymerase subunits',0.8,CORE],['Elongation factors',1.4,CORE],
-   ['Central metabolism',5,SHELL],['Transport and uptake',9,SHELL],['Resistance and detoxification',14,PHG],['Restriction–modification',15,PHG]];
-  s+=G('a-fade',.3,barRow(n?16:24,62,n?130:280,bars.map(b=>[b[0],b[1],b[2],'']),16,{bx:n?176:300,rh:n?30:28,fs:n?'f11':'f12'}));
-  let y=62+bars.length*(n?30:28)+(n?10:14);
-  s+=G('a-fade',1.2,Tc(n?16:24,y,'rarely transferred  →  frequently transferred','#6A5B47',11,'mono start'));
-  y+=n?28:30;
-  const b=bullets(n?24:30,y,[['Complexity and dosage toxicity','The complexity hypothesis (Jain, Rivera & Lake, 1999) links low transferability to high protein–protein interaction connectivity (ribosome, RNAP). Later work (Sorek et al., 2007) showed that high expression and gene-dosage toxicity independently block transfer.'],
-   ['Operational versus informational — with exceptions','Metabolism, transport, resistance and defence genes turn over rapidly in the accessory genome. Informational genes form the conserved core, though aminoacyl-tRNA synthetases and even rRNA operons occasionally transfer.'],
-   ['Why 16S works deeply, yet fails locally','16S rRNA tracks deep phylogenetic descent, but within recombinogenic species such as S. pneumoniae, homologous recombination blurs single-locus trees and requires recombination-filtered core-genome phylogenies (e.g. Gubbins).'],
-   ['Tree plus network','A clonal core-genome tree and a horizontal accessory-gene network capture different realities of the same isolates: vertical descent of the backbone versus ecological flow of mobile modules.']],n?44:88,{d0:1.6,gap:24});
+  // mean inferred acquisitions per gene family, and mean protein–protein interactions: Cohen, Gophna & Pupko 2011, table 2 (38 bacterial genomes)
+  let s=G('a-fade',0,T(n?16:24,28,'Acquisitions per gene family, by function','cname start f14'));
+  const bars=[['Translation, ribosome',.469,CORE,85],['Cell motility',1.008,SHELL,15],['Nucleotide metabolism',1.336,SHELL,34],['Transcription',1.374,CORE,43],
+   ['Cell envelope',1.671,SHELL,17],['Inorganic ion transport',1.889,SHELL,16],['Carbohydrate metabolism',2.309,SHELL,20],['Defence mechanisms',2.49,SHELL,16],['All families',1.731,'#D6CDB8','']];
+  const bx=n?158:190,w=n?100:270,rh=n?28:27,x0=n?16:24,y0=78,yb=y0+bars.length*rh-10;
+  s+=G('a-fade',.1,T(x0+bx,54,n?'mean acquisitions':'mean number of acquisitions inferred','note start f12')+T(n?346:616,54,'partners','note end f12'));
+  s+=G('a-fade',.3,barRow(x0,y0,w,bars.map(b=>[b[0],b[1],b[2],b[1].toFixed(2)]),2.6,{bx,rh,fs:n?'f11':'f12'})
+    +bars.map((b,i)=>Tc(n?346:616,y0+i*rh,b[3],'#6A5B47',10,'mono end')).join(''));
+  s+=G('a-fade',1,keyRow(x0,yb+20,[['informational',CORE],['other functions',SHELL]],{cw:n?120:130}));
+  const b=bullets(n?24:30,yb+52,[['The complexity hypothesis','Jain, Rivera and Lake (1999) proposed that genes whose products sit in large, co-evolved assemblies transfer poorly, because a foreign subunit fits badly. Ribosomal genes are the clearest case: about 0.5 acquisitions per family, against 1.7 overall.'],
+   ['Connections matter more than function','“Partners” is the mean number of protein interactions per family. When families with similar numbers of partners are compared, function no longer predicts transfer; when function is held constant, connectivity still does (Cohen et al. 2011).'],
+   ['Exceptions are informative','Motility genes have few partners yet move little, and replication and repair genes (1.86, not shown) move as often as metabolic ones. “Informational genes do not move” is too simple.'],
+   ['What this means for trees','The ribosomal RNA and proteins are among the least transferred genes, so they remain usable markers of descent. A core-genome tree and an accessory-gene network of the same isolates can disagree, and both can be right.']],n?44:88,{d0:1.6,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
+function scHS(n){
+  const x=n?14:30,W=n?332:580,H=16,SAND='#D6CDB8';
+  // schematic map: pbp2x, dexB, cps, aliA, pbp1a (fractions of the map; not to scale)
+  const M=[['pbp2x',.02,.13],['dexB',.22,.11],['cps',.36,.30],['aliA',.69,.11],['pbp1a',.85,.13]];
+  const map=(y,col,cps,lab,patch)=>{let t=`<path d="M${x} ${y} h${W}" stroke="${SAND}" stroke-width="4"/>`;
+    if(col!==SAND)t=`<path d="M${x} ${y} h${W}" stroke="${col}" stroke-width="4"/>`;
+    if(patch)t+=`<path d="M${FX(x+patch[0]*W)} ${y} h${FX((patch[1]-patch[0])*W)}" stroke="${INTC}" stroke-width="4"/>`;
+    M.forEach(([g,a,w])=>{const isd=col!==SAND||(patch&&a>=patch[0]&&a+w<=patch[1]);
+      t+=box(FX(x+a*W),y-H/2,FX(w*W),H,isd?'#9DC4C0':'#E7DEC9',2)+`<text x="${FX(x+(a+w/2)*W)}" y="${y+4.5}" class="mono mid" style="font-size:12px;font-style:italic;fill:${INK}">${g==='cps'?cps:(n&&g==='pbp1a'?'1a':n&&g==='pbp2x'?'2x':g)}</text>`;});
+    return t+T(x,y-16,lab,'note start f12');};
+  let s=G('a-fade',0,T(n?16:24,26,'One crossover on each side of cps','cname start f14'));
+  s+=G('a-fade',.2,map(62,INTC,n?'cps, type B':'cps, serotype B','donor DNA, for example from a lysed neighbour'));
+  s+=G('a-fade',.5,map(118,SAND,n?'cps, type A':'cps, serotype A',n?'recipient':'recipient, serotype A'));
+  const X=f=>x+f*W;
+  s+=G('a-fade',.8,[[.275,.275],[.745,.745]].map(([a,b])=>`<path d="M${FX(X(a)-9)} 72 L${FX(X(b)+9)} 108 M${FX(X(a)+9)} 72 L${FX(X(b)-9)} 108" stroke="${INK}" stroke-width="1.3" stroke-dasharray="3 2"/>`).join('')+T(X(.51),96,n?'homologous flanks':'homologous flanks pair and recombine','note mid f12'));
+  s+=G('a-fade',1.2,map(180,SAND,n?'cps, type B':'cps, serotype B','capsule switched; pbp genes unchanged',[.275,.745]));
+  s+=G('a-fade',1.6,map(236,SAND,n?'cps, type B':'cps, serotype B',n?'longer import: capsule and pbp alleles':'longer import: capsule and β-lactam resistance alleles together',[0,1]));
+  // size plot, log axis
+  const px0=n?22:190,pw=n?316:410,y0=n?300:292,lx=v=>px0+Math.log10(v)/2*pw;
+  const rows=[['unselected imports, in vitro',null,null,2.3,'mean 2.3'],['switches in one clone, PMEN1',21.78,39.182,28.2,'21.8 to 39.2, mean 28.2'],['switches, isolates of 1937–2007',19,58.2,null,'19.0 to at least 58.2']];
+  s+=G('a-fade',1.9,T(n?16:24,y0-20,'How long are the imported segments?','cname start f14'));
+  const rh=n?42:30;
+  rows.forEach((r,i)=>{const yy=y0+(n?22:12)+i*rh;
+    s+=G('a-fade',(2+i*.2).toFixed(1),(n?T(px0,yy-12,r[0],'note start f12'):T(24,yy+4,wrap(r[0],60)[0],'note start f12').replace('x="24"',`x="${px0-10}"`).replace('note start','note end'))
+      +(r[1]?`<rect x="${FX(lx(r[1]))}" y="${yy-5}" width="${FX(lx(r[2])-lx(r[1]))}" height="10" rx="2" fill="#9DC4C0" stroke="${INK}" stroke-width=".8"/>`:'')
+      +(i===2?arw(lx(r[2]),yy,lx(r[2])+16,yy,{w:1.4}):'')
+      +(r[3]?`<circle cx="${FX(lx(r[3]))}" cy="${yy}" r="4.5" fill="${CORE}" stroke="${INK}" stroke-width=".8"/>`:'')
+      +(r[1]?T(FX(lx(r[1])-8),yy+4,r[4],'note end f12'):T(FX(lx(r[3])+10),yy+4,r[4],'note start f12')));});
+  const ya=y0+(n?22:12)+3*rh-(n?16:8);
+  s+=G('a-fade',1.9,`<path d="M${px0} ${ya} H${px0+pw}" stroke="#6A5B47" stroke-width="1.3"/>`+[1,3,10,30,100].map(v=>`<path d="M${FX(lx(v))} ${ya} v5" stroke="#6A5B47" stroke-width="1.3"/>`+T(FX(lx(v)),ya+18,v,'note mid f10')).join('')
+    +T(px0+pw/2,ya+36,'length of imported DNA (kb, log scale)','note mid f12'));
+  const b=bullets(n?24:30,ya+66,[['Why it is rare, and why we see it','The cps locus is roughly 20 kb. If imported lengths are exponential with a mean of 2.3 kb, as measured in vitro by Croucher et al. (2012), only about 1 import in 6,000 would reach 20 kb. Immunity, vaccination or antibiotics then select those few.'],
+   ['Capsule and penicillin resistance can travel together','pbp2x lies upstream of dexB and pbp1a downstream of aliA. In two switches dated to 1960 or earlier, the import already included cps, pbp2x and pbp1a (Wyres et al. 2013), so switching came before conjugate vaccines.'],
+   ['Vaccines select the products','PMEN1, a serotype 23F clone, has switched capsule repeatedly; one switch to 19A spread in the USA after the 7-valent conjugate vaccine, which lacked 19A (Croucher et al. 2011).'],
+   ['Switching in the laboratory','D39 is serotype 2, and Avery, MacLeod and McCarty (1944) changed its unencapsulated derivative R36A to serotype 3 with purified DNA. Isogenic switch strains made on the same principle separate the effect of the capsule from that of the background.']],n?44:88,{d0:2.4,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+}
 function scH10(n){
   let s='';const y=n?68:62, x=n?18:40, W=n?324:560;
   s+=G('a-fade',0,T(n?16:24,28,'Mosaic penicillin-binding protein genes','cname start f14'));
@@ -818,7 +919,7 @@ const ROUTE=[
  {q:'Transfer requires physical contact and fails across a 0.22 μm membrane filter.',a:'Conjugation',t:'The classic Davis U-tube experiment (1950): a filter that passes free DNA and phage particles but blocks whole cells abolishes T4SS conjugation while leaving transformation and transduction intact.'},
  {q:'A cell-free filtrate of the donor culture transfers the marker, and DNase does not stop it.',a:'Transduction',t:'Encapsidated DNA passes a bacterial filter and resists DNase — exactly how Zinder and Lederberg distinguished phage-mediated transduction from conjugation in Salmonella in 1952.'},
  {q:'Transfer occurs only in a ≈20-minute density window and needs no live donor.',a:'Transformation (S. pneumoniae D39 competence)',t:'In S. pneumoniae D39, CSP–ComDE–ComX induces natural competence for ≈20 minutes before DprA binds ComE-P to shut it off. Fratricide (CbpD/LytA) releases homologous DNA from lysed neighbours, so viable donors are unnecessary.'},
- {q:'A ≈20–100 kb block integrates at a tRNA 3′ end (flanked by attL/attR) and later re-transfers by contact.',a:'Conjugation (an ICE)',t:'Site-specific integration at a tRNA locus via Int/Xis, excision into a circular attP intermediate, and onward T4SS transfer are the diagnostic signatures of an integrative and conjugative element (e.g. SXT, ICEBs1, Tn916).'},
+ {q:'A ≈20–100 kb block integrates at a tRNA 3′ end (flanked by attL/attR) and later re-transfers by contact.',a:'Conjugation (an ICE)',t:'Site-specific integration at a tRNA locus via Int/Xis, excision into a circular attP intermediate, and onward T4SS transfer are the diagnostic signatures of an integrative and conjugative element (e.g. ICEBs1 in Bacillus subtilis). Not every ICE uses a tRNA gene: SXT integrates in prfC.'},
  {q:'Transfer is restricted either to loci flanking one prophage site or to a high-frequency gradient hundreds of kb downstream.',a:'Transduction (specialised vs lateral)',t:'Aberrant excision moves only genes immediately beside attB (specialised, e.g. λ gal/bio), whereas in situ replication before delayed excision packages hundreds of kilobases downstream at ≈1000-fold higher frequency (lateral transduction in S. aureus).'},
  {q:'The same small circular resistance replicon appears across unrelated Gram-negative genera.',a:'Conjugation (a mobilisable plasmid)',t:'Crossing genus boundaries on an intact replicon points to a broad-host-range mobilisable plasmid (e.g. IncQ RSF1010) carrying oriT and a MOB relaxase that borrows a co-resident T4SS, bypassing phage host range and chromosomal homology limits.'}];
 let rSel=0;
@@ -845,17 +946,19 @@ function scH11(n){
 const NAR='Narrator';
 const S=[
  {p:1,title:'Three ways in',draw:scH1,text:"Bacteria exchange DNA by three unidirectional routes: host-programmed transformation of extracellular DNA, element-driven T4SS conjugation across cell contact, and phage-mediated transduction. Incoming DNA must recombine via RecA, integrate site-specifically, or replicate autonomously to persist."},
+ {p:1,title:'The competence circuit',chips:'comp',draw:scHC,text:"In Streptococcus pneumoniae competence is switched on by a peptide, CSP, and switched off about 20 minutes later. The signal passes from ComD to ComE, then to the alternative sigma factor ComX, and in all more than 100 genes respond. The red bar marks the brake: DprA, a late product, inhibits ComE-P. Pick a mutant to see which step fails and how the experiment tells the steps apart."},
  {p:1,title:'Transformation and S. pneumoniae D39 competence',draw:scH2,text:"In Streptococcus pneumoniae D39, secreted CSP activates ComD–ComE to induce ComX (σX) and ≈100 competence genes for ≈20 minutes. EndA degrades one strand 5′→3′ while the intact strand enters 3′→5′ through ComEA/ComEC into an SsbB reservoir; dimeric DprA loads RecA and binds ComE-P at the cell pole to shut off competence."},
  {p:1,title:'Conjugation and leading-region anti-defence',draw:scH3,text:"A relaxase nicks oriT and leads the 5′ T-strand through a T4CP/T4SS junction stabilised in F-like plasmids by TraN–porin pairing. Leading-region anti-defence genes (ardA, psiB, ssb) transcribe immediately from folded ssDNA promoters (Frpo) before second-strand synthesis completes."},
  {p:1,title:'Transduction and PICIs',draw:scH4,text:"Phage packaging errors move host DNA across non-competent bacteria: generalised transduction samples the whole genome, specialised transduction moves prophage-flanking loci, and lateral transduction in Staphylococcus aureus moves hundreds of kilobases downstream at ≈1000-fold higher frequency. PICIs such as SaPIs hijack helper-phage capsids to spread."},
  {p:2,title:'Insertion sequences and transposons',draw:scH5,text:"DDE transposases catalyse cut-and-paste or replicative (Tn3 cointegrate + TnpR) transposition flanked by target-site duplications, whereas HUH enzymes move single-stranded DNA at replication forks. IS26 translocatable units and IS-supplied promoters rapidly assemble clinical resistance arrays."},
  {p:2,title:'Integrons and SOS-driven shuffling',draw:scH6,text:"Integrons are non-mobile gene-capture platforms where IntI recombines folded single-stranded attC hairpins into double-stranded attI beside promoter Pc. Antibiotic-triggered SOS responses relieve LexA repression of PintI, shuffling silent distal cassettes to the front exactly under selection."},
- {p:2,title:'Integrative and conjugative elements',draw:scH7,text:"ICEs outnumber conjugative plasmids in bacterial genomes, integrating at attB (often tRNA 3′ ends) and excising via Int/Xis for T4SS transfer. In S. pneumoniae, tetracycline directly induces Tn916-family transfer via transcriptional attenuation upstream of tetM."},
+ {p:2,title:'Integrative and conjugative elements',draw:scH7,text:"ICEs outnumber conjugative plasmids in bacterial genomes. They integrate at attB, often in a tRNA gene, and excise through Int and Xis before transfer by a T4SS. In the Tn916 family, tetracycline itself increases transfer, through transcriptional attenuation upstream of tetM."},
  {p:3,title:'Barriers and counter-defences',draw:scH8,text:"Five multiplicative filters restrict gene transfer: ecological/TraN contact, envelope/uptake-sequence entry, innate/adaptive defences (R-M, CRISPR, CBASS), RecA homology versus mismatch repair, and xenogeneic silencing (H-NS, Rok, Lsr2). Mobile elements counter with anti-defence islands and ssDNA methylases such as pneumococcal DpnA."},
- {p:3,title:'What moves and what does not',draw:scH9,text:"Both high protein-interaction connectivity (the complexity hypothesis) and expression-dosage toxicity restrict horizontal transfer of informational core genes such as ribosomal proteins and RNAP subunits, while operational genes turn over freely across the accessory pangenome."},
+ {p:3,title:'What moves and what does not',draw:scH9,text:"Transfer is not uniform across the genome. These are measured averages, inferred from gene gain across 38 bacterial genomes. Families in translation are acquired least often and have the most interaction partners; defence and carbohydrate genes are acquired most. The number of partners predicts transfer better than function does, which is the modern form of the complexity hypothesis."},
+ {p:3,title:'Capsule switching',draw:scHS,text:"The capsule genes of the pneumococcus lie between dexB and aliA, which are similar in most strains. Recombination in these flanks, or beyond them, replaces the whole locus and changes the serotype in one step. The imported segments are much longer than the usual product of transformation, and when they extend further they bring penicillin-binding protein alleles with them."},
  {p:3,title:'Mosaic PBPs and capsule switching',draw:scH10,text:"In S. pneumoniae, repeated transformation from commensal S. mitis and S. oralis builds mosaic pbp2x/2b/1a alleles for β-lactam resistance, while recombination across dexB–aliA swaps entire cps operons to drive post-vaccine capsule switching. Strains, plasmids, transposons and cassettes each spread on distinct timescales."},
  {p:3,title:'Diagnosing the route',chips:'route',draw:scH11,text:"Classical physical tests — DNase sensitivity, 0.22 μm filtration, competence windows, tRNA integration scars and replicon sharing — still distinguish transformation, conjugation, ICEs and the three modes of transduction. Pick an observation to see the diagnostic logic."}];
-const CHIPS={route:{list:ROUTE.map((q,i)=>String(i+1)),get:()=>rSel,set:k=>rSel=k}};
+const CHIPS={comp:{list:COMPS.map(c=>c.k),get:()=>compSel,set:k=>compSel=k},route:{list:ROUTE.map((q,i)=>String(i+1)),get:()=>rSel,set:k=>rSel=k}};
 /* cover: written by tools/covers.py */
 const COVER={"src": "cover.webp", "w": 900, "h": 337};
 if(COVER)S.unshift({p:S[0].p, title:document.title||'Plate', text:(document.querySelector('meta[name="description"]')||{}).content||'',
@@ -880,7 +983,7 @@ function render(){
   const out=sc.draw(n);
   stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s;
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
-  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').textContent=sc.text;
+  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').innerHTML=sc.text.replace(SPP,'<i>$1</i>');
   stage.setAttribute('aria-label',sc.title+'. '+sc.text);
   buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));

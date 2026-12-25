@@ -174,8 +174,17 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
+/* species names in upright text and in the caption are set in italics (note text is already italic) */
+const SPP=/\b(Streptococcus pneumoniae|Bacillus subtilis|Staphylococcus aureus|Vibrio cholerae|Enterococcus faecalis|Pseudomonas aeruginosa|Escherichia coli|Agrobacterium tumefaciens|Bacillus thuringiensis|Bacillus anthracis|Streptococcus agalactiae|(?:S|E|B|V|P)\. (?:pneumoniae|coli|subtilis|aureus|cholerae|faecalis|mitis|agalactiae|aeruginosa)|Salmonella|Shigella|(?:com|pbp|dex|ali|cps|ssb|dpr|cbp|cib)[A-Z0-9][A-Za-z0-9]*)\b/g;
+const ITAL=s=>String(s).replace(SPP,'<tspan font-style="italic">$1</tspan>');
+/* inhibition: red line ending in a perpendicular bar at (x2,y2) */
+function inhb(x1,y1,x2,y2,b=6){const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+  return `<path d="M${FX(x1)} ${FX(y1)} L${FX(x2)} ${FX(y2)} M${FX(x2-uy*b)} ${FX(y2+ux*b)} L${FX(x2+uy*b)} ${FX(y2-ux*b)}" stroke="${RED}" stroke-width="2" fill="none"/>`;}
+/* lipid bilayer band: heads as dots on both faces */
+function memb(x1,x2,y,h=18){let d='';for(let x=x1+4;x<x2;x+=8)d+=`<circle cx="${FX(x)}" cy="${y+2.5}" r="2.5" fill="#D9B85A" stroke="${INK}" stroke-width=".4"/><circle cx="${FX(x)}" cy="${y+h-2.5}" r="2.5" fill="#D9B85A" stroke="${INK}" stroke-width=".4"/>`;
+  return `<rect x="${x1}" y="${y}" width="${x2-x1}" height="${h}" fill="#E7DEC9"/>`+d;}
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${/note|mono/.test(c)?s:ITAL(s)}</text>`;
 const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
 const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>`;
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
@@ -620,7 +629,8 @@ function scP3(n){
       +A(30,y+20,1,1)+A(30,y+72,0,-1)
       +Tc(30,y+96,'handcuffing: Rep on the iterons of','#6A5B47',10,'note start')
       +Tc(30,y+110,'one copy binds Rep on the other;','#6A5B47',10,'note start')
-      +Tc(30,y+124,'initiation is blocked','#6A5B47',10,'note start'));
+      +Tc(30,y+124,'initiation is blocked','#A4473A',10,'note start'));
+    s+=G('a-fade',1.1,inhb(377,y+42,377,y+37,7));
     s+=G('a-fade',.9,pLine(340,246,y+28,'#D6CDB8',5)
       +gArrow(346,y+28,190,'RNA II (primer)','#E0C88A',{h:15})
       +`<path d="M538 ${y+20} V${y+36}" stroke="${INK}" stroke-width="2"/>`+Tc(548,y+32,'ori','#3A2E22',10,'mono start','600')
@@ -637,6 +647,7 @@ function scP3(n){
       +A(20,y+22,1,1)+A(20,y+66,0,-1)
       +Tc(20,y+90,'handcuffing: Rep-bound iterons','#6A5B47',10,'note start')
       +Tc(20,y+104,'of two copies pair; initiation blocked','#6A5B47',10,'note start'));
+    s+=G('a-fade',1.1,inhb(55,y+157,55,y+153,7));
     s+=G('a-fade',.9,pLine(20,318,y+144,'#D6CDB8',5)
       +gArrow(24,y+144,220,'RNA II (primer)','#E0C88A',{h:15})
       +`<path d="M246 ${y+136} V${y+152}" stroke="${INK}" stroke-width="2"/>`+Tc(254,y+148,'ori','#3A2E22',10,'mono start','600')
@@ -675,6 +686,36 @@ function scP4(n){
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 /* ===================== Part II · staying put ===================== */
+/* interactive: chance of plasmid-free daughters if n independent copies are shared at random */
+const SEGN=[2,4,8,16,32];let segSel=0;
+const pct=v=>v>=.1?(v*100).toFixed(v>.999?2:1).replace(/\.0+$/,'')+'%':v>=1e-4?(v*100).toPrecision(2)+'%':'1 in '+(()=>{const k=1/v;return k>=1e9?(k/1e9).toPrecision(2)+' billion':k>=1e6?Number((k/1e6).toPrecision(2))+' million':Math.round(k/1000)+',000';})();
+function scPS(n){
+  const N=SEGN[segSel],pd=v=>Math.pow(2,1-v),free=1-Math.pow(1-Math.pow(2,-N),25);
+  let s=G('a-fade',0,T(n?16:24,28,N+' copies at division, shared at random','cname start f14'));
+  const cx=n?180:150,cy=n?96:130,L=n?210:170,R=n?46:58;
+  s+=G('a-fade',.2,cellRod(cx,cy,L,R,{})+`<path d="M${cx} ${cy-R-8} V${cy+R+8}" stroke="${INK}" stroke-width="1.4" stroke-dasharray="4 3"/>`);
+  const cols=N<=4?2:N<=8?4:8,rows=Math.ceil(N/cols),gx=Math.min(48,(L+10)/cols),gy=20;
+  for(let i=0;i<N;i++){const c=i%cols,r=Math.floor(i/cols);
+    s+=G('a-pop',(.3+i*.02).toFixed(2),pRing(FX(cx+(c-(cols-1)/2)*gx),FX(cy+(r-(rows-1)/2)*gy),7,{col:PLS,w:2.2}));}
+  s+=G('a-fade',.4,T(cx,cy+R+24,'plane of division','note mid f12'));
+  const P=n?xyPlot(62,196,270,150,[0,34],[-10,0],{xlab:'independent copies at division',ylab:'chance per division (log scale)',xdy:36,ydx:46})
+           :xyPlot(370,56,236,160,[0,34],[-10,0],{xlab:'independent copies at division',ylab:'chance per division (log scale)',xdy:38,ydx:50});
+  s+=G('a-fade',.5,P.s+[0,-2,-4,-6,-8,-10].map(v=>`<path d="M${P.x-4} ${FX(P.py(v))} h4" stroke="#6A5B47"/>`+Tc(P.x-7,FX(P.py(v)+4),v===0?'1':'10'+String(-v).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('').replace(/^/,'⁻'),'#6A5B47',10,'mono end')).join('')
+    +SEGN.concat([1]).filter(v=>v!==1&&(v!==2)).concat([1]).map(v=>`<path d="M${FX(P.px(v))} ${P.y+P.h} v4" stroke="#6A5B47"/>`+Tc(FX(P.px(v)),P.y+P.h+17,v,'#6A5B47',10,'mono mid')).join(''));
+  s+=G('a-fade',.8,xyCurve(P,v=>Math.log10(pd(v)),{xr:[1,33],col:PLS,n:60}));
+  s+=G('a-pop',1,xyPts(P,[[N,Math.log10(pd(N))]],{r:6,col:METC}));
+  if(N>2)s+=G('a-fade',1.2,xyPts(P,[[N/2,Math.log10(pd(N/2))]],{r:5,col:'#F3EDE0'}));
+  let y=n?410:282;
+  s+=G('a-fade',1.2,keyRow(n?16:24,y,[[N+' separate copies',METC]].concat(N>2?[['the same DNA as '+N/2+' dimers','#F3EDE0']]:[]),{cw:n?150:180}));
+  y+=30;
+  const rowsT=[['A division gives one plasmid-free daughter',pct(pd(N))],['A given daughter has no plasmid',pct(Math.pow(2,-N))],['Population plasmid-free after 25 generations',pct(free)]];
+  s+=G('a-fade',1.4,rowsT.map((r,i)=>T(n?16:24,y+i*21,r[0],'note start '+(n?'f11':'f13'))+Tc(n?348:480,y+i*21,r[1],'#2F5276',12,'mono end','600')).join(''));
+  y+=rowsT.length*21+18;
+  const b=bullets(n?24:30,y,[['What the model assumes','Every copy moves independently, each daughter is equally likely to receive it, and cells with and without the plasmid grow equally fast. The numbers are calculated, not measured.'],
+   ['Units count, not DNA','Dimers halve the number of independent units. Sixteen copies held as eight dimers are lost 256 times as often per division as sixteen monomers. Clusters of copies have the same effect.'],
+   ['Why one or two copies need a machine','At low copy number no realistic growth advantage makes up for random loss, so such plasmids carry a partition system. At high copy number, chance alone is nearly enough.']],n?44:88,{d0:1.8,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+}
 function scP5(n){
   let s='';const y=n?54:58;
   /* par picture: cell with two plasmids pushed apart */
@@ -691,8 +732,8 @@ function scP5(n){
   s+=G('a-fade',1.1,T(cx-dx,cy+(n?44:50),'ParR on parC','note mid f12')+T(cx+dx,cy+(n?44:50),'ParR on parC','note mid f12')
     +T(cx,cy+(n?62:68),n?'Type II shown; type I uses ParB on parS':'Type II (plasmid R1) shown; type I uses ParB bound to parS and a ParA gradient','note mid f12'));
   let yy=y+(n?122:128);
-  const rows=[['Type I','ParA (Walker ATPase) + ParB (CTPase)','ParB binds CTP and closes as a sliding clamp at parS (Soh et al., 2019; Osorio-Valeriano et al., 2019), spreading along flanking DNA into a condensate that stimulates ParA ATPase and surfs the receding nucleoid-bound ParA gradient (Brownian ratchet). Used by F, P1 and most bacterial chromosomes.'],
-   ['Type II','ParM (actin-like ATPase)','ParR bound at parC caps both ends of a bipolar ParM filament, suppressing dynamic instability and driving insertional polymerisation that pushes sister R1 plasmids to opposite poles.'],
+  const rows=[['Type I','ParA (Walker ATPase) + ParB (CTPase)','ParB binds CTP and closes as a sliding clamp at parS (Soh et al., 2019; Osorio-Valeriano et al., 2019), spreading along flanking DNA into a condensate that stimulates ParA ATPase and follows the retreating nucleoid-bound ParA (diffusion ratchet). The result is even spacing along the nucleoid, not movement to the poles. Used by F, P1 and most bacterial chromosomes.'],
+   ['Type II','ParM (actin-like ATPase)','ParR bound at parC holds one end of a ParM filament and lets subunits add there. Two such filaments pair in antiparallel to form a bipolar spindle (Gayathri et al., 2012), which pushes sister R1 plasmids to opposite ends of the cell.'],
    ['Type III','TubZ (tubulin-like GTPase)','A treadmilling TubZ filament tows TubR–tubC plasmid complexes along the cell. Found on large Bacillus virulence plasmids such as pBtoxis and pXO1.']];
   const t=wtable(n,['Type','Motor','How it works'],rows,n?[[10,8],[72,16],[186,23]]:[[24,10],[110,22],[320,44]],{y0:yy,d0:1.4});
   const b=bullets(n?24:30,t.y+14,[['The arithmetic of random loss','With n copies at division, each daughter receives none with probability (1/2)^n — 25% of daughter cells (50% of divisions) for n=2, versus <1 in a million for n=20. Every low-copy plasmid therefore encodes an active par locus; deleting it causes rapid loss.'],
@@ -709,16 +750,16 @@ function scP6(n){
   s+=G('a-fade',.4,arw(cx-(n?64:122),y+R,cx-(n?40:86),y+R,{blue:1})
     +`<ellipse cx="${ex}" cy="${y+R}" rx="${erx}" ry="${R*.85}" fill="none" stroke="${PLS}" stroke-width="2.6"/>`
     +`<path d="M${FX(ex-erx)} ${FX(y+R-7)} V${FX(y+R+7)} M${FX(ex+erx)} ${FX(y+R-7)} V${FX(y+R+7)}" stroke="${INTC}" stroke-width="6"/>`
-    +T(ex,y+2*R+22,n?'a dimer':'a dimer: one replicon,','note mid f11')+(n?'':T(ex,y+2*R+37,'half the copies','note mid f11')));
+    +T(ex,y+2*R+22,n?'a dimer':'a dimer: two origins,','note mid f11')+(n?'':T(ex,y+2*R+37,'one unit to share out','note mid f11')));
   s+=G('a-fade',.9,arw(cx+(n?46:60),y+R,cx+(n?70:98),y+R,{blue:1})
     +mono(cx+(n?104:170))
     +T(cx+(n?104:170),y+2*R+22,n?'resolved':'XerCD at cer:','note mid f11')+(n?'':T(cx+170,y+2*R+37,'monomers again','note mid f11')));
   s+=G('a-fade',1,Tc(FX(cx+(n?104:170)+d+r+8),y+R+4,'cer','#2E7D78',10,'mono start','600'));
-  if(n)s+=G('a-fade',1.2,Tc(20,y+2*R+44,'a dimer is one replicon with half the','#6A5B47',10,'mono start')
-    +Tc(20,y+2*R+58,'copies; XerCD at cer resolves it','#6A5B47',10,'mono start'));
+  if(n)s+=G('a-fade',1.2,Tc(20,y+2*R+44,'a dimer has two origins but is one unit','#6A5B47',10,'mono start')
+    +Tc(20,y+2*R+58,'to share out; XerCD at cer resolves it','#6A5B47',10,'mono start'));
   let yy=y+2*R+(n?84:64);
   const b=bullets(n?24:30,yy,[['RecA-driven dimerisation halves segregating units','Homologous recombination between identical copies fuses two monomers into one dimer. DNA mass is unchanged, so negative feedback still counts the same number of origins, but the cell has half as many independently segregating particles.'],
-   ['The dimer catastrophe','Because a dimer carries two origins, it has twice the probability of firing per round of replication (Summers & Sherratt). Dimers and higher multimers therefore out-replicate monomers, collapsing effective copy number until plasmid-free cells emerge.'],
+   ['The dimer catastrophe','Because a dimer carries two origins, it has twice the probability of firing per round of replication (Summers & Sherratt). Dimers therefore take over within single cells and stay concentrated in a small subpopulation. When 4% of pBR322 is dimeric, more than half of it is in dimer-only cells, which lose the plasmid easily and grow more slowly (Summers et al., 1993).'],
    ['Topological filter at cer','ColE1 cer recruits host XerC/XerD tyrosine recombinases plus accessory proteins ArgR and PepA, wrapping DNA into an antiparallel synaptic complex that resolves intramolecular dimers exclusively and never fuses monomers. Large plasmids often encode their own resolvase (e.g. Cre/loxP in phage-plasmid P1, ParA/res in RP4).'],
    ['Why cloning strains are recA−','DH5α, Stbl3 and NEB Stable carry recA mutations to prevent plasmid multimerisation and deletion between direct repeats. If a repeat-rich construct keeps collapsing, multimerisation or RecA-mediated recombination is the first suspect.']],n?44:88,{d0:1.4,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
@@ -763,29 +804,66 @@ function scP7(n){
 }
 /* ===================== Part III · cost and consequence ===================== */
 function scP8(n){
-  const P=n?xyPlot(44,46,286,140,[0,400],[0,1.02],{xlab:'generations without selection',ylab:'fraction carrying',xdy:24,ydx:14})
-          :xyPlot(62,52,300,160,[0,400],[0,1.02],{xlab:'generations without selection',ylab:'fraction of cells carrying the plasmid',xdy:24,ydx:16});
+  const P=n?xyPlot(64,46,268,140,[0,400],[0,1.02],{xlab:'generations without selection',ylab:'fraction carrying',xdy:36,ydx:47})
+          :xyPlot(82,52,300,160,[0,400],[0,1.02],{xlab:'generations without selection',ylab:'fraction of cells carrying the plasmid',xdy:38,ydx:50});
   const loss=(c,seg)=>t=>Math.exp(-c*t)*(1-seg)+seg*Math.exp(-c*t*.1);
-  let s=G('a-fade',0,P.s);
+  let s=G('a-fade',0,P.s+[0,.25,.5,.75,1].map(v=>`<path d="M${P.x-4} ${FX(P.py(v))} h4" stroke="#6A5B47"/>`+Tc(P.x-7,FX(P.py(v)+4),v,'#6A5B47',10,'mono end')).join('')+[0,100,200,300,400].map(v=>`<path d="M${FX(P.px(v))} ${P.y+P.h} v4" stroke="#6A5B47"/>`+Tc(FX(P.px(v)),P.y+P.h+17,v,'#6A5B47',10,'mono mid')).join('')+T(P.x+(n?0:0),P.y-14,'illustrative model, not data','note start f12'));
   s+=G('a-fade',.4,xyCurve(P,t=>Math.exp(-0.02*t),{col:PHG,n:120}));
   s+=G('a-fade',.8,xyCurve(P,t=>Math.exp(-0.004*t),{col:TNC,n:120,dash:'6 4'}));
   s+=G('a-fade',1.2,xyCurve(P,t=>Math.max(.86,Math.exp(-0.02*t)+.86*(1-Math.exp(-0.02*t))),{col:CORE,n:120}));
-  s+=G('a-fade',1.5,keyRow(n?24:P.x+8,P.y+P.h+(n?44:46),[['costly plasmid, no addiction system',PHG],['same plasmid with a TA system',TNC],['after compensatory mutation',CORE]],{rh:16,fs:'f11'}));
-  let y=P.y+P.h+(n?110:112);
-  const b=bullets(n?24:30,y,[['Initial fitness cost is mainly expression and replication conflict','Cargo transcription/translation, helicase titration and SOS induction typically impose a 2–10% growth-rate penalty upon initial acquisition, enough to drive loss within a few hundred generations without selection.'],
-   ['Rapid compensatory evolution removes the cost','Within ≈100–300 generations, single mutations in chromosomal helicases/global regulators (e.g. uvrD, gacA/gacS in Pseudomonas, hns) or in plasmid rep/cargo loci ameliorate the burden to near zero, locking the plasmid into the lineage even without antibiotics.'],
-   ['Resolving the plasmid paradox','Because conjugation alone rarely offsets high initial cost and segregational loss, natural plasmid persistence relies on compensatory evolution, TA addiction, source–sink transfer across multi-species communities, and episodic selection.'],
-   [n?'Why stopping an antibiotic is slow':'Why antimicrobial stewardship reverses resistance slowly','Once compensatory mutations eliminate fitness cost and TA systems penalise loss, withdrawing the antibiotic no longer selects strongly against plasmid-bearing clones.']],n?44:88,{d0:1.8,gap:24});
+  s+=G('a-fade',1.5,keyRow(n?24:P.x+8,P.y+P.h+(n?60:62),[['costly plasmid, no addiction system',PHG],['same plasmid with a TA system',TNC],['after compensatory mutation',CORE]],{rh:16,fs:'f11'}));
+  let y=P.y+P.h+(n?126:128);
+  const b=bullets(n?24:30,y,[['Initial fitness cost is mainly expression and replication conflict','Cargo transcription/translation, helicase titration and SOS induction can all slow growth. Across published experiments the mean relative fitness of new plasmid carriers was about 0.91, a cost near 9%, with wide variation (Vogwill and MacLean, 2015).'],
+   ['Compensatory evolution can remove the cost','Within ≈100–300 generations, single mutations in chromosomal helicases/global regulators (e.g. uvrD, gacA/gacS in Pseudomonas, hns) or in plasmid rep/cargo loci can reduce the burden. For pNUK73 in Pseudomonas aeruginosa this slowed loss but did not keep the plasmid by itself; occasional antibiotic selection was also needed (San Millan et al., 2014).'],
+   ['Resolving the plasmid paradox','A costly plasmid should be lost, yet plasmids persist. Compensation, addiction and occasional selection all help, and transfer can be enough: several common conjugative plasmids persisted in E. coli without selection because they spread faster than they were lost (Lopatkin et al., 2017).'],
+   [n?'Why stopping an antibiotic is slow':'Why antimicrobial stewardship reverses resistance slowly','Where the cost has been compensated, loss is punished or transfer is fast, withdrawing the antibiotic selects only weakly against cells that carry the plasmid.']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
+/* interactive: conjugative type IV secretion system in cross-section */
+const T4=[{k:'build the pilus',h:'Pilus mode: VirB2 to VirB11',t:'The R388 machine purified from E. coli is about 2.8 MDa and contains 92 polypeptides (Macé et al. 2022). VirB2 subunits are taken from the inner membrane and added at the base of the pilus, so it grows from below and carries VirB5 at its tip. VirB4 and VirB11 are the ATPases that power assembly.'},
+ {k:'send the DNA',h:'Transfer mode: VirD4 joins',t:'VirD4, the coupling protein, brings the relaxase and the nicked strand to the machine. The relaxase is covalently bound to the 5′ end and leads the strand out. VirD4, VirB11 and the pilus were not in the solved structure, so their positions here, and the route of the DNA, are inferred.'},
+ {k:'Gram-positive: pIP501',h:'One membrane and a thick wall',t:'pIP501 has relatives of the core motor and channel proteins, but no outer-membrane core, no pilus and no known adhesin. TraG is a peptidoglycan hydrolase, essential for transfer. The plasmid transfers among streptococci, enterococci and other Gram-positive bacteria. No complete structure exists, so this arrangement is schematic.'}];
+let t4Sel=0;
+function scPT(n){
+  const q=T4[t4Sel],gp=t4Sel===2,cx=n?160:250,lx=n?246:380,x1=n?8:20,x2=n?352:620,TE='#9DB4AE',LI='#C9A9D6',DA='stroke-dasharray="4 3"';
+  const bx=(x,y,w,h,f,dash)=>`<rect x="${FX(x)}" y="${y}" width="${w}" height="${h}" rx="4" fill="${f}" stroke="${INK}" stroke-width=".9" ${dash?DA:''}/>`;
+  const lab=(y,l1,fx,fy)=>ln(fx,fy,lx-5,y-4,'#8A7B66',.8)+Tc(lx,y,l1,INK,11,'mono start','600');
+  let s=G('a-fade',0,T(n?16:24,28,q.h,'cname start f14')+T(x1+2,gp?56:72,'outside','note start f12')+T(x1+2,n?300:300,'cytoplasm','note start f12')+memb(x1,x2,198));
+  if(!gp){
+    s+=G('a-fade',.1,memb(x1,x2,98)+T(x1+2,94,n?'outer m.':'outer membrane','note start f12')+T(x1+2,160,'periplasm','note start f12')+T(x1+2,232,n?'inner m.':'inner membrane','note start f12'));
+    s+=G('a-fade',.4,`<path d="M${cx-22} 90 H${cx+22} L${cx+36} 132 H${cx-36} Z" fill="${TE}" stroke="${INK}" stroke-width=".9"/>`+bx(cx-9,132,18,52,'#E0C88A')
+      +[-1,1].map(k=>`<path d="M${cx+k*52} 200 C${cx+k*54} 164 ${cx+k*30} 150 ${cx+k*20} 164" stroke="#7E9C6E" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')
+      +bx(cx-38,186,76,40,'#C8D3DA')+bx(cx-38,226,30,34,LI)+bx(cx+8,226,30,34,LI)+bx(cx-14,264,28,18,'#D9B89A',1));
+    s+=G('a-fade',.8,lab(134,'VirB7, B9, B10',cx+34,126)+lab(157,'VirB5, VirB6',cx+9,152)+lab(180,'VirB8 arches',cx+52,182)+lab(248,'VirB3, VirB4',cx+38,244)+lab(280,'VirB11',cx+14,274));
+    if(t4Sel===0)s+=G('a-fade',1.1,[0,1,2,3,4].map(i=>bx(cx-7,80-i*9,14,8,'#E8D9A8',1)).join('')+`<circle cx="${cx}" cy="39" r="5" fill="#E0C88A" stroke="${INK}"/>`+lab(66,'pilus: VirB2',cx+7,62)+lab(46,'tip: VirB5',cx+5,40)+arw(cx-20,84,cx-20,50,{blue:1}));
+    else s+=G('a-fade',1.1,bx(cx-74,190,28,58,'#9DC4C0',1)+Tc(cx-78,264,'VirD4',INK,11,'mono end','600')
+      +`<path d="M${cx-60} 322 V252" stroke="${RECC}" stroke-width="3"/>`+Tc(cx-50,322,'3′ end follows','#2F5276',11,'mono start')
+      +`<path d="M${cx-60} 190 C${cx-60} 170 ${cx} 176 ${cx} 130 V60" stroke="${RECC}" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/><circle cx="${cx}" cy="52" r="9" fill="#D98C5F" stroke="${INK}"/>`
+      +arw(cx-20,84,cx-20,50,{blue:1})+lab(56,n?'relaxase, 5′':'relaxase, on the 5′ end',cx+9,52));
+  } else {
+    s+=G('a-fade',.1,`<rect x="${x1}" y="92" width="${x2-x1}" height="58" fill="#DCE3D0" stroke="#A9B796"/>`+[104,118,132,144].map(y=>`<path d="M${x1} ${y} H${x2}" stroke="#A9B796" stroke-width="1.4" stroke-dasharray="9 4"/>`).join('')
+      +`<rect x="${cx-12}" y="90" width="24" height="62" fill="#F3EDE0"/>`+T(x1+2,84,n?'thick wall':'thick peptidoglycan wall','note start f12')+T(x1+2,232,'membrane','note start f12'));
+    s+=G('a-fade',.4,bx(cx-30,186,60,40,'#C8D3DA',1)+[-1,1].map(k=>`<path d="M${cx+k*42} 200 V166" stroke="#7E9C6E" stroke-width="8" stroke-linecap="round"/>`).join('')+bx(cx-30,226,60,32,LI,1)+bx(cx-74,190,28,58,'#9DC4C0',1)
+      +`<circle cx="${cx+18}" cy="160" r="8" fill="#E0C88A" stroke="${INK}"/>`);
+    s+=G('a-fade',.8,`<rect x="${lx-3}" y="${n?158:158}" width="${n?100:220}" height="0"/>`+lab(168,n?'TraG hydrolase':'TraG, opens the wall',cx+26,160)+lab(190,n?'TraM':'TraM (VirB8-like)',cx+46,186)+lab(238,n?'TraL':'TraL (VirB6-like)',cx+30,216)+lab(262,n?'TraE':'TraE (VirB4-like)',cx+30,246)
+      +Tc(cx-78,264,'TraJ',INK,11,'mono end','600'));
+    s+=G('a-fade',1.1,`<path d="M${cx-60} 322 V252" stroke="${RECC}" stroke-width="3"/>`+Tc(cx-50,322,'3′ end follows','#2F5276',11,'mono start')+`<path d="M${cx-60} 190 C${cx-60} 170 ${cx} 176 ${cx} 130 V60" stroke="${RECC}" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/><circle cx="${cx}" cy="52" r="9" fill="#D98C5F" stroke="${INK}"/>`
+      +arw(cx-22,84,cx-22,50,{blue:1})+lab(56,n?'TraA, 5′ end':'TraA relaxase, on the 5′ end',cx+9,52));
+  }
+  const p=para(n?16:24,352,q.t,n?50:92,'note start f13',17,.6);
+  const b=bullets(n?24:30,p.y+14,[['Symmetry changes along the machine','In R388 the outer-membrane core has 14-fold and 16-fold layers, the stalk is made of pentamers, and the inner-membrane complex is a hexamer of VirB4 dimers. How such mismatched rings work together is unresolved.'],
+   ['Transfer is not incompatibility','Entry exclusion (TraS and TraT in F) stops a cell that already has F from receiving it again. Incompatibility acts later, on replication or partition, after both plasmids are inside.']],n?44:88,{d0:1.2,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+p.s+b.s};
+}
 function scP9(n){
   const rows=[['IncF','Enterobacterales','Multireplicon, large T4SS conjugative plasmids (e.g. F, pKpQIL) driving CTX-M-15 ESBLs in E. coli ST131 and KPC carbapenemases in Klebsiella. TraN variants pair with recipient porins (OmpA, OmpK36, OmpW, OmpF).'],
    ['IncX3 / IncL','Enterobacterales','Compact, high-frequency conjugative plasmids: IncX3 is the primary vehicle of blaNDM, while IncL (pOXA-48a) spreads blaOXA-48 carbapenemases across hospital species.'],
    ['IncHI2','Salmonella, E. coli','Large (>200 kb), thermosensitive for conjugation (optimal ≈25–30 °C), carrying composite MDR islands and mcr-1 colistin resistance.'],
    ['IncP-1','very broad (Gram−)','Self-transmissible plasmids (RP4, RK2) that replicate across α-, β- and γ-proteobacteria; backbone of laboratory oriT/mob trans-conjugation systems.'],
    ['IncQ','very broad (Gram−)','Small mobilisable plasmids (RSF1010) replicating by strand displacement with their own RepA helicase, RepB′ primase and RepC initiator.'],
-   ['Inc18 / Rep_3','Gram-positive','Broad-host-range conjugative plasmids of Enterococcus and Streptococcus (pAMβ1, pIP501) that delivered vanA vancomycin resistance to Staphylococcus aureus.']];
+   ['pDP1 family','S. pneumoniae','Small cryptic rolling-circle plasmids. D39 carries pDP1 (3,161 bp), which its descendant R6 has lost. Plasmids are rare in pneumococci, in about 3% of strains, and no native conjugative plasmid is known.'],
+   ['Inc18','Gram-positive','Broad-host-range conjugative plasmids of Enterococcus and Streptococcus (pAMβ1, pIP501). Inc18-like plasmids carrying vanA were found with vancomycin-resistant Staphylococcus aureus in Michigan.']];
   const t=n?wtable(n,['Family','Host range, and why it matters'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,10],[98,41]],{y0:30})
           :wtable(n,['Family','Host range','Why it matters'],rows,[[24,12],[130,18],[300,46]],{y0:30});
   const b=bullets(n?24:30,t.y+14,[[n?'Conjugative T4SS, TraN and anti-defence':'Conjugative T4SS specificity and leading-region anti-defence','Self-transmissible plasmids encode oriT, relaxase, T4CP and T4SS (mobilisable plasmids borrow a co-resident T4SS). In F-like plasmids, donor TraN isoforms lock onto specific recipient OMPs for mating-pair stabilisation (Low et al., 2022), while leading-region ssDNA promoters (Frpo) immediately express anti-restriction (ardA) and anti-SOS (psiB) genes on entry.'],
@@ -817,7 +895,7 @@ const PLOSS=[
  {q:'Plasmid-free cells appear in the culture, then stop growing and lyse.',a:'Toxin–antitoxin post-segregational killing',t:'Cells still lose the plasmid, but the labile antitoxin decays before the stable toxin (e.g. CcdB, Hok, RelE), killing plasmid-free daughters so the surviving population remains plasmid-positive — addiction rather than active segregation.'},
  {q:'Two vectors co-transformed into E. coli yield only one plasmid after overnight growth.',a:'Replicon incompatibility (shared control)',t:'Both vectors likely share ColE1/pMB1 RNA I antisense control (or an identical par locus), so they are counted as one pool and drift apart. Pair compatible origins such as ColE1 + p15A or pSC101 under dual selection.'},
  {q:'A plasmid is stable in E. coli but lost rapidly after conjugation into another genus.',a:'Replication host range, not transfer failure',t:'T4SS conjugation delivers DNA much more broadly than narrow-host-range origins can initiate replication. Switch to a broad-host-range replicon (IncQ RSF1010, IncP-1 RK2, or Inc18 pAMβ1 for Gram-positives) that bypasses host-specific initiators.'},
- {q:'A clinical resistance plasmid persists for years after the antibiotic is withdrawn.',a:'Compensatory evolution (+ TA addiction)',t:'Within ≈100–300 generations, chromosomal (e.g. uvrD, gacA/S, hns) or plasmid mutations eliminate the initial 2–10% fitness cost. Once compensated and reinforced by TA systems, antibiotic withdrawal no longer purges the plasmid.'},
+ {q:'A clinical resistance plasmid persists for years after the antibiotic is withdrawn.',a:'Compensatory evolution (+ TA addiction)',t:'Chromosomal or plasmid mutations can remove much of the initial cost, and TA systems punish loss. Fast conjugation or occasional antibiotic exposure can also maintain the plasmid, so compare the cost and the transfer rate before deciding which applies.'},
  {q:'A construct carrying two direct repeats repeatedly returns with the intervening region deleted.',a:'RecA-mediated intramolecular recombination',t:'Recombination between direct repeats loops out the intervening DNA, and the smaller deletion derivative replicates faster — especially on high-copy or rolling-circle vectors. Use a recA− host, break homology with synonymous codons, or drop to low copy.'}];
 let plSel=0;
 function scP11(n){
@@ -846,14 +924,16 @@ const S=[
  {p:1,title:'Three ways to copy a circle',draw:scP2,text:"Plasmids replicate by theta forks (iteron-Rep or ColE1 RNA II/RNase H), HUH-Rep rolling-circle synthesis via ssDNA intermediates (dso/sso, unstable above ≈10 kb), or IncQ strand displacement using self-encoded RepA helicase and RepB′ primase without lagging strands."},
  {p:1,title:'Controlling copy number',draw:scP3,text:"Copy number is a negative-feedback steady state. Iteron plasmids couple Rep dimer handcuffing with DnaK/DnaJ/GrpE monomer licensing, whereas ColE1 uses kissing-loop RNA I–RNA II pairing stabilised by Rom; pUC19 deletes rom and mutates RNA II to reach ≈500–700 copies per cell."},
  {p:1,title:'Incompatibility and PTUs',draw:scP4,text:"Two plasmids sharing a replication or partition control system are counted as a single pool and drift apart without active expulsion. Multireplicon IncF plasmids evade incompatibility by carrying backup origins, complicating surveillance; cloning vectors avoid it by pairing ColE1 with p15A or pSC101."},
+ {p:2,title:'The arithmetic of segregation',chips:'seg',draw:scPS,text:"If copies are shared at random, a dividing cell with n copies leaves one daughter without the plasmid with probability 2 to the power of 1 minus n. With two copies that is half of all divisions; with sixteen it is about 1 in 33,000. The open circle shows what happens when the same DNA is held as dimers. Pick a copy number."},
  {p:2,title:'Active partition systems',draw:scP5,text:"Low-copy plasmids lose ≈25% of daughters per division by chance and require active segregation: Type I ParABS (where ParB acts as a CTP-dependent sliding clamp driving a ParA Brownian ratchet), Type II actin-like ParMRC filaments (R1), or Type III tubulin-like TubZRC treadmilling."},
  {p:2,title:'Dimers and topological resolution',draw:scP6,text:"RecA-mediated dimerisation halves segregating units while doubling origin firing per dimer — the dimer catastrophe. ColE1 cer recruits host XerCD plus ArgR and PepA as a topological filter that resolves intramolecular dimers without ever fusing monomers; recA− strains prevent multimerisation."},
  {p:2,title:'Toxin–antitoxin addiction and defence',draw:scP7,text:"Toxin–antitoxin loci enforce post-segregational killing when labile antitoxins decay before stable toxins in plasmid-free daughters. Eight mechanistic types (I–VIII) are now recognised — including enzyme-modifying Type VII and CRISPR-linked RNA–RNA Type VIII — acting in both plasmid addiction and anti-phage defence."},
- {p:3,title:'Fitness cost and the plasmid paradox',draw:scP8,text:"Newly acquired plasmids typically impose a 2–10% growth cost from cargo expression and replication conflict. Compensatory mutations in chromosomal regulators/helicases (e.g. uvrD, gacA/S) or plasmid rep loci eliminate that cost within ≈100–300 generations, explaining why plasmid-borne resistance persists after antibiotic withdrawal."},
+ {p:3,title:'Fitness cost and the plasmid paradox',draw:scP8,text:"New plasmids usually slow growth, by about 9% on average in published experiments. The curves are a simple model, not data: without help a costly plasmid disappears, addiction slows the loss, and compensatory mutation removes the disadvantage. Fast conjugation can also keep a plasmid in the population without selection."},
+ {p:3,title:'The type IV secretion system',chips:'t4',draw:scPT,text:"A conjugative plasmid builds the machine that exports it. In Gram-negative bacteria the type IV secretion system spans both membranes, first making a pilus and then, with the coupling protein VirD4, sending out one strand with the relaxase in front. Gram-positive systems such as pIP501 cross one membrane and a thick wall. Dashed outlines mark parts whose position is inferred."},
  {p:3,title:'Clinical families and conjugative T4SS',draw:scP9,text:"IncF (CTX-M-15 in ST131), IncX3 (blaNDM), IncL (blaOXA-48), IncHI2 (mcr-1) and Gram-positive Inc18 (vanA) drive clinical AMR. In F-like T4SS conjugation, donor TraN isoforms pair with specific recipient porins while leading-region ssDNA promoters express anti-defence genes; ultimately, replication machinery sets host range."},
  {p:3,title:'Plasmids in the laboratory',draw:scP10,text:"Vector choice is replicon choice: ColE1/p15A/pSC101 in E. coli, pAMβ1 theta or pWV01 rolling-circle replicons in Gram-positives, single-copy chromosomal integration (e.g. bgaA/cep in S. pneumoniae D39) for clean complementation, and oriT/mob for trans-conjugation versus containment."},
  {p:3,title:'Why is my plasmid being lost?',chips:'ploss',draw:scP11,text:"Plasmid instability falls into seven diagnostic patterns: missing par loci, dimer catastrophe, TA post-segregational killing, shared replicon incompatibility, replication host-range failure, compensatory persistence and RecA-mediated repeat deletion. Pick a symptom to inspect the mechanism."}];
-const CHIPS={ploss:{list:PLOSS.map((q,i)=>String(i+1)),get:()=>plSel,set:k=>plSel=k}};
+const CHIPS={seg:{list:SEGN.map(v=>v+' copies'),get:()=>segSel,set:k=>segSel=k},t4:{list:T4.map(c=>c.k),get:()=>t4Sel,set:k=>t4Sel=k},ploss:{list:PLOSS.map((q,i)=>String(i+1)),get:()=>plSel,set:k=>plSel=k}};
 /* cover: written by tools/covers.py */
 const COVER=null;
 if(COVER)S.unshift({p:S[0].p, title:document.title||'Plate', text:(document.querySelector('meta[name="description"]')||{}).content||'',
@@ -878,7 +958,7 @@ function render(){
   const out=sc.draw(n);
   stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s;
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
-  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').textContent=sc.text;
+  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').innerHTML=sc.text.replace(SPP,'<i>$1</i>');
   stage.setAttribute('aria-label',sc.title+'. '+sc.text);
   buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
