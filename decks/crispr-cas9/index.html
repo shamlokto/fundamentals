@@ -356,7 +356,7 @@ function scCut(n){
   }
   let s=G('a-fade',0,back+flank+bot)+G('a-move',.8,raised,`--dy:${yT-yR}px`)+guide;
   s+=G('a-fade',.2,T(X(23),yT-fs-8,'PAM','mono acc mid f12')+T(X(10),yB+(n?22:28),'target strand','note mid'));
-  s+=G('a-fade',1.4,T(X(10),yR-(n?18:24),'displaced strand','note mid')+T(X(2)-(n?22:30),yG,n?'guide':'guide RNA','note end')+Tc(X(2)-(n?7:11),yG,'5′',AXC,12,'end')+Tc(X(21)+(n?7:11),yG,'3′',AXC,12,'start'));
+  s+=G('a-fade',1.4,T(X(10),yR-(n?18:24),'displaced strand','note mid')+T(X(10),yG-(n?20:24),'guide RNA','note mid')+Tc(X(2)-(n?7:11),yG,'5′',AXC,12,'end')+Tc(X(21)+(n?7:11),yG,'3′',AXC,12,'start'));
   s+=G('a-fade',.2,T(x0-6,yT,'5′','mono f12 end')+T(x0+N*dx+6,yT,'3′','mono f12 start')+T(x0-6,yB,'3′','mono f12 end')+T(x0+N*dx+6,yB,'5′','mono f12 start'));
   const bx=x0+19*dx;
   s+=G('a-pop',3.4,`<path d="M${bx} ${yR-fs-8} V${yR+6} M${bx} ${yB-fs-4} V${yB+8}" stroke="#A4473A" stroke-width="2.2" stroke-dasharray="4 3"/>`
@@ -539,7 +539,7 @@ function scPrime(n){
     d+=ln(x0,xe,gy+g)+`<rect x="${FX(nx+w*.09)}" y="${gy-4}" width="${FX(w*.09)}" height="8" fill="${PAMC}" stroke="${INK}" stroke-width=".7"/>`;
     if(k===0)d+=ln(x0,nx-2,gy)+ln(nx+2,nx+w*.09,gy)+ln(nx+w*.18,xe,gy)+snip(nx,gy,18)+Tc(nx-6,gy-9,'3′',AXC,12,'end');
     if(k===1||k===2){d+=ln(nx+2,nx+w*.09,gy)+ln(nx+w*.18,xe,gy)+`<path d="M${x0} ${gy} H${FX(pl-22)} L${FX(pl)} ${gy-16} H${FX(nx)}" stroke="${INK}" stroke-width="2.4" fill="none"/>`
-      +`<path d="M${FX(pl)} ${gy-28} H${FX(nx+w*.24)}" stroke="${RNA}" stroke-width="3" fill="none"/>`+Tc(pl-4,gy-25,'3′',AXC,12,'end')+(k===1?T((pl+nx)/2,gy-35,'primer-binding site','note mid f12')+T(nx+w*.24+5,gy-24,'template','note start f12'):'');
+      +`<path d="M${FX(pl)} ${gy-28} H${FX(nx+w*.24)}" stroke="${RNA}" stroke-width="3" fill="none"/>`+Tc(pl-4,gy-25,'3′',AXC,12,'end')+(k===1?T(pl,gy-38,'primer-binding site','note start f12')+T(nx+w*.24+5,gy-24,'template','note start f12'):'');
       let r2='';for(let xx=pl+5;xx<nx+(k===2?w*.2:0);xx+=8)r2+=`M${FX(xx)} ${gy-26} V${gy-18}`;d+=`<path d="${r2}" stroke="${AXC}" stroke-width="1"/>`;
       if(k===2)d+=`<path d="M${FX(nx)} ${gy-16} H${FX(nx+w*.2)}" stroke="${NEWD}" stroke-width="3.2" fill="none" marker-end="url(#ahn)"/>`+T(nx+w*.24+5,gy-12,'new DNA','note start f12')+`<circle cx="${FX(nx+w*.1)}" cy="${gy-16}" r="4.5" fill="${PH}" stroke="${INK}"/>`;}
     if(k===3)d+=ln(x0,nx,gy)+ln(nx,nx+w*.09,gy,NEWD,3.2)+ln(nx+w*.09,nx+w*.22,gy,NEWD,3.2)+ln(nx+w*.24,xe,gy)+`<circle cx="${FX(nx+w*.1)}" cy="${gy}" r="4.5" fill="${PH}" stroke="${INK}"/>`

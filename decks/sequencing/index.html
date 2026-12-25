@@ -811,10 +811,11 @@ const PLAT=[
 let platSel=0;
 function scN11(n){
   const p=PLAT[platSel];let s='',y=32;
-  s+=G('a-fade',0,T(n?16:24,y,p.n,'cname start')+T(n?16:24,y+20,p.sub,'mono acc start f12'));
-  y+=40;
+  const subL=wrap(p.sub,n?36:72);
+  s+=G('a-fade',0,T(n?16:24,y,p.n,'cname start')+subL.map((l,j)=>T(n?16:24,y+20+j*16,l,'mono acc start f12')).join(''));
+  y+=24+subL.length*16;
   const specs=[['Read length',p.read],['Accuracy',p.acc],['Output',p.out],['Run time',p.time]];
-  specs.forEach((r,i)=>{const L=wrap(r[1],n?32:52);
+  specs.forEach((r,i)=>{const L=wrap(r[1],n?26:52);
     s+=G('a-fade',(.2+i*.15).toFixed(2),T(n?16:24,y,r[0],'lab start f13')+L.map((l,j)=>T(n?126:170,y+j*16,l,'note start f13')).join(''));y+=L.length*16+10;});
   y+=8;
   const colW=n?330:292, cx2=n?16:328;
@@ -894,20 +895,21 @@ let scspSel=0;
 function scSpatial(n){
   const c=SCSP[scspSel];
   let s='',y=30;
-  s+=G('a-fade',0,T(n?16:24,y,c.h,'cname start '+(n?'f14':'f15'))+T(n?16:24,y+20,c.sub,'note start f12'));
+  const subL=wrap(c.sub,n?46:92);
+  s+=G('a-fade',0,T(n?16:24,y,c.h,'cname start '+(n?'f14':'f15'))+subL.map((l,j)=>T(n?16:24,y+20+j*16,l,'note start f12')).join(''));
   /* mode-specific schematic */
-  const dy=y+36;
+  const dy=y+20+subL.length*16+10;
   if(scspSel===0){
     const cx=n?180:320;
-    s+=G('a-fade',.3,`<circle cx="${cx-(n?110:190)}" cy="${dy+34}" r="24" fill="#E7DEC9" stroke="${INK}" stroke-width="1.2"/>`
-      +`<circle cx="${cx-(n?116:196)}" cy="${dy+32}" r="9" fill="#A9C49A" stroke="${INK}" stroke-width=".9"/>`
-      +`<circle cx="${cx-(n?100:180)}" cy="${dy+36}" r="7" fill="${ADP1}" stroke="${INK}" stroke-width=".9"/>`
-      +T(cx-(n?110:190),dy+72,'cell + bead','note mid f11')
-      +arw(cx-(n?80:158),dy+34,cx-(n?48:116),dy+34)
-      +box(cx-(n?42:108),dy+22,n?46:66,24,ADP1,3)+Tc(cx-(n?19:75),dy+38,'cell BC','#F3EDE0',10,'mono mid','600')
-      +box(cx+(n?4:-42),dy+22,n?36:48,24,IDX,3)+Tc(cx+(n?22:-18),dy+38,'UMI','#F3EDE0',10,'mono mid','600')
-      +box(cx+(n?40:6),dy+22,n?92:142,24,'#D9CDB0',3)+Tc(cx+(n?86:77),dy+38,'cDNA (mRNA)',INK,10,'mono mid','600')
-      +T(cx+(n?45:20),dy+72,n?'barcoded library → NGS':'barcoded library read by short-read NGS','note mid f11'));
+    s+=G('a-fade',.3,`<circle cx="${cx-(n?118:190)}" cy="${dy+34}" r="24" fill="#E7DEC9" stroke="${INK}" stroke-width="1.2"/>`
+      +`<circle cx="${cx-(n?124:196)}" cy="${dy+32}" r="9" fill="#A9C49A" stroke="${INK}" stroke-width=".9"/>`
+      +`<circle cx="${cx-(n?108:180)}" cy="${dy+36}" r="7" fill="${ADP1}" stroke="${INK}" stroke-width=".9"/>`
+      +T(cx-(n?118:190),dy+72,'cell + bead','note mid f11')
+      +arw(cx-(n?88:158),dy+34,cx-(n?58:116),dy+34)
+      +box(cx-(n?52:108),dy+22,n?60:66,24,ADP1,3)+Tc(cx-(n?22:75),dy+38,'cell BC','#F3EDE0',10,'mono mid','600')
+      +box(cx+(n?8:-42),dy+22,n?36:48,24,IDX,3)+Tc(cx+(n?26:-18),dy+38,'UMI','#F3EDE0',10,'mono mid','600')
+      +box(cx+(n?44:6),dy+22,n?96:142,24,'#D9CDB0',3)+Tc(cx+(n?92:77),dy+38,'cDNA (mRNA)',INK,10,'mono mid','600')
+      +T(cx+(n?46:20),dy+72,n?'barcoded library → NGS':'barcoded library read by short-read NGS','note mid f11'));
   }else if(scspSel===1){
     const x0=n?28:110, w=n?304:420;
     s+=G('a-fade',.3,`<rect x="${x0}" y="${dy+6}" width="${w}" height="24" rx="10" fill="#E7A99B" opacity=".55" stroke="${INK}" stroke-width="1"/>`
