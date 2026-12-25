@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Restriction cloning to Golden Gate, MoClo and Gibson; recombineering and allelic exchange.">
+<meta name="description" content="Restriction cloning to Golden Gate overhang fidelity, MoClo, Gibson and isothermal assembly, yeast TAR and BACs, recombineering, natural competence and Cas9 counterselection.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Tools for Molecular Cloning">
-<meta property="og:description" content="Restriction cloning to Golden Gate, MoClo and Gibson; recombineering and allelic exchange.">
+<meta property="og:description" content="Restriction cloning to Golden Gate overhang fidelity, MoClo, Gibson and isothermal assembly, yeast TAR and BACs, recombineering, natural competence and Cas9 counterselection.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/molecular-cloning/">
 <meta name="twitter:card" content="summary">
 <title>Tools for Molecular Cloning</title>
@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:11px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#F3EDE0}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -167,7 +167,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Examples are from <i>E. coli</i> and <i>S. pneumoniae</i> unless named. Plasmid maps and enzymes are schematics, not to scale; check supplier protocols for conditions.</p>
+  <p class="foot">Research-grade primer (Pass 2: Golden Gate overhang fidelity, MoClo, Gibson/isothermal assembly, yeast TAR/BACs, λ Red/RecET recombineering and Cas9 counterselection). Examples are from <i>E. coli</i>, <i>B. subtilis</i> and <i>S. pneumoniae</i> D39 unless named; plasmid maps and enzymes are schematics, not to scale.</p>
 </div>
 <script>
 
@@ -324,12 +324,12 @@ function scFirst(n){
 function scVector(n){
   const cx=n?134:200, cy=n?150:170, r=n?80:112;
   const feats=[[.02,.2,ORI,'ori'],[.24,.44,AMP,'bla (AmpR)'],[.5,.56,PROM,'promoter'],[.57,.72,'#D9CDB2','MCS'],[.73,.78,TERM,'term']];
-  let s=G('a-fade',0,plasmid(cx,cy,r,feats,{name:'pUC-type',sub:'~2.7 kb',fs:n?10:12}));
-  const items=[['ori','how many copies per cell; which hosts'],['selection','antibiotic resistance, or a nutrient'],['promoter','how strongly, and when, the gene is read'],['MCS','a cluster of unique restriction sites'],['tags','His₆, FLAG, GFP — added in frame'],['terminator','stops transcription running on']];
-  const tx=n?14:350, ty=n?cy+r+40:40;
-  let vy=ty;items.forEach((it,i)=>{const yy=vy, VL=wrap(it[1],n?32:22);s+=G('a-fade',(.4+i*.2).toFixed(1),Tc(tx,yy,it[0],'#2F5276',13,'mono start','600')+VL.map((l,j)=>T(tx+(n?100:118),yy+j*18,l,'lab start '+(n?'f13':'f14'))).join(''));vy+=(VL.length-1)*18+(n?30:28);});
-  const yb=vy+(n?0:16);
-  const SL=wrap(n?'Shuttle vectors carry two oris, for E. coli and the host':'A shuttle vector carries two oris: one for E. coli, one for the organism you study',n?44:36);
+  let s=G('a-fade',0,plasmid(cx,cy,r,feats,{name:'pUC-type',sub:'≈2.7 kb',fs:n?10:12}));
+  const items=[['ori','copy number (pUC ≈500, p15A ≈15, pSC101 ≈5, F-BAC 1–2) and host range'],['selection','antibiotic resistance, auxotrophy or toxin–antitoxin stability'],['promoter','strength and inducibility (T7, lac/tac, araBAD, tet, Zn²⁺)'],['MCS','clustered unique restriction sites, or Type IIS dropout cassette'],['tags','His₆, 3×FLAG, Strep-tag II, sfGFP — fused in frame with linker'],['terminator','intrinsic hairpin stops transcriptional read-through into ori']];
+  const tx=n?14:350, ty=n?cy+r+40:34;
+  let vy=ty;items.forEach((it,i)=>{const yy=vy, VL=wrap(it[1],n?32:26);s+=G('a-fade',(.4+i*.2).toFixed(1),Tc(tx,yy,it[0],'#2F5276',13,'mono start','600')+VL.map((l,j)=>T(tx+(n?100:110),yy+j*17,l,'lab start '+(n?'f13':'f13'))).join(''));vy+=(VL.length-1)*17+(n?28:26);});
+  const yb=vy+(n?2:12);
+  const SL=wrap(n?'Shuttle vectors carry two origins, e.g. ColE1 (E. coli) + pWV01/pE194 (Gram-positives)':'A shuttle vector carries two origins: ColE1 for E. coli cloning plus a host replicon (such as pWV01 or pE194 for S. pneumoniae or B. subtilis)',n?44:38);
   s+=G('a-fade',1.8,SL.map((l,i)=>T(n?14:350,yb+i*18,l,'note start '+(n?'f12':''))).join(''));
   return {vb:n?slim(yb+SL.length*18+10):wide(Math.max(cy+r+30,yb+SL.length*18+10)),s};
 }
@@ -360,58 +360,60 @@ function scCutPaste(n){
 }
 
 function scProblems(n){
-  const items=[['Vector self-ligates','Cut once, or with two enzymes; strip the 5′ phosphates with phosphatase so the vector cannot close on itself.'],
-   ['Wrong orientation','Use two different enzymes, one at each end, so the insert can only go in one way.'],
-   ['Nothing cuts','The site is methylated by Dam or Dcm, or the enzyme needs more flanking bases at the end of a PCR product.'],
-   ['No site where you need one','The classic limit: you can only cut where sites happen to be, and your insert may contain them.']];
-  const W=n?340:300, H=n?108:118;
+  const items=[['Vector self-ligates','Dephosphorylate the vector with rSAP or CIP (keeping insert 5′ phosphates intact), or use two non-compatible enzymes.'],
+   ['Wrong orientation','Cut with two distinct enzymes to force directional ligation; a 3:1 molar insert:vector ratio boosts recovery.'],
+   ['Nothing cuts','Dam (GATC) or Dcm (CCWGG) methylation blocks overlapping sites (e.g. XbaI, ClaI); PCR ends also need 4–6 extra flanking bases.'],
+   ['No site where you need one','The classic bottleneck: you are restricted to natural sites and must avoid internal sites inside your coding sequence.']];
+  const W=n?340:300, H=n?114:124;
   let s='';
   items.forEach((it,i)=>{const x=n?10:10+(i%2)*312, y=n?10+i*(H+10):20+Math.floor(i/2)*(H+14);
     s+=G('a-fade',(i*.5).toFixed(1),box(x,y,W,H,'#E7DEC9',4)+mark(x+W-22,y+22,false,10)+T(x+16,y+26,it[0],'cname start '+(n?'f15':''))
       +wrap(it[1],n?42:37).map((l,j)=>T(x+16,y+50+j*17,l,'note start f13')).join(''));});
   const yb=n?10+4*(H+10)+14:20+2*(H+14)+12;
-  s+=G('a-fade',2.4,T(n?180:320,yb,n?'Every later method dodges one of these':'These four annoyances are exactly what the newer methods were invented to avoid','lab mid'));
+  s+=G('a-fade',2.4,T(n?180:320,yb,n?'Every later method dodges one of these':'These four bottlenecks are exactly what modern assembly methods were invented to eliminate','lab mid'));
   return {vb:n?slim(yb+14):wide(yb+16),s};
 }
 
 function scTransform(n){
-  const items=[['Transform','Chemically competent cells with a heat shock, or electroporation. Only a few cells in a million take up a plasmid.',null],
-   ['Select','Plate on the antibiotic. Only cells carrying the plasmid grow.',null],
-   ['Screen','Blue–white: the MCS sits inside lacZα. An insert breaks it, so no β-galactosidase and no blue X-gal product.',null]];
-  const W=n?340:200, H=n?128:150;
+  const items=[['Transform','Chemically competent E. coli (≈10⁶–10⁸ CFU/μg) by 42 °C heat shock, or electroporation (≈10⁹–10¹⁰ CFU/μg) for large libraries.',null],
+   ['Select','Plate on the antibiotic after outgrowth (skip outgrowth for Amp; required for Kan/Cm/Tet so resistance expresses).',null],
+   ['Screen','Blue–white α-complementation (lacZα disrupted) or lethal ccdB / fluorescent mRFP dropout cassettes.',null]];
+  const W=n?340:200, H=n?134:160;
   let s=n?stepRows(n,items,10,10,W,H,10,0):stepBoxes(n,items,10,20,W,H,12,0);
   const py=n?10+3*(H+10)+60:H+96, px=n?110:190;
   s+=G('a-pop',1.8,dish(px,py,n?54:62,[['#3E5F82',10],['#F3EEE2',14]])+T(px,py+(n?70:80),'white colonies carry an insert','note mid f12'));
   const tx=n?14:300, ty=n?py+96+30:py-28;
-  s+=G('a-fade',2.4,wrap(n?'Blue–white needs X-gal and IPTG, and only works with lacZα vectors in a lacZΔM15 host such as DH5α.':'Blue–white screening needs X-gal and IPTG in the plate, a lacZα vector such as pUC19, and a host like DH5α carrying lacZΔM15. Many modern vectors use a toxic gene instead: only a clone that interrupts it survives.',n?46:44).map((l,i)=>T(tx,ty+i*19,l,'lab start '+(n?'f13':'f14'))).join(''));
-  return {vb:n?slim(py+170):wide(py+90),s};
+  s+=G('a-fade',2.4,wrap(n?'Blue–white needs X-gal, IPTG, lacZα and a lacZΔM15 host (DH5α). Toxic ccdB vectors kill empty clones directly.':'Blue–white screening requires X-gal, IPTG, a lacZα vector (pUC19) and a lacZΔM15 host such as DH5α. Modern destination vectors often carry the DNA-gyrase poison ccdB (propagated in ccdB-resistant DB3.1) or an mRFP dropout so only recombinant clones survive or lose colour.',n?46:44).map((l,i)=>T(tx,ty+i*19,l,'lab start '+(n?'f13':'f14'))).join(''));
+  return {vb:n?slim(py+184):wide(py+104),s};
 }
 
 function scCheck(n){
   const gx=n?120:60, gy=n?44:50, gw=n?120:150, gh=n?120:140;
   let s=G('a-fade',0,gel(gx,gy,gw,gh,[{t:'L',b:[[.12,5],[.26,5],[.42,5],[.62,5],[.82,5]]},{t:'1',b:[[.3,6]]},{t:'2',b:[]},{t:'3',b:[[.3,6]]}])+T(gx+gw/2,gy-14,'colony PCR','lab mid f14'));
   s+=G('a-fade',.6,T(gx+gw/2,gy+gh+30,'lanes 1 and 3: insert, right way round','note mid f12')+T(gx+gw/2,gy+gh+46,'lane 2: no band (empty or reversed)','note mid f12'));
-  const items=[['Colony PCR','One primer in the vector, one in the insert: it tests size and orientation at once.'],
-   ['Diagnostic digest','Cut the miniprep with enzymes chosen to give a pattern unique to the right clone.'],
-   ['Sequencing','Sanger across the junctions, or nanopore over the whole plasmid: the only check that finds a point mutation from PCR.']];
+  const items=[['Colony PCR','One primer in the vector, one in the insert tests size and orientation in hours; pick isolated colonies to avoid template DNA smear on the plate.'],
+   ['Diagnostic digest','Cut miniprep DNA with restriction enzymes chosen to distinguish monomers, dimers and rearrangements.'],
+   ['Whole-plasmid sequencing','Sanger checks junctions (≈800 bp/read); long-read nanopore whole-plasmid sequencing catches PCR point mutations, promoter deletions and backbone dimers in one run.']];
   const tx=n?14:260, ty=n?gy+gh+76:46;
   let yy=ty;items.forEach((it,i)=>{const L=wrap(it[1],n?44:50);s+=G('a-fade',(.8+i*.4).toFixed(1),T(tx,yy,it[0],'cname start '+(n?'f15':''))+L.map((l,j)=>T(tx,yy+20+j*17,l,'note start f13')).join(''));yy+=L.length*17+36;});
-  const FL=wrap(n?'Always sequence anything made by PCR.':'Always sequence anything that passed through a polymerase.',n?44:48);
+  const FL=wrap(n?'Always sequence anything that passed through a polymerase.':'Always sequence-verify any construct that passed through a polymerase or oligo synthesis.',n?44:48);
   s+=G('a-fade',2.2,FL.map((l,i)=>T(tx,yy-8+i*19,l,'lab start '+(n?'f13':''))).join(''));
   return {vb:n?slim(yy+FL.length*19+6):wide(Math.max(gy+gh+60,yy+FL.length*19+6)),s};
 }
 
 /* ===================== Part III · PCR-based assembly ===================== */
 function scPCRends(n){
-  const y=n?80:90, x1=n?40:120, x2=n?320:540;
-  let s=G('a-fade',0,duplex(x1,x2,y,{col:INS,label:'template'}));
-  s+=G('a-pop',.6,`<path d="M${x1-18} ${y-16} h58" stroke="#3E7FA8" stroke-width="3.4" marker-end="url(#ahp)"/>`+`<path d="M${x2+18} ${y+26} h-58" stroke="#3E7FA8" stroke-width="3.4" marker-end="url(#ahp)"/>`
-    +`<rect x="${x1-44}" y="${y-22}" width="28" height="12" rx="3" fill="${VEC}"/><rect x="${x2+16}" y="${y+20}" width="28" height="12" rx="3" fill="${VEC}"/>`
-    +T(n?x1-10:x1-30,y-30,'5′ tail','note mid f11')+T(n?x2+10:x2+30,y+48,'5′ tail','note mid f11')+T((x1+x2)/2,y-24,'primers','note mid f11'));
+  const y=n?80:90, x1=n?48:120, x2=n?312:520;
+  let s=G('a-fade',0,duplex(x1,x2,y,{col:INS,label:'template'})
+    +Tc(x1-6,y+3,'5′','#6A5B47',10,'mono end')+Tc(x1-6,y+14,'3′','#6A5B47',10,'mono end')
+    +Tc(x2+6,y+3,'3′','#6A5B47',10,'mono start')+Tc(x2+6,y+14,'5′','#6A5B47',10,'mono start'));
+  s+=G('a-pop',.6,`<path d="M${x1-14} ${y-16} h54" stroke="#3E7FA8" stroke-width="3.4" marker-end="url(#ahp)"/>`+`<path d="M${x2+14} ${y+26} h-54" stroke="#3E7FA8" stroke-width="3.4" marker-end="url(#ahp)"/>`
+    +`<rect x="${x1-40}" y="${y-22}" width="28" height="12" rx="3" fill="${VEC}"/><rect x="${x2+12}" y="${y+20}" width="28" height="12" rx="3" fill="${VEC}"/>`
+    +T(n?x1-10:x1-26,y-30,'5′ tail','note mid f11')+T(n?x2+10:x2+26,y+48,'5′ tail','note mid f11')+T((x1+x2)/2,y-24,'primers (5′ → 3′)','note mid f11'));
   const y2=y+(n?80:86);
-  s+=G('a-fade',1.4,duplex(x1-44,x2+44,y2,{col:INS})+`<rect x="${x1-44}" y="${y2-5}" width="28" height="19" rx="3" fill="${VEC}" opacity=".85"/><rect x="${x2+16}" y="${y2-5}" width="28" height="19" rx="3" fill="${VEC}" opacity=".85"/>`
-    +T((x1+x2)/2,y2+32,'product now carries whatever ends you designed','note mid f12'));
-  const rows=[['homology to the vector','Gibson, In-Fusion, SLIC, CPEC'],['a Type IIS site','Golden Gate, MoClo'],['a restriction site plus spacer','classical cloning'],['a 3′-A, added by Taq','TA cloning']];
+  s+=G('a-fade',1.4,duplex(x1-40,x2+40,y2,{col:INS})+`<rect x="${x1-40}" y="${y2-5}" width="28" height="19" rx="3" fill="${VEC}" opacity=".85"/><rect x="${x2+12}" y="${y2-5}" width="28" height="19" rx="3" fill="${VEC}" opacity=".85"/>`
+    +T((x1+x2)/2,y2+32,'product carries whatever ends you designed','note mid f12'));
+  const rows=[['20–40 bp homology','Gibson, NEBuilder HiFi, SLIC, CPEC, IVA'],['Type IIS site + 4-nt tag','Golden Gate, MoClo, CIDAR'],['restriction site + 6-bp clamp','classical cut-and-paste cloning'],['3′-A added by Taq','TA and TOPO-TA cloning']];
   const ty=y2+(n?62:66);
   s+=G('a-fade',2,T(n?14:60,ty,'Put in the tail…','cname start '+(n?'f14':''))+T(n?170:330,ty,'…and you get','cname start '+(n?'f14':''))+ln(n?12:58,ty+8,n?350:616,ty+8));
   rows.forEach((r,i)=>{const yy=ty+28+i*(n?26:26);s+=G('a-fade',(2.2+i*.2).toFixed(1),T(n?14:60,yy,r[0],'lab start '+(n?'f12':'f14'))+T(n?170:330,yy,r[1],'note start '+(n?'f12':'f13')));});
@@ -419,21 +421,21 @@ function scPCRends(n){
 }
 
 function scGibson(n){
-  const W=n?340:148, H=n?140:212;
+  const W=n?340:148, H=n?146:218;
   const draw=(i)=>(bx,by,w,h)=>{const cy=by+h-(n?34:40), x1=bx+14, x2=bx+w-14, m=(x1+x2)/2;
-    if(i===0)return duplex(x1,m-4,cy,{col:VEC})+duplex(m+4,x2,cy,{col:INS})+T(m,cy+26,'shared ends','note mid f10');
+    if(i===0)return duplex(x1,m-4,cy,{col:VEC})+duplex(m+4,x2,cy,{col:INS})+T(m,cy+26,'20–40 bp overlap','note mid f10');
     if(i===1)return `<path d="M${x1} ${cy} H${m+10}" stroke="${VEC}" stroke-width="2.6"/><path d="M${x1+8} ${cy+9} H${m-14}" stroke="${VEC}" stroke-width="2.6"/>`
-      +`<path d="M${m-10} ${cy+9} H${x2}" stroke="${INS}" stroke-width="2.6"/><path d="M${m+14} ${cy} H${x2-8}" stroke="${INS}" stroke-width="2.6"/>`+blob(m,cy-22,14,9,EXO)+Tc(m,cy-19,'T5','#3A2E22',9,'mono mid','600');
-    if(i===2)return `<path d="M${x1} ${cy} H${x2}" stroke="${VEC}" stroke-width="2.6"/><path d="M${x1} ${cy+9} H${x2}" stroke="${INS}" stroke-width="2.6"/>`+rungs(m-26,m+26,cy,cy+9)+T(m,cy+28,'anneal','note mid f10');
-    if(i===3)return `<path d="M${x1} ${cy} H${x2}" stroke="${VEC}" stroke-width="2.6"/><path d="M${x1} ${cy+9} H${x2}" stroke="${INS}" stroke-width="2.6"/>`+blob(m-16,cy-22,13,9,POLY)+Tc(m-16,cy-19,'pol','#3A2E22',8,'mono mid','600')+blob(m+16,cy-22,13,9,LIG)+Tc(m+16,cy-19,'lig','#F3EDE0',8,'mono mid','600');
+      +`<path d="M${m-10} ${cy+9} H${x2}" stroke="${INS}" stroke-width="2.6"/><path d="M${m+14} ${cy} H${x2-8}" stroke="${INS}" stroke-width="2.6"/>`+blob(m,cy-22,14,9,EXO)+Tc(m,cy-19,'T5','#3A2E22',10,'mono mid','600');
+    if(i===2)return `<path d="M${x1} ${cy} H${x2}" stroke="${VEC}" stroke-width="2.6"/><path d="M${x1} ${cy+9} H${x2}" stroke="${INS}" stroke-width="2.6"/>`+rungs(m-26,m+26,cy,cy+9)+T(m,cy+28,'3′ tails anneal','note mid f10');
+    if(i===3)return `<path d="M${x1} ${cy} H${x2}" stroke="${VEC}" stroke-width="2.6"/><path d="M${x1} ${cy+9} H${x2}" stroke="${INS}" stroke-width="2.6"/>`+blob(m-16,cy-22,13,9,POLY)+Tc(m-16,cy-19,'pol','#3A2E22',10,'mono mid','600')+blob(m+16,cy-22,13,9,LIG)+Tc(m+16,cy-19,'lig','#F3EDE0',10,'mono mid','600');
     return '';};
-  const items=[['Overlaps','Each fragment shares 20–40 bp with its neighbour, added by PCR or synthesis.',draw(0)],
-   ['Chew back','T5 exonuclease eats the 5′ ends, exposing long single-stranded tails.',draw(1)],
-   ['Anneal','The matching tails find each other. Long overlaps make this specific.',draw(2)],
-   ['Fill and seal','Phusion fills the gaps, Taq ligase seals the nicks. One tube, 50 °C, 15–60 min.',draw(3)]];
+  const items=[['Overlaps','Each fragment shares 20–40 bp (Tm ≥48 °C) with its neighbour, added by PCR or synthesis.',draw(0)],
+   ['Chew back','Heat-labile T5 exonuclease chews 5′ → 3′, exposing 3′ tails, then inactivates at 50 °C.',draw(1)],
+   ['Anneal','Matching 3′ tails hybridise. Keep equimolar stoichiometry (2× excess for <300 bp inserts).',draw(2)],
+   ['Fill and seal','High-fidelity pol fills gaps, Taq ligase seals nicks. One tube, 50 °C, 15–60 min.',draw(3)]];
   let s=n?stepRows(n,items,10,10,W,H,10,0):stepBoxes(n,items,10,20,W,H,10,0);
   const yb=n?10+4*(H+10)+10:20+H+28;
-  const BL=wrap(n?'Daniel Gibson and colleagues, 2009. Scarless, and it joins several fragments at once, but it needs long matching ends and dislikes repeats.':'Daniel Gibson and colleagues at the J. Craig Venter Institute, 2009. The join is scarless and several fragments go together at once; the costs are long overlapping primers and trouble with repeated sequences.',n?46:78);
+  const BL=wrap(n?'Gibson et al. (2009); NEBuilder HiFi trims 3′ mismatches and bridges with ssDNA oligos. Cousins: SLIC (T4 pol 3′→5′ exo), CPEC (polymerase only) and IVA (in vivo E. coli assembly).':'Daniel Gibson and colleagues (2009). Scarless and multi-fragment, but sensitive to hairpins or repeats at junctions. NEBuilder HiFi improves fidelity, trims 3′ mismatches and allows ssDNA oligo bridging; related homology methods include SLIC (2007), CPEC (2009) and E. coli in vivo assembly (IVA, 2016).',n?46:78);
   s+=G('a-fade',2.4,BL.map((l,i)=>T(n?14:30,yb+i*20,l,'lab start '+(n?'f13':''))).join(''));
   return {vb:n?slim(yb+BL.length*20+14):wide(yb+BL.length*20+14),s};
 }
@@ -442,11 +444,12 @@ function scGolden(n){
   const dx=n?16:21, x=n?34:110, y=n?106:114;
   let s=G('a-fade',0,T(n?180:320,n?32:38,'A Type IIS enzyme cuts away from its own site','lab mid '+(n?'f14':'')));
   s+=G('a-fade',.4,seqPair(x,y,'GGTCTCNNNNN','CCAGAGNNNNN',dx,{fs:n?13:15,hi2:[0,1,2,3,4,5]})
-    +Tc(x-14,y,"5′",'#6A5B47',10,'mono end')+Tc(x-14,y+22,"3′",'#6A5B47',10,'mono end'));
+    +Tc(x-14,y,"5′",'#6A5B47',10,'mono end')+Tc(x-14,y+22,"3′",'#6A5B47',10,'mono end')
+    +Tc(x+11*dx+14,y,"3′",'#6A5B47',10,'mono start')+Tc(x+11*dx+14,y+22,"5′",'#6A5B47',10,'mono start'));
   s+=G('a-pop',1.0,cutMark(x+7*dx,y-14,y+4)+cutMark(x+11*dx,y+16,y+36)
-    +T(x+3*dx,y-22,'recognition site','mono mid f11')
-    +`<path d="M${x+6.2*dx} ${y-42} h${4.4*dx}" stroke="${RED2}" stroke-width="1.4" marker-end="url(#ahp)"/>`+T(x+9*dx,y-48,'cuts 1 nt away','note mid f11'));
-  s+=G('a-fade',1.6,T(x+9*dx,y+(n?56:60),'leaving a 4-nt overhang whose sequence is yours to choose','note mid f12'));
+    +T(x+3*dx,y-22,'BsaI site (GGTCTC)','mono mid f11')
+    +`<path d="M${x+6.2*dx} ${y-42} h${4.4*dx}" stroke="${RED2}" stroke-width="1.4" marker-end="url(#ahp)"/>`+T(x+9*dx,y-48,'cuts 1 / 5 nt away','note mid f11'));
+  s+=G('a-fade',1.6,T(x+9*dx,y+(n?56:60),'leaving a 4-nt 5′ overhang whose sequence you choose','note mid f12'));
   const y2=y+(n?92:98);
   s+=G('a-fade',2,T(n?14:110,y2,'So put the sites at the ends of each part, facing inwards:','note start '+(n?'f12':'f13')));
   const fy=y2+(n?28:32), fw=n?300:420, fx=n?30:160;
@@ -455,14 +458,14 @@ function scGolden(n){
     +`<path d="M${fx-(n?13:17)} ${fy-8} h${n?16:22}" stroke="${RED2}" stroke-width="1.4" marker-end="url(#ahp)"/><path d="M${fx+fw+(n?13:17)} ${fy-8} h${n?-16:-22}" stroke="${RED2}" stroke-width="1.4" marker-end="url(#ahp)"/>`
     +Tc(fx+6,fy+36,'AATG','#2F5276',10,'mono mid','600')+Tc(fx+fw-6,fy+36,'GCTT','#2F5276',10,'mono mid','600'));
   const y3=fy+(n?58:62);
-  const L=wrap(n?'The enzyme reaches inwards and cuts the part free, leaving your chosen overhangs. The recognition sites stay behind on the flanking DNA, so the released part no longer carries them.':'The enzyme reaches inwards and cuts the part free with your chosen overhangs. The recognition sites are left behind on the flanking DNA, so the released part no longer carries them.',n?46:80);
+  const L=wrap(n?'The enzyme cuts inwards, leaving chosen overhangs while discarding the recognition sites. SapI leaves 3-nt (one-codon) overhangs; PaqCI recognises 7 bp, rarer in bacterial genomes.':'The enzyme reaches inwards and cuts the part free with your chosen overhangs, while the recognition sites stay on the discarded flanks. BsaI-HFv2, Esp3I (BsmBI) and BbsI (BpiI) leave 4-nt overhangs; SapI leaves 3-nt (codon-scale) overhangs and PaqCI recognises a rarer 7-bp site.',n?46:80);
   s+=G('a-fade',2.8,L.map((l,i)=>T(n?14:30,y3+i*20,l,'lab start '+(n?'f13':''))).join(''));
   return {vb:n?slim(y3+L.length*20+14):wide(y3+L.length*20+16),s};
 }
 
 function scGoldenPot(n){
   const x=n?14:30, y0=n?36:42;
-  let s=G('a-fade',0,T(x,y0,'One tube: enzyme, ligase, all the parts and the vector','cname start '+(n?'f14':'')));
+  let s=G('a-fade',0,T(x,y0,'One tube: Type IIS enzyme, T4 ligase, parts and vector','cname start '+(n?'f14':'')));
   const cy=y0+(n?74:80), cx=n?92:140, r=n?38:44;
   s+=G('a-fade',.4,`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#B9A889" stroke-width="2" stroke-dasharray="5 4"/>`
     +Tc(cx,cy-6,'37 °C','#A4473A',n?12:13,'mono mid','600')+Tc(cx,cy+12,'16 °C','#2F5276',n?12:13,'mono mid','600')
@@ -470,28 +473,28 @@ function scGoldenPot(n){
     +`<path d="${arcP(cx,cy,r,Math.PI*.1,Math.PI*.9)}" stroke="${BLUE}" stroke-width="2" fill="none" marker-end="url(#ahp)"/>`
     +T(cx,cy-r-12,'cut','note mid f11')+T(cx,cy+r+18,'ligate','note mid f11'));
   const tx=n?14:230, ty=n?cy+r+46:y0+30;
-  const items=[['Wrong join','two overhangs that do not match cannot be ligated at all'],
-   ['Re-cut','a part that religates to its own flanking DNA still carries the site, so the enzyme cuts it again'],
-   ['Correct join','the junction holds only the 4-nt overhang — no site is left, so it can never be cut again']];
+  const items=[['Wrong join & mismatch risk','T4 DNA ligase tolerates some G·T wobbles and palindromic GC overhangs (e.g. GGCG, GGCC), causing cross-talk unless overhangs are vetted'],
+   ['Re-cut','a part that religates to its old flanking DNA restores the Type IIS site, so the enzyme cuts it again'],
+   ['Correct join','the assembled junction holds only the 4-nt overhang — no site remains, locking in the product']];
   let yy=ty;items.forEach((it,i)=>{const L=wrap(it[1],n?44:56);
     s+=G('a-fade',(1+i*.4).toFixed(1),(i===2?mark(tx+8,yy-4,true,9):mark(tx+8,yy-4,false,9))+T(tx+24,yy,it[0],'cname start '+(n?'f14':''))
       +L.map((l,j)=>T(tx+24,yy+18+j*17,l,'note start f13')).join(''));yy+=L.length*17+34;});
-  const L2=wrap(n?'Every cycle removes more of the wrong products and locks in the right one, so a whole assembly builds up in an hour. Order comes from the overhangs: give every junction a different 4-nt sequence and the parts can only line up one way.':'Each cycle destroys more of the wrong products and locks in the right ones, so a complete assembly accumulates in about an hour. Order comes from the overhangs alone: give every junction a different four-base sequence and the parts can only line up one way. Engler and Marillonnet, 2008.',n?46:78);
+  const L2=wrap(n?'Engler & Marillonnet (2008). Potapov et al. (2018) profiled all 256 4-nt overhangs by SMRT sequencing, predicting orthogonal sets that assemble up to 24 fragments in one pot at >98% fidelity.':'Engler and Marillonnet (2008). Potapov et al. (2018) profiled T4 ligase fidelity across all 256 four-base overhangs by PacBio SMRT sequencing, identifying high-fidelity orthogonal sets that assemble up to 24 fragments in a single pot (>98% predicted accuracy; isothermal 37 °C boosts fidelity further).',n?46:78);
   s+=G('a-fade',2.4,L2.map((l,i)=>T(n?14:30,yy+i*20,l,'lab start '+(n?'f13':''))).join(''));
   const yb=yy+L2.length*20+(n?10:12);
-  const L3=wrap(n?'Enzymes: BsaI, BsmBI (Esp3I), BbsI, SapI, PaqCI':'Common enzymes: BsaI, BsmBI (Esp3I), BbsI, SapI, PaqCI. Remove any internal sites from your parts first — “domestication”.',n?46:80);
+  const L3=wrap(n?'Remove internal BsaI/BsmBI sites by silent codon changes (“domestication”).':'Remove internal recognition sites from parts by silent codon substitution (“domestication”) before assembly.',n?46:80);
   s+=G('a-fade',3,L3.map((l,i)=>T(n?14:30,yb+i*18,l,'note start '+(n?'f12':''))).join(''));
   return {vb:n?slim(yb+L3.length*18+14):wide(yb+L3.length*18+16),s};
 }
 
 function scMoClo(n){
   const x=n?14:30;
-  let s=G('a-fade',0,T(x,n?30:36,'The trouble with one round of assembly','cname start '+(n?'f14':''))
-    +wrap('If every junction needs its own overhang, a big construct needs a long list of them, and each part must be free of the enzyme’s sites. MoClo solves both by building in levels.',n?46:78).map((l,i)=>T(x,(n?52:58)+i*19,l,'note start '+(n?'f12':'f13'))).join(''));
-  const y0=n?118:122, W=n?340:188, H=n?106:118;
-  const lv=[['Level 0','a single part: promoter, RBS, coding sequence or terminator','BpiI','into a part vector'],
-   ['Level 1','one transcription unit, built from four Level 0 parts','BsaI','position tags set the order'],
-   ['Level 2','several units in one plasmid','BpiI','end-linkers close the set']];
+  let s=G('a-fade',0,T(x,n?30:36,'Hierarchical assembly: Weber, Engler & Marillonnet (2011)','cname start '+(n?'f14':''))
+    +wrap('MoClo splits large constructs into reusable levels and alternates two Type IIS enzymes, assembling up to 33 kb (11 transcription units from 44 modules) in three steps.',n?46:78).map((l,i)=>T(x,(n?52:58)+i*19,l,'note start '+(n?'f12':'f13'))).join(''));
+  const y0=n?118:122, W=n?340:188, H=n?114:128;
+  const lv=[['Level 0','single domesticated part (promoter, RBS, CDS or terminator)','BpiI','into part vector'],
+   ['Level 1','one transcription unit from 4 Level 0 parts (GGAG–TACT–AATG–GCTT–CGCT)','BsaI','position overhangs'],
+   ['Level 2','multi-gene operon or pathway in one destination plasmid','BpiI','end-linkers close']];
   lv.forEach((l,i)=>{const bx=n?10:10+i*206, by=n?y0+i*(H+12):y0;
     let g=box(bx,by,W,H,'#E7DEC9',4)+T(bx+16,by+24,l[0],'cname start '+(n?'f15':''))+Tc(bx+W-16,by+24,l[2],'#2F5276',12,'mono end','600')
       +wrap(l[1],n?42:26).map((t,j)=>T(bx+16,by+44+j*15,t,'note start f12')).join('');
@@ -502,7 +505,7 @@ function scMoClo(n){
     s+=G('a-fade',(.6+i*.5).toFixed(1),g);
     if(i<2)s+=G('a-fade',(.8+i*.5).toFixed(1),n?`<path d="M180 ${by+H+1} v9" class="arrow"/>`:`<path d="M${bx+W+2} ${by+H/2} h7" class="arrow"/>`);});
   const yb=n?y0+3*(H+12)+12:y0+H+30;
-  const L=wrap(n?'The two enzymes alternate, so each round cuts out the sites the round before left behind. Standard overhangs mean a promoter from one lab drops into another lab’s build: MoClo, GoldenBraid, and bacterial kits such as CIDAR.':'The two enzymes alternate, so each round removes the sites that the previous round left behind, and the product of one level is a clean substrate for the next. Because the overhangs are agreed in advance, a promoter made in one lab drops straight into another lab’s build: MoClo, GoldenBraid, and bacterial kits such as CIDAR.',n?46:78);
+  const L=wrap(n?'Alternating BsaI and BpiI (BbsI) removes the previous level’s sites while preserving the next level’s. Shared overhang syntax powers MoClo, GoldenBraid, CIDAR, EcoFlex and the Marburg Collection.':'Alternating BsaI and BpiI (BbsI) excises the previous level’s sites while revealing the next level’s, and switches antibiotic selection at each step (e.g. Spec → Amp → Kan). Shared overhang syntax lets parts move directly between laboratories via MoClo, GoldenBraid, CIDAR, EcoFlex and the Marburg Collection.',n?46:78);
   s+=G('a-fade',2.4,L.map((l,i)=>T(x,yb+i*20,l,'lab start '+(n?'f13':''))).join(''));
   return {vb:n?slim(yb+L.length*20+14):wide(yb+L.length*20+16),s};
 }
@@ -550,8 +553,8 @@ function scMutagenesis(n){
   const meth=(cx,cy,r)=>[0,.25,.5,.75].map(f=>{const a=-Math.PI/2+(f+.12)*2*Math.PI;return `<circle cx="${F(cx+r*Math.cos(a))}" cy="${F(cy+r*Math.sin(a))}" r="3.6" fill="${AMP}" stroke="${INK}" stroke-width=".5"/>`;}).join('');
   const star=(x,y)=>Tc(x,y+5,'★',RED2,14,'mid');
   const art1=(bx,by,W,H)=>{const {cx,cy}=ART(bx,by,W,H), r=30, R=r+9;
-    const pa=(a0,a1)=>`<path d="${arcP(cx,cy,R,a0,a1)}" stroke="${RED2}" stroke-width="1.8" fill="none" marker-end="url(#ahp)"/>`;
-    return plasmid(cx,cy,r,[],{col:VEC,w:2.6})+meth(cx,cy,r)+pa(-Math.PI/2+.12,-Math.PI/2+1.0)+`<path d="${arcP(cx,cy,R,-Math.PI/2-1.0,-Math.PI/2-.12)}" stroke="${RED2}" stroke-width="1.8" fill="none" marker-start="url(#ahp)"/>`
+    const pa=(a0,a1)=>`<path d="${arcP(cx,cy,R,a0,a1)}" stroke="#3E7FA8" stroke-width="1.8" fill="none" marker-end="url(#ahp)"/>`;
+    return plasmid(cx,cy,r,[],{col:VEC,w:2.6})+meth(cx,cy,r)+pa(-Math.PI/2+.12,-Math.PI/2+1.0)+`<path d="${arcP(cx,cy,R,-Math.PI/2-1.0,-Math.PI/2-.12)}" stroke="#3E7FA8" stroke-width="1.8" fill="none" marker-start="url(#ahp)"/>`
       +star(cx+(R+9)*Math.cos(-Math.PI/2+.16),cy+(R+9)*Math.sin(-Math.PI/2+.16)-2)
       +T(cx,cy+r+18,'methylated template (gold)','note mid f12');};
   const art2=(bx,by,W,H)=>{const {cx,cy}=ART(bx,by,W,H), hw=n?70:66;
@@ -560,25 +563,63 @@ function scMutagenesis(n){
       +T(cx,cy+52,'template cut, product spared','note mid f12');};
   const art3=(bx,by,W,H)=>{const {cx,cy}=ART(bx,by,W,H), r=30;
     return plasmid(cx,cy,r,[],{col:INS,w:2.6})+star(cx,cy-r-2)+T(cx,cy+r+18,'edited, unmethylated','note mid f12');};
-  const items=[['Whole-plasmid PCR','Two back-to-back primers carrying the change amplify the entire plasmid as a line.',art1],
-   ['Remove the template','DpnI cuts only methylated DNA, so it destroys the plasmid you grew in E. coli and spares the PCR product.',art2],
-   ['Close the circle','Kinase and ligase, or a short overlap, join the ends. Transform and sequence.',art3]];
+  const items=[['Whole-plasmid PCR','Non-overlapping back-to-back primers amplify the plasmid exponentially (unlike linear QuikChange).',art1],
+   ['Remove the template','DpnI cuts only Dam-methylated Gᵐ⁶ATC, destroying the E. coli template while sparing PCR DNA.',art2],
+   ['Close the circle','KLD mix (T4 PNK kinase + T4 ligase + DpnI) seals the circle in 5 min; transform and sequence.',art3]];
   let s=n?stepRows(n,items,10,10,W,H,10,0):stepBoxes(n,items,10,20,W,H,12,0);
   const yb=n?10+3*(H+10)+10:20+H+28;
-  const QL=wrap(n?'The same trick inserts, deletes or swaps a promoter: change what the primer tails carry. Round-the-horn, KLD and QuikChange are versions of this.':'The same layout inserts, deletes or swaps a promoter: it depends only on what the primer tails carry. QuikChange, round-the-horn and the KLD kits are variations. DpnI selection is what makes it work.',n?46:78);
+  const QL=wrap(n?'The same back-to-back layout makes substitutions, deletions or insertions up to ≈100 bp via primer tails (round-the-horn / KLD). Template must come from a dam⁺ host.':'The same back-to-back layout drives point substitutions, deletions or promoter swaps simply by changing the 5′ primer tails (round-the-horn and KLD kits). Remember that DpnI selection fails if the template plasmid was prepped from a dam⁻ E. coli strain.',n?46:78);
   s+=G('a-fade',1.8,QL.map((l,i)=>T(n?14:30,yb+i*20,l,'lab start '+(n?'f13':''))).join(''));
   return {vb:n?slim(yb+QL.length*20+14):wide(yb+QL.length*20+14),s};
 }
 
+function scYeastBAC(n){
+  const x=n?14:30;
+  let s=G('a-fade',0,T(x,n?30:36,'When constructs outgrow in vitro assembly (50–600 kb)','cname start '+(n?'f14':'')));
+  const y1=n?56:60, W=n?340:590, H1=n?144:132;
+  /* Top panel: Yeast TAR cloning */
+  const bx=n?10:25;
+  let g1=box(bx,y1,W,H1,'#E7DEC9',4)+T(bx+14,y1+22,'Yeast TAR (S. cerevisiae homologous recombination)','cname start '+(n?'f14':'f15'));
+  if(n){
+    g1+=duplex(bx+14,bx+104,y1+42,{col:INS})+duplex(bx+94,bx+184,y1+56,{col:INS2})+duplex(bx+174,bx+254,y1+42,{col:VEC})
+      +`<path d="M${bx+260} ${y1+52} h20" class="arrow"/>`
+      +plasmid(bx+308,y1+52,20,[[0,.35,INS],[.36,.7,INS2],[.72,.98,VEC]],{w:2.2,fw:5});
+    g1+=wrap('Co-transform overlapping fragments (40–80 bp ends) with a linearised CEN/ARS + BAC shuttle vector; Rad51/Rad52 joins up to >500 kb.',46).map((l,i)=>T(bx+14,y1+90+i*16,l,'note start f12')).join('');
+  }else{
+    g1+=duplex(bx+18,bx+124,y1+56,{col:INS})+duplex(bx+112,bx+218,y1+70,{col:INS2})+duplex(bx+206,bx+312,y1+56,{col:INS3})+duplex(bx+300,bx+404,y1+70,{col:VEC})
+      +T(bx+210,y1+44,'40–80 bp overlaps + linearised YAC/BAC vector','note mid f11')
+      +`<path d="M${bx+416} ${y1+66} h38" class="arrow"/>`+T(bx+435,y1+54,'yeast','note mid f11')
+      +plasmid(bx+518,y1+66,30,[[0,.24,INS,'f1',14],[.25,.49,INS2,'f2',14],[.5,.74,INS3,'f3',14],[.75,.98,VEC,'',14]],{name:'YAC/BAC',w:2.5,fw:6,fs:10,nfs:11});
+    g1+=T(bx+18,y1+112,'Larionov et al. (1996) TAR capture; Gibson et al. (2008) assembled the 583 kb Mycoplasma genitalium genome in yeast.','note start f12');
+  }
+  s+=G('a-fade',.3,g1);
+  /* Bottom panel: BACs */
+  const y2=y1+H1+(n?14:16), H2=n?164:142;
+  let g2=box(bx,y2,W,H2,'#E7DEC9',4)+T(bx+14,y2+22,'Bacterial Artificial Chromosomes (BACs, E. coli)','cname start '+(n?'f14':'f15'));
+  if(n){
+    g2+=plasmid(bx+60,y2+82,32,[[0,.18,ORI,'oriS',14],[.22,.36,AMP,'CmR',14],[.42,.92,INS]],{name:'BAC',w:2.5,fw:6,fs:10,nfs:11})
+      +T(bx+60,y2+136,'100–300 kb','mono mid f10');
+    g2+=wrap('F-factor single-copy origin (oriS, repE, parA/B; Shizuya et al., 1992) keeps 100–300 kb inserts stable without rearrangement. Inducible oriV boosts copy number for prep.',28).map((l,i)=>T(bx+136,y2+46+i*16,l,'note start f12')).join('');
+  }else{
+    g2+=plasmid(bx+86,y2+82,38,[[0,.18,ORI,'oriS / par',16],[.22,.36,AMP,'CmR',16],[.44,.92,INS]],{name:'BAC',sub:'100–300 kb',w:2.6,fw:7,fs:10,nfs:12});
+    g2+=wrap('Shizuya et al. (1992): derived from the E. coli F plasmid (oriS, repE, parA/parB), held at 1–2 copies per cell so toxic genes and 100–300 kb biosynthetic clusters stay stable. Adding an arabinose-inducible oriV (CopyControl) raises copy number only for DNA prep, and BACs are readily edited in E. coli by λ Red recombineering.',52).map((l,i)=>T(bx+214,y2+50+i*18,l,'note start f13')).join('');
+  }
+  s+=G('a-fade',.9,g2);
+  const yb=y2+H2+(n?22:24);
+  const L=wrap(n?'Shuttle YAC/BAC vectors combine yeast assembly power with single-copy E. coli propagation and λ Red editing.':'YAC/BAC shuttle vectors combine yeast’s unmatched multi-fragment recombination with single-copy stability, easy preparation and λ Red editing in E. coli.',n?46:78);
+  s+=G('a-fade',1.5,L.map((l,i)=>T(x,yb+i*20,l,'lab start '+(n?'f13':''))).join(''));
+  return {vb:n?slim(yb+L.length*20+14):wide(yb+L.length*20+16),s};
+}
+
 const PICK=[
- {k:'One insert, one vector',best:'Restriction + ligation',alt:'or Gibson, if the sites are awkward',why:'With convenient sites this is the cheapest route and needs no special reagents. Use two different enzymes so the insert can only go in one way.'},
- {k:'Scarless fusion (a tag)',best:'Gibson or In-Fusion',alt:'or Golden Gate with chosen overhangs',why:'Nothing extra is left between the tag and the gene, so the reading frame and any linker are exactly what you designed.'},
- {k:'4–8 fragments at once',best:'Golden Gate',alt:'or Gibson for longer overlaps',why:'One tube, one enzyme, cycling between digestion and ligation. Standard overhangs let you reuse parts; just remove internal sites from your parts first.'},
- {k:'Reuse parts across many builds',best:'MoClo / Golden Gate kit',alt:'',why:'Hierarchical levels and agreed overhangs turn promoters, RBSs and genes into interchangeable bricks, which pays off from the second construct onwards.'},
- {k:'Just capture a PCR product',best:'TOPO or TA cloning',alt:'or blunt ligation',why:'Fastest route to a sequencing-ready clone when you do not care about the junctions. Convenient but proprietary, and it leaves vector-specific scars.'},
- {k:'Change one base',best:'Whole-plasmid PCR + DpnI',alt:'',why:'No assembly at all: amplify the plasmid with primers carrying the change, destroy the template, re-circularise.'},
- {k:'A library of variants',best:'Golden Gate or Gibson with degenerate primers',alt:'',why:'Put the randomised bases in the primer tails. Golden Gate gives cleaner libraries because the join is defined by fixed overhangs.'},
- {k:'Large construct, >15 kb',best:'Gibson, or yeast assembly',alt:'',why:'Long overlaps tolerate big pieces; for very large constructs, homologous recombination in yeast still beats anything done in a tube.'}];
+ {k:'One insert, one vector',best:'Restriction + ligation',alt:'or Gibson / NEBuilder HiFi, if sites are awkward',why:'With two unique sites this is the cheapest route and needs no special reagents. Use two distinct enzymes and a 3:1 molar insert:vector ratio for directional clones.'},
+ {k:'Scarless fusion (a tag)',best:'Gibson / NEBuilder HiFi',alt:'or Golden Gate with SapI / chosen overhangs',why:'No restriction scar sits between tag and CDS, so reading frame and flexible linker (e.g. GSGS) are exact. NEBuilder HiFi can even bridge short tags with a single ssDNA oligo.'},
+ {k:'4–24 fragments at once',best:'Golden Gate (vetted overhangs)',alt:'or Gibson / HiFi for 2–6 larger pieces',why:'One tube, one Type IIS enzyme. Using Potapov et al. (2018) orthogonal 4-nt overhang sets prevents T4 ligase mismatch cross-talk and scales cleanly up to 24 parts.'},
+ {k:'Reuse parts across many builds',best:'MoClo / Golden Gate kit',alt:'e.g. CIDAR, EcoFlex or Marburg Collection',why:'Hierarchical Levels 0–2 with alternating BsaI/BpiI and shared overhang syntax turn promoters, RBSs and CDSs into plug-and-play bricks across projects.'},
+ {k:'Just capture a PCR product',best:'TOPO or TA cloning',alt:'or blunt ligation with phosphorylated ends',why:'Five-minute, ligase-free capture when junction sequence does not matter. Convenient for sequencing or sub-cloning, though proprietary and scar-leaving.'},
+ {k:'Change one base',best:'Back-to-back PCR + KLD (DpnI)',alt:'or ssDNA oligo recombineering in vivo',why:'Exponential whole-plasmid PCR with mutated primer tails plus DpnI template digestion and kinase–ligase closure; always prep template from dam⁺ E. coli.'},
+ {k:'A library of variants',best:'Golden Gate or Gibson with NNK/NNS oligos',alt:'',why:'Randomised codons in primer tails; Golden Gate gives cleaner, higher-titre libraries because short fixed overhangs avoid secondary-structure dropout. Electroporate for ≈10⁹–10¹⁰ CFU/μg.'},
+ {k:'Large construct, 15–300+ kb',best:'Yeast TAR into a BAC shuttle vector',alt:'or Gibson/HiFi up to ≈30–50 kb; RecET direct capture',why:'In vitro assembly efficiency falls off with size and repeats; yeast homologous recombination handles >500 kb, and F-factor BACs keep 100–300 kb stable at 1–2 copies in E. coli.'}];
 let pickSel=0;
 function scPick(n){
   const m=PICK[pickSel];
@@ -600,42 +641,42 @@ function scAllelic(n){
     +`<rect x="${x1+w*(g0-.18)}" y="${y-8}" width="${w*.18}" height="16" rx="3" fill="#D9CDB2" stroke="${INK}"/><rect x="${x1+w*(g0+gw)}" y="${y-8}" width="${w*.18}" height="16" rx="3" fill="#D9CDB2" stroke="${INK}"/>`
     +T(x1+w*(g0-.09),y+30,'left flank','note mid f11')+T(x1+w*(g0+gw+.09),y+30,'right flank','note mid f11'));
   const py=y+(n?96:104);
-  s+=G('a-pop',.8,plasmid(n?180:320,py+(n?54:56),n?48:54,[[.08,.3,'#D9CDB2','L'],[.32,.56,AMP,'marker'],[.58,.8,'#D9CDB2','R']],{name:'suicide',sub:'no ori here',fw:8,fs:10}));
+  s+=G('a-pop',.8,plasmid(n?180:320,py+(n?54:56),n?48:54,[[.08,.3,'#D9CDB2','L'],[.32,.56,AMP,'marker'],[.58,.8,'#D9CDB2','R']],{name:'suicide',sub:'R6K / ts ori',fw:8,fs:10}));
   s+=G('a-fade',1.4,`<path d="M${(n?180:320)} ${py-6} v${-18}" class="arrow"/>`);
   const y3=py+(n?150:156);
   s+=G('a-fade',2,chrom(y3)+`<rect x="${x1+w*g0}" y="${y3-8}" width="${w*gw}" height="16" rx="3" fill="${AMP}" stroke="${INK}"/>`+Tc(x1+w*.5,y3+4,'marker','#3A2E22',11,'mono mid','600')
     +`<rect x="${x1+w*(g0-.18)}" y="${y3-8}" width="${w*.18}" height="16" rx="3" fill="#D9CDB2" stroke="${INK}"/><rect x="${x1+w*(g0+gw)}" y="${y3-8}" width="${w*.18}" height="16" rx="3" fill="#D9CDB2" stroke="${INK}"/>`
-    +`<path d="M${x1+w*.23} ${py+(n?92:100)} L${x1+w*.3} ${y3-14} M${x1+w*.77} ${py+(n?92:100)} L${x1+w*.7} ${y3-14}" stroke="${RED2}" stroke-width="1.6" stroke-dasharray="4 3"/>`
+    +`<path d="M${x1+w*.23} ${py+(n?92:100)} L${x1+w*.3} ${y3-14} M${x1+w*.77} ${py+(n?92:100)} L${x1+w*.7} ${y3-14}" stroke="${INS}" stroke-width="1.6" stroke-dasharray="4 3"/>`
     +T(x1+w*.5,y3+30,'double crossover: the gene is replaced','lab mid '+(n?'f13':'')));
   const ty=y3+(n?54:58);
-  const AL=wrap(n?'A single crossover inserts the whole plasmid; a counterselection marker such as sacB (sucrose-sensitive) or pheS* then forces the second crossover, which leaves a clean, markerless deletion.':'A single crossover integrates the whole plasmid. A counterselection marker — sacB, which makes cells sucrose-sensitive, or a mutant pheS — then forces the second crossover, giving a clean markerless deletion. This two-step logic underlies most bacterial gene replacement.',n?46:78);
+  const AL=wrap(n?'A single crossover integrates the whole vector (R6K suicide or ts replicon pKO3/pMAD); counterselection with sacB (sucrose) or pheS* (p-Cl-Phe) resolves the merodiploid 50:50 to wild type or clean deletion.':'A single crossover forms a merodiploid (delivered on an R6K pir-dependent suicide vector or a temperature-sensitive plasmid such as pKO3/pMAD). Counterselection — sacB (levansucrase, sucrose-sensitive) or pheS A294G (p-chlorophenylalanine-sensitive) — forces a second crossover resolving 50:50 to wild type or a clean markerless deletion, unless the gene is essential.',n?46:78);
   s+=G('a-fade',2.6,AL.map((l,i)=>T(n?14:30,ty+i*20,l,'lab start '+(n?'f13':''))).join(''));
   return {vb:n?slim(ty+AL.length*20+14):wide(ty+AL.length*20+14),s};
 }
 
 function scRecomb(n){
   const x=n?14:30;
-  let s=G('a-fade',0,T(x,n?30:36,'Three phage proteins do the work','cname start '+(n?'f14':'')));
+  let s=G('a-fade',0,T(x,n?30:36,'λ Red and RecET phage recombineering','cname start '+(n?'f14':'')));
   const y0=n?52:58;
-  const prot=[['Exo','chews back one strand from each end, 5′ → 3′, leaving long 3′ single-stranded tails','#C17A2C'],
-   ['Beta','coats those tails and anneals them to matching sequence at the replication fork','#3E5F82'],
-   ['Gam','blocks RecBCD and SbcCD, the nucleases that would otherwise destroy linear DNA','#7D4A98']];
+  const prot=[['Exo','5′ → 3′ exonuclease chews back linear dsDNA, exposing 3′ single-stranded tails','#C17A2C'],
+   ['Beta','coats ssDNA tails and anneals them preferentially to the lagging strand at the replication fork','#3E5F82'],
+   ['Gam','inhibits host RecBCD and SbcCD nucleases that otherwise degrade linear DNA','#7D4A98']];
   let yy=y0;prot.forEach((p,i)=>{const L=wrap(p[1],n?42:72);
     s+=G('a-fade',(.3+i*.4).toFixed(1),`<rect x="${x}" y="${yy-12}" width="${n?46:54}" height="20" rx="4" fill="${p[2]}" stroke="${INK}"/>`+Tc(x+(n?23:27),yy+3,p[0],'#F3EDE0',12,'mono mid','600')
       +L.map((l,j)=>T(x+(n?58:68),yy+j*17,l,'note start f13')).join(''));yy+=L.length*17+(n?16:14);});
   const dy=yy+(n?14:16);
-  s+=G('a-fade',1.6,T(x,dy,'Why it beats classical recombination','cname start '+(n?'f14':'')));
-  const L2=wrap(n?'RecA needs hundreds of base pairs of homology. Beta needs only 40–50, which fits on the tail of an ordinary PCR primer — so the targeting DNA costs nothing more than two oligos.':'Homologous recombination through RecA needs hundreds of base pairs of homology. Beta needs only 40–50 nucleotides, which fits comfortably on the tail of an ordinary PCR primer. That is the whole trick: the targeting homology costs nothing more than two oligos.',n?46:78);
+  s+=G('a-fade',1.6,T(x,dy,'Short homology, ssDNA oligos and RecET direct capture','cname start '+(n?'f14':'')));
+  const L2=wrap(n?'RecA needs ≈500–1,000 bp flanks; Beta needs 40–50 nt (PCR primer tails). Beta alone with 70–90 nt lagging-strand oligos makes scarless edits (MAGE; evade MutS mismatch repair). RecET enables linear–linear capture of 10–50 kb clusters.':'RecA requires ≈500–1,000 bp flanks, whereas Beta needs only 40–50 nt on PCR primer tails. Supplying Beta alone with 70–90 nt lagging-strand ssDNA oligos (Ellis et al., 2001) makes markerless point edits — boosted >100× by evading MutS mismatch repair (basis of MAGE, Wang et al., 2009). Full-length RecE/RecT (Zhang et al., 1998; Fu et al., 2012) drives linear–linear recombination to capture 10–50 kb gene clusters directly from gDNA.',n?46:78);
   s+=G('a-fade',1.9,L2.map((l,i)=>T(x,dy+(n?24:26)+i*20,l,'note start '+(n?'f12':'f13'))).join(''));
   const py=dy+(n?24:26)+L2.length*20+(n?16:18);
   const W=n?340:301, H=n?104:104;
-  const items=[['Arm the cell','pKD46 carries the three genes under an arabinose promoter, so you induce them only when needed.'],
-   ['Make the cassette','PCR a resistance gene flanked by FRT sites, with 40–50 nt of chromosomal homology added as primer tails.'],
-   ['Electroporate','Red recombines the linear product into the chromosome; select for the resistance.'],
-   ['Excise marker','pCP20 supplies FLP, which recombines the two FRT sites and excises the marker, leaving an 80 bp scar.']];
+  const items=[['Arm the cell','pKD46 (ts ori) expresses exo, bet, gam from P_araBAD so induction is transient and avoids rearrangements.'],
+   ['Make the cassette','PCR an FRT-flanked resistance gene with 40–50 nt chromosomal homology tails (Datsenko & Wanner, 2000).'],
+   ['Electroporate','Transform linear dsDNA into induced cells; select for the cassette on antibiotic plates.'],
+   ['Excise marker','pCP20 (ts ori) supplies FLP recombinase to excise the marker, leaving one ≈82–85 bp FRT scar.']];
   s+=n?stepRows(n,items,10,py,W,H,10,2.2):stepBoxes(n,items.slice(0,2),10,py,W,H,18,2.2)+stepBoxes(n,items.slice(2),10,py+H+12,W,H,18,3.2,2);
   const yb=n?py+4*(H+10)+10:py+2*H+12+26;
-  const L3=wrap(n?'Datsenko and Wanner, 2000. The Keio collection of E. coli single-gene knockouts was built this way.':'Datsenko and Wanner, 2000. The Keio collection of E. coli single-gene knockouts was built this way. Supplying Beta alone with a single-stranded oligo can change one base, with no marker and no scar at all.',n?46:78);
+  const L3=wrap(n?'The E. coli Keio single-gene knockout collection (≈3,985 mutants) was built with λ Red; recombineering also edits 100–300 kb BACs in vivo.':'The E. coli Keio single-gene knockout collection was built by λ Red, and the same machinery edits 100–300 kb BACs seamlessly in vivo without restriction sites.',n?46:78);
   s+=G('a-fade',4,L3.map((l,i)=>T(x,yb+i*20,l,'lab start '+(n?'f13':''))).join(''));
   return {vb:n?slim(yb+L3.length*20+14):wide(yb+L3.length*20+16),s};
 }
@@ -643,25 +684,25 @@ function scRecomb(n){
 function scNatural(n){
   const cx=n?90:150, cy=n?100:110;
   let s=G('a-fade',0,`<ellipse cx="${cx}" cy="${cy}" rx="${n?54:62}" ry="${n?40:46}" fill="#DCE2C9" stroke="${INK}" stroke-width="1.4" class="tint"/>`
-    +[0,1,2].map(i=>blob(cx-30+i*30,cy-(n?44:50),8,6,'#C99A2E')).join('')+T(cx,cy-(n?62:70),'CSP','mono mid f11')
+    +[0,1,2].map(i=>blob(cx-30+i*30,cy-(n?44:50),8,6,'#C99A2E')).join('')+T(cx,cy-(n?62:70),'CSP-1','mono mid f11')
     +`<rect x="${cx-8}" y="${cy-(n?40:46)-4}" width="16" height="12" rx="3" fill="${ENZ}" stroke="${INK}"/>`
-    +`<path d="M${cx} ${cy-(n?30:36)} v${n?26:30}" stroke="${INS}" stroke-width="2.6"/>`+T(cx,cy+(n?16:20),'ssDNA','mono mid f11')+T(cx,cy+(n?54:62),'competent pneumococcus','note mid f12'));
+    +`<path d="M${cx} ${cy-(n?30:36)} v${n?26:30}" stroke="${INS}" stroke-width="2.6"/>`+T(cx,cy+(n?16:20),'ssDNA','mono mid f11')+T(cx,cy+(n?54:62),'S. pneumoniae D39','note mid f12'));
   const bx=n?14:300, by=n?190:46;
-  const items=[['Add CSP','competence-stimulating peptide switches on ComX and the uptake machinery'],['Add DNA','a PCR product with ~1 kb flanks is enough; one strand enters and RecA pairs it'],['Select','the Janus cassette carries kan and a wild-type rpsL; in a streptomycin-resistant strain it makes cells sensitive again'],['Swap it out','replace Janus with your edit and select on streptomycin: markerless, scarless']];
+  const items=[['Induce competence','CSP-1 activates ComDE → ComX in S. pneumoniae D39, turning on the ComGA/ComEC DNA-uptake apparatus'],['Add linear DNA','a PCR amplicon with ≈1 kb flanks suffices; EndA degrades one strand while the other enters and pairs via RecA'],['Positive selection','Janus (kan–rpsL⁺; Sung et al., 2001) or Sweet Janus (sacB–kan–rpsL⁺; Li et al., 2014) replaces the locus on kanamycin'],['Dual counterselection','replace the cassette with your edit on streptomycin (plus sucrose for Sweet Janus, cutting revertants ≈10⁴–10⁵-fold)']];
   let yy=by;items.forEach((it,i)=>{const L=wrap(it[1],n?44:39);s+=G('a-fade',(.6+i*.4).toFixed(1),badge((n?20:bx+8),yy-4,i+1)+T((n?36:bx+24),yy,it[0],'cname start '+(n?'f14':''))+L.map((l,j)=>T((n?36:bx+24),yy+18+j*17,l,'note start f13')).join(''));yy+=L.length*17+34;});
-  const NL=wrap(n?'Sung and Morrison, 2001. Griffith’s transformation, turned into a cloning tool.':'Sung, Morrison and colleagues, 2001. Griffith’s 1928 transforming principle, turned into a routine editing tool. Bacillus subtilis, Haemophilus, Neisseria and Acinetobacter are also naturally competent.',n?46:38);
+  const NL=wrap(n?'Griffith’s 1928 transforming principle, now a routine scarless editing tool. B. subtilis (ComK), Haemophilus, Neisseria and Acinetobacter are also naturally competent.':'Griffith’s 1928 transforming principle, turned into routine scarless chromosome editing. B. subtilis (ComK-driven), Haemophilus influenzae, Neisseria and Acinetobacter baylyi are likewise naturally competent.',n?46:38);
   s+=G('a-fade',2.4,NL.map((l,i)=>T(n?14:bx,yy+i*19,l,'lab start '+(n?'f13':''))).join(''));
   return {vb:n?slim(yy+NL.length*19+14):wide(Math.max(cy+90,yy+NL.length*19+14)),s};
 }
 
 function scCRISPRedit(n){
-  const W=n?340:200, H=n?108:140;
-  const items=[['Edit by recombineering','A template oligo or PCR product carries the change, but most cells keep the wild-type sequence.'],
-   ['Cut the survivors','Cas9 with a guide against the wild-type sequence kills every cell that was not edited.'],
-   ['Escape the cut','The edited allele has lost the guide match or its PAM, so it survives: selection without a marker.']];
+  const W=n?340:200, H=n?114:148;
+  const items=[['Supply the edit','Deliver a homology template (ssDNA oligo or dsDNA) via λ Red or natural competence; most cells stay wild type.'],
+   ['Kill unedited cells','Cas9 + sgRNA targeting the wild-type locus introduces a lethal double-strand break in every unedited chromosome.'],
+   ['Escape the cut','Include a silent PAM or seed mutation in the template so edited cells resist cleavage: markerless, scarless selection.']];
   let s=n?stepRows(n,items,10,10,W,H,10,0):stepBoxes(n,items,10,20,W,H,10,0);
   const yb=n?10+3*(H+10)+8:20+H+26;
-  const EL=wrap(n?'Jiang and Marraffini, 2013. Many bacteria repair breaks poorly, which is exactly why an unrepaired cut is lethal and makes such a clean counterselection. Base editors (dCas9–deaminase) change C·G to T·A with no break at all.':'Jiang, Marraffini and colleagues, 2013. Most bacteria lack efficient non-homologous end joining, so an unrepaired double-strand break is lethal — which is precisely what makes Cas9 such a clean counterselection. Base editors, a nicking Cas9 fused to a cytidine deaminase, change C·G to T·A with no break at all.',n?46:78);
+  const EL=wrap(n?'Jiang, Marraffini et al. (2013) in S. pneumoniae and E. coli: lacking efficient NHEJ, bacteria die from an unrepaired DSB. Base editors (nCas9/dCas9–deaminase) and prime editors edit without any DSB.':'Jiang, Marraffini and colleagues (2013) demonstrated Cas9 counterselection in S. pneumoniae and E. coli: because most bacteria lack efficient non-homologous end joining (NHEJ), an unrepaired double-strand break is lethal. For break-free editing, bacterial cytosine/adenine base editors (nCas9–deaminase) convert C·G→T·A or A·T→G·C, and prime editors (nCas9–RT + pegRNA) write short edits without DSBs.',n?46:78);
   s+=G('a-fade',1.8,EL.map((l,i)=>T(n?14:30,yb+i*20,l,'lab start '+(n?'f13':''))).join(''));
   return {vb:n?slim(yb+EL.length*20+14):wide(yb+EL.length*20+14),s};
 }
@@ -670,12 +711,12 @@ function scCRISPRedit(n){
 
 /* ===================== Part VI · plan a build ===================== */
 const PLANS=[
- {k:'Overexpress a gene',steps:[['PCR the CDS','primers add homology to the vector'],['Assemble','Gibson into an expression vector with a T7 or inducible promoter'],['Verify','colony PCR, then sequence the whole insert'],['Express','induce, check on a gel']],note:'For a pneumococcal gene in E. coli, watch for rare codons and toxicity; a tightly repressed promoter helps.'},
- {k:'Delete a gene',steps:[['Build the flanks','PCR ~1 kb each side'],['Join to a marker','Golden Gate or overlap PCR gives flank–marker–flank'],['Deliver','natural transformation, recombineering, or a suicide plasmid'],['Confirm','PCR across both junctions and sequence']],note:'Use a markerless route (Janus, sacB, Cas9 counterselection) if you plan several deletions in one strain.'},
- {k:'Knock down an essential gene',steps:[['Pick guides','20 nt next to a PAM on the non-template strand, near the promoter'],['Clone the guide','anneal two oligos into a BsaI-cut sgRNA vector'],['Deliver dCas9','Mobile-CRISPRi at attTn7, or a replicating plasmid'],['Titrate','induce at several levels and measure growth']],note:'Remember the knockdown is polar: everything downstream in the operon goes down too.'},
- {k:'Tag a protein at its own locus',steps:[['Design the junction','keep the reading frame; add a flexible linker such as GSGS'],['Build','Gibson or Golden Gate, tag between the last codon and the stop'],['Integrate','transform with flanks, select, then remove the marker'],['Check','western blot and a function test — tags can break things']],note:'For a membrane or secreted protein, put the tag where it will not block the signal peptide or the sortase motif.'},
- {k:'Build a synthetic operon',steps:[['Collect parts','promoter, RBS, CDSs, terminator as Level 0 parts'],['Domesticate','remove internal BsaI and BpiI sites by silent mutation'],['Assemble','Golden Gate, Level 1 then Level 2'],['Tune','swap RBS parts to balance expression']],note:'Standard overhangs mean the second and third build take an afternoon rather than a month.'},
- {k:'Make a mutant library',steps:[['Randomise','degenerate bases, such as NNK, in the primer tail'],['Assemble','Golden Gate for defined junctions'],['Transform at scale','electroporation; count colonies to estimate coverage'],['Screen or select','or sequence the pool before and after']],note:'Library size is usually limited by transformation, not by the assembly.'}];
+ {k:'Overexpress a gene',steps:[['PCR the CDS','primers add 20–30 bp homology to the expression vector'],['Assemble','Gibson / NEBuilder HiFi into a tightly repressed T7, araBAD or P_Zn vector'],['Verify','colony PCR, then whole-plasmid nanopore sequencing'],['Express','induce across temperatures; check solubility on SDS-PAGE']],note:'For a pneumococcal or AT-rich gene in E. coli, check rare codons and basal leakiness; low-copy p15A or tightly repressed promoters prevent toxic selection.'},
+ {k:'Delete a gene',steps:[['Build the flanks','PCR ≈1 kb upstream and downstream homology arms'],['Join to a marker','Golden Gate or overlap-extension PCR gives flank–cassette–flank'],['Deliver','CSP transformation (S. pneumoniae D39), λ Red (E. coli) or suicide plasmid'],['Confirm','PCR across both external junctions and sequence']],note:'Use a markerless route (Sweet Janus, sacB, Cas9 counterselection) to avoid polar effects on downstream operon genes and enable stacked deletions.'},
+ {k:'Knock down an essential gene',steps:[['Pick guides','20 nt next to NGG PAM on the non-template strand, near the 5′ end of the CDS'],['Clone the guide','anneal two 5′-phosphorylated oligos into a BsaI-cut sgRNA vector'],['Deliver dCas9','chromosomal integration (e.g. attTn7 Mobile-CRISPRi or bgaA in S. pneumoniae)'],['Titrate','induce across a gradient and monitor growth / microscopy']],note:'CRISPRi roadblocks RNA polymerase and is polar on downstream genes in the same operon; complement downstream genes to prove causality.'},
+ {k:'Tag a protein at its own locus',steps:[['Design the junction','preserve reading frame; insert a flexible linker (e.g. GSGS or GGSG)'],['Build','NEBuilder HiFi or Golden Gate placing tag before the stop codon'],['Integrate','allelic exchange, Sweet Janus or Cas9 counterselection at native locus'],['Check','quantitative western blot and a functional / fitness assay']],note:'For secreted or envelope proteins, avoid blocking N-terminal signal peptides or C-terminal sortase LPXTG motifs; verify the tagged strain matches wild-type fitness.'},
+ {k:'Build a synthetic operon',steps:[['Collect Level 0 parts','domesticated promoters, RBSs, CDSs and terminators in standard syntax'],['Vet overhangs','use Potapov et al. (2018) orthogonal 4-nt sets to prevent cross-talk'],['Assemble','Golden Gate Level 1 (BsaI), then Level 2 (BpiI) with antibiotic switch'],['Tune','swap Level 0 RBS parts to balance pathway stoichiometry']],note:'Standardised MoClo overhangs let you refactor an entire multi-gene operon in an afternoon rather than a month.'},
+ {k:'Make a mutant library',steps:[['Randomise','NNK or NNS degenerate codons (32 codons, 1 stop) in primer tails'],['Assemble','Golden Gate for clean, fixed-overhang junctions without hairpin bias'],['Transform at scale','electroporate (≈10⁹–10¹⁰ CFU/μg); count colonies to verify ≥10× coverage'],['Screen or select','deep-sequence the input and selected pools (DMS)']],note:'Library diversity is almost always bottlenecked by electroporation efficiency and DNA purity, not by the assembly reaction itself.'}];
 let planSel=0;
 function scPlan(n){
   const m=PLANS[planSel];
@@ -696,47 +737,49 @@ function scPlan(n){
 const NAR='Narrator';
 const S=[
  {p:1,title:'The problem',draw:scProblem,
-  text:"Molecular cloning is simple to state and fiddly to do: take a piece of DNA, join it to a plasmid that a cell will copy, and get that cell to keep it. Every method in this primer is a different answer to the joining step, and each was invented to escape a limitation of the one before."},
+  text:"Molecular cloning is simple to state and exacting in practice: join a piece of DNA seamlessly to a vector that a host will replicate, or directly into its chromosome, and verify the sequence. Every method in this primer is a different engineering solution to the joining step."},
  {p:1,title:'Enzymes that cut DNA',draw:scRE,
-  text:"Bacteria defend themselves against phage by cutting foreign DNA at specific sequences. Werner Arber and Stuart Linn worked out the logic in the 1960s; in 1970 Hamilton Smith purified an enzyme that cut at a fixed sequence, and Daniel Nathans used it to map the SV40 genome. Because many of these enzymes cut the two strands at different points, they leave short single-stranded overhangs, and two fragments cut by the same enzyme can pair with each other."},
+  text:"Bacteria defend themselves against phage by cleaving foreign DNA at defined sequences. Werner Arber and Stuart Linn worked out restriction–modification logic in the 1960s; in 1970 Hamilton Smith purified HindII, and Daniel Nathans mapped the SV40 genome with it. Type II enzymes that cut staggered positions leave complementary single-stranded overhangs that base-pair across fragments."},
  {p:1,title:'The first recombinant plasmids',draw:scFirst,
-  text:"In 1972 Paul Berg joined DNA from SV40 and phage λ in a tube. The following year Stanley Cohen and Herbert Boyer cut two plasmids with EcoRI, ligated them, and put the hybrid into E. coli, where it replicated and conferred both resistances. That experiment is the beginning of genetic engineering, and it prompted the 1975 Asilomar meeting on how to do it safely."},
+  text:"In 1972 Paul Berg joined SV40 and phage λ DNA in vitro. The following year Stanley Cohen and Herbert Boyer cut pSC101 and pSC102 with EcoRI, ligated them, and transformed the hybrid into E. coli, where it replicated and conferred both resistances — launching recombinant DNA technology and the 1975 Asilomar safety conference."},
  {p:1,title:'What a vector carries',draw:scVector,
-  text:"A plasmid vector is a toolkit. The origin of replication sets the copy number and which species will keep it. A selectable marker keeps the cell honest. A multiple cloning site offers unique restriction sites, often inside a promoter–terminator cassette, and may add a purification or fluorescent tag in frame. For work outside E. coli you need a shuttle vector, with an origin for each host."},
+  text:"A plasmid vector is a modular chassis. Its origin of replication sets copy number — from single-copy F-factor BACs to ≈500-copy pUC plasmids — and host range. A selectable marker maintains it, a promoter–terminator cassette insulates expression, and shuttle vectors pair an E. coli origin with a second replicon for organisms such as B. subtilis or S. pneumoniae."},
  {p:2,title:'Cut and paste',draw:scCutPaste,
-  text:"Classical cloning has two steps. Cut vector and insert with the same enzymes, then join them with T4 DNA ligase, which seals a nick between a 5′ phosphate and a 3′ hydroxyl using ATP. Matching sticky ends anneal first, which makes the reaction efficient; blunt ends work but far less well, and give no control over orientation. Either way, the recognition sequence remains in the product as a scar."},
+  text:"Classical cloning cuts vector and insert with matching restriction enzymes, then seals both phosphodiester backbones with T4 DNA ligase and ATP. Complementary 4-nt sticky ends anneal first and ligate efficiently; blunt ends ligate poorly without directional control, and both leave the recognition sequence as a scar."},
  {p:2,title:'Four things that go wrong',draw:scProblems,
-  text:"Anyone who has done this knows the failure modes. The vector closes on itself, so you treat it with phosphatase. The insert goes in backwards, so you use two different enzymes. An enzyme refuses to cut because the site is methylated or too close to the end of a PCR product. And in the end you can only cut where sites happen to lie. Every method after this was designed to get around that last limitation."},
+  text:"Four failure modes define classical cloning: vector self-ligation (fixed by rSAP/CIP dephosphorylation), reversed inserts (fixed by two distinct enzymes), blocked digestion from Dam/Dcm methylation or short PCR ends, and the absence of convenient unique sites. Modern assembly methods were built to bypass all four."},
  {p:2,title:'Transform, select, screen',draw:scTransform,
-  text:"The ligation goes into competent cells, by heat shock or electroporation, and onto a plate containing the antibiotic. Selection tells you a plasmid is present, not that it is the right one. Blue–white screening adds a second layer: in pUC-type vectors the cloning site sits inside lacZα, so an insert interrupts it and the colony stays white instead of turning blue on X-gal."},
+  text:"Ligations enter competent E. coli by heat shock (≈10⁶–10⁸ CFU/μg) or electroporation (≈10⁹–10¹⁰ CFU/μg for libraries). Antibiotic selection confirms plasmid uptake; blue–white α-complementation (lacZα in DH5α) or lethal ccdB / fluorescent mRFP dropout cassettes distinguish true recombinants from empty vector."},
  {p:2,title:'Checking the clone',draw:scCheck,
-  text:"Three checks, in increasing order of confidence. Colony PCR with one vector primer and one insert primer tests size and orientation in an afternoon. A diagnostic digest of the miniprep confirms the overall structure. Only sequencing finds the single base that a polymerase got wrong, and whole-plasmid nanopore sequencing has made that cheap enough to do routinely."},
+  text:"Verify clones in ascending order of confidence. Colony PCR across the vector–insert junction screens size and orientation rapidly, and diagnostic digests catch dimers. Only sequencing detects polymerase errors, and whole-plasmid nanopore sequencing now resolves the entire construct in a single read."},
  {p:3,title:'PCR gives you the ends you want',draw:scPCRends,
-  text:"The idea that unlocked everything else is simple: a PCR primer does not have to match the template over its whole length. Add a tail, and the product carries whatever ends you designed — homology to a vector, a Type IIS site, a restriction site, or a single 3′-A. The sequence you need is no longer something you hunt for; it is something you order."},
- {p:3,title:'Gibson assembly',draw:scGibson,
-  text:"Give neighbouring fragments 20–40 bp of shared sequence and put them in one tube with three enzymes. T5 exonuclease chews back the 5′ ends, exposing single-stranded tails that find their partners; the exonuclease is heat-labile and stops. Phusion polymerase fills the gaps and Taq ligase seals the nicks, all at 50 °C. Daniel Gibson and colleagues published it in 2009 while assembling whole bacterial genomes. It is scarless and takes several fragments at once, but it needs long primers and dislikes repeats."},
+  text:"A PCR primer need only match the template at its 3′ end; its 5′ tail can append any sequence you design — 20–40 bp overlaps for isothermal assembly, Type IIS sites and 4-nt tags for Golden Gate, restriction sites with 6-bp clamps, or a Taq-added 3′-A. Cloning junctions are no longer found; they are ordered."},
+ {p:3,title:'Gibson and isothermal assembly',draw:scGibson,
+  text:"Daniel Gibson and colleagues (2009) joined overlapping fragments in one isothermal 50 °C reaction: heat-labile T5 exonuclease chews 5′ ends, complementary 3′ tails anneal, high-fidelity polymerase fills gaps and Taq ligase seals nicks. NEBuilder HiFi trims 3′ mismatches and supports ssDNA oligo bridging; SLIC, CPEC and E. coli IVA share the same homology logic."},
  {p:3,title:'Golden Gate: cutting away from the site',draw:scGolden,
-  text:"An ordinary restriction enzyme cuts inside the sequence it recognises, so the product always carries that sequence. A Type IIS enzyme such as BsaI binds GGTCTC but cuts one base beyond it, which means the four-base overhang it leaves is made of whatever you put there. Flank a part with two sites pointing inwards and the enzyme cuts the part free with exactly the overhangs you designed, while the recognition sites stay behind on the DNA you throw away."},
- {p:3,title:'Golden Gate: one pot, one direction',draw:scGoldenPot,
-  text:"Because the released part has lost its recognition sites, the reaction becomes a ratchet. Everything goes into a single tube and cycles between 37 °C, where BsaI cuts, and 16 °C, where ligase joins. Overhangs that do not match cannot be ligated at all; a part that religates to its old flanking DNA still carries a site and is simply cut again; but a correct junction contains nothing but the overhang, so it is safe for good. The order of the parts is set by giving every junction a different four-base sequence. Engler and Marillonnet, 2008."},
+  text:"A Type IIS enzyme such as BsaI binds GGTCTC but cleaves 1 and 5 bases downstream, generating a 4-nt 5′ overhang of any sequence you choose. Flanking a part with inward-facing sites releases it with custom overhangs while leaving the recognition sites behind on discarded DNA; SapI cuts 3-nt codon overhangs and PaqCI recognises a rarer 7-bp site."},
+ {p:3,title:'Golden Gate: one pot and overhang fidelity',draw:scGoldenPot,
+  text:"Because correctly joined junctions lose their Type IIS sites, cycling 37 °C digestion and 16 °C ligation drives assembly unidirectionally (Engler & Marillonnet, 2008). Potapov et al. (2018) profiled T4 ligase fidelity across all 256 four-base overhangs, identifying orthogonal sets that avoid G·T wobble cross-talk and assemble up to 24 parts in one pot at >98% accuracy."},
  {p:3,title:'MoClo: building in levels',draw:scMoClo,
-  text:"One round of Golden Gate handles a handful of parts well, but a large construct would need a different overhang at every junction and every part would have to be free of the enzyme sites throughout. MoClo splits the job into levels and alternates two enzymes. Level 0 stores single parts, each domesticated and flanked by BsaI sites. Level 1 joins them into one transcription unit using BsaI. Level 2 combines units with the second enzyme, BpiI (BbsI). Each round removes the sites the round before left behind, so the product of one level is a clean substrate for the next, and because the overhangs are agreed in advance a promoter made in one lab drops into another lab’s build."},
+  text:"Modular Cloning (Weber, Engler & Marillonnet, 2011) scales Golden Gate hierarchically by alternating BsaI and BpiI (BbsI) across Levels 0, 1 and 2 while switching antibiotic selection. Agreed overhang syntax (such as GGAG–TACT–AATG–GCTT–CGCT) makes parts interchangeable across MoClo, GoldenBraid, CIDAR, EcoFlex and the Marburg Collection."},
  {p:3,title:'TOPO and TA cloning',draw:scTopo,
-  text:"TOPO cloning looks like magic because the enzyme is already attached. Vaccinia virus topoisomerase I cuts the vector at CCCTT and stays bound through a phosphotyrosine bond that stores the energy of the broken bond. When your insert anneals, the enzyme runs the reaction backwards and seals the join, then releases. No ligase, no ATP, five minutes. TA cloning uses the 3′-A that Taq leaves; directional TOPO adds CACC to one primer so the product can only go in one way."},
+  text:"Vaccinia virus topoisomerase I cleaves at CCCTT and remains covalently bound via a 3′-phosphotyrosine intermediate that stores bond energy. When a Taq PCR product’s 3′-A anneals to the vector’s 3′-T, the enzyme reverses the reaction in five minutes without ligase or ATP; directional TOPO pairs a primer CACC tail with vector GTGG."},
  {p:3,title:'Changing one base',draw:scMutagenesis,
-  text:"Site-directed mutagenesis needs no assembly at all. Amplify the whole plasmid with back-to-back primers that carry the change, then digest with DpnI, which cuts only methylated DNA and so destroys the template grown in E. coli while sparing the PCR product. Re-circularise and transform. The same layout inserts, deletes or swaps a promoter: only the primer tails change."},
+  text:"Whole-plasmid site-directed mutagenesis amplifies the vector exponentially with non-overlapping back-to-back primers carrying the desired substitution, deletion or insertion. DpnI cleaves only Dam-methylated Gᵐ⁶ATC from the E. coli template, sparing the PCR product, and KLD mix (kinase, ligase, DpnI) closes the circle in five minutes."},
+ {p:3,title:'Large constructs: yeast TAR and BACs',draw:scYeastBAC,
+  text:"Beyond ≈30–50 kb or across repeats, in vitro assembly efficiency drops. Transformation-associated recombination (TAR) in Saccharomyces cerevisiae (Larionov et al., 1996; Gibson et al., 2008) stitches overlapping fragments up to >500 kb in vivo, and F-factor Bacterial Artificial Chromosomes (Shizuya et al., 1992) propagate 100–300 kb stably at 1–2 copies in E. coli for λ Red editing."},
  {p:3,title:'Which method?',chips:'pick',draw:scPick,
-  text:"There is no best method, only a best fit. Pick a task to see which route most labs would take, and why."},
+  text:"There is no universal cloning method, only the right tool for your insert count, size and scar tolerance. Pick a task to compare the preferred research-grade route and its practical alternatives."},
  {p:4,title:'Replacing a chromosomal gene',draw:scAllelic,
-  text:"A plasmid is not the goal if you want to study the gene in its own context. Allelic exchange delivers a construct, flanked by about a kilobase of homology on each side, on a suicide vector that cannot replicate in your organism. A single crossover integrates the whole plasmid; counterselection with sacB, which makes cells sucrose-sensitive, or a mutant pheS forces a second crossover that resolves it, leaving a clean replacement."},
- {p:4,title:'Recombineering',draw:scRecomb,
-  text:"Recombineering swaps the cell’s own recombination machinery for three proteins from phage λ. Exo degrades one strand inwards from each end of a linear fragment, leaving long single-stranded tails. Beta coats those tails and anneals them to matching sequence at the replication fork. Gam blocks RecBCD and SbcCD, the nucleases that would otherwise destroy linear DNA before anything else could happen. The reason this changed bacterial genetics is the homology requirement: RecA needs hundreds of base pairs, Beta needs only forty or fifty, which fits on the tail of an ordinary PCR primer."},
+  text:"To study a gene under native copy number and regulation, allelic exchange delivers ≈1 kb homology flanks on an R6K suicide vector or temperature-sensitive plasmid (pKO3, pMAD). A first crossover forms a merodiploid; counterselection via sacB (sucrose) or pheS A294G (p-chlorophenylalanine) resolves it cleanly to wild type or a markerless deletion."},
+ {p:4,title:'Recombineering: λ Red and RecET',draw:scRecomb,
+  text:"Phage λ Red (Exo, Beta, Gam; Datsenko & Wanner, 2000) shrinks chromosomal homology from ≈1 kb down to 40–50 nt on PCR primer tails, enabling the E. coli Keio collection and BAC editing. Beta alone with lagging-strand ssDNA oligos (Ellis et al., 2001) drives scarless point edits and MAGE, while full-length RecET captures 10–50 kb gene clusters directly by linear–linear recombination."},
  {p:4,title:'Natural transformation',draw:scNatural,
-  text:"Some bacteria take up DNA themselves. The pneumococcus becomes competent when competence-stimulating peptide accumulates, and will integrate a PCR product carrying about a kilobase of flanking homology. The Janus cassette makes this markerless: it carries a kanamycin marker and a wild-type rpsL, which in a streptomycin-resistant background makes cells sensitive again, so the second step can select for its removal. Griffith's transforming principle, now a cloning method."},
- {p:4,title:'Cas9 as counterselection',draw:scCRISPRedit,
-  text:"Most bacteria repair double-strand breaks poorly, which makes Cas9 a superb selection rather than an editor. Supply the edit as a template, then target Cas9 at the original sequence: every unedited cell is killed, and only cells whose sequence has changed enough to lose the guide match or its PAM survive. Jiang and Marraffini showed this in 2013. Base editors go further, changing C·G to T·A with a nicking Cas9 fused to a deaminase, with no break at all."},
+  text:"Naturally competent bacteria such as S. pneumoniae D39, B. subtilis and A. baylyi import linear DNA directly. In pneumococcus, CSP-1 induces ComX and ssDNA uptake; replacing a locus with the Janus (kan–rpsL⁺) or Sweet Janus (sacB–kan–rpsL⁺; Li et al., 2014) cassette enables high-stringency, markerless allelic replacement — Griffith’s 1928 transforming principle turned into a precision genetic tool."},
+ {p:4,title:'Cas9 counterselection and base editing',draw:scCRISPRedit,
+  text:"Because most bacteria lack efficient non-homologous end joining, a Cas9 double-strand break is lethal — making Cas9 a clean, markerless counterselection against unedited chromosomes after recombineering or transformation (Jiang, Marraffini et al., 2013). For break-free edits, bacterial base editors (nCas9–deaminase) and prime editors rewrite bases without cleaving both strands."},
  {p:5,title:'Plan a build',chips:'plan',draw:scPlan,
-  text:"Pick a goal to see one sensible route from start to finish, with the step that most often goes wrong."}
+  text:"Pick a bench goal to walk through a complete modern workflow from primer design to sequence verification, including the failure mode that most often trips people up."}
 ];
 const CHIPS={pick:{list:PICK.map(p=>p.k),get:()=>pickSel,set:k=>pickSel=k},plan:{list:PLANS.map(p=>p.k),get:()=>planSel,set:k=>planSel=k}};
 /* cover: written by tools/covers.py */
