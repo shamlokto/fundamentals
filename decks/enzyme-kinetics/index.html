@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Catalysis, Michaelis–Menten, inhibition, cooperativity and allostery, and kinetics in antibiotic action.">
+<meta name="description" content="Transition-state stabilisation and enzyme families, Michaelis–Menten and pre-steady-state burst kinetics, inhibition and residence time, cooperativity and ensemble allostery, and kinetics in antibiotic action.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Enzyme Kinetics">
-<meta property="og:description" content="Catalysis, Michaelis–Menten, inhibition, cooperativity and allostery, and kinetics in antibiotic action.">
+<meta property="og:description" content="Transition-state stabilisation and enzyme families, Michaelis–Menten and pre-steady-state burst kinetics, inhibition and residence time, cooperativity and ensemble allostery, and kinetics in antibiotic action.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/enzyme-kinetics/">
 <meta name="twitter:card" content="summary">
 <title>Enzyme Kinetics</title>
@@ -167,7 +167,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Curves are calculated from the equations shown, with K<sub>M</sub> and V<sub>max</sub> set to 1. Rate constants, half-lives and other figures are representative literature values rounded for teaching; they vary with substrate and conditions.</p>
+  <p class="foot">Research-grade primer (Pass 2: primary literature). Curves are calculated from the equations shown, with K<sub>M</sub> and V<sub>max</sub> set to 1 and burst curves in units of k<sub>2</sub>. Rate constants, half-lives and other figures are literature values rounded for teaching; they vary with substrate, organism and conditions.</p>
 </div>
 <script>
 
@@ -402,12 +402,12 @@ function scRate(n){
       +`<path d="M${FX(xb-7)} ${yy} H${FX(xa+9)}" stroke="${CURVE}" stroke-width="2" marker-end="url(#ahp)" fill="none"/>`
       +`<circle cx="${FX(xb)}" cy="${yy}" r="5" fill="#F3EDE0" stroke="${INK}" stroke-width="1.4"/>`
       +`<circle cx="${FX(xa)}" cy="${yy}" r="5" fill="${CURVE}" stroke="${INK}"/>`
-      +Tc(FX((xa+xb)/2),yy+(n?17:-8),r[4],'#A4473A',12,'mono mid','600'));});
+      +Tc(FX((xa+xb)/2),yy+(n?17:-8),r[4],'#2F5276',12,'mono mid','600'));});
   let y=yb+24;
   s+=G('a-fade',1.9,`<circle cx="${n?28:30}" cy="${y-4}" r="5" fill="#F3EDE0" stroke="${INK}" stroke-width="1.4"/>`+T(n?40:42,y,'half-life with no enzyme','note start f12')
      +`<circle cx="${n?28:250}" cy="${n?y+16:y-4}" r="5" fill="${CURVE}" stroke="${INK}"/>`+T(n?40:262,n?y+20:y,'time for one turnover on the enzyme','note start f12'));
   y+=n?50:34;
-  const p=para(n?20:30,y,'Enzymes do not make impossible reactions possible; they make slow ones fast, by factors as large as 10¹⁷. Uncatalysed half-lives are approximate, from Wolfenden and colleagues.',n?48:88,'note start f13',17,2.3);
+  const p=para(n?20:30,y,'Enzymes do not make impossible reactions possible; they make slow ones fast. OMP decarboxylase gains a factor of 1.4 × 10¹⁷ with no cofactor at all, which means it binds its transition state about 10¹⁷ times more tightly than its substrate (Radzicka and Wolfenden, 1995). Phosphatases reach about 10²¹ on a reaction whose half-life in water is a trillion years (Lad et al., 2003). Uncatalysed half-lives are extrapolated from measurements at high temperature.',n?48:88,'note start f13',17,2.3);
   return {vb:n?slim(p.y+8):wide(p.y+10),s:s+p.s};
 }
 
@@ -428,8 +428,8 @@ function scEnergy(n){
   const key=[['a','ΔG‡ without enzyme'],['b','ΔG‡ with enzyme, from ES'],['c','ΔG of reaction: unchanged']];
   s+=G('a-fade',1.9,key.map((k,i)=>Tc(n?24:x0,ky+i*18,k[0],'#2F5276',12,'mono start','600')+T((n?24:x0)+16,ky+i*18,k[1],'note start f12')).join(''));
   ky+=3*18;
-  const items=[['Lowers the barrier','An enzyme lowers ΔG‡. At 25 °C, each 5.7 kJ/mol taken off the barrier speeds the reaction 10-fold.'],
-   ['Leaves equilibrium alone','ΔG and the equilibrium constant depend only on S and P. The enzyme speeds forward and reverse reactions by the same factor.'],
+  const items=[['Lowers the barrier','Transition-state theory (Eyring, 1935) makes the rate fall exponentially with ΔG‡. At 25 °C each 5.7 kJ/mol taken off the barrier speeds the reaction 10-fold, so a 10¹⁷-fold enzyme removes about 97 kJ/mol.'],
+   ['Leaves equilibrium alone','ΔG and the equilibrium constant depend only on S and P. The enzyme speeds both directions by the same factor, so its forward and reverse constants are tied to Keq (the Haldane relationship).'],
    ['Is not used up','It leaves each cycle unchanged, so one molecule can process many thousands of substrates.']];
   let b;
   if(n)b=bullets(24,ky+20,items,44,{d0:2.2,gap:28});else b=bullets(430,52,items,30,{d0:2.2,gap:30});
@@ -449,32 +449,32 @@ function tsPic(k,cx,cy,R){
     +G('a-fade',1.1,`<path d="${tsd}" fill="${TSC}" fill-opacity=".18" stroke="${TSC}" stroke-width="1.6" stroke-dasharray="4 3"/>`
       +Tc(cx+R*.62,FX(seat-R*.36),'S‡','#7D4A98',12,'mono start','600'));
 }
-const TSP=[['Lock and key','Emil Fischer, 1894','The site is a rigid, pre-formed fit for the substrate. It explains specificity, but not catalysis.'],
- ['Induced fit','Daniel Koshland, 1958','The right substrate makes the enzyme close around it, bringing catalytic groups into position.'],
- ['Fit the transition state','Haldane 1930;|Pauling 1946–48','The site is most complementary to the transition state, not the substrate, so binding energy is spent where it lowers the barrier.']];
+const TSP=[['Lock and key','Emil Fischer, 1894','The site is a rigid, pre-formed fit for the substrate. It explains specificity, but not catalysis: a perfect fit to the substrate would only deepen the well it must climb out of.'],
+ ['Induced fit','Daniel Koshland, 1958','The right substrate makes the enzyme close around it, bringing catalytic groups into position. Often the closed form already exists and the substrate selects it; the two are limits of one scheme (Hammes et al., 2009).'],
+ ['Fit the transition state','Haldane 1930;|Pauling 1946–48','The site is most complementary to the transition state, so binding energy is spent where it lowers the barrier: the rate gain equals how much more tightly the enzyme binds S‡ than S.']];
 function scTS(n){
   let s='',y;
-  if(!n){const cxs=[107,320,533];
+  if(!n){const cxs=[107,320,533], yb=237+Math.max(...TSP.map(p=>wrap(p[2],30).length))*17;
     TSP.forEach((p,i)=>{const cx=cxs[i];
       s+=G('a-fade',(i*.5).toFixed(1),T(cx,30,p[0],'cname mid')+tsPic(i,cx,i===1?118:122,i===1?40:44)
         +p[1].split('|').map((l,j)=>T(cx,198+j*17,l,'mono acc mid f12')).join('')+wrap(p[2],30).map((l,j)=>T(cx,237+j*17,l,'note mid f12')).join(''));
-      if(i<2)s+=G('a-fade',(i*.5+.3).toFixed(1),ln(cx+106,40,cx+106,310,'#6A5B47',.6,'2 4'));});
-    y=338;
+      if(i<2)s+=G('a-fade',(i*.5+.3).toFixed(1),ln(cx+106,40,cx+106,yb-10,'#6A5B47',.6,'2 4'));});
+    y=yb+18;
   }else{y=20;
     TSP.forEach((p,i)=>{const L=wrap(p[2],30), rh=Math.max(132,(p[1].includes('|')?67:52)+L.length*16+10);
       s+=G('a-fade',(i*.5).toFixed(1),tsPic(i,i===1?70:72,y+(i===1?76:84),i===1?30:36)
         +T(150,y+20,p[0],'cname start f14')+p[1].split('|').map((l,j)=>T(150,y+38+j*15,l,'mono acc start f11')).join('')+L.map((l,j)=>T(150,y+43+15*p[1].split('|').length+j*16,l,'note start f12')).join(''));
       y+=rh;if(i<2)s+=ln(14,y-8,346,y-8,'#6A5B47',.6,'2 4');});
     y+=10;}
-  const p=para(n?16:30,y,'Corollary: a stable molecule shaped like the transition state can bind far more tightly than the substrate does. Transition-state analogues are one route to potent inhibitors.',n?50:88,'note start f13',17,1.8);
+  const p=para(n?16:30,y,'Corollary: a stable molecule shaped like the transition state should bind far more tightly than the substrate (Wolfenden, 1969). Immucillins, designed from transition states mapped by kinetic isotope effects, bind the bacterial nucleosidase MTAN at picomolar concentrations and shut down quorum sensing in Vibrio cholerae without stopping growth (Gutierrez et al., 2009). The same idea now runs in reverse, to design enzymes around a chosen transition state: Kemp eliminases (Röthlisberger et al., 2008) and serine hydrolases built from scratch (Lauko et al., 2025).',n?50:88,'note start f13',17,1.8);
   return {vb:n?slim(p.y+8):wide(p.y+10),s:s+p.s};
 }
 
 const TRICKS=[['Proximity and orientation','Holds the reacting groups together in the right geometry, turning a chance collision into an effectively intramolecular reaction.'],
  ['General acid–base','Side chains such as His, Asp, Glu and Lys donate or accept a proton at the right moment, so no strong acid or base is needed.'],
- ['Covalent catalysis','A nucleophile (Ser, Cys, Lys) forms a transient bond with the substrate, splitting one hard step into two easier ones.'],
+ ['Covalent catalysis','A nucleophile (Ser, Cys, Lys) forms a transient bond with the substrate, splitting one hard step into two easier ones. The intermediate can be trapped and counted (Part II, the burst).'],
  ['Metal ions','Zn²⁺, Mg²⁺ or Fe²⁺ orient substrates, shield negative charge, or turn a bound water into a strong nucleophile, as in carbonic anhydrase.'],
- ['Electrostatic stabilisation','Charges and H-bond donors are pre-positioned to stabilise the charge that appears in the transition state, as in the oxyanion hole.'],
+ ['Electrostatic preorganisation','Charges and H-bond donors are fixed in place in advance to stabilise the charge that appears in the transition state, as in the oxyanion hole. Water would have to reorganise to do the same.'],
  ['All at once','Real active sites combine several. Serine proteases use four of the five; the next plate shows how.']];
 function scTricks(n){
   let s='',y=n?16:18;
@@ -507,8 +507,8 @@ function triad(ox,oy){
   s+=G('a-fade',.9,at(40,166,'O⁻')+L(40,172,40,200)+at(40,212,'C',INK,12)+L(52,163,68,162,'#6A5B47',1.2,'3 3')
     +Tc(ox+40,oy+228,'Asp102','#2F5276',12,'mono mid','600')+T(ox+40,oy+244,'orients His','note mid f12'));
   // arrows
-  s+=G('a-fade',1.5,`<path d="M${ox+208} ${oy+142} Q${ox+232} ${oy+116} ${ox+208} ${oy+86}" stroke="${INHC}" stroke-width="1.6" fill="none" marker-end="url(#ahp)"/>`
-    +`<path d="M${ox+150} ${oy+152} Q${ox+166} ${oy+128} ${ox+180} ${oy+142}" stroke="${INHC}" stroke-width="1.6" fill="none" marker-end="url(#ahp)"/>`);
+  s+=G('a-fade',1.5,`<path d="M${ox+208} ${oy+142} Q${ox+232} ${oy+116} ${ox+208} ${oy+86}" stroke="${CURVE}" stroke-width="1.6" fill="none" marker-end="url(#ahn)"/>`
+    +`<path d="M${ox+150} ${oy+152} Q${ox+166} ${oy+128} ${ox+180} ${oy+142}" stroke="${CURVE}" stroke-width="1.6" fill="none" marker-end="url(#ahn)"/>`);
   return s;
 }
 const TRIAD=[['Attack','His57 takes the proton from Ser195, and the Ser oxygen attacks the carbonyl carbon of the bond to be cut.'],
@@ -522,8 +522,35 @@ function scTriad(n){
   const x=n?14:338, W=n?332:284, cw=n?6.5:6.6;
   let y=n?ty+262:20;
   TRIAD.forEach((t,i)=>{const b=boxItem(x,y,W,t[0],t[1],{num:i+1,cw});s+=G('a-fade',(1.8+i*.4).toFixed(1),b.s);y+=b.h+8;});
-  const p=para(n?16:20,n?y+14:ty+278,'The same serine acyl-enzyme chemistry is used by penicillin-binding proteins and class A β-lactamases. Penicillin exploits it (Part III).',n?50:50,'note start f13',17,3.4);
+  const p=para(n?16:20,n?y+14:ty+278,'Red marks the bond that is cut; blue arrows show electrons moving. The same serine acyl-enzyme chemistry is used by penicillin-binding proteins and serine β-lactamases, and penicillin exploits it (Part III). The triad itself arose more than once: see the next plate.',n?50:50,'note start f13',17,3.4);
   return {vb:n?slim(p.y+8):wide(Math.max(y,p.y)+8),s:s+p.s};
+}
+
+/* ---- enzyme families: one explorer card per chip ---- */
+const IT=t=>`<tspan font-style="italic">${t}</tspan>`;
+const FAMS=[
+ {k:'EC classes',h:'Seven classes, named by reaction',sub:'Enzyme Commission numbers',eq:['EC 3.5.2.6 = hydrolase · C–N bond · cyclic amide · β-lactamase','EC 3.5.2.6 = hydrolase · C–N bond|· cyclic amide · β-lactamase'],
+  rows:[['EC 1 to 3','oxidoreductases, transferases, hydrolases'],['EC 4 to 6','lyases, isomerases, ligases'],['EC 7','translocases, added in August 2018 for enzymes that move ions or molecules across membranes'],['Limit','the number names the reaction, not the protein: unrelated folds can share a number, and close relatives can differ in every digit']]},
+ {k:'Serine hydrolases',h:'One mechanism, invented more than once',sub:'convergent evolution',eq:['Ser–OH + R–CO–X → Ser–O–CO–R + HX → Ser–OH + R–COOH','Ser–OH + R–CO–X → Ser–O–CO–R + HX|→ Ser–OH + R–COOH'],
+  rows:[['Chymotrypsin','two β-barrels; triad in the order His57, Asp102, Ser195'],['Subtilisin','an unrelated α/β fold; triad in the order Asp32, His64, Ser221'],['α/β-hydrolases','lipases and esterases; nucleophile on a sharp turn, in the order Ser, Asp, His (Ollis et al., 1992)'],['Lesson','the same catalytic geometry on unrelated scaffolds: chemistry constrains the answer']]},
+ {k:'Enolase superfamily',h:'One fold, one hard step, many reactions',sub:'divergent evolution',eq:['R–CH(X)–COO⁻ → [enolate · Mg²⁺] → racemise, dehydrate or cyclise','R–CH(X)–COO⁻ → [enolate · Mg²⁺]|→ racemise, dehydrate or cyclise'],
+  rows:[['Fold','a TIM-barrel domain with a capping domain that selects the substrate'],['Shared step','a base pulls the α-proton off a carboxylate, and a bound metal ion stabilises the enolic intermediate (Babbitt et al., 1996)'],['Members','enolase, mandelate racemase, muconate-lactonising enzyme, o-succinylbenzoate synthase'],['Lesson','evolution keeps the difficult partial reaction and changes what follows it, so sequence similarity alone misassigns function']]},
+ {k:'PBPs and β-lactamases',h:'Penicilloyl-serine transferases',sub:'one family, opposite outcomes',eq:['Ser–OH + β-lactam → acyl-enzyme → hydrolysis in hours, or in milliseconds','Ser–OH + β-lactam → acyl-enzyme|→ hydrolysis in hours, or in milliseconds'],
+  rows:[['Shared motifs','SxxK (the serine nucleophile), SxN and KTG around one active site'],['PBPs','transpeptidases and carboxypeptidases: acylated by D-Ala-D-Ala and by β-lactams, and slow to release the drug'],['Classes A, C, D','serine β-lactamases: the same fold, with a positioned water that deacylates in milliseconds'],['Class B','metallo-β-lactamases such as NDM-1: an unrelated fold, a zinc-bound water and no acyl-enzyme']]},
+ {k:'Glycosyltransferases',h:'Over a hundred families, few folds',sub:'CAZy classification',eq:['NDP-sugar + acceptor → sugar–acceptor + NDP','NDP-sugar + acceptor|→ sugar–acceptor + NDP'],
+  rows:[['Families','GT1, GT2 and onwards, grouped by sequence (Coutinho et al., 2003)'],['GT-A','one Rossmann-like domain; usually a DxD motif holds a metal ion and the nucleotide sugar'],['GT-B','two Rossmann-like domains with the site in the cleft between them; usually no metal'],['Outcome','inverting or retaining at the anomeric carbon is fixed within a family, but the sugar and the acceptor must be found by experiment']]}];
+let famSel=1;
+function scFamilies(n){
+  const it=FAMS[famSel], x=n?16:24, W=n?328:592;
+  let s='', y=n?30:34;
+  s+=G('a-fade',.1,T(x,y,it.h,'cname start f16'));y+=18;
+  s+=G('a-fade',.15,T(x,y,it.sub,'mono acc start f12'));y+=14;
+  const E=(n?it.eq[1]:it.eq[0]).split('|'), eh=14+E.length*17;
+  s+=G('a-fade',.25,box(x,y,W,eh,'#E7DEC9',4)+E.map((l,j)=>Tc(x+W/2,y+20+j*17,l,'#3A2E22',n?11:12,'mono mid','600')).join(''));y+=eh+26;
+  const vx=n?x+112:x+170, vw=n?30:68;
+  it.rows.forEach((r,i)=>{const V=wrap(r[1],vw);s+=G('a-fade',(.35+i*.1).toFixed(2),T(x,y,r[0],'lab start f13')+V.map((l,j)=>T(vx,y+j*16,l,'note start f13')).join(''));y+=V.length*16+10;});
+  const p=para(n?16:24,y+12,'Family membership predicts the fold and the mechanism; the substrate usually has to be found by experiment. Weak side activities on other substrates are the raw material from which new enzymes evolve (Khersonsky and Tawfik, 2010).',n?50:92,'note start f13',17,.9);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
 /* ===================== Part II · Michaelis–Menten ===================== */
@@ -536,7 +563,7 @@ function scSaturation(n){
   SS.forEach((x,i)=>s+=G('a-pop',(.3+i*.12).toFixed(2),dot(P,x,x/(2+x)*(1+NZ[i]),{col:SUBC})));
   const ev=[['1902','Adrian Brown, studying invertase, finds that the rate stops rising with more sucrose, and proposes an enzyme–substrate complex'],
    ['1903','Victor Henri writes a rate equation for such a complex'],
-   ['1913','Leonor Michaelis and Maud Menten measure initial rates at controlled pH, correct for the product’s mutarotation, and fit the equation'],
+   ['1913','Leonor Michaelis and Maud Menten measure initial rates at controlled pH, correct for the product’s mutarotation, and fit the equation; they also fit whole time courses, with product inhibition, to a single constant, Vmax/Km (Johnson and Goody, 2011)'],
    ['1925','George Briggs and J. B. S. Haldane show it holds under a steady state, without assuming the complex is at equilibrium']];
   const t=n?timeline(16,P.y+P.h+60,ev,40,'f13',48,12,1.4):timeline(330,48,ev,34,'f13',48,14,1.4);
   return {vb:n?slim(t.y):wide(Math.max(t.y,280)),s:s+t.s};
@@ -572,7 +599,7 @@ function scDerive(n){
     +plab(P,1.2,9.3,'[S]',{col:'#8C5A1E'})+plab(P,9.6,9.4,'[P]',{col:'#3E6131'})+plab(P,9.3,7.3,'[ES] ×8',{col:'#2F5276',fs:10})
     +T(P.px(4.2),P.y-6,'steady state','note mid f11'));
   const ay=n?P.y+P.h+50:Math.max(y+14,P.y+P.h+50);
-  const p=para(n?16:24,ay,'Assumes [S] far exceeds [E]T, a single substrate, and initial rates, measured before product builds up and the reverse reaction matters.',n?50:92,'note start f13',17,2.8);
+  const p=para(n?16:24,ay,'Assumes a single substrate and initial rates, measured before product builds up and the reverse reaction matters. The steady state needs enzyme to be scarce: strictly [E]T far below [S] + Km (Segel and Slemrod, 1989), a condition that purified-enzyme assays meet easily and crowded cells sometimes do not.',n?50:92,'note start f13',17,2.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
@@ -617,7 +644,7 @@ function scKcat(n){
       +`<rect x="${x0}" y="${n?yy:yy}" width="${FX(bw)}" height="${n?14:16}" rx="2" fill="${i<2?'#C9BFAB':CURVE}" stroke="${INK}" stroke-width=".8"/>`);});
   let yy=yb+(n?40:42);
   s+=G('a-fade',2.6,T(n?178:(x0+x1)/2,yy,KCAT+'/'+KM+'  (M'+SP('−1')+' s'+SP('−1')+'), log scale','note mid f12'));
-  const p=para(n?16:24,yy+28,'An enzyme cannot convert substrate faster than diffusion delivers it, so kcat/Km tops out near 10⁸–10⁹ per molar per second; enzymes that reach this are called catalytically perfect. Most enzymes sit far below. Values are approximate.',n?50:92,'note start f13',17,2.8);
+  const p=para(n?16:24,yy+28,'An enzyme cannot convert substrate faster than diffusion delivers it, so kcat/Km tops out near 10⁸–10⁹ per molar per second; enzymes that reach this are called catalytically perfect. Most sit far below: the median of several thousand enzymes is about 10⁵, and enzymes of secondary metabolism are on average 30 times slower than those of central metabolism (Bar-Even et al., 2011). Values are approximate.',n?50:92,'note start f13',17,2.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
@@ -637,8 +664,45 @@ function scLinear(n){
     +dot(P2,-1,0,{col:CURVE,r:3})+plab(P2,-1,0,'−1/'+KM,{dy:16,a:'mid',col:'#2F5276'})
     +plab(P2,.3,5.4,'slope = '+KM+'/'+VMX,{col:'#2F5276',fs:11}));
   const y=(n?P2.y+P2.h:P1.y+P1.h)+52;
-  const p=para(n?16:24,y,'Inverting the equation gives a straight line, but it distorts the errors: the points taken at low [S], the least precise, gain the most leverage. Fit the hyperbola directly by nonlinear regression, and keep the double-reciprocal plot for seeing inhibition patterns. Eadie–Hofstee and Hanes–Woolf plots are other rearrangements.',n?50:92,'note start f13',17,2.6);
+  const p=para(n?16:24,y,'Inverting the equation gives a straight line, but it distorts the errors: the points taken at low [S], the least precise, gain the most leverage. Fit the hyperbola directly by nonlinear regression, and keep the double-reciprocal plot for seeing inhibition patterns. Eadie–Hofstee and Hanes–Woolf plots are other rearrangements. Whole progress curves can now be fitted globally by numerical integration (Johnson et al., 2009).',n?50:92,'note start f13',17,2.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
+}
+
+/* ---- pre-steady-state burst: E + S <-> ES -(k2)-> E-acyl + P1 -(k3)-> E + P2, S saturating, time in units of 1/k2 ---- */
+const BURSTS=[{k:'k₃ = k₂ / 20',r:.05,t:'Release is 20 times slower than the chemical step: almost one product per active site appears at once, then turnover crawls. Chymotrypsin with p-nitrophenyl acetate behaves like this.'},
+ {k:'k₃ = k₂ / 2',r:.5,t:'The two steps are comparable: the burst shrinks to 0.44 per site, so reading it as an active-site count would undercount the enzyme.'},
+ {k:'k₃ = 5 k₂',r:5,t:'The chemical step is rate-limiting and the intermediate never accumulates: no visible burst, and the steady-state line runs almost through the origin.'}];
+let burstSel=0;
+function scBurst(n){
+  const B=BURSTS[burstSel], k3=B.r, ko=1+k3, A=1/(ko*ko), kc=k3/ko, f=t=>A*(1-Math.exp(-ko*t))+kc*t;
+  const fs=n?12:14, aw=n?30:42, tok=['E + S','rev','ES','fwd','E–acyl + P'+SB('1'),'fwd','E + P'+SB('2')], labs=[null,'k'+SB('2'),'k'+SB('3')];
+  const wd=q=>Math.max(fs*1.1,q.replace(/<[^>]*>/g,'').length*fs*.60)+7;
+  let tw=0;tok.forEach(q=>tw+=(q==='rev'||q==='fwd')?aw:wd(q));
+  const sx=(n?180:320)-tw/2, sy=40; let xx=sx, ai=0, ls='';
+  tok.forEach(q=>{if(q==='rev'||q==='fwd'){if(labs[ai])ls+=Tc(xx+aw/2,sy-10,labs[ai],'#2F5276',12,'mono mid','600');ai++;xx+=aw;}else xx+=wd(q);});
+  let s=G('a-fade',0,scheme(sx,sy,tok,{fs,aw}).s+ls);
+  const P=n?plot(56,84,270,170,[0,4],[0,3.6],{xlab:'time (units of 1/k'+SB('2')+')',ylab:'product per enzyme, [P'+SB('1')+'] / [E]'+SB('T'),xdy:38,ydx:30})
+           :plot(72,88,250,200,[0,4],[0,3.6],{xlab:'time (units of 1/k'+SB('2')+')',ylab:'product per enzyme, [P'+SB('1')+'] / [E]'+SB('T'),xdy:38,ydx:30});
+  s+=G('a-fade',.3,P.s+[0,1,2,3,4].map(v=>ln(FX(P.px(v)),P.y+P.h,FX(P.px(v)),P.y+P.h+4,AXC,1)+T(FX(P.px(v)),P.y+P.h+17,v,'note mid f10')).join('')
+    +[0,1,2,3].map(v=>ln(P.x-4,FX(P.py(v)),P.x,FX(P.py(v)),AXC,1)+T(P.x-7,FX(P.py(v)+4),v,'note end f10')).join('')
+    +gline(P,0,1,4,1,{dash:'2 3'})+T(FX(P.px(4)),FX(P.py(1)+15),'one per active site','note end f11'));
+  s+=G('a-fade',.7,gline(P,0,A,4,A+4*kc,{col:'#8C7A52',dash:'6 4',w:1.5}));
+  s+=G('a-fade',1,curve(P,f,{n:200}));
+  s+=G('a-pop',1.4,dot(P,0,A,{col:'#8C7A52',r:4}));
+  const ly=P.y+P.h+58;
+  s+=G('a-fade',1.5,n?legend(30,ly,[['product formed',CURVE,''],['steady state, extrapolated back','#8C7A52','6 4']],{gap:18})
+    :legend(60,ly,[['product formed',CURVE,'']])+legend(190,ly,[['steady state, extrapolated back','#8C7A52','6 4']]));
+  let y=ly+(n?46:30);
+  s+=G('a-fade',1.7,`<circle cx="${n?22:30}" cy="${y-4.5}" r="4" fill="#8C7A52" stroke="${INK}" stroke-width=".7"/>`+Tc(n?34:42,y,'intercept: burst A = '+A.toFixed(2)+' per site','#2F5276',n?12:13,'mono start','600')+Tc(n?34:42,y+20,'slope: '+KCAT+' = '+kc.toFixed(2)+' k'+SB('2'),'#2F5276',n?12:13,'mono start','600'));
+  y+=34;
+  const items=[['A stoichiometric burst','Hartley and Kilby (1954) mixed chymotrypsin with p-nitrophenyl acetate: about one nitrophenol per enzyme appeared at once, then slow steady release. Acylation (k₂) is fast; hydrolysis of the acyl-enzyme (k₃) limits turnover.'],
+   ['What the burst measures','Its size counts working active sites (active-site titration): A = (k₂/(k₂+k₃))². It rises at k₂ + k₃, and the slope afterwards is kcat = k₂k₃/(k₂+k₃).'],
+   ['How it is seen','Stopped-flow mixing has a dead time of about a millisecond; quench-flow stops the chemistry at chosen times; runs with enzyme in excess follow a single turnover.'],
+   ['One molecule at a time','Single enzyme molecules turn over in irregular clusters as they wander between conformers, yet their average still obeys the Michaelis–Menten equation (Lu et al., 1998; English et al., 2006).']];
+  const b=n?bullets(24,y+26,items,44,{d0:1.9,gap:26}):bullets(356,84,items,38,{d0:1.9,gap:22,fs:'f12'});
+  const py=n?b.y+2:Math.max(b.y+6,y+22);
+  const p=para(n?16:24,py,B.t+' A penicillin-binding protein acylated by a β-lactam is the limiting case: k₃ is close to zero, so there is a burst and then nothing.',n?50:92,'note start f13',17,2.2);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+b.s+p.s};
 }
 /* ===================== Part III · inhibition ===================== */
 const INHT={
@@ -729,7 +793,7 @@ function scIrrev(n){
   s+=G('a-fade',2,plab(P,6,100,'no inhibitor',{dy:-6,a:'end',fs:10})+`<path d="M${FX(P.px(2.2))} ${FX(P.py(62))} L${FX(P.px(1.0))} ${FX(P.py(22))}" stroke="${INK}" stroke-width="1.2" marker-end="url(#ahp)"/>`
     +plab(P,2.3,64,'more [I]',{fs:10}));
   let y=P.y+P.h+48;
-  const np=para(n?16:30,y,'Activity falls with time, not just with dose, so irreversible inhibitors are compared by kinact/KI rather than IC50.',n?50:44,'note start f12',16,2.2);
+  const np=para(n?16:30,y,'Activity falls with time, not just with dose, so covalent inhibitors are compared by kinact/KI (for β-lactams, the acylation efficiency k₂/Kd) rather than by IC50.',n?50:44,'note start f12',16,2.2);
   s+=np.s;
   // penicillin pathway
   const bx=n?14:340, bw=n?332:276;
@@ -741,9 +805,10 @@ function scIrrev(n){
   s+=G('a-fade',3,`<path d="M${bx+bw/2-10} ${by+82} L${bx+hw/2} ${ty-4}" class="arrow"/><path d="M${bx+bw/2+10} ${by+82} L${bx+bw-hw/2} ${ty-4}" class="arrow"/>`
     +bb(bx,ty,hw,bh,'#E9C9C1','PBP','Deacylation takes hours: the enzyme stays dead.')+bb(bx+hw+12,ty,hw,bh,'#D9E2D3','β-lactamase','Water attacks in milliseconds: drug destroyed, enzyme free.'));
   y=Math.max(np.y,ty+bh)+34;
-  const items=[['Penicillins mimic D-Ala-D-Ala','They enter the transpeptidase site as a substrate analogue, then acylate the active-site serine of the SxxK motif.'],
-   ['Fosfomycin','An epoxide that alkylates Cys115 of MurA, blocking the first committed step of peptidoglycan synthesis.'],
-   ['Clavulanic acid','A mechanism-based (suicide) inhibitor of class A β-lactamases: processed like a substrate, then trapped as an adduct that is not hydrolysed.']];
+  const items=[['Penicillins mimic D-Ala-D-Ala','They enter the transpeptidase site as a substrate analogue (Tipper and Strominger, 1965), then acylate the active-site serine of the SxxK motif.'],
+   ['Resistance written in rate constants','S. pneumoniae PBP2x is acylated by penicillin G with k₂/Kd of 200,000 per molar per second and then holds the drug for about a day. PBP2x from a resistant clinical isolate manages 137, more than 1000-fold slower (Lu et al., 2001).'],
+   ['Fosfomycin','An epoxide that alkylates Cys115 of E. coli MurA, blocking the first committed step of peptidoglycan synthesis.'],
+   ['Clavulanic acid and avibactam','Clavulanate is a mechanism-based (suicide) inhibitor of class A β-lactamases: processed like a substrate, then trapped as an adduct. Avibactam acylates reversibly instead: the intact inhibitor is released and can bind again (Ehmann et al., 2012).']];
   const b=bullets(n?24:30,y,items,n?44:86,{d0:3.4,gap:28});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
@@ -762,7 +827,8 @@ function scSigmoid(n){
     +hspan(yb+52,+FX(P.px(Math.pow(1/9,.25))),+FX(P.px(Math.pow(9,.25))),'',{col:CURVE})+Tc(P.px(Math.pow(9,.25))+8,yb+56,'3-fold','#2F5276',11,'mono start','600'));
   const items=[['Switch-like','With four cooperative sites, a 3-fold rise in [S] takes activity from 10% to 90%. A hyperbolic enzyme needs an 81-fold rise.'],
    ['Needs several sites','Binding at one site must change affinity at another, so cooperativity is found in oligomers.'],
-   ['The first example','Bohr, Hasselbalch and Krogh found haemoglobin’s O₂-binding curve to be sigmoid in 1904. Myoglobin, a monomer, is hyperbolic.']];
+   ['The first example','Bohr, Hasselbalch and Krogh found haemoglobin’s O₂-binding curve to be sigmoid in 1904. Myoglobin, a monomer, is hyperbolic.'],
+   ['Other steep switches','Two opposing modifying enzymes working near saturation also give a steep response: zero-order ultrasensitivity (Goldbeter and Koshland, 1981).']];
   const b=n?bullets(24,yb+104,items,44,{d0:2.4,gap:28}):bullets(430,52,items,30,{d0:2.4,gap:30});
   return {vb:n?slim(b.y-6):wide(Math.max(b.y-6,yb+90)),s:s+b.s};
 }
@@ -809,7 +875,7 @@ function scModels(n){
   s+=G('a-fade',2,T(n?16:24,y,'Sequential (KNF)','cname start')+T(n?16:190,n?y+18:y,'Koshland, Némethy and Filmer, 1966','mono acc start f12'));
   const cy2=y+(n?62:62);
   s+=rowStates(xs,cy2,r,[['T-','T-','T-','T-'],['R*','T-','T-','T-'],['R*','R*','T-','T-'],['R*','R*','R*','T-'],['R*','R*','R*','R*']],['fwd','fwd','fwd','fwd'],2.2);
-  const p2=para(n?16:24,cy2+(n?46:58),'Binding changes the shape of that subunit only, which alters its neighbours’ affinity. Mixed T/R oligomers exist, and cooperativity can be positive or negative. Real proteins often sit between the two models.',n?50:92,'note start f13',17,3.4);
+  const p2=para(n?16:24,cy2+(n?46:58),'Binding changes the shape of that subunit only, which alters its neighbours’ affinity. Mixed T/R oligomers exist, and cooperativity can be positive or negative. Both models are limits of one picture: a protein samples an ensemble of states and ligands shift their populations (Motlagh et al., 2014). Allostery can even be carried by a change in dynamics with no change in average structure (Cooper and Dryden, 1984).',n?50:92,'note start f13',17,3.4);
   const ly=p2.y+18;
   s+=G('a-fade',3.6,`<rect x="${n?16:24}" y="${ly-9}" width="11" height="11" rx="2" fill="${TSTATE}" stroke="${INK}"/>`+T(n?32:40,ly,'T: tense, low affinity','note start f12')
     +`<circle cx="${n?196:250}" cy="${ly-4}" r="6" fill="${RSTATE}" stroke="${INK}"/>`+T(n?206:260,ly,'R: relaxed, high affinity','note start f12')
@@ -841,9 +907,10 @@ function scATCase(n){
   const it=[['+ ATP',CURVE3,'7 4'],['no effector',CURVE,''],['+ CTP',CURVE2,'3 3'],['catalytic trimer alone','#8C7A52','2 3']];
   s+=G('a-fade',2.2,n?legend(30,ly,it,{gap:18}):it.slice(0,3).map((x,i)=>legend(370+i*84,ly,[x],{fs:'f11'})).join('')+legend(370,ly+20,[it[3]],{fs:'f11'}));
   let y=n?ly+4*18+18:Math.max(lp.y,ly+20)+34;
-  const items=[['CTP inhibits','The pathway’s end product shuts down its first committed step: feedback inhibition (Yates and Pardee, 1956). UTP strengthens the effect.'],
+  const items=[['CTP inhibits','The pathway’s end product shuts down its first committed step: feedback inhibition (Yates and Pardee, 1956). UTP has no effect alone but deepens the inhibition when CTP is present (Wild et al., 1989).'],
    ['ATP activates','A purine signal that keeps the pyrimidine and purine pools in balance.'],
-   ['The sites are separate','A mercurial strips off the regulatory dimers. The catalytic trimers left behind are fully active, hyperbolic and deaf to CTP (Gerhart and Schachman, 1965). Monod, Changeux and Jacob called such regulation allosteric, from “other site”, in 1963.']];
+   ['A concerted switch','Substrates, or the bisubstrate analogue PALA, flip the whole enzyme from T to R: it lengthens by 11 Å along its threefold axis as the catalytic trimers move apart.'],
+   ['The sites are separate','A mercurial strips off the regulatory dimers. The catalytic trimers left behind are fully active, hyperbolic and deaf to CTP (Gerhart and Schachman, 1965). Monod and Jacob coined “allosteric” in 1961 for effectors that are not steric analogues of the substrate and so must act at another site.']];
   const b=bullets(n?24:30,y,items,n?44:86,{d0:2.6,gap:28});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
@@ -856,8 +923,8 @@ function scFeedback(n){
   const vA=(x,y1,y2)=>`<path d="M${x} ${y1+bh/2+1} V${y2-bh/2-3}" class="arrow"/>`, hA=(x1,x2,y)=>`<path d="M${x1+bw/2+2} ${y} H${x2-bw/2-4}" class="arrow"/>`;
   let s='';const ax=X[0]+10, c2=ax+6*w;
   s+=nb(X[0],Y[0],'aspartate',0)+G('a-fade',.3,vA(X[0],Y[0],Y[1])+en(ax,Y[0]+34,'aspartokinases')
-    +inh(ax,Y[0]+50,'Thr')+en(c2,Y[0]+50,'AK I (thrA)')+en(c2,Y[0]+66,'AK II (metL)')+Tc(c2+13*w,Y[0]+66,'repressed by Met','#6A5B47',fs-1,'mono start')
-    +inh(ax,Y[0]+82,'Lys')+en(c2,Y[0]+82,'AK III (lysC)'));
+    +inh(ax,Y[0]+50,'Thr')+en(c2,Y[0]+50,'AK I ('+IT('thrA')+')')+en(c2,Y[0]+66,'AK II ('+IT('metL')+')')+Tc(c2+13*w,Y[0]+66,'repressed by Met','#6A5B47',fs-1,'mono start')
+    +inh(ax,Y[0]+82,'Lys')+en(c2,Y[0]+82,'AK III ('+IT('lysC')+')'));
   s+=nb(X[0],Y[1],n?'Asp semi-|aldehyde':'Asp semialdehyde',.6);
   s+=G('a-fade',.9,vA(X[0],Y[1],Y[2])+inh(ax,Y[1]+48,'Lys')+en(c2,Y[1]+48,'DapA')+Tc(ax,Y[1]+64,'+ more steps','#6A5B47',fs-1,'mono start'))+nb(X[0],Y[2],'lysine',1.1);
   const hx=n?(X[0]+X[1])/2+40:(X[0]+X[1])/2+70, hy=Y[1]-(n?28:10);
@@ -867,7 +934,7 @@ function scFeedback(n){
   s+=G('a-fade',2.5,vA(X[2],Y[1],Y[2])+inh(X[2]+8,Y[1]+42,'Ile')+en(X[2]+8,Y[1]+58,'IlvA')+(n?Tc(X[2]-8,Y[1]+72,'+ 4 steps','#6A5B47',fs-1,'mono end'):Tc(X[2]+8,Y[1]+74,'+ 4 steps','#6A5B47',fs-1,'mono start'))+Tc(X[2]-8,Y[1]+(n?90:74),'Umbarger, 1956','#6A5B47',fs-1,'mono end'))+nb(X[2],Y[2],'isoleucine',2.7);
   let y=Y[2]+(n?54:52);
   const items=[['Isoenzymes','E. coli makes three aspartokinases, each answering to a different end product, so no one amino acid can starve the others.'],
-   ['Concerted inhibition','In some other bacteria a single aspartokinase is shut off only when lysine and threonine are both in excess.'],
+   ['Concerted inhibition','The aspartokinase of Corynebacterium glutamicum is shut off only when lysine and threonine are both in excess (Yoshida et al., 2010); mutants that escape it are the basis of industrial lysine production.'],
    ['Cumulative inhibition','E. coli glutamine synthetase feeds many pathways; each end product inhibits it partly, and the effects add up (Stadtman).']];
   const b=bullets(n?24:30,y,items,n?44:86,{d0:3,gap:28});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
@@ -876,7 +943,7 @@ function scFeedback(n){
 /* ===================== Part V · in practice ===================== */
 function progress(S0,t){let P=0;const dt=.01;for(let x=0;x<t;x+=dt)P+=dt*(S0-P)/(1+S0-P);return P;}
 function scAssay(n){
-  const S0=[.25,.5,1,2,4], COL=['#8C7A52',CURVE4,CURVE3,CURVE,CURVE2];
+  const S0=[.25,.5,1,2,4], COL=['#8C7A52',CURVE4,CURVE3,CURVE,TSC];
   const P1=n?plot(50,40,280,150,[0,3],[0,2.2],{xlab:'time',ylab:'[P]',xdy:22,ydx:14}):plot(62,46,240,170,[0,3],[0,2.2],{xlab:'time',ylab:'[P]',xdy:22,ydx:14});
   const P2=n?plot(50,270,280,150,[0,4.5],[0,1.05],{xlab:'[S]'+SB('0'),ylab:'v'+SB('0'),xdy:22,ydx:14}):plot(370,46,240,170,[0,4.5],[0,1.05],{xlab:'[S]'+SB('0'),ylab:'v'+SB('0'),xdy:22,ydx:14});
   let s=G('a-fade',0,P1.s+T(P1.x+P1.w/2,P1.y-16,'progress curves','cname mid f13'));
@@ -889,7 +956,8 @@ function scAssay(n){
   const items=[['Measure initial rates','Take the straight start of each progress curve, before about 10% of the substrate is used and product builds up.'],
    ['Keep the enzyme scarce','[E] far below [S]; check that the rate is proportional to the amount of enzyme added.'],
    ['Span Km','Use [S] from about 0.2 to 5 Km. Without points near saturation, Vmax and Km are poorly determined.'],
-   ['Watch continuously','For example NADH absorbance at 340 nm, linked to the reaction by a coupling enzyme in excess.']];
+   ['Watch continuously','For example NADH absorbance at 340 nm, linked to the reaction by a coupling enzyme in excess.'],
+   ['Or fit the whole curve','The bend in a progress curve carries information too: global fitting by numerical integration recovers the constants and product inhibition from full time courses, as Michaelis and Menten already did by hand.']];
   const b=bullets(n?24:30,y,items,n?44:86,{d0:2.6,gap:26});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
@@ -900,10 +968,11 @@ function scInVivo(n){
     +plab(P,5.5,.97,'[S] above '+KM,{a:'mid',fs:11,col:'#3E6131'}));
   s+=G('a-fade',.4,curve(P,x=>x/(1+x))+plab(P,4,.86,'rate',{col:'#2F5276',fs:11}));
   s+=G('a-fade',1,curve(P,x=>1/(1+x),{col:SUBC,dash:'6 4'})+plab(P,2.6,.4,'sensitivity of rate to [S]',{col:'#8C5A1E',fs:11}));
-  const items=[['Many substrates are near saturation','In E. coli, measured metabolite concentrations are often near or above the Km of the enzymes that use them (Bennett and colleagues, 2009). The rate then responds weakly to [S].'],
+  const items=[['Many substrates are near saturation','In E. coli, metabolite concentrations exceed Km for most enzyme–substrate pairs; lower glycolysis, held near equilibrium, is the exception (Bennett et al., 2009). The rate then responds weakly to [S].'],
+   ['Test-tube constants mostly hold','Maximal rates inside E. coli, inferred from proteomics and fluxes, track kcat measured in vitro (r² = 0.62), typically within 3.5-fold (Davidi et al., 2016).'],
    ['Control is shared','Metabolic control analysis (Kacser and Burns, 1973; Heinrich and Rapoport, 1974) showed that control of flux is usually spread over several enzymes, not held by one rate-limiting step.'],
    ['Three dials','Cells set flux through enzyme amount (synthesis and degradation), enzyme activity (allostery, covalent modification), and substrate supply.'],
-   ['A crowded solvent','The cytoplasm holds roughly 300–400 g/L of macromolecules, and some enzymes channel intermediates directly; test-tube constants are an approximation.']];
+   ['A crowded solvent','The E. coli cytoplasm holds roughly 300–400 g/L of macromolecules (Zimmerman and Trach, 1991), and some enzymes channel intermediates: Salmonella tryptophan synthase passes indole through a 25 Å tunnel (Hyde et al., 1988).']];
   const b=n?bullets(24,P.y+P.h+58,items,44,{d0:1.4,gap:26}):bullets(344,52,items,40,{d0:1.4,gap:24,fs:'f12'});
   return {vb:n?slim(b.y-6):wide(Math.max(b.y-6,P.y+P.h+40)),s:s+b.s};
 }
@@ -913,11 +982,12 @@ function scDrugs(n){
   let s=G('a-fade',0,P.s);
   s+=G('a-fade',.4,curve(P,x=>1+x,{col:CURVE})+plab(P,4.6,5.6,'competitive',{a:'end',col:'#2F5276',fs:11,dy:-4}));
   s+=G('a-fade',.9,curve(P,x=>1,{col:'#8C7A52',dash:'6 4'})+plab(P,4.9,1,'noncompetitive',{a:'end',col:'#6A5B47',fs:11,dy:16}));
-  s+=G('a-fade',1.4,curve(P,x=>1+1/x,{xr:[.15,5],col:CURVE2,dash:'3 3'})+plab(P,.5,3.6,'uncompetitive',{col:'#A4473A',fs:11}));
+  s+=G('a-fade',1.4,curve(P,x=>1+1/x,{xr:[.15,5],col:TSC,dash:'3 3'})+plab(P,.5,3.6,'uncompetitive',{col:'#7D4A98',fs:11}));
   s+=G('a-fade',1.8,T(P.x+P.w/2,P.y-14,'Cheng and Prusoff, 1973','mono acc mid f12'));
   const items=[['IC50 is not Ki','For a competitive inhibitor IC50 = Ki(1 + [S]/Km), so the same drug looks weaker in an assay run at high substrate. Report Ki, or state [S].'],
    ['Blockades favour uncompetitive inhibitors','When a pathway is blocked, substrate piles up behind the block. That defeats a competitive inhibitor but strengthens an uncompetitive one.'],
    ['Selectivity is kinetic','Trimethoprim binds bacterial dihydrofolate reductase tens of thousands of times more tightly than the human enzyme; with a sulfonamide it blocks two steps in one pathway.'],
+   ['Tight and slow binders','When Ki falls below the enzyme concentration, IC50 approaches [E]T/2 and the Morrison equation (1969) is needed. Many good drugs also leave slowly: residence time, 1/koff, can predict efficacy better than Ki (Copeland et al., 2006).'],
    ['MIC is not Ki','Uptake, efflux, target amount, and how much inhibition growth can tolerate all lie between a Ki and the MIC.']];
   const b=n?bullets(24,P.y+P.h+58,items,44,{d0:2.2,gap:26}):bullets(344,52,items,40,{d0:2.2,gap:24,fs:'f12'});
   return {vb:n?slim(b.y-6):wide(Math.max(b.y-6,P.y+P.h+40)),s:s+b.s};
@@ -925,25 +995,29 @@ function scDrugs(n){
 const NAR='Narrator';
 const S=[
  {p:1,title:'Slow reactions, fast enzymes',draw:scRate,
-  text:"Most of the reactions of metabolism are thermodynamically favourable but almost unmeasurably slow on their own. Without its enzyme, decarboxylation of orotidine monophosphate, a step in pyrimidine synthesis, has a half-life of tens of millions of years; on the enzyme it takes milliseconds. Richard Wolfenden's group measured many of these uncatalysed rates. Life depends less on which reactions are possible than on which ones are made fast."},
+  text:"Most of the reactions of metabolism are thermodynamically favourable but almost unmeasurably slow on their own. Without its enzyme, decarboxylation of orotidine monophosphate, a step in pyrimidine synthesis, has a half-life of 78 million years; on the enzyme it takes milliseconds. Richard Wolfenden’s group measured many of these uncatalysed rates, and the record now stands with phosphatases, at a factor of about ten to the twenty-first. Life depends less on which reactions are possible than on which ones are made fast."},
  {p:1,title:'The energy barrier',draw:scEnergy,
-  text:"Between substrate and product lies a transition state, the least stable arrangement along the path. Its height above the starting point, the free energy of activation, sets the rate. An enzyme provides a different path with a lower barrier. It does not change the free energies of substrate or product, so it cannot shift the equilibrium; it reaches the same equilibrium faster, from either side."},
+  text:"Between substrate and product lies a transition state, the least stable arrangement along the path. Its height above the starting point, the free energy of activation, sets the rate, and the dependence is exponential: every 5.7 kilojoules per mole is a factor of ten. An enzyme provides a different path with a lower barrier. It does not change the free energies of substrate or product, so it cannot shift the equilibrium; it reaches the same equilibrium faster, from either side."},
  {p:1,title:'Binding the transition state',draw:scTS,
-  text:"Emil Fischer's lock and key, in 1894, explained why enzymes are specific. Daniel Koshland's induced fit, in 1958, added that the enzyme changes shape as substrate binds. The deeper idea, from Haldane and then Linus Pauling, is that the active site is most complementary not to the substrate but to the transition state. The enzyme binds the substrate well and the transition state better, and the difference is what lowers the barrier."},
+  text:"Emil Fischer’s lock and key, in 1894, explained why enzymes are specific. Daniel Koshland’s induced fit, in 1958, added that the enzyme changes shape as substrate binds. The deeper idea, from Haldane and then Linus Pauling, is that the active site is most complementary not to the substrate but to the transition state. The enzyme binds the substrate well and the transition state far better, and the difference is the catalysis. That idea is now used both ways: to design inhibitors that mimic the transition state, and to design new enzymes around one."},
  {p:1,title:'The chemical toolkit',draw:scTricks,
   text:"Transition-state binding is carried out by a small set of chemical tricks. Groups are held in the right place; side chains shuttle protons; a nucleophile forms a temporary covalent bond; metal ions organise charge; and pre-positioned dipoles stabilise the charge that develops in the transition state. Almost every enzyme uses several of these together."},
  {p:1,title:'A real active site: the catalytic triad',draw:scTriad,
-  text:"Chymotrypsin and the other serine proteases cut peptide bonds using three residues far apart in sequence but adjacent in the folded protein: Ser195, His57 and Asp102. His57 acts as a base to make Ser195 a strong nucleophile; Asp102 holds His57 in place. The reaction runs through a covalent acyl-enzyme, which is then hydrolysed. Penicillin-binding proteins and class A beta-lactamases use the same serine acylation chemistry with different supporting residues."},
+  text:"Chymotrypsin and the other serine proteases cut peptide bonds using three residues far apart in sequence but adjacent in the folded protein: Ser195, His57 and Asp102. His57 acts as a base to make Ser195 a strong nucleophile; Asp102 holds His57 in place. The reaction runs through a covalent acyl-enzyme, which is then hydrolysed. Penicillin-binding proteins and serine beta-lactamases use the same serine acylation chemistry with different supporting residues."},
+ {p:1,title:'Enzyme families',chips:'fam',draw:scFamilies,
+  text:"Enzymes are classified twice over. The Enzyme Commission number names the reaction; families and superfamilies record descent. The two do not map neatly. Pick a family: serine hydrolases show the same mechanism invented on unrelated folds; the enolase superfamily shows one fold keeping a difficult chemical step while the overall reaction changes; penicillin-binding proteins and serine beta-lactamases are relatives with opposite consequences for the cell; and glycosyltransferases show how much, and how little, a family assignment predicts."},
  {p:2,title:'Saturation',draw:scSaturation,
-  text:"In 1902 Adrian Brown noticed that adding more sucrose to invertase eventually stopped making the reaction faster, and argued that the enzyme must bind its substrate in a complex. Victor Henri wrote down the rate law the next year. In 1913, in Berlin, Leonor Michaelis and Maud Menten repeated the work carefully, buffering the pH, measuring initial rates and correcting for the mutarotation of glucose, and their equation has carried their names since. Briggs and Haldane put it on a steady-state footing in 1925."},
+  text:"In 1902 Adrian Brown noticed that adding more sucrose to invertase eventually stopped making the reaction faster, and argued that the enzyme must bind its substrate in a complex. Victor Henri wrote down the rate law the next year. In 1913, in Berlin, Leonor Michaelis and Maud Menten repeated the work carefully, buffering the pH, measuring initial rates and correcting for the mutarotation of glucose, and their equation has carried their names since. A modern translation shows that they also fitted complete time courses. Briggs and Haldane put the equation on a steady-state footing in 1925."},
  {p:2,title:'Deriving the equation',draw:scDerive,
   text:"Enzyme and substrate form a complex, which either falls apart or goes on to product. Shortly after mixing, the complex is formed as fast as it is consumed, so its concentration holds steady. Combining that steady state with the fact that enzyme is either free or bound gives a rate law with two parameters: Vmax, the rate when every enzyme is occupied, and Km, which collects the three rate constants into one."},
  {p:2,title:'Reading the hyperbola',draw:scHyper,
   text:"At low substrate the rate rises in proportion to substrate concentration; at high substrate it levels off at Vmax, where adding more substrate makes no difference. Km is the concentration that gives half of Vmax. Reaching 90 percent of Vmax takes nine times Km, and 99 percent takes ninety-nine times Km, which is why Vmax is never actually observed and must be estimated."},
  {p:2,title:'kcat and kcat/Km',draw:scKcat,
-  text:"Dividing Vmax by the enzyme concentration gives kcat, the turnover number. The ratio kcat over Km is the best single measure of an enzyme's efficiency, since it is the rate constant that applies when substrate is scarce, as it often is. Its upper limit is set by how fast molecules can diffuse together. A handful of enzymes, such as triose phosphate isomerase, operate at that limit. The typical enzyme, as Bar-Even and colleagues showed from a survey of the literature, is about a thousand times slower."},
+  text:"Dividing Vmax by the enzyme concentration gives kcat, the turnover number. The ratio kcat over Km is the best single measure of an enzyme’s efficiency, since it is the rate constant that applies when substrate is scarce, as it often is. Its upper limit is set by how fast molecules can diffuse together. A handful of enzymes, such as triose phosphate isomerase, operate at that limit. The typical enzyme, as Bar-Even and colleagues showed from a survey of the literature, is about a thousand times slower."},
  {p:2,title:'Straight lines',draw:scLinear,
-  text:"Before computers, the easiest way to estimate Km and Vmax was to turn the curve into a straight line. Hans Lineweaver and Dean Burk's double-reciprocal plot, from 1934, became the standard, and it is still the clearest way to recognise inhibition patterns. But it is a poor way to fit data: taking reciprocals magnifies the errors of the slowest, least reliable rates. Today the curve itself is fitted by nonlinear regression."},
+  text:"Before computers, the easiest way to estimate Km and Vmax was to turn the curve into a straight line. Hans Lineweaver and Dean Burk’s double-reciprocal plot, from 1934, became the standard, and it is still the clearest way to recognise inhibition patterns. But it is a poor way to fit data: taking reciprocals magnifies the errors of the slowest, least reliable rates. Today the curve itself is fitted by nonlinear regression."},
+ {p:2,title:'Before the steady state: the burst',chips:'burst',draw:scBurst,
+  text:"Steady-state constants hide the individual steps. Watching the first turnover reveals them. When a covalent intermediate forms quickly and breaks down slowly, the first product appears in a burst, about one molecule per active site, before the slow steady rate takes over. Brian Hartley and Bernard Kilby saw this with chymotrypsin in 1954, the first kinetic evidence for the acyl-enzyme. Pick a ratio of the two rate constants to see how the burst changes, and what it does and does not measure."},
  {p:3,title:'Competitive inhibition',draw:scComp,
   text:"A competitive inhibitor binds the free enzyme at the same site as the substrate, so the two cannot be bound at once. Raising the substrate concentration outcompetes it, so the maximal rate is unchanged; what changes is how much substrate is needed to reach it. Many substrate analogues work this way, including the sulfonamides, which mimic para-aminobenzoate in the folate pathway."},
  {p:3,title:'Uncompetitive inhibition',draw:scUnc,
@@ -953,26 +1027,28 @@ const S=[
  {p:3,title:'Telling them apart',chips:'inh',draw:scInhX,
   text:"Pick an inhibition type to see its binding scheme, its effect on the Michaelis–Menten curve and on the double-reciprocal plot. Each curve is calculated for inhibitor at zero, one and two times its inhibition constant. The table summarises the diagnostic patterns."},
  {p:3,title:'Irreversible and mechanism-based inhibitors',draw:scIrrev,
-  text:"Some inhibitors bind first and then react, leaving the enzyme permanently modified. Their effect grows with time as well as dose. The beta-lactams are the most important example in microbiology: they enter the active site of penicillin-binding proteins as mimics of D-alanyl-D-alanine and acylate the catalytic serine. The PBP hydrolyses this acyl-enzyme so slowly that it is effectively dead. A beta-lactamase forms the same intermediate but hydrolyses it in milliseconds, which is exactly how it confers resistance."},
+  text:"Some inhibitors bind first and then react, leaving the enzyme covalently modified. Their effect grows with time as well as dose. The beta-lactams are the most important example in microbiology: they enter the active site of penicillin-binding proteins as mimics of D-alanyl-D-alanine and acylate the catalytic serine. The PBP hydrolyses this acyl-enzyme so slowly that it is effectively dead. A beta-lactamase forms the same intermediate but hydrolyses it in milliseconds, which is exactly how it confers resistance. In the pneumococcus, resistance instead comes from altered PBPs that are acylated a thousand times more slowly."},
  {p:4,title:'Sigmoid kinetics',draw:scSigmoid,
   text:"Some enzymes, and haemoglobin, give an S-shaped curve instead of a hyperbola. They have several binding sites, and binding at one makes binding at the others easier. The result is a switch: over a narrow range of concentration, activity goes from nearly off to nearly on. That property is valuable at control points in metabolism, where a small change in a signal should produce a large change in flux."},
  {p:4,title:'The Hill coefficient',chips:'hill',draw:scHill,
   text:"Archibald Hill described sigmoid binding in 1910 with an empirical equation and a single steepness parameter, the Hill coefficient. Plotted on a log scale, binding gives a straight line whose slope is the Hill coefficient. Pick a value to see how it changes the curve and how large a rise in substrate is needed to go from 10 to 90 percent saturation."},
  {p:4,title:'Two models of cooperativity',draw:scModels,
-  text:"In 1965 Jacques Monod, Jeffries Wyman and Jean-Pierre Changeux proposed that an oligomer flips between a low-affinity tense state and a high-affinity relaxed state as a unit, and that ligand binding simply shifts that equilibrium. A year later Daniel Koshland, George Némethy and David Filmer proposed instead that each subunit changes shape when it binds, and influences its neighbours one at a time. The concerted model is simpler and explains haemoglobin well; the sequential model can explain negative cooperativity, which the concerted model cannot."},
+  text:"In 1965 Jacques Monod, Jeffries Wyman and Jean-Pierre Changeux proposed that an oligomer flips between a low-affinity tense state and a high-affinity relaxed state as a unit, and that ligand binding simply shifts that equilibrium. A year later Daniel Koshland, George Némethy and David Filmer proposed instead that each subunit changes shape when it binds, and influences its neighbours one at a time. The concerted model is simpler and explains haemoglobin well; the sequential model can explain negative cooperativity, which the concerted model cannot. The modern view treats both as special cases of a protein shifting among many pre-existing states."},
  {p:4,title:'Aspartate transcarbamoylase',draw:scATCase,
   text:"E. coli aspartate transcarbamoylase catalyses the first committed step of pyrimidine synthesis and is the classic allosteric enzyme. It has six catalytic and six regulatory chains. CTP, the end product of the pathway, inhibits it, and ATP activates it, both by binding the regulatory chains and shifting the enzyme between its tense and relaxed states. John Gerhart, Arthur Pardee and Howard Schachman showed that the separated catalytic subunits are active but no longer regulated, proving that regulation acts through a distinct site."},
  {p:4,title:'Feedback in branched pathways',draw:scFeedback,
-  text:"A pathway is usually controlled at its first committed step by its final product, so that intermediates do not accumulate when the product is plentiful. Edwin Umbarger found the first clear case in 1956: isoleucine inhibits threonine deaminase in E. coli. Branched pathways need extra tricks so that one product cannot shut off the supply of another. E. coli's aspartate family, which leads to lysine, methionine, threonine and isoleucine, uses several at once."},
+  text:"A pathway is usually controlled at its first committed step by its final product, so that intermediates do not accumulate when the product is plentiful. Edwin Umbarger found the first clear case in 1956: isoleucine inhibits threonine deaminase in E. coli. Branched pathways need extra tricks so that one product cannot shut off the supply of another. E. coli’s aspartate family, which leads to lysine, methionine, threonine and isoleucine, uses several at once."},
  {p:5,title:'Doing the experiment',draw:scAssay,
-  text:"Kinetic constants come from initial rates. For each substrate concentration, the product formed is followed over time and the slope at the start is taken, before substrate depletion and product accumulation bend the curve. Those initial rates, plotted against substrate concentration, give the Michaelis–Menten curve to which Km and Vmax are fitted."},
+  text:"Kinetic constants come from initial rates. For each substrate concentration, the product formed is followed over time and the slope at the start is taken, before substrate depletion and product accumulation bend the curve. Those initial rates, plotted against substrate concentration, give the Michaelis–Menten curve to which Km and Vmax are fitted. With modern software the whole of each progress curve can be fitted instead."},
  {p:5,title:'Kinetics inside a cell',draw:scInVivo,
-  text:"Test-tube constants are only a starting point for understanding a pathway in a living bacterium. Many substrates are present at concentrations close to or above Km, so enzymes run near saturation and respond weakly to their substrate. Control over flux is usually shared among several steps. And the cytoplasm is crowded, viscous and organised in ways a dilute buffer is not."},
+  text:"Test-tube constants are only a starting point for understanding a pathway in a living bacterium. Most substrates are present at concentrations above Km, so enzymes run near saturation and respond weakly to their substrate. Control over flux is usually shared among several steps. The cytoplasm is crowded, viscous and organised in ways a dilute buffer is not. Even so, turnover numbers measured in vitro predict the maximal rates seen in growing cells to within a few fold."},
  {p:5,title:'Kinetics and antibiotics',draw:scDrugs,
-  text:"Enzyme kinetics is the language of antibiotic discovery. An inhibitor's potency measured as IC50 depends on how much substrate was in the assay, as Yung-Chi Cheng and William Prusoff showed in 1973, so it is not a constant of the drug. The mode of inhibition matters in the cell too. And the distance between a tight inhibition constant and a useful minimum inhibitory concentration is made up of everything else a bacterium does: uptake, efflux, target abundance and tolerance."}
+  text:"Enzyme kinetics is the language of antibiotic discovery. An inhibitor’s potency measured as IC50 depends on how much substrate was in the assay, as Yung-Chi Cheng and William Prusoff showed in 1973, so it is not a constant of the drug. The mode of inhibition matters in the cell too, and so does how long the drug stays on its target. And the distance between a tight inhibition constant and a useful minimum inhibitory concentration is made up of everything else a bacterium does: uptake, efflux, target abundance and tolerance."}
 ];
 const CHIPS={inh:{list:['Competitive','Uncompetitive','Noncompetitive','Mixed'],get:()=>inhSel,set:k=>inhSel=k},
-  hill:{list:HILLS.map(h=>'n = '+h.n),get:()=>hillSel,set:k=>hillSel=k}};
+  hill:{list:HILLS.map(h=>'n = '+h.n),get:()=>hillSel,set:k=>hillSel=k},
+  fam:{list:FAMS.map(f=>f.k),get:()=>famSel,set:k=>famSel=k},
+  burst:{list:BURSTS.map(b=>b.k),get:()=>burstSel,set:k=>burstSel=k}};
 /* cover: written by tools/covers.py */
 const COVER=null;
 if(COVER)S.unshift({p:S[0].p, title:document.title||'Plate', text:(document.querySelector('meta[name="description"]')||{}).content||'',
