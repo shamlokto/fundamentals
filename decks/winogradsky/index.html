@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Energy from sulfur and ammonia, nitrifiers on silica gel, elective culture, and the Winogradsky column.">
+<meta name="description" content="Winogradsky’s Beggiatoa and chemolithotrophy (1887), nitrifiers, silica gel and the carbon balance (1890–91), who showed what in nitrification, elective culture with Beijerinck, the Winogradsky column, and the nitrogen cycle from Nitrosomonas to anammox and comammox.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Winogradsky and the Soil">
-<meta property="og:description" content="Energy from sulfur and ammonia, nitrifiers on silica gel, elective culture, and the Winogradsky column.">
+<meta property="og:description" content="Winogradsky’s Beggiatoa and chemolithotrophy (1887), nitrifiers, silica gel and the carbon balance (1890–91), who showed what in nitrification, elective culture with Beijerinck, the Winogradsky column, and the nitrogen cycle from Nitrosomonas to anammox and comammox.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/winogradsky/">
 <meta name="twitter:card" content="summary">
 <title>Winogradsky and the Soil</title>
@@ -148,7 +148,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <a class="hubback" href="../../">← All primers</a>
   <header>
     <p class="eyebrow">History · Sergei Winogradsky</p>
-    <h1>Life on rocks and gases</h1>
+    <h1>Life on rocks and gases: how Winogradsky found chemosynthesis</h1>
   </header>
   <nav class="parts" aria-label="Parts">
     <button id="part1" type="button">I · Chemolithotrophy</button>
@@ -166,7 +166,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Organisms and apparatus are schematic. Dates are as usually given in historical accounts and are worth checking against primary sources before teaching.</p>
+  <p class="foot">Research-grade primer (Pass 2). Dates and attributions were checked against Winogradsky’s papers of 1887–1891 and the historical literature (Ackert 2007; Dworkin 2012; Grote 2017). Organisms and apparatus are schematic.</p>
 </div>
 <script>
 
@@ -436,9 +436,13 @@ function filamentB(x,y,len,gran,o={}){let s=`<rect x="${x}" y="${y-5}" width="${
   for(let i=1;i<len/14;i++)s+=`<path d="M${x+i*14} ${y-5} v10" stroke="${INK}" stroke-width=".5" opacity=".5"/>`;
   if(gran){const r=rnd(o.seed||3);for(let i=0;i<len/7;i++)s+=`<circle cx="${FX(x+4+r()*(len-8))}" cy="${FX(y-2+r()*4)}" r="${FX(1.2+r()*1.3)}" fill="#E8D25A" stroke="#8C7A20" stroke-width=".4"/>`;}
   return s;}
+/* Taxon names are set in italics after each plate is drawn (labels are wrapped first, so the layout does not change). */
+const TAXA=/(B\.\u00A0alba|\b(?:Beggiatoa|Thiothrix|Nitrosomonas|Nitrosococcus|Nitrobacter|Nitrospira|Nitrosopumilus|Clostridium|pasteurianum|Azotobacter|chroococcum|Thiobacillus|thioparus|denitrificans|Spirillum|desulfuricans|Desulfovibrio|Chromatium|Chlorobium|Butomus)\b)/g;
+const ital=s=>s.replace(/(<text[^>]*>)([^<]*)(<\/text>)/g,(m,a,b,c)=>a+b.replace(TAXA,'<tspan font-style="italic">$1</tspan>')+c);
+
 function scW1(n){return titlePlate(n,{name:'Sergei Winogradsky',dates:'1856–1953',q:'How do microbes in soil and water make a living, and what do they do there?',
-  belief:'All life was thought to depend on organic food or on sunlight. Bacteria were studied mostly as causes of disease, in rich media where the organisms that run soil and water rarely grow.',
-  items:['Beggiatoa and energy from sulfur','Nitrifiers on silica gel','Elective culture','The Winogradsky column','Microbes and the element cycles']});}
+  belief:'All life was thought to depend on organic food or on sunlight. Bacteria were studied mostly as agents of disease and fermentation, in rich media where the organisms that run soil and water rarely grow, and many botanists still held that one bacterium could change into many forms.',
+  items:['Beggiatoa and energy from sulfur, 1887','Nitrifiers, silica gel and the carbon balance','Who showed what, 1877–1892','Elective culture, with Beijerinck','The Winogradsky column','The nitrogen cycle, then and now']});}
 
 function scW2(n){
   const L=n?200:250, x=n?20:30;
@@ -447,54 +451,72 @@ function scW2(n){
   s+=G('a-fade',1,T(x2,y2,'Moved to water without H₂S','cname start f14')+filamentB(x2,y2+28,L,false)+filamentB(x2+20,y2+52,L-40,false)+T(x2,y2+80,'granules vanish; sulfate appears in the water','note start f12'));
   s+=G('a-fade',.6,n?arw(110,124,110,148):arw(290,70,326,70));
   const y=n?y2+120:180;
-  const t=para(n?16:24,y,'Strasbourg, 1887. Sulfur was not a waste product but a fuel: Beggiatoa oxidised H₂S to sulfur, stored it, and burned the sulfur to sulfate when H₂S ran out. Winogradsky proposed that some organisms live by oxidising inorganic compounds: chemolithotrophy.',n?50:92,'note start f13',17,1.8);
-  const eq=G('a-fade',2.6,Tc(n?180:320,t.y+30,'H₂S  →  S⁰  →  SO₄²⁻','#2F5276',n?14:16,'mono mid','600')+T(n?180:320,t.y+50,'each step releases energy','note mid f12'));
+  const t=para(n?16:24,y,'Strasbourg, 1887 (Über Schwefelbacterien, Botanische Zeitung 45). In slide cultures that imitated a sulfur spring, Beggiatoa oxidised H₂S to sulfur, stored it, and burned the sulfur to sulfate when H₂S ran out. Sulfur was a fuel, not a waste. Winogradsky called organisms that live by oxidising inorganic compounds Anorgoxydanten: chemolithotrophs. Proof of autotrophy in pure culture came later (Keil, 1912), and freshwater strains such as B.\u00A0alba turned out to grow on acetate.',n?50:92,'note start f13',17,1.8);
+  const eq=G('a-fade',2.6,Tc(n?180:320,t.y+30,'H₂S  →  S⁰  →  SO₄²⁻','#2F5276',n?14:16,'mono mid','600')+T(n?180:320,t.y+50,'each oxidation by O₂ releases energy','note mid f12'));
   return {vb:n?slim(t.y+64):wide(t.y+66),s:s+t.s+eq};
 }
 
 function scW3(n){
   let s='';const y0=46, xs=n?[40,180,320]:[110,320,530];
-  const sp=[['NH₄⁺','ammonium'],['NO₂⁻','nitrite'],['NO₃⁻','nitrate']], org=['Nitrosomonas','Nitrobacter'];
+  const sp=[['NH₄⁺','ammonium'],['NO₂⁻','nitrite'],['NO₃⁻','nitrate']], org=['Nitrosomonas','Nitrobacter'], enz=['AMO, HAO','NXR'];
   sp.forEach((p,i)=>{s+=G('a-fade',(i*.5).toFixed(1),tbox(xs[i],y0,n?70:96,p[0],{fs:13})+T(xs[i],y0+30,p[1],'note mid f11'));
-    if(i<2)s+=G('a-fade',(i*.5+.3).toFixed(1),arw(xs[i]+(n?38:52),y0,xs[i+1]-(n?40:54),y0)+T((xs[i]+xs[i+1])/2,y0-20,org[i],'mono acc mid f11'));});
-  const dy=n?150:150, dx=n?[100,260]:[200,440], R=n?52:58;
+    if(i<2)s+=G('a-fade',(i*.5+.3).toFixed(1),arw(xs[i]+(n?38:52),y0,xs[i+1]-(n?40:54),y0)+T((xs[i]+xs[i+1])/2,y0-20,org[i],'mono acc mid f11')+T((xs[i]+xs[i+1])/2,y0+30,enz[i],'mono mid f10'));});
+  const dy=n?158:158, dx=n?[100,260]:[200,440], R=n?52:58;
   s+=G('a-fade',1.2,dish(dx[0],dy,R,colonySet(22,7,R).map(c=>[...c,c[2]>4?'#C99A2E':'#B4766E']),{label:'nutrient gelatin or agar'})+T(dx[0],dy+R+34,'fast heterotrophs; no nitrifiers','note mid f11'));
   s+=G('a-fade',1.8,dish(dx[1],dy,R,colonySet(7,3,R).map(c=>[c[0],c[1],2.2,'#E9E3D2']),{agar:'#D9DED8',label:'silica gel, inorganic salts only'})+T(dx[1],dy+R+34,'small nitrifier colonies','note mid f11'));
   const y=dy+R+60;
-  const b=bullets(n?24:30,y,[['Remove the organic carbon','Agar and gelatin are themselves organic food, so Winogradsky solidified a purely mineral medium with silica gel. Only organisms that could make all their own organic matter could grow.'],
-   ['Two organisms, two steps','One kind oxidised ammonium to nitrite, another nitrite to nitrate. Both grew in the dark, fixing CO₂ with energy from the oxidation: chemoautotrophy, 1890–91.']],n?44:88,{d0:2.4,gap:26});
+  const b=bullets(n?24:30,y,[['Remove the organic carbon','Gelatin and agar feed heterotrophs, which overran every plate. In Zurich Winogradsky enriched the nitrifiers in a purely mineral solution (1890), then plated them on Kühne’s silica gel (1891). Only cells that build all their organic matter from CO₂ could form colonies.'],
+   ['Two organisms, two steps','One kind oxidises ammonium to nitrite (ammonia monooxygenase and hydroxylamine oxidoreductase), another nitrite to nitrate (nitrite oxidoreductase). He named the genera Nitrosomonas, Nitrosococcus and Nitrobacter in 1892.'],
+   ['In the dark','Both fix CO₂ with energy from the oxidation alone. Winogradsky wrote in 1890 that a complete synthesis of organic matter can take place on our planet independently of sunlight: chemoautotrophy.']],n?44:88,{d0:2.4,gap:26});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 const NITRO={dh:130,dhn:130,
  hyps:[['They live on traces of organic contaminants','organic traces'],['They oxidise ammonium for energy and fix CO₂','chemoautotrophy'],['They need light, like plants','light']],
  conds:[
-  {n:'Mineral medium, ammonium, in the dark',d:'Silica gel with ammonium, carbonate and salts, no added organic matter, kept dark.',draw:(cx,y)=>dish(cx,y+64,52,colonySet(7,3,52).map(c=>[c[0],c[1],2.4,'#E9E3D2']),{agar:'#D9DED8'})+`<circle cx="${cx+80}" cy="${y+20}" r="10" fill="#2E2E2E"/>`+T(cx+96,y+24,'dark','note start f11'),
-   pred:[['little growth','contaminants are scarce'],['growth','energy from ammonium, carbon from CO₂'],['no growth','no light']],obs:['growth','nitrifier colonies; nitrite then nitrate appears']},
+  {n:'Mineral medium, ammonium, in the dark',d:'Ammonium sulfate, carbonate and salts, no added organic matter, kept dark.',draw:(cx,y)=>dish(cx,y+64,52,colonySet(7,3,52).map(c=>[c[0],c[1],2.4,'#E9E3D2']),{agar:'#D9DED8'})+`<circle cx="${cx+80}" cy="${y+20}" r="10" fill="#2E2E2E"/>`+T(cx+96,y+24,'dark','note start f11'),
+   pred:[['little growth','contaminants are scarce'],['growth','energy from ammonium, carbon from CO₂'],['no growth','no light']],obs:['growth','slow growth; ammonium falls as nitrite, then nitrate, appears'],
+   note:'The 1890 experiments were enrichments in mineral solution; colonies on silica gel followed in 1891.'},
   {n:'Same, without ammonium',d:'Everything identical, but no ammonium.',draw:(cx,y)=>dish(cx,y+64,52,[],{agar:'#D9DED8'}),
-   pred:[['little growth','contaminants are still there'],['no growth','no fuel to oxidise'],['no growth','no light']],obs:['no growth','nothing grows']},
-  {n:'Measure the carbon',d:'Organic carbon in the culture is measured before and after.',draw:(cx,y)=>`<rect x="${cx-70}" y="${y+86}" width="40" height="20" fill="#C9BFAB" stroke="${INK}"/><rect x="${cx+30}" y="${y+26}" width="40" height="80" fill="#4F7A3F" stroke="${INK}"/>`+T(cx-50,y+120,'start','note mid f11')+T(cx+50,y+120,'end','note mid f11'),
-   pred:[['no net gain','organic carbon is only used up'],['carbon rises with ammonium oxidised','CO₂ is fixed'],['no net gain','no light to fix CO₂']],obs:['carbon rises with ammonium oxidised','new organic matter in proportion to nitrogen oxidised']},
+   pred:[['little growth','contaminants are still there'],['no growth','no fuel to oxidise'],['no growth','no light']],obs:['no growth','nothing grows'],
+   note:'Ammonium is the electron donor: without it there is neither energy nor reducing power to fix CO₂.'},
+  {n:'Measure the carbon',d:'Organic carbon in the culture is determined chemically before and after.',draw:(cx,y)=>`<rect x="${cx-70}" y="${y+86}" width="40" height="20" fill="#C9BFAB" stroke="${INK}"/><rect x="${cx+30}" y="${y+26}" width="40" height="80" fill="#4F7A3F" stroke="${INK}"/>`+T(cx-50,y+120,'start','note mid f11')+T(cx+50,y+120,'end','note mid f11'),
+   pred:[['no net gain','organic carbon is only used up'],['carbon rises with ammonium oxidised','CO₂ is fixed'],['no net gain','no light to fix CO₂']],obs:['carbon rises with ammonium oxidised','≈1 mg of carbon fixed for every 35 mg of nitrogen oxidised'],
+   note:'So much nitrogen must be turned over per carbon fixed because the fuel is poor: ammonia oxidation yields ≈275 kJ per mole and nitrite oxidation only ≈74 kJ. That is why nitrifiers grow so slowly.'},
   {n:'Add sugar',d:'A little glucose or peptone is added to the mineral medium.',draw:(cx,y)=>dish(cx,y+64,52,colonySet(3,8,52).map(c=>[c[0],c[1],2,'#E9E3D2']),{agar:'#D9DED8'})+T(cx+70,y+40,'+ sugar','note start f12'),
-   pred:[['more growth','more food'],['no better, often worse','they do not need it, and it can inhibit them'],['no change','still no light']],obs:['no better, often worse','nitrification slowed']}]};
+   pred:[['more growth','more food'],['no better, often worse','they do not need it, and it can inhibit them'],['no change','still no light']],obs:['no better, often worse','nitrification slowed'],
+   note:'Winogradsky took the harm done by organic matter as a mark of the group. The point that has survived is the weaker one: nitrifiers do not need organic food.'}]};
 let nitSel=0;
 function scW4(n){return predictPlate(n,NITRO,nitSel);}
 
-function scW5(n){
-  const rows=[['Nitrifiers','ammonium or nitrite, carbonate, no organic carbon, air','Winogradsky, 1890'],
-   ['Nitrogen fixer Clostridium pasteurianum','sugar, no fixed nitrogen, no air','Winogradsky, 1893'],
-   ['Sulfur oxidisers','sulfide or thiosulfate, no organic carbon, air','Winogradsky; Beijerinck'],
-   ['Aerobic nitrogen fixer Azotobacter','sugar or mannitol, no fixed nitrogen, air','Beijerinck, 1901'],
-   ['Sulfate reducers','lactate, sulfate, no air','Beijerinck, 1895']];
-  const t=wtable(n,['To find','Give them','First done by'],rows,n?[[10,16],[124,20],[256,14]]:[[24,26],[230,40],[480,22]],{y0:34});
-  const p=para(n?16:24,t.y+14,'Elective (enrichment) culture inverts the usual approach. Instead of a rich medium on which anything grows, the medium is made so that only an organism with the activity you are looking for can grow faster than the rest. Beijerinck developed the same idea independently in Delft.',n?50:92,'note start f13',17,1.4);
+function scW4b(n){
+  const rows=[['1877','Schloesing and Müntz','sewage trickled through sand and chalk nitrifies; chloroform or heat stops it for good: a living ferment'],
+   ['1878–79','Warington, Rothamsted','confirms it in soil, subcultures the ferment, and sees two stages: ammonia to nitrite, nitrite to nitrate'],
+   ['1890','Percy and Grace Frankland','isolate an ammonia oxidiser by dilution to extinction; it makes only nitrite'],
+   ['1890','Winogradsky, Zurich','mineral enrichments; the carbon balance shows CO₂ fixation in the dark'],
+   ['1891','Winogradsky','silica-gel plates separate the nitrite former from the nitrate former'],
+   ['1892','Winogradsky','names Nitrosomonas, Nitrosococcus and Nitrobacter']];
+  const t=wtable(n,['Year','Who','What was shown'],rows,n?[[10,7],[70,13],[170,28]]:[[24,8],[104,26],[300,48]],{y0:34});
+  const p=para(n?16:24,t.y+14,'Winogradsky is often credited with discovering nitrification, its two steps and the first pure culture of a nitrifier. The record is more widely shared. What was his alone was the explanation, life on an inorganic fuel with carbon from CO₂, and the measurement that proved it. He later conceded that his 1890 cultures were not pure in the strictest sense.',n?50:92,'note start f13',17,1.2);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 
-const LAYERS=[['water: algae, cyanobacteria','#BFD3A8','O'],['aerobic heterotrophs','#D9DCC0','O'],['Beggiatoa, Thiobacillus','#ECE9DF','S'],['purple non-sulfur bacteria','#C9A2A2','L'],['purple sulfur bacteria','#A85D72','LS'],['green sulfur bacteria','#7E9B55','LS'],['sulfate reducers, fermenters','#3F3A33','D']];
-const COLV=[{n:'Standard column',on:[1,1,1,1,1,1,1],t:'Mud with shredded paper (cellulose), gypsum (calcium sulfate) and chalk, topped with pond water and left in light for weeks. Fermenters break down cellulose; sulfate reducers make H₂S below; oxygen diffuses from above. Each organism settles where its gradient suits it.'},
- {n:'Kept in the dark',on:[0,1,1,0,0,0,1],t:'No phototrophs: the algae, cyanobacteria and purple and green bacteria fail. Sulfate reduction and H₂S oxidation at the interface carry on.'},
- {n:'No gypsum',on:[1,1,0,1,0,0,.4],t:'Without sulfate there is little H₂S, so no black iron sulfide, no purple or green sulfur bacteria, and no sulfur oxidisers. Purple non-sulfur bacteria, which use organic matter, can still grow.'},
+function scW5(n){
+  const rows=[['Nitrifiers','ammonium or nitrite, carbonate, no organic carbon, air','Winogradsky, 1890–91'],
+   ['Anaerobic nitrogen fixer Clostridium pasteurianum','sugar, no fixed nitrogen, no air','Winogradsky, 1893'],
+   ['Sulfate reducer Spirillum desulfuricans (now Desulfovibrio)','organic acid, sulfate, no air','Beijerinck, 1895'],
+   ['Aerobic nitrogen fixer Azotobacter chroococcum','mannitol or sugar, no fixed nitrogen, air','Beijerinck, 1901'],
+   ['Sulfur oxidiser Thiobacillus thioparus','thiosulfate, bicarbonate, no organic carbon, air','Nathansohn, 1902; Beijerinck, 1904'],
+   ['Sulfur oxidiser Thiobacillus denitrificans','sulfur, nitrate, bicarbonate, no air','Beijerinck, 1904']];
+  const t=wtable(n,['To find','Give them','First done by'],rows,n?[[10,16],[124,20],[256,14]]:[[24,26],[230,40],[480,22]],{y0:34});
+  const p=para(n?16:24,t.y+14,'Elective (enrichment) culture inverts Koch’s approach. Instead of a rich medium on which anything grows, conditions are set so that only an organism with the wanted activity can outgrow the rest; the enrichment is then purified. Beijerinck developed the method independently in Delft and called such experiments Anhäufungsversuche, accumulation experiments.',n?50:92,'note start f13',17,1.4);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
+}
+
+const LAYERS=[['water: algae, cyanobacteria','#BFD3A8','O'],['aerobic heterotrophs','#D9DCC0','O'],['sulfide oxidisers: Beggiatoa','#ECE9DF','S'],['purple non-sulfur bacteria','#C9A2A2','L'],['purple sulfur: Chromatium','#A85D72','LS'],['green sulfur: Chlorobium','#7E9B55','LS'],['sulfate reducers, fermenters','#3F3A33','D']];
+const COLV=[{n:'Standard column',on:[1,1,1,1,1,1,1],t:'Mud with shredded paper (cellulose), gypsum (calcium sulfate) and chalk, topped with pond water and left in window light for weeks. Fermenters break down the cellulose; sulfate reducers turn their products and the sulfate into H₂S below; oxygen diffuses down from above. Each guild settles where light, oxygen and sulfide suit it.'},
+ {n:'Kept in the dark',on:[0,1,1,0,0,0,1],t:'No phototrophs: the algae, cyanobacteria and purple and green bacteria fail. Sulfate reduction below and H₂S oxidation at the interface carry on, because neither needs light.'},
+ {n:'No gypsum',on:[1,1,0,1,0,0,.4],t:'Without sulfate there is little H₂S, so no black iron sulfide, no purple or green sulfur bacteria, and no sulfide oxidisers. Purple non-sulfur bacteria, which use organic matter in the light, can still grow.'},
  {n:'No paper',on:[1,1,.4,.5,.3,.3,.3],t:'Without cellulose there is little fermentation, so little organic acid and hydrogen for the sulfate reducers. Everything below the surface is weak.'}];
 let colSel=0;
 function column(x,y,w,h,on){
@@ -510,7 +532,7 @@ function scW6(n){
   if(!n)s+=G('a-fade',1,`<path d="M${gx} ${y+10} V${y+h-10}" stroke="#3E7FA8" stroke-width="8" opacity=".2"/>`+arw(gx-14,y+20,gx-14,y+h*.45,{blue:1})+T(gx-20,y+16,'O₂','mono end f12')
     +arw(gx+14,y+h-20,gx+14,y+h*.45,{col:'#C17A2C'})+T(gx+20,y+h-10,'H₂S','mono start f12'));
   const p=para(n?16:24,y+h+30,v.t,n?50:92,'note start f13',17,1.2);
-  const q=para(n?16:24,p.y+14,'Described by Winogradsky in the 1880s, the column is a whole ecosystem built from two opposing gradients: oxygen from the top, sulfide from the bottom.',n?50:92,'lab start f13',17,1.6);
+  const q=para(n?16:24,p.y+14,'The column is a whole ecosystem built from two opposing gradients: oxygen from the top, sulfide from the bottom. Its ancestor is the vessel of Winogradsky’s 1888 monograph: cut Butomus rhizome with its mud and a few grams of gypsum in 3 to 5 litres of water, which gave H₂S within a week and sulfur bacteria in 3 to 6 weeks. He read the purple bacteria as sulfide oxidisers; van Niel (1931) showed that they are phototrophs that use H₂S in place of water.',n?50:92,'lab start f13',17,1.6);
   return {vb:n?slim(q.y+6):wide(q.y+8),s:s+p.s+q.s};
 }
 
@@ -526,20 +548,26 @@ function scW7(n){
   s+=arc(-90,-10,'fixation',0)+arc(-10,70,'nitritation',1)+arc(70,150,'nitratation',2)+arc(150,270,'denitrification',3,1);
   nodes.forEach(nd=>{const [x,y]=P(nd[1]);s+=G('a-fade',0,tbox(x,y,n?58:70,nd[0],{fs:12}));});
   s+=G('a-fade',1.6,tbox(cx,cy,n?84:96,'organic N',{fs:12})+arw(cx+(n?44:50),cy-6,P(-10)[0]-(n?30:36),P(-10)[1]+6)+Tc(cx+(n?18:46),cy+30,'ammonification','#2F5276',n?10:11,'mono mid','600'));
-  const b=n?bullets(24,cy+R+58,[['The cycles are microbial','Nitrification, nitrogen fixation and sulfate reduction were traced to particular bacteria by Winogradsky and Beijerinck between 1888 and 1901.'],['Look where they live','In the 1920s Winogradsky argued for studying soil microbes by direct microscopy rather than plate counts, which miss most cells: the later “great plate count anomaly”.'],['Still being found','Anaerobic ammonium oxidation (anammox, 1990s) and complete ammonia oxidation by one organism (comammox, 2015) were found by the same elective logic.']],44,{d0:1.8,gap:24})
-    :bullets(390,44,[['The cycles are microbial','Nitrification, nitrogen fixation and sulfate reduction were traced to particular bacteria by Winogradsky and Beijerinck between 1888 and 1901.'],['Look where they live','In the 1920s Winogradsky argued for studying soil microbes by direct microscopy rather than plate counts, which miss most cells: the later “great plate count anomaly”.'],['Still being found','Anaerobic ammonium oxidation (anammox, 1990s) and complete ammonia oxidation by one organism (comammox, 2015) were found by the same elective logic.']],34,{d0:1.8,gap:24});
-  return {vb:n?slim(b.y-6):wide(Math.max(b.y-6,cy+R+40)),s:s+b.s};
+  const ey=cy+R+(n?44:42);
+  s+=G('a-fade',1.7,T(n?16:24,ey,'short cuts found since:','note start f12')+Tc(n?16:24,ey+20,'anammox: NH₄⁺ + NO₂⁻ → N₂ + 2 H₂O','#2F5276',11,'mono start','600')+Tc(n?16:24,ey+40,'comammox: NH₄⁺ → NO₃⁻ in one cell','#2F5276',11,'mono start','600'));
+  const it=[['The cycles are microbial','Nitrification, nitrogen fixation, sulfur oxidation and sulfate reduction were each traced to particular bacteria by Winogradsky, Beijerinck and their contemporaries between 1887 and 1904.'],
+   ['Look where they live','From the 1920s, at Brie-Comte-Robert, Winogradsky studied soil by direct microscopy and divided its flora into autochthonous residents and zymogenous opportunists. Plate counts miss most cells: the “great plate count anomaly” (Staley and Konopka, 1985).'],
+   ['Still being found','The same logic found anammox (reactor, 1995; a planctomycete, 1999), ammonia-oxidising archaea (2005) and comammox Nitrospira (2015), which carries out both steps of nitrification in one cell.']];
+  const b=n?bullets(24,ey+78,it,44,{d0:1.8,gap:24}):bullets(390,44,it,34,{d0:1.8,gap:24});
+  return {vb:n?slim(b.y-6):wide(Math.max(b.y-6,ey+58)),s:s+b.s};
 }
 
 const NAR='Narrator';
 const S=[
- {p:1,title:'Sergei Winogradsky',draw:scW1,text:"Winogradsky was born in Kyiv and worked in Strasbourg, Zurich, St Petersburg and finally at the Pasteur Institute outside Paris. Where Pasteur and Koch looked at microbes in disease, he looked at them in soil and water, and asked what they did for a living."},
- {p:1,title:'Beggiatoa and sulfur',draw:scW2,text:"Beggiatoa forms white filaments in sulfide-rich springs, packed with sulfur granules. Winogradsky showed that the granules appeared when hydrogen sulfide was present and disappeared, oxidised to sulfate, when it was removed. The sulfur was a fuel. Some organisms, he proposed, live on the energy from oxidising inorganic compounds."},
- {p:1,title:'Nitrifiers on silica gel',draw:scW3,text:"Nitrification, the conversion of ammonia to nitrate in soil, was known to be biological, but nobody could isolate the organisms: on gelatin or agar, faster heterotrophs took over. Winogradsky removed all organic matter from the medium, using silica gel to solidify it. On this mineral diet, only organisms that made their own organic matter from CO₂ could grow."},
- {p:1,title:'Is it chemosynthesis?',chips:'nit',draw:scW4,text:"Could the nitrifiers simply be living on traces of organic contamination? Pick a test to see what each explanation predicts. Winogradsky's decisive measurement was the carbon balance: new organic matter appeared in proportion to the ammonia oxidised."},
- {p:2,title:'Elective culture',draw:scW5,text:"The silica-gel trick was a general principle. Instead of a rich medium where anything grows, design conditions in which only the organism with the activity you want can win. Winogradsky and, independently, Beijerinck used it to isolate nitrogen fixers, sulfur oxidisers and sulfate reducers."},
- {p:2,title:'The Winogradsky column',chips:'col',draw:scW6,text:"A glass cylinder of mud, enriched with cellulose and sulfate and left in the light, sorts itself into coloured bands over a few weeks. Pick a variation to see which communities depend on light, on sulfate and on organic matter."},
- {p:2,title:'Microbes run the cycles',draw:scW7,text:"Winogradsky's work, with Beijerinck's, showed that the chemistry of soil and water is largely microbial. The elements cycle because different microbes oxidise and reduce them for energy. His insistence on studying microbes in their environment anticipated the field of microbial ecology."}];
+ {p:1,title:'Sergei Winogradsky',draw:scW1,text:"Winogradsky was born in Kyiv in 1856 and trained in St Petersburg. He worked with Anton de Bary in Strasbourg from 1885 to 1888, then in Zurich, from 1891 at the Institute of Experimental Medicine in St Petersburg, and from 1922 until his death in 1953 at the Pasteur Institute’s station at Brie-Comte-Robert outside Paris. Where Pasteur and Koch looked at microbes in disease, he looked at them in soil and water, and asked what they did for a living."},
+ {p:1,title:'Beggiatoa and sulfur',draw:scW2,text:"Beggiatoa forms white filaments in sulfide-rich springs, packed with sulfur granules. Winogradsky took it up in de Bary’s laboratory to settle whether bacteria change form, and stayed for its physiology. He showed that the granules appeared when hydrogen sulfide was present and disappeared, oxidised to sulfate, when it was removed. The sulfur was a fuel. Some organisms, he proposed, live on the energy from oxidising inorganic compounds."},
+ {p:1,title:'Nitrifiers on silica gel',draw:scW3,text:"Nitrification, the conversion of ammonia to nitrate in soil, had been known to be biological since 1877, but on gelatin plates faster heterotrophs took over and the nitrifying power was lost. Winogradsky reasoned from Beggiatoa that the agents might need no organic food at all. He removed all organic matter from the medium, and later used silica gel to solidify it. On this mineral diet, only organisms that made their own organic matter from CO₂ could grow."},
+ {p:1,title:'Is it chemosynthesis?',chips:'nit',draw:scW4,text:"Could the nitrifiers simply be living on traces of organic contamination? Pick a test to see what each explanation predicts. Winogradsky’s decisive measurement was the carbon balance: new organic carbon appeared in proportion to the nitrogen oxidised, about one part of carbon for every thirty-five of nitrogen."},
+ {p:1,title:'Who showed what',draw:scW4b,text:"Textbooks often give Winogradsky the whole of nitrification. The papers of the time tell a more shared story: Schloesing and Müntz showed that it is biological, Warington saw its two stages, and Percy and Grace Frankland isolated an ammonia oxidiser by dilution in the same year as Winogradsky’s first memoirs. His own contribution was to explain what kind of life this was."},
+ {p:2,title:'Elective culture',draw:scW5,text:"The mineral medium was a general principle. Instead of a rich medium where anything grows, design conditions in which only the organism with the activity you want can win. Winogradsky and, independently, Beijerinck in Delft used it to isolate nitrogen fixers, sulfur oxidisers and sulfate reducers, each on a recipe that names its way of life."},
+ {p:2,title:'The Winogradsky column',chips:'col',draw:scW6,text:"A glass cylinder of mud, enriched with cellulose and sulfate and left in the light, sorts itself into coloured bands over a few weeks. Pick a variation to see which communities depend on light, on sulfate and on organic matter. The column is the opposite of a Petri dish: it keeps the community together and lets the gradients do the sorting."},
+ {p:2,title:'Microbes run the cycles',draw:scW7,text:"Winogradsky’s work, with Beijerinck’s, showed that the chemistry of soil and water is largely microbial. The elements cycle because different microbes oxidise and reduce them for energy. His insistence on studying microbes where they live anticipated microbial ecology, and the nitrogen cycle he helped to draw is still gaining new organisms and new short cuts."}];
+S.forEach(sc=>{const d=sc.draw;sc.draw=n=>{const o=d(n);return {vb:o.vb,s:ital(o.s)};};});
 const CHIPS={nit:{list:NITRO.conds.map((c,i)=>(i+1)+'. '+c.n),get:()=>nitSel,set:k=>nitSel=k},col:{list:COLV.map(c=>c.n),get:()=>colSel,set:k=>colSel=k}};
 /* cover: written by tools/covers.py */
 const COVER=null;
