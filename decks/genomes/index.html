@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Size and coding density, replichores, GC skew and codon usage; core, shell and cloud; open and closed pangenomes, genomic islands and genome reduction.">
+<meta name="description" content="Size and coding density, replichores, GC skew and codon usage; core, shell and cloud; open and closed pangenomes, mobile elements and genomic islands, genome reduction; long-read assembly and graph-based pangenome tools (Panaroo, ggCaller).">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Genomes and Pangenomes">
-<meta property="og:description" content="Size and coding density, replichores, GC skew and codon usage; core, shell and cloud; open and closed pangenomes, genomic islands and genome reduction.">
+<meta property="og:description" content="Size and coding density, replichores, GC skew and codon usage; core, shell and cloud; open and closed pangenomes, mobile elements and genomic islands, genome reduction; long-read assembly and graph-based pangenome tools (Panaroo, ggCaller).">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/genomes/">
 <meta name="twitter:card" content="summary">
 <title>Genomes and Pangenomes</title>
@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:11px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#F3EDE0}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -167,7 +167,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Genome sizes, gene counts and pangenome figures are representative values from published analyses and depend heavily on sampling and on the annotation pipeline used.</p>
+  <p class="foot">Research-grade primer (Pass 2: primary literature and current debates). Genome sizes, gene counts and pangenome figures come from the analyses cited on the plates and depend on sampling, assembly quality and the annotation pipeline; curves, bars and histograms are schematic.</p>
 </div>
 <script>
 
@@ -500,121 +500,140 @@ function keyRow(x,y,items,o={}){
     s+=`<rect x="${px}" y="${py-8}" width="12" height="11" rx="2" fill="${it[1]}" stroke="${INK}" stroke-width=".6"/>`+T(px+18,py,it[0],'note start '+(o.fs||'f11'));});
   return s;}
 /* ===================== Part I · the chromosome ===================== */
+const IT=t=>`<tspan font-style="italic">${t}</tspan>`;
+/* tick marks and tick labels for an xyPlot frame */
+function xyTicks(P,xt,yt){let s='';
+  (xt||[]).forEach(t=>{const v=Array.isArray(t)?t[0]:t,l=Array.isArray(t)?t[1]:t;s+=`<path d="M${FX(P.px(v))} ${P.y+P.h} v4" stroke="${AXC}" stroke-width="1"/>`+T(FX(P.px(v)),P.y+P.h+16,l,'note mid f10');});
+  (yt||[]).forEach(t=>{const v=Array.isArray(t)?t[0]:t,l=Array.isArray(t)?t[1]:t;s+=`<path d="M${P.x} ${FX(P.py(v))} h-4" stroke="${AXC}" stroke-width="1"/>`+T(P.x-7,FX(P.py(v)+4),l,'note end f10');});
+  return s;}
 function scG1(n){
-  const sp=[['Mycoplasma genitalium',0.58,'about 480 protein-coding genes, a parasite',PHG],
-   ['Streptococcus pneumoniae',2.1,'about 2,100 genes',CORE],
-   ['Escherichia coli K-12',4.6,'about 4,300 genes',CORE],
-   ['Pseudomonas aeruginosa',6.3,'about 5,700 genes',SHELL],
-   ['Sorangium cellulosum',13.0,'about 9,400 genes, a soil myxobacterium',INTC]];
-  let s=G('a-fade',0,T(n?16:24,28,'Genome size, in megabases','cname start f14'));
-  s+=G('a-fade',.3,barRow(n?16:24,60,n?110:260,sp.map(x=>[x[0],x[1],x[3],String(x[1])]),13.5,{bx:n?196:300,rh:n?38:34,fs:n?'f11':'f12'}));
-  if(!n)sp.forEach((x,i)=>{s+=G('a-fade',(.5+i*.15).toFixed(2),T(24,60+i*34+15,x[2],'note start f11'));});
-  else sp.forEach((x,i)=>{s+=G('a-fade',(.5+i*.15).toFixed(2),T(16,60+i*38+15,x[2],'note start f10'));});
-  let y=60+sp.length*(n?38:34)+(n?14:18);
-  const b=bullets(n?24:30,y,[['Coding density is nearly constant','Between about 85 and 90 percent of a bacterial chromosome is coding sequence, almost regardless of size. Intergenic regions are short, there are few introns, and gene number scales almost linearly with genome length — roughly one gene per kilobase.'],
-   ['Which means size is gene content','A bacterium with a larger genome does more things: more transport systems, more regulators, more secondary metabolism. The number of regulatory genes rises faster than linearly, which is thought to set a practical upper limit.'],
-   ['One chromosome, usually circular, but not always','Vibrio, Brucella and Burkholderia have two or three replicons; Borrelia and Streptomyces have linear chromosomes with telomeres. The single circular chromosome is the common case, not a rule.'],
-   ['Replication constrains everything else','The chromosome is copied from one origin in two directions, and that fact shapes gene orientation, skew, repeat content and where the highly expressed genes sit.']],n?44:88,{d0:1.4,gap:24});
+  const sp=[[IT('Ca.')+' Nasuia deltocephalinicola',0.112,'insect endosymbiont; 112 kb, the smallest known (2013)',CLOUD,'0.11'],
+   [IT('Mycoplasma genitalium'),0.58,'human parasite; about 480 protein-coding genes',CLOUD,'0.58'],
+   [IT('Streptococcus pneumoniae')+' D39',2.05,'about 2,100 annotated features; naturally transformable',SHELL,'2.05'],
+   [IT('Escherichia coli')+' K-12',4.64,'about 4,300 genes; the reference laboratory strain',SHELL,'4.64'],
+   [IT('Pseudomonas aeruginosa')+' PAO1',6.26,'about 5,700 genes; an environmental generalist',SHELL,'6.26'],
+   [IT('Minicystis rosea'),16.04,'soil myxobacterium; largest complete genome reported (2021)',SHELL,'16.0']];
+  const rh=n?38:34, y0=n?80:62;
+  let s=G('a-fade',0,T(n?16:24,28,'Genome size, in megabases','cname start f14')+keyRow(n?18:300,n?50:27,[['host-restricted',CLOUD],['free-living or facultative',SHELL]],{cw:n?140:150,fs:'f11'}));
+  s+=G('a-fade',.3,barRow(n?16:24,y0,n?92:260,sp.map(x=>[x[0],x[1],x[3],x[4]]),16.5,{bx:n?196:300,rh,fs:n?'f11':'f12'}));
+  sp.forEach((x,i)=>{s+=G('a-fade',(.5+i*.15).toFixed(2),T(n?16:24,y0+i*rh+15,x[2],'note start '+(n?'f10':'f11')));});
+  let y=y0+sp.length*rh+(n?14:18);
+  const b=bullets(n?24:30,y,[['Coding density is nearly constant','About 85 to 90 percent of a bacterial chromosome is coding sequence, almost regardless of size: roughly one gene per kilobase, with short intergenic regions and few introns. A strong deletional bias removes DNA that selection does not maintain, so bacteria carry very little junk.'],
+   ['Which means size is gene content','A larger genome does more things: more transport, more secondary metabolism and, above all, more regulation. The number of transcription factors rises roughly with the square of gene number, which is thought to set a practical ceiling.'],
+   ['Small genomes arise in two ways','Endosymbionts and obligate parasites shrink by drift: tiny populations cannot purge the loss of useful genes. Free-living ocean bacteria such as Candidatus Pelagibacter ubique (1.3 Mb) are streamlined by selection in huge populations, and keep complete biosynthetic pathways for all 20 amino acids and no pseudogenes.'],
+   ['One circular chromosome is common, not universal','Vibrio cholerae has two chromosomes and Burkholderia two or three; such second replicons are often chromids, with plasmid-type replication but core genes. Borrelia and Streptomyces have linear chromosomes with telomeres.']],n?44:88,{d0:1.4,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 function scG2(n){
   let s='';const cx=n?180:320, cy=n?118:124, R=n?82:96;
   s+=G('a-fade',0,`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${CHR}" stroke-width="3"/>`);
-  s+=G('a-fade',.3,`<circle cx="${cx}" cy="${cy-R}" r="6" fill="${METC}" stroke="${INK}"/>`+Tc(cx,cy-R-16,'oriC','#3A2E22',11,'mono mid','600')
-    +`<circle cx="${cx}" cy="${cy+R}" r="6" fill="${CLOUD}" stroke="${INK}"/>`+Tc(cx,cy+R+22,'ter','#3A2E22',11,'mono mid','600'));
-  /* replichores */
+  s+=G('a-fade',.3,`<circle cx="${cx}" cy="${cy-R}" r="6" fill="${METC}" stroke="${INK}"/>`+Tc(cx,cy-R-16,IT('oriC'),'#3A2E22',11,'mono mid','600')
+    +`<circle cx="${cx}" cy="${cy+R}" r="6" fill="${CLOUD}" stroke="${INK}"/>`+Tc(cx,cy+R+22,IT('ter')+', '+IT('dif'),'#3A2E22',11,'mono mid','600'));
+  /* replichores: two neutral colours, blue (right) and teal (left) */
   s+=G('a-fade',.6,`<path d="M${cx} ${cy-R} A${R} ${R} 0 0 1 ${cx} ${cy+R}" fill="none" stroke="${CORE}" stroke-width="7" opacity=".4"/>`
-    +`<path d="M${cx} ${cy-R} A${R} ${R} 0 0 0 ${cx} ${cy+R}" fill="none" stroke="${PHG}" stroke-width="7" opacity=".4"/>`
+    +`<path d="M${cx} ${cy-R} A${R} ${R} 0 0 0 ${cx} ${cy+R}" fill="none" stroke="${INTC}" stroke-width="7" opacity=".4"/>`
     +Tc(cx+R+(n?6:10),cy,n?'right':'right replichore','#2F5276',10,'mono start','600')
-    +Tc(cx-R-(n?6:10),cy,n?'left':'left replichore','#A4473A',10,'mono end','600'));
+    +Tc(cx-R-(n?6:10),cy,n?'left':'left replichore','#2E7D78',10,'mono end','600'));
   /* co-oriented genes: arrows on each replichore point away from oriC, towards ter */
   const gArc=(deg,dir,col)=>{const r0=R-12, a0=(deg-dir*7)*Math.PI/180, a1=(deg+dir*7)*Math.PI/180;
     const P=a=>[cx+r0*Math.sin(a),cy-r0*Math.cos(a)], p0=P(a0), p1=P(a1), tx=dir*Math.cos(a1), ty=dir*Math.sin(a1), nx=-ty, ny=tx;
     return `<path d="M${FX(p0[0])} ${FX(p0[1])} A${r0} ${r0} 0 0 ${dir>0?1:0} ${FX(p1[0])} ${FX(p1[1])}" stroke="${col}" stroke-width="3" fill="none"/>`
       +`<path d="M${FX(p1[0]+tx*6)} ${FX(p1[1]+ty*6)} L${FX(p1[0]+nx*4)} ${FX(p1[1]+ny*4)} L${FX(p1[0]-nx*4)} ${FX(p1[1]-ny*4)} Z" fill="${col}"/>`;};
   s+=G('a-fade',1,[30,60,90,120,150].map(d=>gArc(d,1,CORE)).join(''));
-  s+=G('a-fade',1.3,[30,60,90,120,150].map(d=>gArc(-d,-1,PHG)).join(''));
-  s+=G('a-fade',1.6,Tc(cx,cy-4,'most genes point','#6A5B47',10,'mono mid')+Tc(cx,cy+10,'away from oriC','#6A5B47',10,'mono mid'));
+  s+=G('a-fade',1.3,[30,60,90,120,150].map(d=>gArc(-d,-1,INTC)).join(''));
+  s+=G('a-fade',1.6,T(cx,cy-4,'most genes point','note mid f11')+T(cx,cy+11,'away from '+'oriC','note mid f11'));
   let y=cy+R+(n?46:50);
-  const b=bullets(n?24:30,y,[['Two replichores, one origin','Replication starts at oriC and two forks travel in opposite directions, meeting near ter. The two arms are usually close to equal in length — large inversions that unbalance them are selected against.'],
-   ['Genes point away from the origin','In most bacteria 55 to 75 percent of genes, and almost all essential and highly expressed ones, are transcribed in the same direction as the replication fork travels. Head-on collisions between the replisome and RNA polymerase stall forks and cause breaks, so co-orientation is actively maintained.'],
-   ['Dosage follows position','During fast growth there are several replication forks at once, so sequence near the origin is present in more copies than sequence near ter. Ribosomal RNA operons and other highly expressed genes sit close to oriC, and moving them away measurably slows growth.'],
-   ['And the chromosome is organised in space','Ori and ter occupy defined cellular positions, macrodomains constrain mobility, and the whole structure is compacted by nucleoid-associated proteins and condensin-like SMC complexes rather than by histones.']],n?44:88,{d0:2,gap:24});
+  const b=bullets(n?24:30,y,[['Two replichores, one origin','Replication starts at oriC and two forks travel in opposite directions to meet in the terminus, where E. coli traps them with Tus bound at ter sites and Bacillus subtilis with RTP. Chromosome dimers are resolved at dif by Xer recombinases. The two arms stay close to equal in length: inversions that unbalance them are selected against.'],
+   ['Genes point away from the origin','About 55 percent of E. coli genes and 75 percent of B. subtilis genes lie on the leading strand, and the bias is strongest for essential genes, not simply for highly expressed ones (Rocha and Danchin, 2003). Head-on collisions between the replisome and RNA polymerase stall forks more severely than co-directional ones.'],
+   ['Dosage follows position','During fast growth several rounds of replication overlap, so sequence near the origin is present in more copies than sequence near ter. Ribosomal RNA operons and ribosomal protein genes sit close to oriC; moving the main ribosomal protein locus of Vibrio cholerae away from the origin slowed growth (2015). The same origin-to-terminus gradient in read depth reports growth rate in a metagenome.'],
+   ['And the chromosome is organised in space','In B. subtilis and in the pneumococcus, ParB bound at parS sites near the origin recruits SMC condensin; in B. subtilis this zips the two arms together. E. coli uses MukBEF instead, and MatP bound at matS sites organises its Ter macrodomain. Nucleoid-associated proteins, not histones, do the local compaction.']],n?44:88,{d0:2,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 function scG3(n){
-  const P=n?xyPlot(48,46,278,130,[0,100],[-1.1,1.1],{xlab:'position on the chromosome (%)',ylab:'cumulative GC skew',xdy:24,ydx:16})
-          :xyPlot(70,52,300,150,[0,100],[-1.1,1.1],{xlab:'position on the chromosome (%)',ylab:'cumulative GC skew',xdy:24,ydx:18});
-  let s=G('a-fade',0,P.s+`<path d="M${P.px(0)} ${FX(P.py(0))} H${FX(P.px(100))}" stroke="${AXC}" stroke-width=".8" opacity=".5" stroke-dasharray="4 3"/>`);
+  const P=n?xyPlot(48,46,278,130,[0,100],[-1.1,1.1],{xlab:'position on the chromosome (%)',ylab:'cumulative GC skew',xdy:32,ydx:16})
+          :xyPlot(70,52,300,150,[0,100],[-1.1,1.1],{xlab:'position on the chromosome (%)',ylab:'cumulative GC skew',xdy:32,ydx:18});
+  let s=G('a-fade',0,P.s+xyTicks(P,[0,25,50,75,100])+`<path d="M${P.px(0)} ${FX(P.py(0))} H${FX(P.px(100))}" stroke="${AXC}" stroke-width=".8" opacity=".5" stroke-dasharray="4 3"/>`);
   const skew=t=>t<52?t/52:1-(t-52)/48;
   s+=G('a-fade',.5,xyCurve(P,skew,{col:CORE,n:160}));
   s+=G('a-fade',1,`<circle cx="${FX(P.px(0))}" cy="${FX(P.py(0))}" r="4" fill="${METC}" stroke="${INK}"/>`
     +`<circle cx="${FX(P.px(52))}" cy="${FX(P.py(1))}" r="4" fill="${CLOUD}" stroke="${INK}"/>`
     +`<circle cx="${FX(P.px(100))}" cy="${FX(P.py(0))}" r="4" fill="${METC}" stroke="${INK}"/>`
-    +Tc(FX(P.px(0)+8),FX(P.py(0)+18),'oriC','#3A2E22',10,'mono start','600')+Tc(FX(P.px(100)-8),FX(P.py(0)+18),'oriC','#3A2E22',10,'mono end','600')
-    +Tc(FX(P.px(52)),P.py(1)-10,'ter','#3A2E22',10,'mono mid','600'));
-  let y=P.y+P.h+(n?52:56);
-  const b=bullets(n?24:30,y,[['What is being counted','Along each strand, count G and C in a sliding window and plot (G − C)/(G + C). The leading strand is enriched in G and depleted in C; the lagging strand is the reverse. Plotting the running total from the origin gives a single peak: the minimum marks the origin and the maximum the terminus.'],
+    +Tc(FX(P.px(0)+8),FX(P.py(0)+18),IT('oriC'),'#3A2E22',10,'mono start','600')+Tc(FX(P.px(100)-8),FX(P.py(0)+18),IT('oriC'),'#3A2E22',10,'mono end','600')
+    +Tc(FX(P.px(52)),P.py(1)-10,IT('ter'),'#3A2E22',10,'mono mid','600'));
+  if(!n)s+=G('a-fade',1.3,T(400,96,'leading strand: G > C','note start f12')+T(400,116,'lagging strand: C > G','note start f12')+T(400,146,'minimum = origin','note start f12')+T(400,166,'maximum = terminus','note start f12'));
+  let y=P.y+P.h+(n?60:64);
+  const b=bullets(n?24:30,y,[['What is being counted','Along one strand, count G and C in sliding windows and compute (G − C)/(G + C) (Lobry, 1996). The leading strand is enriched in G and depleted in C; the lagging strand is the reverse. The running total from the origin (Grigoriev, 1998) gives a single peak: the minimum marks the origin and the maximum the terminus.'],
    ['Why the strands differ','Cytosine deaminates to uracil far faster in single-stranded DNA, and the parental strand that templates lagging-strand synthesis stays single-stranded longest. It loses C, so the strand with leading-strand orientation ends up G-rich. Different mutational exposure, not different function, writes the skew.'],
-   ['Reading it as a diagnostic','A single clean peak means the assembly and the replication structure are both intact. Extra reversals mark recent inversions or a misassembly; a flat region often marks a recently acquired island that has not yet acquired the host’s skew.'],
-   ['It also locates the origin without an experiment','For a newly sequenced genome the minimum of the cumulative skew is usually the first and best estimate of oriC, and the maximum of ter — which is how origins are annotated in most draft genomes.']],n?44:88,{d0:1.6,gap:24});
+   ['Reading it as a diagnostic','A single clean peak means that the assembly and the replication structure are both intact. Extra reversals mark recent inversions or a misassembly; a flat stretch often marks a recently acquired island that has not yet taken on the host’s skew.'],
+   ['It locates the origin without an experiment','For a new genome the minimum of the cumulative skew, checked against clusters of DnaA boxes and the position of dnaA, is the usual first estimate of oriC, and the maximum of ter. Read depth from a growing culture gives the same answer independently, because the origin is the most deeply covered point.']],n?44:88,{d0:1.6,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 function scG4(n){
   let s='';const y=n?50:56;
-  const bars=[['ribosomal proteins',0.72,CORE],['glycolytic enzymes',0.62,CORE],['average gene',0.42,SHELL],['regulators',0.36,CLOUD],['recently acquired genes',0.28,PHG]];
+  const bars=[['ribosomal proteins',0.72,CORE],['glycolytic enzymes',0.62,CORE],['average gene',0.42,SHELL],['regulators',0.36,CLOUD],['recently acquired genes',0.28,CLOUD]];
   s+=G('a-fade',0,T(n?16:24,28,'Codon adaptation index, by gene class','cname start f14'));
   s+=G('a-fade',.3,barRow(n?16:24,y+8,n?118:250,bars.map(b=>[b[0],b[1],b[2],b[1].toFixed(2)]),.8,{bx:n?182:260,rh:n?28:28,fs:n?'f11':'f12'}));
-  let yy=y+8+bars.length*28+(n?14:18);
-  const b=bullets(n?24:30,yy,[['Synonymous codons are not used equally','The genetic code is redundant, and in every genome some synonymous codons are preferred. In highly expressed genes the bias is strong and matches the abundant tRNAs; in the rest of the genome it is weak and reflects mutational pressure instead.'],
-   ['Translational selection, where growth is fast','Species that grow quickly — E. coli, Bacillus subtilis — show strong codon bias in ribosomal protein and glycolytic genes, with multiple rRNA operons and large tRNA sets to match. Slow-growing species such as Mycobacterium tuberculosis show little of this translational bias, because selection on translation speed is too weak relative to drift.'],
-   ['Which makes codon usage a detector of imported DNA','A gene whose composition and codon usage differ sharply from the rest of the genome is a candidate recent acquisition. The signal fades over time as the new sequence accumulates mutations under the host’s own biases — a process called amelioration — so it finds recent transfers and misses old ones.'],
-   ['And a practical lever','Expression of a heterologous gene often fails for codon reasons: rare codons, especially in runs near the 5′ end, stall ribosomes. Codon optimisation or a tRNA-supplementing host usually fixes it — and over-optimising can cause misfolding by removing the pauses the protein needed.']],n?44:88,{d0:1.4,gap:24});
+  let yy=y+8+bars.length*28;
+  s+=G('a-fade',.9,T(n?16:24,yy,'illustrative values for a fast-growing species such as '+'E. coli','note start f11'));
+  yy+=n?30:34;
+  const b=bullets(n?24:30,yy,[['Synonymous codons are not used equally','The genetic code is redundant, and every genome prefers some synonymous codons. The codon adaptation index (Sharp and Li, 1987) scores a gene against the usage of the most highly expressed genes: a high value means the codons match the abundant tRNAs, a low value means usage follows mutational pressure instead.'],
+   ['Translational selection, where growth is fast','E. coli and Bacillus subtilis show strong bias in ribosomal protein and glycolytic genes, with many rRNA operons and large tRNA sets to match. In a survey of 80 species, about 30 percent showed no detectable selection on codon usage, and its strength rose with the numbers of rRNA operons and tRNA genes (2005). Slow growers such as Mycobacterium tuberculosis show little of it.'],
+   ['Which makes codon usage a detector of imported DNA','A gene whose composition and codon usage differ sharply from the rest of the genome is a candidate recent acquisition. The signal fades as the sequence mutates under the host’s own biases, a process called amelioration (Lawrence and Ochman, 1997), so it finds recent transfers and misses old ones.'],
+   ['The start of a gene is special','Rare codons are enriched in the first 30 to 50 codons. In E. coli the main effect is on mRNA structure, not decoding speed: among 154 synonymous GFP genes, folding near the ribosome-binding site explained more than half of a 250-fold range in expression and codon bias did not (2009), and N-terminal rare codons raise expression by reducing that structure (2013).']],n?44:88,{d0:1.4,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 /* ===================== Part II · the pangenome ===================== */
 function scG5(n){
-  let s='';const cx=n?180:320, cy=n?112:118;
-  const R=n?92:108;
+  let s='';const cx=n?180:150, cy=n?112:122;
+  const R=n?92:100;
   s+=G('a-fade',0,`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${CLOUD}" fill-opacity=".35" stroke="${CLOUD}" stroke-width="1.6"/>`);
   s+=G('a-fade',.4,`<circle cx="${cx}" cy="${cy}" r="${R*.68}" fill="${SHELL}" fill-opacity=".45" stroke="${SHELL}" stroke-width="1.6"/>`);
   s+=G('a-fade',.8,`<circle cx="${cx}" cy="${cy}" r="${R*.36}" fill="${CORE}" fill-opacity=".55" stroke="${CORE}" stroke-width="1.6"/>`);
   s+=G('a-fade',1.2,Tc(cx,cy+4,'core','#F3EDE0',12,'mono mid','600')
     +Tc(cx,cy-R*.52,'shell','#2F5276',11,'mono mid','600')
     +Tc(cx,cy-R*.84,'cloud','#5A4632',11,'mono mid','600'));
-  const labs=[['core','in essentially every isolate','about 1,100–1,500 in the pneumococcus',CORE],
-   ['shell','in many but not all','a few thousand across the species',SHELL],
-   ['cloud','in one or a few isolates','the long tail, and most of the pangenome',CLOUD]];
-  let y=cy+R+(n?30:34);
+  /* U-shaped frequency distribution of gene families (schematic) */
+  const P=n?xyPlot(58,cy+R+46,266,104,[0,100],[0,1.05],{xlab:'isolates carrying the family (%)',ylab:'gene families',xdy:32,ydx:16})
+          :xyPlot(360,44,230,140,[0,100],[0,1.05],{xlab:'isolates carrying the family (%)',ylab:'gene families',xdy:32,ydx:16});
+  const hb=[1,.34,.17,.11,.08,.07,.07,.09,.15,.6];
+  let h=P.s+xyTicks(P,[0,50,100]);
+  hb.forEach((v,i)=>{const x1=P.px(i*10)+1, x2=P.px(i*10+10)-1, yv=P.py(v), col=i===0?CLOUD:i===9?CORE:SHELL;
+    h+=`<rect x="${FX(x1)}" y="${FX(yv)}" width="${FX(x2-x1)}" height="${FX(P.y+P.h-yv)}" fill="${col}" stroke="${INK}" stroke-width=".6"/>`;});
+  s+=G('a-fade',1.4,h+T(P.x+P.w/2,P.y-10,'U-shaped: rare or universal (schematic)','note mid f11'));
+  const labs=[['core','in at least 99% of isolates (soft core: 95–99%)','about 1,200–1,500 families in the pneumococcus',CORE],
+   ['shell','in 15–95% of isolates','islands and elements that mark lineages',SHELL],
+   ['cloud','in fewer than 15%','the long tail, and most of the families',CLOUD]];
+  let y=n?P.y+P.h+62:cy+R+40;
   if(!n){labs.forEach((l,i)=>{const x=40+i*200;
-    s+=G('a-fade',(1.4+i*.3).toFixed(1),`<rect x="${x}" y="${y-10}" width="12" height="11" rx="2" fill="${l[3]}" stroke="${INK}" stroke-width=".6"/>`
+    s+=G('a-fade',(1.6+i*.3).toFixed(1),`<rect x="${x}" y="${y-10}" width="12" height="11" rx="2" fill="${l[3]}" stroke="${INK}" stroke-width=".6"/>`
       +T(x+18,y,l[0],'cname start f13')+[...wrap(l[1],28),...wrap(l[2],28)].map((m,j)=>T(x+18,y+16+j*14,m,'note start f11')).join(''));});
     y+=22+14*Math.max(...labs.map(l=>wrap(l[1],28).length+wrap(l[2],28).length));}
-  else{labs.forEach((l,i)=>{s+=G('a-fade',(1.4+i*.3).toFixed(1),`<rect x="20" y="${y-10}" width="12" height="11" rx="2" fill="${l[3]}" stroke="${INK}" stroke-width=".6"/>`
-      +T(38,y,l[0],'cname start f13')+T(38,y+15,l[1],'note start f11')+T(38,y+29,l[2],'note start f11'));y+=50;});}
-  const b=bullets(n?24:30,y+6,[['A species is not one genome','Each Streptococcus pneumoniae genome has about 2,000 genes; only about 1,100 to 1,500 are core to the species, and two isolates typically differ in several hundred. The pangenome — every gene found in any isolate — runs to five thousand or more families and keeps growing as more genomes are added.'],
-   ['The thresholds are arbitrary','“Core” is usually defined as present in 95 or 99 percent of isolates, not 100, because annotation errors, assembly gaps and genuine loss make strict universality rare. The number you report depends on the threshold you chose and on how many genomes you sampled.'],
-   ['Most of the accessory genome is rare','The distribution is strongly skewed: a few thousand gene families are present in one or two isolates. These cloud genes are mostly phage, mobile elements and hypothetical proteins, and are the hardest part to interpret.'],
-   ['Clustering choices matter as much as biology','Whether two divergent alleles are one gene family or two depends on the identity threshold in the clustering step. Comparing pangenome sizes between papers without matching those settings is not meaningful.']],n?44:88,{d0:2.2,gap:24});
+  else{labs.forEach((l,i)=>{const L=[...wrap(l[1],50),...wrap(l[2],50)];s+=G('a-fade',(1.6+i*.3).toFixed(1),`<rect x="20" y="${y-10}" width="12" height="11" rx="2" fill="${l[3]}" stroke="${INK}" stroke-width=".6"/>`
+      +T(38,y,l[0],'cname start f13')+L.map((m,j)=>T(38,y+15+j*14,m,'note start f11')).join(''));y+=22+L.length*14;});}
+  const b=bullets(n?24:30,y+6,[['A species is not one genome','The word pan-genome dates from 2005, when eight Streptococcus agalactiae genomes shared a core of about 80 percent of each genome and every further strain was predicted to add new genes (Tettelin and colleagues). Seventeen pneumococcal genomes gave 3,170 gene clusters, of which 1,454 were in every strain (2007); 616 carriage isolates gave 5,442, of which 1,194 were single-copy core (2013).'],
+   ['The thresholds are conventions','“Core” usually means present in 99 or 95 percent of isolates, not 100, because annotation errors, assembly gaps and genuine loss make strict universality rare. The number reported depends on the threshold chosen and on how many genomes were sampled.'],
+   ['Most accessory genes are rare','The distribution is U-shaped: families tend to be nearly universal or very rare. Rare genes are mostly phage, mobile elements and hypothetical proteins. Whether they are neutral passengers or useful is debated; with pseudogenes as a neutral yardstick, a model in which rare accessory genes are all neutral or harmful can be rejected (Douglas and Shapiro, 2024).'],
+   ['Clustering choices matter as much as biology','Whether two divergent alleles are one family or two, and whether paralogues are split, depends on the identity threshold and the use of gene neighbourhood in the clustering step. Comparing pangenome sizes between papers without matching those settings is not meaningful.']],n?44:88,{d0:2.4,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 function scG6(n){
-  const P=n?xyPlot(50,46,276,140,[0,60],[0,6000],{xlab:'genomes sampled',ylab:'gene families',xdy:24,ydx:18})
-          :xyPlot(74,52,300,160,[0,60],[0,6000],{xlab:'genomes sampled',ylab:'gene families found',xdy:24,ydx:20});
-  let s=G('a-fade',0,P.s);
-  s+=G('a-fade',.4,xyCurve(P,t=>t<1?NaN:2000*Math.pow(t,0.25),{col:PHG,n:160}));
-  s+=G('a-fade',.9,xyCurve(P,t=>t<1?NaN:4000+260*(1-Math.exp(-(t-1)/7)),{col:CORE,n:160,dash:'6 4'}));
+  const P=n?xyPlot(72,46,256,140,[0,60],[0,6000],{xlab:'genomes sampled',ylab:'gene families found',xdy:32,ydx:48})
+          :xyPlot(88,52,300,160,[0,60],[0,6000],{xlab:'genomes sampled',ylab:'gene families found',xdy:32,ydx:52});
+  let s=G('a-fade',0,P.s+xyTicks(P,[0,20,40,60],[[0,'0'],[2000,'2,000'],[4000,'4,000'],[6000,'6,000']]));
+  s+=G('a-fade',.4,xyCurve(P,t=>t<1?NaN:2000*Math.pow(t,0.25),{col:CORE,n:160}));
+  s+=G('a-fade',.9,xyCurve(P,t=>t<1?NaN:4000+260*(1-Math.exp(-(t-1)/7)),{col:'#9A9384',n:160,dash:'6 4'}));
   s+=G('a-fade',1.3,xyCurve(P,t=>t<1?NaN:1100+900*Math.exp(-(t-1)/4),{col:INTC,n:160}));
-  s+=G('a-fade',1.6,keyRow(n?22:P.x+6,P.y+P.h+(n?46:48),[['pangenome, open (S. pneumoniae)',PHG],['pangenome, closed (M. tuberculosis)',CORE],['core genome (S. pneumoniae)',INTC]],{rh:16,fs:'f11'}));
-  let y=P.y+P.h+(n?112:114);
-  const b=bullets(n?24:30,y,[['Open or closed','Add genomes one at a time and count the gene families seen so far. If the curve keeps rising, every new isolate brings new genes and the pangenome is open; if it saturates, the species has been sampled and the pangenome is closed.'],
-   ['Heaps’ law','The rising curve is well fitted by a power law: pangenome size grows as N to the power γ, where N is the number of genomes, and γ above zero means open. Equivalently, new genes per added genome fall as N to the power −α, and α below 1 means open. Streptococcus pneumoniae, E. coli and Helicobacter pylori are open; Mycobacterium tuberculosis and Bacillus anthracis are effectively closed.'],
-   ['Openness tracks lifestyle','Species that recombine freely, live in mixed communities and meet many mobile elements have open pangenomes. Recently emerged, host-restricted clones that pass through tight bottlenecks have closed ones. It is a statement about ecology and population history, not about how “advanced” the organism is.'],
-   ['The core curve falls, then flattens','As genomes are added the core shrinks, because any gene missing from any isolate drops out. With relaxed thresholds it stabilises quickly; with a strict definition it keeps eroding, which is another reason to state the threshold.']],n?44:88,{d0:1.8,gap:24});
+  s+=G('a-fade',1.6,keyRow(n?22:P.x+6,P.y+P.h+(n?54:56),[['pangenome, open (S. pneumoniae)',CORE],['pangenome, closed (M. tuberculosis)','#9A9384'],['core genome (S. pneumoniae)',INTC]],{rh:16,fs:'f11'}));
+  if(!n)s+=G('a-fade',1.8,T(420,40,'schematic curves','note start f11')+T(420,68,'open: still rising','note start f12')+T(420,102,'closed: flat after a few genomes','note start f12')+T(420,186,'core: falls, then levels off','note start f12'));
+  let y=P.y+P.h+(n?120:122);
+  const b=bullets(n?24:30,y,[['Open or closed','Add genomes one at a time and count the gene families seen so far. If the curve keeps rising, every new isolate brings new genes and the pangenome is open; if it saturates, it is closed. The core curve does the opposite: it falls and then flattens, and with a strict 100 percent definition it keeps eroding, which is one more reason to state the threshold.'],
+   ['Heaps’ law','New genes per added genome fall as a power law, N to the power −α, where N is the number of genomes (Tettelin and colleagues, 2008). With α at or below 1 the total never saturates and the pangenome is open; above 1 it converges and is closed. Streptococcus pneumoniae, E. coli and Helicobacter pylori are open; Mycobacterium tuberculosis and Bacillus anthracis are effectively closed.'],
+   ['Openness tracks lifestyle and population size','Species that live in mixed communities, exchange DNA freely and have large effective populations have large, fluid pangenomes; recently emerged, host-restricted clones have closed ones. Across species, pangenome size and fluidity rise with effective population size, a pattern that adaptive and neutral models both claim as support (2017–2018).'],
+   ['In the pneumococcus, selection holds accessory genes in place','Each lineage carries its own combination of intermediate-frequency accessory genes. After conjugate vaccination removed vaccine-type strains, population-wide accessory-gene frequencies changed little, and negative frequency-dependent selection on those loci explains which lineages expanded (Corander and colleagues, 2017).']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
@@ -625,14 +644,15 @@ function scG7(n){
   const f=[[.06,.09,PHG,'prophage'],[.22,.07,PLS,'ICE'],[.38,.05,TNC,'IS'],[.50,.10,METC,'island'],[.68,.04,TNC,'IS'],[.78,.08,PHG,'prophage']];
   f.forEach((p,i)=>{s+=G('a-fade',(.4+i*.2).toFixed(2),`<rect x="${FX(x+p[0]*W)}" y="${FX(y-6)}" width="${FX(p[1]*W)}" height="12" fill="${p[2]}" stroke="${INK}" stroke-width=".6"/>`
     +Tc(FX(x+(p[0]+p[1]/2)*W),n&&i%2?y+22:y-14,p[3],'#3A2E22',n?8:9,'mono mid','600'));});
-  const AL=n?wrap('often beside tRNA genes, flanked by direct repeats, and differing in GC content from the rest',42):['often beside tRNA genes, flanked by direct repeats,','and differing in GC content from the rest'];
-  s+=G('a-fade',1.7,AL.map((l,j)=>Tc(x,y+(n?42:26)+j*14,l,'#6A5B47',10,'mono start')).join(''));
-  let yy=y+(n?94:68);
-  const rows=[['Prophages','Integrated temperate phages, often several per genome, together making up a few percent of it. Many are defective. They carry toxins and defence systems, and they are the most variable part of many genomes.'],
-   ['ICEs and plasmids','Large and self-mobile: ICEs integrate, usually beside a tRNA gene, while plasmids replicate on their own. These carry the biggest accessory cargoes, including most transferable resistance.'],
-   ['IS elements','Short, repeated, and the main cause of assembly breaks in short-read data. Their copy number is a good indicator of a genome’s recent history: expansion during host restriction, then loss during reduction.'],
-   ['Genomic islands','A descriptive term for any large block with atypical composition carrying a coherent function — virulence, metabolism, resistance. Detection relies on composition, on phylogenetic distribution, or on both.']];
-  const t=wtable(n,['What is there','Why it matters'],rows,n?[[10,13],[118,38]]:[[24,16],[190,54]],{y0:yy,d0:2});
+  const AL=n?wrap('often beside tRNA genes, flanked by direct repeats, and differing in GC content from the rest',46):['often beside tRNA genes, flanked by direct repeats, and differing in GC content from the rest'];
+  s+=G('a-fade',1.7,AL.map((l,j)=>T(x,y+(n?44:28)+j*15,l,'note start f12')).join(''));
+  let yy=y+(n?96:62);
+  const rows=[['Prophages','Integrated temperate phages, often several per genome and many of them defective. They carry toxins, defence and anti-defence genes, and are among the most variable regions. Phage-inducible chromosomal islands exploit helper phages to spread.'],
+   ['ICEs and plasmids','Self-transmissible by conjugation: ICEs integrate, often beside a tRNA gene, while plasmids replicate on their own. They carry the largest cargoes, including most transferable resistance; in the pneumococcus, Tn916-family elements carry tet(M) and often erm(B).'],
+   ['IS elements and integrons','IS elements are short and repeated, the main cause of contig breaks in short-read assemblies and a common cause of pseudogenes. Integrons capture promoterless gene cassettes and stack them into multi-resistance arrays.'],
+   ['Genomic islands','A descriptive term for a large block of atypical composition with a coherent function: virulence, metabolism, resistance. Insertions are not random: across 80 species, transferred genes were concentrated in about 1 percent of chromosomal regions, the hotspots (2017).'],
+   ['Defence islands','Restriction–modification, CRISPR–Cas and the newer anti-phage systems cluster together, often inside mobile elements. Tools such as geNomad, DefenseFinder and PADLOC find the elements and systems that composition alone misses.']];
+  const t=wtable(n,['What is there','Why it matters'],rows,n?[[10,13],[118,38]]:[[24,18],[200,56]],{y0:yy,d0:2});
   const p=para(n?16:24,t.y+14,'Accessory content is not noise around a real genome; for many questions it is the answer. Virulence, resistance, host range and phage susceptibility are mostly accessory, while the core genome carries the housekeeping functions that are nearly identical between isolates.',n?50:92,'note start f13',17,2.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
@@ -640,8 +660,8 @@ function scG7(n){
 function scG8(n){
   let s='';const y=n?48:54;
   const stages=[['Free-living ancestor','4–6 Mb, few pseudogenes, few IS copies',CORE],
-   ['Newly host-restricted','IS elements expand explosively, rearrangements, many pseudogenes',PHG],
-   ['Reduced','1–2 Mb, pseudogenes removed, IS copies lost again',TNC],
+   ['Newly host-restricted','IS elements multiply, rearrangements, hundreds of pseudogenes',SHELL],
+   ['Reduced','1–2 Mb, pseudogenes deleted, IS copies lost again',SHELL],
    ['Obligate endosymbiont','0.1–0.8 Mb, no mobile elements, few repair genes, AT-rich',CLOUD]];
   const bw=n?300:132;
   if(!n){stages.forEach((st,i)=>{const x=24+i*152;
@@ -655,51 +675,91 @@ function scG8(n){
       +T(150,yy+12,st[0],'cname start f12')
       +L.map((l,j)=>T(20,yy+32+j*14,l,'note start f11')).join(''));
     yy+=32+L.length*14+14;});}
-  const b=bullets(n?24:30,yy,[['Reduction follows a restricted lifestyle','Once a lineage lives only inside a host, genes for functions the host supplies are no longer maintained. They accumulate mutations, become pseudogenes, and are deleted — bacteria have a strong deletion bias, so unused DNA does not linger.'],
-   ['The IS expansion is a transient stage','A small, isolated population means weak selection and strong drift, so mobile elements proliferate before being lost with the regions they disrupt. Finding a genome full of IS copies and pseudogenes — Shigella, Bordetella pertussis, Yersinia pestis — is a sign of recent host restriction.'],
-   ['The end point is remarkable','Some insect endosymbionts are under 200 kb, with no recognisable DNA repair, no mobile elements, and a strong AT bias from unopposed mutation. They are at the boundary between an organism and an organelle.'],
-   ['The same logic runs in reverse for generalists','Soil bacteria with huge genomes live in variable environments where keeping an option is cheaper than losing it. Genome size is an ecological statement.']],n?44:88,{d0:1.8,gap:24});
+  const b=bullets(n?24:30,yy,[['Reduction follows a restricted lifestyle','Once a lineage lives only inside a host, genes for functions the host supplies are no longer maintained. They accumulate mutations, become pseudogenes and are deleted: the deletional bias of bacterial genomes means unused DNA does not linger.'],
+   ['The IS expansion is a transient stage','A small, bottlenecked population means weak selection and strong drift, so mobile elements multiply before being lost with the regions they disrupt. Bordetella pertussis (4.09 Mb) has shed about a megabase relative to its B. bronchiseptica-like ancestor (5.34 Mb), and Mycobacterium leprae (3.27 Mb, against 4.41 Mb for M. tuberculosis) has functional genes in less than half of its genome.'],
+   ['The end point is remarkable','Candidatus Nasuia deltocephalinicola, a leafhopper symbiont, has a genome of 112 kb, and its partner Candidatus Sulcia muelleri one of 190 kb; the two have complementary pathways for the nutrients their host lacks. Such genomes have no mobile elements, little DNA repair and a strong AT bias, and sit at the boundary between organism and organelle.'],
+   ['Small is not always degenerate','Free-living marine bacteria such as Candidatus Pelagibacter ubique are small for the opposite reason: selection in enormous populations trims everything dispensable. The Black Queen hypothesis (2012) adds that a function leaking from neighbours, once it is supplied by the community, is lost adaptively.']],n?44:88,{d0:1.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 /* ===================== Part III · reading genomes ===================== */
 function scG9(n){
-  const rows=[['“This gene is absent”','It may be present and unassembled, present and unannotated, or present as a divergent allele the clustering step put in another family. Check the reads, not the annotation, before claiming a deletion.'],
-   ['“The pangenome is open”','Only for the sampling you did. Add isolates from one new niche and a closed pangenome can open; sample one clonal outbreak and an open one looks closed.'],
+  const W=n?360:640, x1=n?20:40, x2=n?340:600, L=x2-x1;
+  const rep=[.28,.66], rw=.07;
+  const bar=(y,col,a,b)=>`<path d="M${FX(x1+a*L)} ${y} H${FX(x1+b*L)}" stroke="${col}" stroke-width="9" stroke-linecap="butt"/>`;
+  const reps=y=>rep.map(r=>`<rect x="${FX(x1+r*L)}" y="${y-6}" width="${FX(rw*L)}" height="12" fill="${TNC}" stroke="${INK}" stroke-width=".6"/>`).join('');
+  let s=G('a-fade',0,T(x1,26,n?'A chromosome with a repeated element':'One chromosome carrying two copies of a repeat (an IS element or an rRNA operon)','cname start '+(n?'f12':'f13'))
+    +bar(46,'#D6CDB8',0,1)+reps(46));
+  /* short reads: none spans a repeat */
+  let sr='';for(let i=0;i<(n?22:38);i++){const a=i/(n?22:38)+.004, yy=66+(i%3)*6;sr+=`<path d="M${FX(x1+a*L)} ${yy} h${FX(L*Math.min(.04,.998-a))}" stroke="${CHR}" stroke-width="1.6"/>`;}
+  s+=G('a-fade',.5,sr+T(x1,100,'short reads (about 150 bp) cannot bridge the repeat','note start f12'));
+  s+=G('a-fade',.9,bar(118,SHELL,0,rep[0]-.01)+bar(118,SHELL,rep[0]+rw+.01,rep[1]-.01)+bar(118,SHELL,rep[1]+rw+.01,1)
+    +T(x1,140,n?'result: three contigs, repeat collapsed':'result: three contigs; the repeat is collapsed and the gene order is lost','note start f12'));
+  /* long reads span it */
+  const lr=[[0,.42,157],[.2,.62,163],[.36,.8,169],[.55,1,157]];
+  s+=G('a-fade',1.3,lr.map(r=>`<path d="M${FX(x1+r[0]*L)} ${r[2]} H${FX(x1+r[1]*L)}" stroke="${CORE}" stroke-width="1.8"/>`).join('')
+    +T(x1,188,'long reads (10 kb and more) span it','note start f12'));
+  s+=G('a-fade',1.7,bar(206,CORE,0,1)+reps(206)+T(x1,228,'result: one closed replicon','note start f12'));
+  /* pipeline */
+  const steps=[['assemble','Flye, Trycycler, Autocycler; then polish'],['annotate','Bakta, Prokka, PGAP'],['cluster','Panaroo, PPanGGOLiN; ggCaller calls and clusters at once'],['associate','Scoary, pyseer; trees, typing']];
+  let yy;
+  if(!n){const py=266;steps.forEach((st,i)=>{const cxx=92+i*152;
+      s+=G('a-fade',(2+i*.25).toFixed(2),tbox(cxx,py,112,st[0],{fill:CAT_G9[i]})+wrap(st[1],21).map((l,j)=>T(cxx,py+32+j*14,l,'note mid f11')).join('')
+        +(i<3?arw(cxx+60,py,cxx+92,py,{}):''));});
+    yy=py+32+3*14+20;}
+  else{yy=256;steps.forEach((st,i)=>{const Ls=wrap(st[1],30);
+      s+=G('a-fade',(2+i*.25).toFixed(2),tbox(70,yy,100,st[0],{fill:CAT_G9[i]})+Ls.map((l,j)=>T(132,yy-2+j*14-(Ls.length-1)*7+4,l,'note start f11')).join('')
+        +(i<3?arw(70,yy+16,70,yy+30,{}):''));
+      yy+=48;});
+    yy+=4;}
+  const b=bullets(n?24:30,yy,[['Why short reads fragment genomes','An assembler cannot place a repeat longer than its reads, so IS elements, rRNA operons and prophage copies end contigs. The accessory genome is rich in repeats, so it is the part most often broken or lost, and a gene at a contig edge is easily miscalled or split in two.'],
+   ['Long reads close genomes','Nanopore and PacBio HiFi reads span the repeats and return complete chromosomes and plasmids. Current practice is long-read-first: a consensus of several assemblies (Trycycler, or the automated Autocycler of 2025), then polishing, with short reads kept for final repair. R10.4 nanopore data can give near-finished genomes without short-read polishing (2022).'],
+   ['Panaroo: let the population correct the annotation','Panaroo (2020) builds a graph in which nodes are gene clusters and edges join genes adjacent on a contig, then uses that context to merge fragmented genes, discard contamination, collapse diverged families and re-find genes the annotator missed. On 413 M. tuberculosis outbreak genomes at most 9 SNPs apart, other tools reported 2,584 to 3,670 accessory genes, nearly ten times Panaroo’s figure.'],
+   ['ggCaller: call genes on the graph itself','ggCaller (2023) predicts genes directly on a coloured de Bruijn graph of the whole collection, so identical sequence receives the same call and the same start codon in every isolate, and annotation and clustering happen in one pass. It can also be queried for pangenome-wide association studies. Either way, report the identity thresholds used.']],n?44:88,{d0:2.6,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+}
+const CAT_G9=['#A9C4DC','#A9C49A','#E0C88A','#C9A9D6'];
+
+function scG10(n){
+  const rows=[['“This gene is absent”','It may be present and unassembled, present and unannotated, or present as a divergent allele that the clustering step put in another family. Check the reads, not the annotation, before claiming a deletion.'],
+   ['“The pangenome is open”','Only for the sampling you did. Add isolates from one new niche and a closed pangenome can open; sample one clonal outbreak and an open one looks closed. Fragmented assemblies inflate the count as well.'],
    ['“Hypothetical protein”','Between a quarter and a third of any bacterial genome. Some are real and uncharacterised, some are spurious short open reading frames called by the annotation software, and in the cloud genome the proportion of both is highest.'],
-   ['“Core genome phylogeny”','Correct only after recombinant regions are masked. In a species with high r/m an unmasked core alignment produces a confident and wrong tree.'],
-   ['“Reference genome”','One isolate, usually chosen decades ago for convenience, often carrying laboratory-specific mutations. Mapping everything to it hides exactly the accessory content that distinguishes your strains.']];
+   ['“Core genome phylogeny”','Correct only after recombinant regions are detected and masked, for example with Gubbins or ClonalFrameML. In a species with high r/m an unmasked core alignment produces a confident and wrong tree.'],
+   ['“Reference genome”','One isolate, usually chosen decades ago for convenience, often carrying laboratory-specific mutations. Even references change: long-read resequencing of pneumococcal strain D39 revealed inversions that short reads had missed (2018). Mapping everything to one reference hides the accessory content that distinguishes your strains.']];
   const t=wtable(n,['What a result says','What it may actually mean'],rows,n?[[10,15],[134,34]]:[[24,20],[230,48]],{y0:30});
   const p=para(n?16:24,t.y+14,'None of these is a reason to distrust genomics; they are the standard places where a confident sentence hides a methodological choice. Stating the thresholds, the sampling and the assembly quality converts most of these from errors into caveats.',n?50:92,'note start f13',17,1.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 
-function scG10(n){
+function scG11(n){
   let s='';const x=n?18:36, W=n?326:570, y=n?64:70;
   s+=G('a-fade',0,T(n?16:24,28,'The pneumococcal genome, read as core and accessory','cname start '+(n?'f13':'f14')));
   s+=G('a-fade',.2,`<path d="M${x} ${y} h${W}" stroke="#D6CDB8" stroke-width="12" stroke-linecap="round"/>`);
-  const f=[[.10,.06,METC,'cps'],[.30,.04,PHG,'pbp2x'],[.44,.04,PHG,'pbp1a'],[.56,.05,PLS,'Tn916'],[.70,.08,INTC,'prophage'],[.84,.05,TNC,'pilus'] ];
+  /* pbp2x and pbp1a flank the cps locus (dexB ... aliA) */
+  const f=[[.07,.05,CORE,IT('pbp2x')],[.145,.08,METC,IT('cps')],[.25,.05,CORE,IT('pbp1a')],[.47,.06,PLS,'Tn916'],[.64,.08,PHG,'prophage'],[.83,.06,TNC,n?'pilus':'pilus islet']];
   f.forEach((p,i)=>{s+=G('a-fade',(.4+i*.18).toFixed(2),`<rect x="${FX(x+p[0]*W)}" y="${FX(y-6)}" width="${FX(p[1]*W)}" height="12" fill="${p[2]}" stroke="${INK}" stroke-width=".6"/>`
     +Tc(FX(x+(p[0]+p[1]/2)*W),(n&&i%2)?y+24:y-14,p[3],'#3A2E22',12,'mono mid','600'));});
-  s+=G('a-fade',1.6,T(x,y+(n?44:28),n?'schematic; red: core genes, mosaic alleles':'schematic, not to scale; red: core genes with mosaic alleles; others accessory or variable','note start f12'));
+  s+=G('a-fade',1.6,T(x,y+(n?44:28),n?'schematic; blue: core genes, mosaic alleles':'schematic, not to scale; blue: core genes with mosaic alleles; the others are accessory or variable','note start f12'));
   let yy=y+(n?66:52);
-  const b=bullets(n?24:30,yy,[['The capsule locus is accessory in the sense that matters','Every pneumococcus has a cps locus between dexB and aliA, but which one it carries defines the serotype, and it is exchanged by recombination. Capsule switching changes the vaccine target without changing the lineage, and it was detected in surveillance precisely because core-genome typing and serotyping disagreed.'],
-   ['Resistance is in the core, but mosaic','The penicillin-binding protein genes are core genes present in every isolate. Resistance comes from replacing blocks within them using DNA from commensal streptococci, so the gene is core and the allele is accessory — which is why gene presence and absence analysis misses β-lactam resistance entirely.'],
-   ['Lineages and the accessory genome','Global Pneumococcal Sequence Clusters are defined on the core genome, but what distinguishes them clinically — capsule, resistance elements, prophages, pilus islets — is largely accessory. Both views are needed: the lineage says where a strain came from, the accessory content says what it will do.'],
-   ['Vaccine escape is a pangenome phenomenon','After conjugate vaccines, the surviving population was assembled from the same lineages carrying different capsules and more resistance elements. Serotype replacement is the accessory genome being reshuffled under selection, which is only visible if accessory content is analysed.']],n?44:88,{d0:1.6,gap:24});
+  const b=bullets(n?24:30,yy,[['The capsule locus: fixed address, variable content','Every encapsulated pneumococcus carries cps between dexB and aliA, but which of more than 100 serotype loci sits there differs, and whole loci are exchanged by transformation. Capsule switching changes the vaccine target without changing the lineage: ten switches were reconstructed within the PMEN1 lineage alone (2011).'],
+   ['Resistance is in the core, but mosaic','The penicillin-binding protein genes are present in every isolate. Resistance comes from replacing blocks within them with DNA from commensal streptococci, so gene presence and absence analysis misses it entirely, while the sequence types of the PBP transpeptidase domains predict β-lactam MICs (2016). Because pbp2x and pbp1a flank cps, a single recombination can change serotype and penicillin susceptibility together.'],
+   ['Lineages and the accessory genome','Global Pneumococcal Sequence Clusters are defined from core and accessory distances together: 20,027 genomes fell into 621 GPSCs (2019). What distinguishes them clinically (capsule, resistance elements, prophages, pilus islets) is largely accessory. The lineage says where a strain came from; the accessory content says what it will do.'],
+   ['Vaccine escape is a pangenome phenomenon','After the 7-valent conjugate vaccine the population was rebuilt mainly from genotypes already present, carrying non-vaccine capsules (2013). A genotype previously seen only with serotype 4 reappeared in the United States with a 19A capsule, a vaccine-escape recombinant (2007). Serotype replacement is the accessory genome being reshuffled under selection.']],n?44:88,{d0:1.6,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 const GENQ=[
  {q:'A 40 kb stretch has markedly lower GC content than the rest of the chromosome, sits beside a tRNA gene, and is flanked by 18 bp direct repeats.',a:'A recently acquired genomic island',t:'All three signals point the same way: atypical composition, integration at a tRNA locus, and the direct repeats left by site-specific integration. Look for an integrase at one end to tell an ICE or prophage from a passively acquired island.'},
- {q:'The cumulative GC skew plot has four turning points instead of two.',a:'An inversion, or a misassembly',t:'A correct chromosome gives one minimum at the origin and one maximum at the terminus. Extra reversals mean a segment is in the wrong orientation — either genuinely, by inversion between inverted repeats, or because the assembler placed it wrongly across a repeat.'},
- {q:'A gene is present in 94 percent of isolates and the paper calls it accessory; another paper calls the same gene core.',a:'A threshold difference, not a biological one',t:'Core is conventionally defined at 95 or 99 percent presence. A gene at 94 percent sits exactly where the two conventions disagree. Always report the threshold, and prefer showing the presence distribution over a binary label.'},
+ {q:'The cumulative GC skew plot has four turning points instead of two.',a:'An inversion, or a misassembly',t:'A correct chromosome gives one minimum at the origin and one maximum at the terminus. Extra reversals mean a segment is in the wrong orientation: either genuinely, by inversion between inverted repeats, or because the assembler placed it wrongly across a repeat. A long-read assembly settles which.'},
+ {q:'A gene is present in 94 percent of isolates and the paper calls it accessory; another paper calls the same gene core.',a:'A threshold difference, not a biological one',t:'Core is conventionally defined at 95 or 99 percent presence. A gene at 94 percent sits exactly where the conventions disagree. Always report the threshold, and prefer showing the presence distribution over a binary label.'},
  {q:'A genome contains 230 copies of IS elements and about 1,100 pseudogenes.',a:'Recent host restriction',t:'This is the signature of a lineage that has recently become dependent on a host and passed through severe bottlenecks: drift allows mobile elements to expand and lets genes decay before they are deleted. Bordetella pertussis, Shigella and Yersinia pestis look like this; Mycobacterium leprae, with over a thousand pseudogenes but few IS copies, is further along.'},
  {q:'The core-genome tree is strongly supported, but the branch lengths differ wildly between genes.',a:'Unmasked recombination',t:'Imported patches carry divergent sequence and inflate branch lengths locally. Detect and mask recombinant regions before building the tree, or the support values measure the consistency of the recombination, not of the descent.'},
- {q:'Rare codons are concentrated in the first thirty codons of several highly expressed genes.',a:'Probably functional, not a defect',t:'Slow translation at the start of a message reduces ribosome traffic jams and helps folding. Optimising these codons away can lower yield or produce misfolded protein — a reason to be cautious with wholesale codon optimisation.'},
+ {q:'Rare codons are concentrated in the first thirty codons of several highly expressed genes.',a:'Probably functional, not a defect',t:'Rare codons near the start are enriched in most genomes. In E. coli they raise expression mainly by reducing mRNA structure around the start site, which helps initiation; a slow ramp that spaces ribosomes apart is the other proposed benefit. Optimising these codons away can lower yield.'},
  {q:'An essential, highly expressed operon has been moved experimentally from near oriC to near ter, and the strain grows more slowly.',a:'Gene dosage and orientation',t:'During fast growth, sequence near the origin is present in more copies than sequence near the terminus, and essential genes are usually co-oriented with the fork. Moving an operon lowers its copy number, and if it lands head-on to the fork it also adds collisions; the growth cost is measurable.'},
- {q:'Two isolates have 99.9 percent average nucleotide identity across the core, but one causes invasive disease and the other does not.',a:'The difference is accessory',t:'Near-identical core genomes tell you the isolates are close relatives, not that they behave alike. Capsule, prophages, resistance elements and surface protein alleles are where to look, and gene presence and absence analysis is the right tool.'}];
+ {q:'Two isolates have 99.9 percent average nucleotide identity across the core, but one causes invasive disease and the other does not.',a:'The difference is accessory',t:'Near-identical core genomes tell you the isolates are close relatives, not that they behave alike. Capsule, prophages, resistance elements and surface protein alleles are where to look, and gene presence and absence analysis is the right tool.'},
+ {q:'A pangenome built from short-read assemblies of 400 isolates from one clonal outbreak reports 3,000 accessory genes.',a:'Annotation and assembly artefact until shown otherwise',t:'Isolates a handful of SNPs apart cannot differ by thousands of genes. Fragmented assemblies split genes at contig ends, and gene callers make different calls on identical sequence. Re-run with a graph-based method such as Panaroo or ggCaller, check whether the “accessory” genes sit at contig edges, and compare against a few closed long-read genomes.'},
+ {q:'A resistance gene is “absent” from the assembly of one isolate, yet reads from that isolate map across the whole gene.',a:'An assembly dropout, not a deletion',t:'The gene probably lies in a repeat or on a multicopy plasmid whose contig was broken or filtered out. Reads are the primary evidence: when an assembly and the reads disagree, call presence from mapping or k-mers, and expect a long-read assembly to place the gene.'}];
 let gSel=0;
-function scG11(n){
+function scG12(n){
   const q=GENQ[gSel];let s='',y=34;
   const Q=wrap(q.q,n?36:60);
   s+=G('a-fade',0,Q.map((l,i)=>T(n?16:24,y+i*22,l,'cname start')).join(''));y+=Q.length*22+14;
@@ -721,17 +781,18 @@ function scG11(n){
 
 const NAR='Narrator';
 const S=[
- {p:1,title:'What a bacterial genome looks like',draw:scG1,text:"Bacterial genomes run from under a megabase to more than thirteen, and coding density stays near ninety percent throughout, so size is essentially gene content. A larger genome means more transport, more regulation and more metabolism — and the requirement for regulation is thought to set the upper limit."},
- {p:1,title:'Replichores and orientation',draw:scG2,text:"Replication starts at a single origin and runs in both directions, and that fact organises the chromosome. Genes point away from the origin, essential and highly expressed genes sit close to it where copy number is highest during fast growth, and the two arms stay close to equal in length."},
- {p:1,title:'GC skew',draw:scG3,text:"The leading and lagging strands are exposed to different mutational pressures, so they differ in G and C content. Plot the running total of that difference and you get a curve whose minimum and maximum are the origin and the terminus — a free estimate of replication structure, and a sensitive detector of inversions and misassemblies."},
- {p:1,title:'Codon usage',draw:scG4,text:"Synonymous codons are not used equally. In fast-growing species, highly expressed genes use the codons matching the abundant tRNAs, while the rest of the genome follows mutational pressure. That makes composition a detector of recently imported DNA — and it explains why heterologous expression so often fails for reasons that have nothing to do with the protein."},
- {p:2,title:'Core, shell and cloud',draw:scG5,text:"A bacterial species is not a genome but a distribution. Some genes are in every isolate, some in many, and a long tail appear in one or two. For Streptococcus pneumoniae the core is roughly 1,100 to 1,500 genes and the pangenome several thousand — with both numbers depending on thresholds that should always be stated."},
- {p:2,title:'Open and closed pangenomes',draw:scG6,text:"Add genomes one at a time and count the gene families seen. If the curve keeps rising, every new isolate brings something new and the pangenome is open; if it saturates, it is closed. Openness reflects ecology and population history — free recombination and mixed communities against host restriction and bottlenecks."},
- {p:2,title:'Where the accessory genome lives',draw:scG7,text:"Accessory content is not scattered evenly. It sits in prophages, ICEs, plasmids, IS elements and genomic islands; integrated elements are often beside tRNA genes, flanked by direct repeats, and differing in composition from the rest. For questions about virulence, resistance and host range, this is the part of the genome that matters."},
- {p:2,title:'Genome reduction',draw:scG8,text:"Lineages that become restricted to a host follow a recognisable trajectory: mobile elements expand, genes decay into pseudogenes, and both are then deleted, leaving a small, AT-rich genome with no repair systems and no mobile elements. Finding a genome mid-way through this process dates a lifestyle change."},
- {p:3,title:'Five sentences to distrust',draw:scG9,text:"Most genomic claims hide a methodological choice. A gene called absent may be unassembled; an open pangenome may reflect the sampling; a core-genome tree is only valid once recombination is masked. The remedy is not scepticism about genomics but stating the thresholds, the sampling and the assembly quality."},
- {p:3,title:'A worked example',draw:scG10,text:"In the pneumococcus the distinction between core and accessory cuts across the clinically important loci. The capsule locus is universal but its content defines the serotype and is exchanged by recombination; the penicillin-binding proteins are core genes with mosaic alleles. Neither can be understood by presence-and-absence analysis alone."},
- {p:3,title:'Reading a feature',chips:'gen',draw:scG11,text:"Most features of a genome have a small number of plausible explanations, and the distinguishing evidence is usually already in the data. Pick an observation to see what it most likely means and what would confirm it."}];
+ {p:1,title:'What a bacterial genome looks like',draw:scG1,text:"Complete bacterial genomes run from about a tenth of a megabase to sixteen, and coding density stays near ninety percent throughout, so size is essentially gene content. A larger genome means more transport, more metabolism and disproportionately more regulation; a small one is the product either of drift in a host or of streamlining in a vast free-living population."},
+ {p:1,title:'Replichores and orientation',draw:scG2,text:"Replication starts at a single origin and runs in both directions, and that fact organises the chromosome. Genes, and essential genes above all, point away from the origin; highly expressed genes sit close to it, where copy number is highest during fast growth; and the two arms stay close to equal in length."},
+ {p:1,title:'GC skew',draw:scG3,text:"The leading and lagging strands are exposed to different mutational pressures, so they differ in G and C content. Plot the running total of that difference and you get a curve whose minimum and maximum are the origin and the terminus: a free estimate of replication structure, and a sensitive detector of inversions and misassemblies."},
+ {p:1,title:'Codon usage',draw:scG4,text:"Synonymous codons are not used equally. In fast-growing species, highly expressed genes use the codons matching the abundant tRNAs, while the rest of the genome follows mutational pressure. That makes composition a detector of recently imported DNA. At the start of a gene the rules differ: there, codon choice matters mainly through the structure of the mRNA."},
+ {p:2,title:'Core, shell and cloud',draw:scG5,text:"A bacterial species is not a genome but a distribution. Some genes are in every isolate, some in many, and a long tail appear in one or two, which gives the U-shaped histogram on the plate. For Streptococcus pneumoniae the core is roughly 1,200 to 1,500 gene families and the pangenome several thousand, with both numbers depending on thresholds that should always be stated."},
+ {p:2,title:'Open and closed pangenomes',draw:scG6,text:"Add genomes one at a time and count the gene families seen. If the curve keeps rising, every new isolate brings something new and the pangenome is open; if it saturates, it is closed. Openness reflects ecology, gene flow and effective population size, and in the pneumococcus selection keeps accessory genes near characteristic frequencies even after vaccination."},
+ {p:2,title:'Where the accessory genome lives',draw:scG7,text:"Accessory content is not scattered evenly. It sits in prophages, ICEs, plasmids, IS elements, integrons and genomic islands, concentrated in a small number of hotspots; integrated elements are often beside tRNA genes, flanked by direct repeats, and different in composition from the rest. For questions about virulence, resistance and host range, this is the part of the genome that matters."},
+ {p:2,title:'Genome reduction',draw:scG8,text:"Lineages that become restricted to a host follow a recognisable trajectory: mobile elements expand, genes decay into pseudogenes, and both are then deleted, leaving a small, AT-rich genome with little repair and no mobile elements. Finding a genome mid-way through this process dates a lifestyle change. Streamlined free-living bacteria reach small genomes by the opposite route."},
+ {p:3,title:'From reads to a pangenome',draw:scG9,text:"Every statement about gene content rests on an assembly and an annotation. Short reads cannot bridge repeats, so they break the genome exactly where the accessory elements are; long reads span them and close the chromosome. Graph-based tools such as Panaroo and ggCaller then use the whole collection to correct the errors that remain."},
+ {p:3,title:'Five sentences to distrust',draw:scG10,text:"Most genomic claims hide a methodological choice. A gene called absent may be unassembled; an open pangenome may reflect the sampling or the assemblies; a core-genome tree is only valid once recombination is masked. The remedy is not scepticism about genomics but stating the thresholds, the sampling and the assembly quality."},
+ {p:3,title:'A worked example',draw:scG11,text:"In the pneumococcus the distinction between core and accessory cuts across the clinically important loci. The capsule locus has a fixed address but its content defines the serotype and is exchanged by recombination; the penicillin-binding proteins beside it are core genes with mosaic alleles. Neither can be understood by presence-and-absence analysis alone."},
+ {p:3,title:'Reading a feature',chips:'gen',draw:scG12,text:"Most features of a genome have a small number of plausible explanations, and the distinguishing evidence is usually already in the data. Pick an observation to see what it most likely means and what would confirm it."}];
 const CHIPS={gen:{list:GENQ.map((q,i)=>String(i+1)),get:()=>gSel,set:k=>gSel=k}};
 /* cover: written by tools/covers.py */
 const COVER={"src": "cover.webp", "w": 868, "h": 560};
