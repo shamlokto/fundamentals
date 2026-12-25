@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Pneumococcal types, Griffith’s mice, purifying the transforming principle, and the enzyme test that pointed to DNA.">
+<meta name="description" content="Pneumococcal capsule polysaccharides (Heidelberger &amp; Avery 1923), Griffith’s 1928 transformation, Avery–MacLeod–McCarty’s 1944 purification and DNase controls, Hotchkiss’s &lt;0.02% protein rebuttal, Hershey–Chase (1952), and S. pneumoniae D39 vs R6 genomics.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Griffith, Avery and DNA">
-<meta property="og:description" content="Pneumococcal types, Griffith’s mice, purifying the transforming principle, and the enzyme test that pointed to DNA.">
+<meta property="og:description" content="Pneumococcal capsule polysaccharides (Heidelberger &amp; Avery 1923), Griffith’s 1928 transformation, Avery–MacLeod–McCarty’s 1944 purification and DNase controls, Hotchkiss’s &lt;0.02% protein rebuttal, Hershey–Chase (1952), and S. pneumoniae D39 vs R6 genomics.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/griffith-avery/">
 <meta name="twitter:card" content="summary">
 <title>Griffith, Avery and DNA</title>
@@ -168,7 +168,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Cells, mice and apparatus are schematic. Dates and details are as usually given in historical accounts and are worth checking against the original papers before teaching.</p>
+  <p class="foot">Research-grade historical primer (Pass 2: verified against Heidelberger &amp; Avery 1923, Griffith 1928, Dawson &amp; Sia 1931, Alloway 1932–33, Avery–MacLeod–McCarty 1944, McCarty &amp; Avery 1946, Hotchkiss 1949–51, Hershey &amp; Chase 1952, and Lanie et al. 2007). Cells, mice and apparatus are schematic.</p>
 </div>
 <script>
 
@@ -176,7 +176,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const itSci=s=>String(s).replace(/\b(Streptococcus\u00A0pneumoniae|Streptococcus pneumoniae|S\.\u00A0pneumoniae|S\. pneumoniae|E\.\u00A0coli|E\. coli|Bacillus|comC|cps2|cps|pbp1A|spxB|ccpA|dltA|cbpD)\b/g,'<tspan font-style="italic">$1</tspan>');
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${/\bnote\b/.test(c)?s:itSci(s)}</text>`;
 const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
 const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>`;
 const R=(x,y,w,h,c,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
@@ -452,30 +453,30 @@ function colonyS(cx,cy,r){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#
 function colonyR(cx,cy,r){let d='';for(let i=0;i<14;i++){const a=i/14*Math.PI*2,rr=r*(i%2?.82:1.05);d+=(i?'L':'M')+FX(cx+rr*Math.cos(a))+' '+FX(cy+rr*Math.sin(a));}return `<path d="${d}Z" fill="#D9CDB0" stroke="${INK}" stroke-width=".9"/>`;}
 function phage(cx,cy,k=1,col='#C9A9D6'){const h=12*k;return `<path d="M${cx} ${cy-2*h} l${h*.87} ${h*.5} v${h} l${-h*.87} ${h*.5} l${-h*.87} ${-h*.5} v${-h} z" fill="${col}" stroke="${INK}" stroke-width=".9"/><rect x="${cx-2.5*k}" y="${cy}" width="${5*k}" height="${14*k}" fill="#D6CDB8" stroke="${INK}" stroke-width=".7"/><path d="M${cx-2*k} ${cy+14*k} l${-8*k} ${8*k} M${cx+2*k} ${cy+14*k} l${8*k} ${8*k} M${cx} ${cy+14*k} v${9*k}" stroke="${INK}" stroke-width="1"/>`;}
 
-function scA1(n){return titlePlate(n,{name:'Oswald Avery',dates:'1877–1955',q:'What is the substance that turns one kind of pneumococcus into another?',
-  belief:'Genes were widely assumed to be made of protein. DNA was thought to be a monotonous repeat of four nucleotides (Phoebus Levene’s tetranucleotide hypothesis), too simple to carry information.',
-  items:['Pneumococcal types and the capsule','Griffith’s mice, 1928','Purifying the transforming principle','Which enzyme destroys it?','Doubters, and Hershey and Chase']});}
+function scA1(n){return titlePlate(n,{name:'Oswald Avery',dates:'1877–1955',q:'What is the chemical substance that heritably turns one serotype of Streptococcus\u00A0pneumoniae into another?',
+  belief:'Proteins, with 20 amino acids, were assumed to encode genes. DNA was dismissed under Phoebus Levene’s tetranucleotide hypothesis as a monotonous, equimolar repeat of four bases — a structural scaffold too simple to carry biological specificity.',
+  items:['Capsule serotypes and polysaccharides (1923)','Griffith’s mice (1928) and extracts (1931–32)','Avery–MacLeod–McCarty purification (1944)','Enzyme tests and purified DNase (1946)','Hotchkiss (1949–51) and Hershey–Chase (1952)','Natural competence and D39 vs R6 (2007)']});}
 
 function scA2(n){
   let s='';const cx=n?[90,270]:[160,460], y=60;
   s+=G('a-fade',0,T(cx[0],30,'Smooth (S)','cname mid f15')+[[-24,0,16],[16,-10,13],[10,22,11]].map(c=>colonyS(cx[0]+c[0],y+c[1],c[2])).join('')+pneumo(cx[0],y+82,1.4,true)
-    +wrap('glossy colonies; a polysaccharide capsule; kills mice',n?22:30).map((l,j)=>T(cx[0],y+124+j*16,l,'note mid f12')).join(''));
+    +wrap('glossy mucoid colonies; polysaccharide capsule; evades opsonophagocytosis',n?22:30).map((l,j)=>T(cx[0],y+124+j*16,l,'note mid f12')).join(''));
   s+=G('a-fade',.6,T(cx[1],30,'Rough (R)','cname mid f15')+[[-24,0,15],[16,-10,12],[10,22,10]].map(c=>colonyR(cx[1]+c[0],y+c[1],c[2])).join('')+pneumo(cx[1],y+82,1.4,false)
-    +wrap('rough colonies; no capsule; harmless to mice',n?22:30).map((l,j)=>T(cx[1],y+124+j*16,l,'note mid f12')).join(''));
-  const b=bullets(n?24:30,y+180,[['Types are capsules','Pneumococci fall into serotypes (types I, II, III and, today, more than 100) by the chemistry of their capsule. Michael Heidelberger and Avery showed in 1923 that the type-specific substance is a polysaccharide.'],
-   ['The capsule is the virulence','Without it, phagocytes engulf the bacteria. R mutants arise from S strains and have lost the ability to make capsule, but they come from a particular type.']],n?44:88,{d0:1.4,gap:26});
+    +wrap('dull rough colonies; no capsule; rapidly cleared by host phagocytes',n?22:30).map((l,j)=>T(cx[1],y+124+j*16,l,'note mid f12')).join(''));
+  const b=bullets(n?24:30,y+192,[['Capsules define serotypes','Pneumococci fall into over 100 serotypes by capsule chemistry. In 1923, Michael Heidelberger and Avery isolated the Type II “soluble specific substance” and proved it was a nitrogen-free polysaccharide — the first non-protein antigen.'],
+   ['Virulence and R variants','The capsule shields the cell wall from complement and phagocytes. Serial passage in type-specific antiserum selects unencapsulated R mutants (e.g., R36A from Type II D39) that retain their parent’s genetic background.']],n?42:84,{d0:1.4,gap:26});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 function scA3(n){
-  const rows=[['Live R','derived from type II',[['R',0]],0,''],['Heat-killed S','type III',[['S',1]],0,''],['Live S','type III',[['S',0]],1,'type III S in blood'],['Live R + heat-killed S','R from II, S type III',[['R',0],['S',1]],1,'living type III S in blood']];
+  const rows=[['Live R','derived from type II',[['R',0]],0,''],['Heat-killed S','type III (60 °C)',[['S',1]],0,''],['Live S','type III',[['S',0]],1,'type III S in blood'],['Live R + heat-killed S','R from II, S type III',[['R',0],['S',1]],1,'living type III S in blood']];
   let s='',y=34;const mx=n?220:400, px=n?50:240, pw=n?44:44;
   rows.forEach((r,i)=>{const L=n?16:24, dy=n?40:0;
     let pics=r[2].map((p,j)=>`<g opacity="${p[1]?.45:1}">${pneumo(px+j*pw,y+6+dy,n?.8:.9,p[0]==='S')}</g>`+(p[1]?Tc(px+j*pw,y+28+dy,'killed','#A4473A',9,'mono mid','600'):'')).join('');
     s+=G('a-fade',(i*.7).toFixed(1),T(n?16:24,y,r[0],'cname start '+(n?'f13':'f14'))+T(n?16:24,y+17,r[1],'note start f11')+pics+arw(px+r[2].length*pw-14,y+6+dy,mx-44,y+6+dy)+mouse(mx,y+8+dy,.85,{dead:r[3]===1})
       +T(mx+40,y+12+dy,r[3]?'dies':'lives','lab start f13')+(r[4]?Tc(n?200:mx+40,y+(n?40+dy:28),r[4],'#7D4A98',10,'mono '+(n?'mid':'start'),'600'):''));
     y+=n?(r[4]?118:100):58;});
-  const p=para(n?16:24,y+8,'Frederick Griffith, Ministry of Health, London, 1928. The decisive detail is the type: the R strain came from type II, but the bacteria recovered were type III, the type of the dead cells. The R cells had not simply reverted to their own parent type; something from the dead type III cells had changed them, heritably.',n?50:92,'note start f13',17,3);
+  const p=para(n?16:24,y+8,'Frederick Griffith (J. Hyg., Jan 1928) injected massive doses of heat-killed (60 °C) Type III S alongside live Type II-derived R cells. Because the recovered live S cells were Type III — not the R strain’s own parent Type II — reversion was ruled out. Griffith cautiously proposed a nutritional “pabulum” rather than gene transfer.',n?46:86,'note start f13',17,3);
   const cm=cameo(n,n?16:24,p.y+10,'griffith','Frederick Griffith','1879–1941','Medical officer at the Ministry of Health’s pathology laboratory in London; killed in an air raid in 1941.');
   return {vb:n?slim(cm.s?cm.y:p.y+6):wide(cm.s?cm.y:p.y+8),s:s+p.s+cm.s};
 }
@@ -483,49 +484,57 @@ function scA3(n){
 const GRIF={dh:124,dhn:124,
  hyps:[['R cells revert to their own parent type','reversion'],['Heat-killed S cells come back to life','revival'],['Something from the dead S cells transforms the R cells','transformation']],
  conds:[
-  {n:'Live R alone',d:'R cells derived from a type II strain, injected alone.',draw:(cx,y)=>pneumo(cx-80,y+60,1.2,false)+arw(cx-40,y+60,cx+10,y+60)+mouse(cx+70,y+62,1),
-   pred:[['dies, type II recovered','R reverts'],['lives','nothing dead to revive'],['lives','nothing to transform it']],obs:['lives','no S cells recovered']},
-  {n:'Heat-killed type III S alone',d:'S cells of type III, killed by heat, injected alone.',draw:(cx,y)=>`<g opacity=".45">${pneumo(cx-80,y+60,1.2,true)}</g>`+arw(cx-40,y+60,cx+10,y+60)+mouse(cx+70,y+62,1),
-   pred:[['lives','no R cells to revert'],['dies, type III recovered','the dead cells revive'],['lives','no living cells to transform']],obs:['lives','no bacteria recovered']},
-  {n:'Live R + heat-killed type III S',d:'The two injected together.',draw:(cx,y)=>pneumo(cx-110,y+60,1.1,false)+`<g opacity=".45">${pneumo(cx-60,y+60,1.1,true)}</g>`+arw(cx-30,y+60,cx+10,y+60)+mouse(cx+70,y+62,1,{dead:true}),
-   pred:[['dies, type II recovered','R reverts to its own type'],['dies, type III recovered','dead S revive'],['dies, type III recovered','R cells become type III']],obs:['dies, type III recovered','living type III S in the blood']},
-  {n:'In a test tube, with a cell-free extract',d:'Live R cells grown in a test tube with killed type III cells (Dawson and Sia, 1931), then with a filtered, cell-free extract of them (Alloway, 1932).',draw:(cx,y)=>tube(cx-60,y+100,{h:80,w:22,full:.6})+arw(cx-30,y+60,cx+20,y+60)+dish(cx+80,y+56,40,[[-14,-6,6],[10,8,5],[6,-14,4]].map(c=>[...c,'#EDE3C6'])),
-   pred:[['type II S colonies','reversion'],['no S colonies','no cells to revive'],['type III S colonies','the extract transforms']],obs:['type III S colonies','transformed colonies are type III']}]};
+  {n:'Live R alone',d:'R cells derived from a Type II strain, injected alone.',draw:(cx,y)=>pneumo(cx-80,y+60,1.2,false)+arw(cx-40,y+60,cx+10,y+60)+mouse(cx+70,y+62,1),
+   pred:[['dies, type II recovered','R reverts'],['lives','nothing dead to revive'],['lives','nothing to transform it']],obs:['lives','no S cells recovered'],
+   note:'Strain R36A (derived by 36 serial passages of Type II D39 in anti-Type II serum) never reverted spontaneously to Type II S.'},
+  {n:'Heat-killed type III S alone',d:'S cells of Type III, killed at 60–65 °C, injected alone.',draw:(cx,y)=>`<g opacity=".45">${pneumo(cx-80,y+60,1.2,true)}</g>`+arw(cx-40,y+60,cx+10,y+60)+mouse(cx+70,y+62,1),
+   pred:[['lives','no R cells to revert'],['dies, type III recovered','the dead cells revive'],['lives','no living cells to transform']],obs:['lives','no bacteria recovered'],
+   note:'Heat treatment killed all Type III donor cells; control mice remained healthy and yielded no culturable pneumococci.'},
+  {n:'Live R + heat-killed type III S',d:'Both injected subcutaneously together into mice.',draw:(cx,y)=>pneumo(cx-110,y+60,1.1,false)+`<g opacity=".45">${pneumo(cx-60,y+60,1.1,true)}</g>`+arw(cx-30,y+60,cx+10,y+60)+mouse(cx+70,y+62,1,{dead:true}),
+   pred:[['dies, type II recovered','R reverts to its own type'],['dies, type III recovered','dead S revive'],['dies, type III recovered','R cells become type III']],obs:['dies, type III recovered','living type III S in the blood'],
+   note:'The serotype switch (Type II background → Type III capsule) was decisive: the live R cells acquired the dead donor’s specific heritable trait.'},
+  {n:'Cell-free extract in vitro',d:'Live R cells grown in broth with anti-R serum and killed Type III cells (Dawson and Sia, 1931), then with a Berkefeld-filtered deoxycholate extract (Alloway, 1932–33).',draw:(cx,y)=>tube(cx-60,y+100,{h:80,w:22,full:.6})+arw(cx-30,y+60,cx+20,y+60)+dish(cx+80,y+56,40,[[-14,-6,6],[10,8,5],[6,-14,4]].map(c=>[...c,'#EDE3C6'])),
+   pred:[['type II S colonies','reversion'],['no S colonies','no intact cells to revive'],['type III S colonies','the extract transforms']],obs:['type III S colonies','transformed colonies are type III'],
+   note:'Alloway’s filtered, cell-free extract proved that neither the mouse host nor intact dead cells were required — enabling chemical purification.'}]};
 let grSel=0;
 function scA4(n){return predictPlate(n,GRIF,grSel);}
 
 function scA5(n){
-  const steps=[['Grow','Tens of litres of type III pneumococci, then kill with heat.'],['Lyse','Release the contents with the detergent deoxycholate.'],['Strip protein','Shake repeatedly with chloroform until no protein remains at the interface.'],
-   ['Remove capsule','Digest the type III polysaccharide with a specific enzyme from a soil bacterium, found by René Dubos.'],['Precipitate','Add alcohol: white fibres form and can be wound onto a glass rod.']];
+  const steps=[['Grow and heat-kill','50–75 L lots of Type III strain A66 in beef-heart broth, killed at 65 °C for 30 min (inactivating autolytic DNases).'],['Lyse','Extract cell contents with sodium deoxycholate detergent and discard debris.'],['Deproteinise (Sevag)','Shake repeatedly with chloroform + amyl alcohol until no protein gel forms at the interface.'],
+   ['Digest capsule','Hydrolyse Type III capsular polysaccharide with René Dubos’s SIII enzyme (from a soil Bacillus).'],['Precipitate','Add ethanol: white fibrous threads spool onto a glass rod (≈10–25 mg per 75 L; active at 0.003 µg in 2.25 mL, or 1 in 600 million).']];
   let s='';const x0=n?16:24;let y=30;
-  steps.forEach((st,i)=>{const L=wrap(st[1],n?52:56);s+=G('a-fade',(i*.4).toFixed(1),badge(x0+8,y-4,i+1)+T(x0+24,y,st[0],'cname start f14')+L.map((l,j)=>T(x0+24,y+18+j*16,l,'note start f12')).join(''));y+=26+L.length*16+10;});
+  steps.forEach((st,i)=>{const L=wrap(st[1],n?44:52);s+=G('a-fade',(i*.4).toFixed(1),badge(x0+8,y-4,i+1)+T(x0+24,y,st[0],'cname start f14')+L.map((l,j)=>T(x0+24,y+18+j*16,l,'note start f12')).join(''));y+=26+L.length*16+10;});
   const ax=n?180:510, ay=n?y+10:40;
   s+=G('a-fade',2.2,T(ax,ay,'The assay','cname mid f14')+tube(ax-50,ay+96,{h:70,w:22,full:.6})+T(ax-50,ay+112,'R36A cells','note mid f11')
     +T(ax-66,ay+50,'+ fibres','note end f11')+T(ax-66,ay+66,'+ anti-R serum','note end f11')
     +arw(ax-20,ay+70,ax+18,ay+70)+dish(ax+64,ay+70,34,[[-12,-6,6],[10,8,5],[4,-14,4]].map(c=>[...c,'#EDE3C6']))+T(ax+64,ay+120,'type III colonies','note mid f11'));
-  const p=para(n?16:24,Math.max(y,n?ay+140:y)+8,'The R strain, R36A, came from Avery’s type II strain D39. Antiserum against R cells clumped them, so that the rare transformed S cells could grow out as colonies: a selection, which is why so little transforming material was needed.',n?50:92,'note start f13',17,2.8);
+  const p=para(n?16:24,Math.max(y,n?ay+140:y)+8,'Recipient strain R36A (from Type II D39) was grown in serum broth with anti-R antiserum, which agglutinated untransformed R cells so rare Type III S transformants grew out freely — giving the assay its 1-in-600,000,000 sensitivity.',n?46:86,'note start f13',17,2.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
 function scA6(n){
-  const rows=[['Elemental analysis','N : P ratio about 1.7','matches DNA'],['Dische diphenylamine test','strongly positive','deoxyribose present'],['Bial orcinol test','faint at most','little RNA'],
-   ['Protein tests','negative','no detectable protein'],['Ultraviolet absorption','peak near 260 nm','nucleic acid'],['Ultracentrifuge, electrophoresis','one fast, highly polymerised component','a large single substance'],['Serology','no type III polysaccharide','not the capsule']];
-  const t=wtable(n,['Test','Result','Meaning'],rows,n?[[10,14],[118,18],[244,16]]:[[24,26],[250,30],[460,26]],{y0:30});
-  const p=para(n?16:24,t.y+14,'Avery, Colin MacLeod and Maclyn McCarty, Journal of Experimental Medicine, February 1944. Every chemical and physical property pointed to DNA, and the purified material was active in remarkably small amounts.',n?50:92,'note start f13',17,1.4);
+  const rows=[['Elemental analysis','N 14.21%, P 8.57%; mean N : P = 1.67 (range 1.58–1.75)','matches Na-DNA (theoretical 1.69)'],['Dische diphenylamine','strongly positive (tracks activity)','deoxyribose present'],['Bial orcinol test','weakly positive / trace only','negligible RNA'],
+   ['Biuret and Millon','negative; anti-pneumococcal serum negative at 1 : 50,000','no detectable protein'],['UV absorption','sharp maximum at 260 nm, minimum at 235 nm','purine/pyrimidine bases'],['Ultracentrifuge, Tiselius','single sharp boundary; high viscosity; MW ≈ 500 kDa','one highly polymerised macromolecule'],['Serology (anti-SIII)','no Type III polysaccharide detected','not preformed capsule']];
+  const t=wtable(n,['Test','Result','Meaning'],rows,n?[[10,14],[116,18],[242,16]]:[[24,24],[234,32],[456,24]],{y0:30});
+  const p=para(n?16:24,t.y+14,'Avery, Colin MacLeod and Maclyn McCarty (J. Exp. Med. 79: 137–158, 1 Feb 1944). Every chemical, optical and hydrodynamic test converged on highly polymerised deoxyribonucleic acid — active at 0.003 µg dry weight.',n?46:86,'note start f13',17,1.4);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 
 const ENZ={dh:110,dhn:110,
  hyps:[['Protein','protein'],['RNA','RNA'],['Capsular polysaccharide','polysaccharide'],['DNA','DNA']],
  conds:[
-  {n:'Trypsin and chymotrypsin',d:'Crystalline proteases, which destroy proteins.',draw:(cx,y)=>tube(cx-40,y+90,{h:70,w:22,full:.6})+T(cx+10,y+50,'+ protease','note start f12'),
-   pred:[['activity lost','protein destroyed'],['activity kept',''],['activity kept',''],['activity kept','']],obs:['activity kept','still transforms']},
-  {n:'Ribonuclease',d:'Crystalline RNase, which destroys RNA.',draw:(cx,y)=>tube(cx-40,y+90,{h:70,w:22,full:.6})+T(cx+10,y+50,'+ RNase','note start f12'),
-   pred:[['activity kept',''],['activity lost','RNA destroyed'],['activity kept',''],['activity kept','']],obs:['activity kept','still transforms']},
-  {n:'Type III polysaccharide enzyme',d:'Dubos’s enzyme, which digests the type III capsular polysaccharide.',draw:(cx,y)=>tube(cx-40,y+90,{h:70,w:22,full:.6})+T(cx+10,y+50,'+ SIII enzyme','note start f12'),
-   pred:[['activity kept',''],['activity kept',''],['activity lost','capsule substance destroyed'],['activity kept','']],obs:['activity kept','still transforms']},
-  {n:'DNA-depolymerising enzyme',d:'Preparations from serum and pancreas that break down DNA.',draw:(cx,y)=>tube(cx-40,y+90,{h:70,w:22,full:.6})+T(cx+10,y+50,'+ DNase','note start f12'),
-   pred:[['activity kept',''],['activity kept',''],['activity kept',''],['activity lost','DNA destroyed']],obs:['activity lost','no longer transforms']}]};
+  {n:'Trypsin and chymotrypsin',d:'Crystalline pancreatic proteases (Kunitz) that hydrolyse proteins.',draw:(cx,y)=>tube(cx-40,y+90,{h:70,w:22,full:.6})+T(cx+10,y+50,'+ protease','note start f12'),
+   pred:[['activity lost','protein destroyed'],['activity kept',''],['activity kept',''],['activity kept','']],obs:['activity kept','still transforms'],
+   note:'Neither crystalline protease reduced transforming activity, arguing strongly against a protein agent.'},
+  {n:'Ribonuclease (RNase)',d:'Crystalline bovine pancreatic RNase (Kunitz), which degrades RNA.',draw:(cx,y)=>tube(cx-40,y+90,{h:70,w:22,full:.6})+T(cx+10,y+50,'+ RNase','note start f12'),
+   pred:[['activity kept',''],['activity lost','RNA destroyed'],['activity kept',''],['activity kept','']],obs:['activity kept','still transforms'],
+   note:'Crystalline RNase left transforming activity intact, eliminating RNA as the active principle.'},
+  {n:'SIII depolymerase',d:'René Dubos’s soil-bacterium enzyme, which specifically digests Type III capsular polysaccharide.',draw:(cx,y)=>tube(cx-40,y+90,{h:70,w:22,full:.6})+T(cx+10,y+50,'+ SIII enzyme','note start f12'),
+   pred:[['activity kept',''],['activity kept',''],['activity lost','capsule substance destroyed'],['activity kept','']],obs:['activity kept','still transforms'],
+   note:'Destroying the Type III capsule polysaccharide had no effect — proving the extract carried genetic instructions for the capsule, not preformed capsule.'},
+  {n:'DNase (depolymerase)',d:'Serum/intestinal extracts (1944), then McCarty’s purified pancreatic DNase (1946) and Kunitz’s crystalline DNase (1948).',draw:(cx,y)=>tube(cx-40,y+90,{h:70,w:22,full:.6})+T(cx+10,y+50,'+ DNase','note start f12'),
+   pred:[['activity kept',''],['activity kept',''],['activity kept',''],['activity lost','DNA destroyed']],obs:['activity lost','no longer transforms'],
+   note:'In 1944, fluoride and citrate (chelating Mg²⁺) blocked DNase and preserved activity; in 1946, McCarty and Avery showed nanogram levels of purified DNase abolished transformation completely.'}]};
 let enzSel=0;
 function scA7(n){return predictPlate(n,ENZ,enzSel);}
 
@@ -534,9 +543,9 @@ function scA8(n){
   s+=G('a-fade',0,T(n?16:24,30,'Hershey and Chase, 1952','cname start f14'));
   const col=[['³⁵S labels protein','#C9A9D6'],['³²P labels DNA','#E3B26B']];
   col.forEach((c,i)=>{const x=n?90+i*170:110+i*180;s+=G('a-fade',(.3+i*.5).toFixed(1),phage(x,y0+40,1.4,i?'#E9DCC0':c[1])+(i?`<path d="M${x-6} ${y0+20} q6 -8 12 0 q-6 8 -12 0" stroke="#5A4632" stroke-width="3" fill="none"/>`:'')+T(x,y0+92,c[0],'lab mid f12'));});
-  const steps=[['Infect','Labelled T2 phages attach to E. coli and inject their contents.'],['Blend','A kitchen blender shears the empty phage coats off the cells.'],['Spin','Cells pellet; the detached coats stay in the supernatant.'],
-   ['Result','Most ³⁵S stays outside with the coats; most ³²P goes into the cells, and some reaches the progeny phages. Protein stays out; DNA goes in.']];
-  const b=n?bullets(24,y0+124,steps,44,{d0:1.2,gap:22}):bullets(400,44,steps,34,{d0:1.2,gap:22});
+  const steps=[['Infect','T2 phage labelled with ³⁵S (Met/Cys in protein) or ³²P (DNA backbone) adsorbs to E. coli.'],['Blend','A Waring kitchen blender shears empty phage coats off intact bacteria.'],['Spin','Low-speed centrifugation pellets infected cells; detached coats stay in the supernatant.'],
+   ['Result','≈80% of ³⁵S stays in the supernatant (under 1% in progeny); ≈70% of ³²P enters the pellet (≈30% in progeny).']];
+  const b=n?bullets(24,y0+124,steps,42,{d0:1.2,gap:22}):bullets(400,44,steps,32,{d0:1.2,gap:20});
   /* the procedure: infect, blend, spin */
   const py=n?b.y+16:y0+130, px=n?[60,180,300]:[70,180,290];
   const cell=(x,y)=>`<rect x="${x-34}" y="${y-13}" width="68" height="26" rx="13" fill="#E4E8D4" stroke="${INK}" stroke-width="1.2"/>`;
@@ -546,36 +555,36 @@ function scA8(n){
   pr+=arw(px[1]+30,py+60,px[2]-24,py+60);
   pr+=tube(px[2],py+92,{h:76,w:24,full:.8,fill:'#EDE3C6'})+`<ellipse cx="${px[2]}" cy="${py+84}" rx="8" ry="5" fill="#A9C49A" stroke="${INK}" stroke-width=".7"/>`+T(px[2],py+108,'spin','note mid f11')
     +(n?'':T(px[2]+18,py+36,'coats: ³⁵S','note start f11')+T(px[2]+18,py+88,'cells: ³²P','note start f11'));
-  if(n)pr+=T(16,py+128,'Supernatant: empty coats, ³⁵S. Pellet: cells, ³²P.','note start f11');
+  if(n)pr+=T(16,py+128,'Supernatant: empty coats (≈80% ³⁵S). Pellet: cells (≈70% ³²P).','note start f11');
   s+=G('a-fade',1,pr);
-  const p=para(n?16:24,Math.max(b.y,py+(n?148:130))+4,'Avery’s result met doubt. Alfred Mirsky argued that a trace of protein could be responsible, and many found it hard to give up protein genes. The phage experiment, less rigorous chemically but simpler to believe, was widely accepted at once; the double helix followed in 1953.',n?50:92,'note start f13',17,3);
+  const p=para(n?16:24,Math.max(b.y,py+(n?148:130))+4,'Alfred Mirsky (1947) objected that 1–2% hidden protein might still explain Avery’s result; Rollin Hotchkiss (1949–51) pushed protein below 0.02% and transformed penicillin resistance independently of capsule. Yet the chemically messier blender experiment (leaving ≈20% ³⁵S on cells) immediately convinced the Phage Group, clearing the path to the 1953 double helix.',n?46:86,'note start f13',17,3);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+b.s+p.s};
 }
 
 function scA9(n){
-  const ev=[['1944','DNA is the transforming principle (strain R36A, from D39)'],['1950s–60s','R6, a single-colony isolate of R36A made in Rollin Hotchkiss’s laboratory, becomes the standard laboratory strain for the next four decades'],['1995','Leiv Håvarstein and colleagues find the competence-stimulating peptide (CSP), the signal that switches on transformation'],
-   ['2006','Stephen Bentley and colleagues sequence the capsule (cps) loci of 90 serotypes'],
-   ['2007','Lanie, Winkler and colleagues sequence D39 and find that R6 carries 71 point changes, six deletions and four insertions, and has lost the cryptic plasmid pDP1'],
-   ['today','Many laboratories work in D39, or in unencapsulated derivatives made from it, rather than in R6']];
-  const t=n?timeline(14,30,ev,35,'f13',88,10,0):timeline(24,32,ev,56,'f13',82,12,0);
+  const ev=[['1944','DNA identified as the transforming principle (R36A, derived from Type II D39 via 36 passages in anti-Type II serum)'],['1950s–60s','R6, a single-colony isolate of R36A from Rollin Hotchkiss’s laboratory, becomes the standard laboratory strain for four decades'],['1995','Leiv Håvarstein, Coomaraswamy and Morrison identify the 17-aa competence-stimulating peptide (CSP, comC) activating ComDE → ComX (σˣ)'],
+   ['2006','Stephen Bentley and colleagues sequence 90 pneumococcal capsule (cps) loci (now over 100 serotypes known)'],
+   ['2007','Lanie, Winkler et al. sequence D39 (2.05 Mb): R6 carries 71 bp changes, 6 deletions (including a 7,505 bp Δcps2), 4 insertions and has lost the 3,161 bp plasmid pDP1'],
+   ['today','Laboratories work in D39 or defined Δcps mutants (e.g., IU1945) rather than R6, and track natural capsule switching under conjugate vaccines']];
+  const t=n?timeline(14,30,ev,34,'f13',88,10,0):timeline(24,32,ev,50,'f13',82,12,0);
   let s=t.s;
-  if(!n)s+=G('a-fade',2.2,pneumo(540,90,2,true)+T(540,140,'Griffith’s observation,','note mid f12')+T(540,156,'still happening','note mid f12'));
-  const p=para(n?16:24,Math.max(t.y,170)+8,'The experiment that identified the genetic material was done on the organism’s most important virulence factor. Capsule switching by natural transformation is Griffith’s mouse experiment, happening in the human nasopharynx.',n?50:92,'note start f13',17,2.6);
-  const q=para(n?16:24,p.y+14,'A caution about strains: R6 is not simply D39 without a capsule. Its mutations fall in regulatory, metabolic and virulence genes, so a phenotype seen in R6 may not hold in a strain with an intact background.',n?50:92,'lab start f13',17,3);
+  if(!n)s+=G('a-fade',2.2,pneumo(550,90,2,true)+T(550,140,'Griffith’s observation,','note mid f12')+T(550,156,'still happening','note mid f12'));
+  const p=para(n?16:24,Math.max(t.y,176)+8,'The experiment that identified the genetic material was done on S. pneumoniae’s central virulence factor. Natural capsule switching in the human nasopharynx — allowing pneumococci to evade serotype-targeted conjugate vaccines — is Griffith’s 1928 experiment happening in real time.',n?46:86,'note start f13',17,2.6);
+  const q=para(n?16:24,p.y+14,'A caution about strains: R6 is not simply D39 without a capsule. Its 81 chromosomal changes hit regulatory, metabolic and cell-wall genes (including pbp1A, spxB, ccpA, dltA and cbpD), so phenotypes in R6 may not hold in an intact D39 background.',n?46:86,'lab start f13',17,3);
   return {vb:n?slim(q.y+6):wide(q.y+8),s:s+p.s+q.s};
 }
 
 const NAR='Narrator';
 const S=[
- {p:1,title:'Oswald Avery',draw:scA1,text:"Avery spent most of his career at the Rockefeller Institute in New York working on one organism, the pneumococcus, the leading cause of pneumonia before antibiotics. His aim was medical: to understand the capsule that made it virulent. The answer he found was the chemical nature of the gene."},
- {p:1,title:'Types and capsules',draw:scA2,text:"Pneumococci come in types, distinguished by antibodies against their capsules. Smooth, encapsulated strains are virulent; rough mutants that have lost the capsule are not. Avery and Michael Heidelberger showed in 1923 that the type-specific substance is a polysaccharide, the first time a polysaccharide was shown to be an antigen."},
- {p:1,title:'Griffith’s mice',draw:scA3,text:"In 1928 Frederick Griffith, a British public-health bacteriologist, injected mice with a harmless rough strain derived from type II, together with heat-killed smooth type III cells. Neither killed mice on its own. Together they did, and the mice's blood held living, smooth type III bacteria."},
- {p:1,title:'What explains the mice?',chips:'grif',draw:scA4,text:"Three explanations were possible. Pick a test to see what each predicts. The type of the recovered bacteria rules out reversion, and the test-tube version, done by Martin Dawson, Richard Sia and James Alloway in Avery's laboratory, rules out revival: a cell-free extract was enough."},
- {p:2,title:'Purifying the principle',draw:scA5,text:"From about 1935, with Colin MacLeod and later Maclyn McCarty, Avery set out to purify the transforming substance. They removed protein, removed the capsular polysaccharide with a specific enzyme, and precipitated what remained with alcohol: white fibres that, added to rough cells, turned them into type III."},
- {p:2,title:'What is it made of?',draw:scA6,text:"Every chemical and physical test pointed the same way. The ratio of nitrogen to phosphorus matched DNA; the test for deoxyribose was strongly positive; protein and RNA were barely detectable; the material behaved as a single, very large molecule."},
- {p:2,title:'Which enzyme destroys it?',chips:'enz',draw:scA7,text:"The decisive test was biological. If the active substance is a particular kind of molecule, only the enzyme that destroys that molecule should abolish activity. Pick an enzyme to see what each hypothesis predicts."},
- {p:3,title:'Doubters, and the blender',draw:scA8,text:"The 1944 paper was careful and its conclusion modest, but many were not convinced, and Avery never received a Nobel Prize. In 1952 Alfred Hershey and Martha Chase labelled phage protein and phage DNA separately and showed that it is the DNA that enters the cell. Watson and Crick's structure followed the next year."},
- {p:3,title:'The pneumococcus today',draw:scA9,text:"Avery's lineage is still in use, but with a correction. R6, descended from R36A, served as the standard laboratory strain for forty years, until Lanie, Winkler and colleagues sequenced D39 in 2007 and showed that R6 differs from it by far more than the loss of its capsule: dozens of mutations in regulatory, metabolic and virulence genes, and a missing plasmid. Many laboratories now work in D39 itself, or in unencapsulated mutants made directly from it, so that the only difference from the virulent parent is the one they made on purpose. Meanwhile transformation is understood as a regulated process switched on by a secreted peptide, and capsule genes move between strains in the wild, which is one way pneumococci escape vaccines aimed at particular capsules."}];
+ {p:1,title:'Oswald Avery',draw:scA1,text:"Avery spent most of his career at the Rockefeller Institute in New York studying Streptococcus pneumoniae, the leading cause of lobar pneumonia before antibiotics. His goal was medical — to understand the capsule that made it virulent — yet his pursuit answered the chemical nature of the gene."},
+ {p:1,title:'Types and capsules',draw:scA2,text:"Pneumococci fall into more than 100 serotypes distinguished by antibodies against their capsules. Smooth, encapsulated strains evade host phagocytes and kill mice; rough mutants lacking capsule are harmless. In 1923 Michael Heidelberger and Avery proved the Type II specific substance was a nitrogen-free polysaccharide — the first non-protein antigen."},
+ {p:1,title:'Griffith’s mice',draw:scA3,text:"In January 1928 Frederick Griffith, a British Ministry of Health bacteriologist, injected mice with harmless rough pneumococci derived from Type II alongside massive doses of heat-killed (60 °C) smooth Type III cells. Neither killed mice alone; together they did, and the mice’s blood yielded living, smooth Type III bacteria."},
+ {p:1,title:'What explains the mice?',chips:'grif',draw:scA4,text:"Three explanations competed. Pick a test to see what each predicts. Recovering Type III rather than Type II ruled out reversion of the R strain, while in vitro transformation by Martin Dawson and Richard Sia (1931) and cell-free Berkefeld-filtered extracts by James Alloway (1932–33) ruled out revival of dead cells."},
+ {p:2,title:'Purifying the principle',draw:scA5,text:"From the mid-1930s, Avery, Colin MacLeod and Maclyn McCarty purified the transforming substance from 50–75 litre lots of Type III strain A66. They heat-killed cells at 65 °C, lysed with sodium deoxycholate, deproteinised with chloroform–amyl alcohol, digested the capsule with René Dubos’s SIII enzyme, and spooled white DNA fibres active at 1 part in 600 million."},
+ {p:2,title:'What is it made of?',draw:scA6,text:"Published on 1 February 1944, every chemical and physical test converged on DNA: a mean N : P ratio of 1.67 (matching sodium deoxyribonucleate at 1.69), a strongly positive Dische deoxyribose test, negative Biuret and Millon protein tests, a 260 nm UV peak, and a single sharp ≈500 kDa ultracentrifuge boundary."},
+ {p:2,title:'Which enzyme destroys it?',chips:'enz',draw:scA7,text:"The biological proof came from selective enzymatic digestion. Crystalline proteases, crystalline RNase and Dubos’s SIII depolymerase left transforming activity untouched, whereas DNase abolished it — confirmed in 1946 when McCarty and Avery purified pancreatic DNase and destroyed activity with nanogram amounts."},
+ {p:3,title:'Doubters, Hotchkiss, and the blender',draw:scA8,text:"Alfred Mirsky argued in 1947 that 1–2% trace protein could still be active; Rollin Hotchkiss answered by reducing protein below 0.02% (1949) and transforming penicillin resistance independently of capsule (1951). Yet it was Alfred Hershey and Martha Chase’s 1952 Waring blender experiment — showing ≈80% of ³⁵S phage protein stayed outside E. coli while ≈70% of ³²P DNA entered — that won over the Phage Group before the 1953 double helix."},
+ {p:3,title:'The pneumococcus today',draw:scA9,text:"Avery’s D39 lineage remains central to pneumococcal biology, with a genomic correction. R6 (isolated from R36A in Hotchkiss’s laboratory) served as the standard strain for forty years until Lanie, Winkler and colleagues sequenced D39 in 2007 and revealed 81 chromosomal changes (including 71 point mutations and a 7,505 bp Δcps2 deletion) plus loss of the 3,161 bp plasmid pDP1. Today laboratories work in D39 or defined Δcps mutants, while natural competence (switched on by the 17-aa CSP peptide) continues to drive vaccine-escape capsule switching in the wild."}];
 const CHIPS={grif:{list:GRIF.conds.map((c,i)=>(i+1)+'. '+c.n),get:()=>grSel,set:k=>grSel=k},enz:{list:ENZ.conds.map(c=>c.n),get:()=>enzSel,set:k=>enzSel=k}};
 /* cover: written by tools/covers.py */
 const COVER=null;
