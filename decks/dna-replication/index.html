@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="From Meselson–Stahl and Kornberg to the bacterial replisome, with a mutant explorer.">
+<meta name="description" content="From Meselson–Stahl and Kornberg to dynamic bacterial replisomes, DnaA/SeqA initiation control, fork stalling, ParABS segregation, and a mutant explorer.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="How DNA Is Copied">
-<meta property="og:description" content="From Meselson–Stahl and Kornberg to the bacterial replisome, with a mutant explorer.">
+<meta property="og:description" content="From Meselson–Stahl and Kornberg to dynamic bacterial replisomes, DnaA/SeqA initiation control, fork stalling, ParABS segregation, and a mutant explorer.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/dna-replication/">
 <meta name="twitter:card" content="summary">
 <title>How DNA Is Copied</title>
@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:11px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#F3EDE0}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -163,7 +163,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">The machinery shown is that of <i>E. coli</i>. Numbers in the base-composition table and the error-rate ladder are approximate.</p>
+  <p class="foot">Research-grade primer (Pass 2: primary literature and single-molecule replisome dynamics). The core machinery shown is <i>E. coli</i>, contrasted with <i>B. subtilis</i> and <i>S. pneumoniae</i>. Base-composition and error-rate values are approximate.</p>
 </div>
 
 <script>
@@ -303,20 +303,20 @@ function scMeselson(n){
 }
 
 function scHunt(n){
-  const steps=[['Break open E. coli','a cell-free extract'],['Add ¹⁴C-thymidine','a radioactive DNA building block'],['Precipitate DNA with acid','small molecules wash away'],['Count what stuck','radioactivity now in DNA']];
+  const steps=[['Break open <tspan font-style="italic">E. coli</tspan>','a cell-free extract'],['Add ¹⁴C-thymidine','a radioactive DNA building block'],['Precipitate DNA with acid','small molecules wash away'],['Count what stuck','radioactivity now in DNA']];
   let s='';
   if(!n){
     s+=G('a-pop',0,portrait(110,118,.82))+G('a-fade',.4,T(110,230,'Arthur Kornberg','cname mid')+T(110,250,'1918–2007','note mid')+T(110,268,'Washington University, St Louis','note mid f12'));
     steps.forEach((st,i)=>{const y=38+i*52;s+=G('a-fade',(.6+i*.4).toFixed(1),badge(256,y,i+1)+T(274,y+5,st[0],'lab start')+T(274,y+24,st[1],'note start f12'));});
     const my=260;
-    s+=G('a-fade',2.4,T(250,my,'The first result:','lab start')+`<rect x="250" y="${my+12}" width="360" height="16" rx="3" fill="${GREY}" stroke="${INK}" stroke-width=".6"/>`+`<rect x="250" y="${my+12}" width="3" height="16" fill="${RED}"/>`
-      +T(250,my+48,'about 50 counts out of a million added','note start')+`<path d="M252 ${my+34} v-4" stroke="${RED}"/>`);
+    s+=G('a-fade',2.4,T(250,my,'The first result:','lab start')+`<rect x="250" y="${my+12}" width="360" height="16" rx="3" fill="${GREY}" stroke="${INK}" stroke-width=".6"/>`+`<rect x="250" y="${my+12}" width="3" height="16" fill="#2F5276"/>`
+      +T(250,my+48,'about 50 counts out of a million added','note start')+`<path d="M252 ${my+34} v-4" stroke="#2F5276"/>`);
     return {vb:wide(320),s};
   }
   s+=G('a-pop',0,portrait(70,72,.5))+G('a-fade',.4,T(130,52,'Arthur Kornberg','cname start')+T(130,72,'1918–2007','note start')+T(130,90,'Washington University, St Louis','note start f12'));
   steps.forEach((st,i)=>{const y=150+i*44;s+=G('a-fade',(.6+i*.4).toFixed(1),badge(22,y,i+1)+T(40,y+5,st[0],'lab start f15')+T(40,y+22,st[1],'note start f12'));});
   const my=336;
-  s+=G('a-fade',2.4,T(16,my,'The first result:','lab start')+`<rect x="16" y="${my+12}" width="328" height="14" rx="3" fill="${GREY}" stroke="${INK}" stroke-width=".6"/>`+`<rect x="16" y="${my+12}" width="3" height="14" fill="${RED}"/>`+T(16,my+46,'about 50 counts out of a million','note start'));
+  s+=G('a-fade',2.4,T(16,my,'The first result:','lab start')+`<rect x="16" y="${my+12}" width="328" height="14" rx="3" fill="${GREY}" stroke="${INK}" stroke-width=".6"/>`+`<rect x="16" y="${my+12}" width="3" height="14" fill="#2F5276"/>`+T(16,my+46,'about 50 counts out of a million','note start'));
   return {vb:slim(my+58),s};
 }
 
@@ -505,10 +505,10 @@ function scTrombone(n){
   };
   let s='';
   if(!n){s+=panel(10,30,50,.45,'The loop grows',0)+panel(330,30,95,.9,'…until the fragment is done',1.2);
-    s+=G('a-fade',2.4,T(320,276,'One Pol III copies each strand; they are tied together, so the lagging template loops','lab mid')+T(320,298,'out like a trombone slide and is released each time a fragment finishes','lab mid'));
+    s+=G('a-fade',2.4,T(320,276,'Pol III cores (τ₃δδ′) move together; the lagging template loops out like a trombone','lab mid f15')+T(320,298,'Single-molecule imaging: Pol III* exchanges every ≈4 s while DnaB stays bound (2017)','note mid f12'));
     return {vb:wide(316),s};}
   s+=panel(20,24,44,.45,'The loop grows',0)+panel(20,210,80,.9,'…until the fragment is done',1.2);
-  s+=G('a-fade',2.4,T(180,410,'Both polymerases move together,','lab mid f15')+T(180,430,'so the lagging template loops out','lab mid f15'));
+  s+=G('a-fade',2.4,T(180,410,'Pol III cores (τ₃δδ′) loop the lagging template','lab mid f14')+T(180,430,'and Pol III* exchanges dynamically (≈4 s; 2017)','note mid f12'));
   return {vb:slim(444),s};
 }
 
@@ -526,7 +526,7 @@ function scMature(n){
   s+=n?T(x1,yN-6,'3′','mono start f12')+T(x2,yN-6,'5′','mono end f12')
       :T(x1-5,yN-1,'3′','mono end f12')+T(x2+5,yN-1,'5′','mono start f12')+T(x1-5,yT+11,'5′','mono end f12')+T(x2+5,yT+11,'3′','mono start f12');
   const ty=yT+(n?66:74);
-  s+=G('a-fade',3.8,(n?[T(180,ty,'Pol I eats the primer and fills','lab mid f15'),T(180,ty+22,'with DNA; ligase seals the nick','lab mid f15')]:[T(320,ty,'Pol I’s 5′→3′ exonuclease removes the primer as it fills the gap with DNA;','lab mid'),T(320,ty+24,'ligase then seals the last nick, using NAD⁺ in E. coli','lab mid')]).join(''));
+  s+=G('a-fade',3.8,(n?[T(180,ty,'Pol I eats the primer and fills','lab mid f15'),T(180,ty+22,'with DNA; LigA seals the nick','lab mid f15')]:[T(320,ty,'Pol I’s 5′→3′ exonuclease removes the primer as it fills the gap (nick translation);','lab mid'),T(320,ty+24,'LigA then seals the nick, using NAD⁺ in <tspan font-style="italic">E. coli</tspan>','lab mid')]).join(''));
   return {vb:n?slim(ty+36):wide(ty+40),s};
 }
 
@@ -543,9 +543,9 @@ function scProof(n){
   s+=G('a-pop',3.0,box(xw-dx*.36,yN-12,dx*.72,24,NEWL,3)+Tc(xw,yN+5,'A',INK,fs,'mono mid','600'));
   s+=G('a-fade',.8,blob(xw+dx*1.05,yN-6,22*(n?.7:1),16*(n?.7:1),POL3)+T(xw+dx*1.05+(n?20:28),yN-1,'ε','mono start f15'));
   s+=G('a-fade',1.4,T(xw,yN-44,n?'G·T mismatch':'G opposite T: a mismatch','note mid f12'));
-  const by=yT+(n?50:56), lvl=[['base selection by Pol III',5],['+ proofreading by ε (3′→5′ exo)',7],['+ mismatch repair',10]];
+  const by=yT+(n?50:56), lvl=[['base selection by Pol III (α)',5],['+ proofreading by ε (3′→5′ exo)',7],['+ mismatch repair (MutSLH)',10]];
   const bw=n?21:40;
-  lvl.forEach((l,i)=>{const y=by+i*(n?40:42);s+=G('a-fade',(3.4+i*.4).toFixed(1),T(x0,y,l[0],'note start '+(n?'f12':''))+`<rect x="${x0}" y="${y+8}" width="${l[1]*bw}" height="12" rx="3" fill="${['#9DB4AE',POL3,'#3E6A5E'][i]}" stroke="${INK}" stroke-width=".7"/>`+Tc(x0+l[1]*bw+8,y+19,`~1 in 10<tspan baseline-shift="super" font-size="70%">${l[1]===10?'9–10':l[1]}</tspan>`,'#3A2E22',12,'mono start'));});
+  lvl.forEach((l,i)=>{const y=by+i*(n?40:42);s+=G('a-fade',(3.4+i*.4).toFixed(1),T(x0,y,l[0],'note start '+(n?'f12':''))+`<rect x="${x0}" y="${y+8}" width="${l[1]*bw}" height="12" rx="3" fill="${['#9DB4AE',POL3,'#3E6A5E'][i]}" stroke="${INK}" stroke-width=".7"/>`+Tc(x0+l[1]*bw+8,y+19,`≈1 in 10<tspan baseline-shift="super" font-size="70%">${l[1]===10?'9–10':l[1]}</tspan>`,'#3A2E22',12,'mono start'));});
   return {vb:n?slim(by+3*40+4):wide(by+3*42+6),s};
 }
 
@@ -555,7 +555,7 @@ function scFinish(n){
   s+=`<circle cx="${C.cx}" cy="${C.cy}" r="${C.r-8}" fill="none" stroke="${NEW}" stroke-width="3" stroke-dasharray="${(2*Math.PI*(C.r-8)*.47).toFixed(0)} 999" transform="rotate(-90 ${C.cx} ${C.cy})" class="a-draw" style="--len:${(2*Math.PI*(C.r-8)*.47).toFixed(0)};--d:.4s"/>`;
   s+=`<circle cx="${C.cx}" cy="${C.cy}" r="${C.r-8}" fill="none" stroke="${NEW}" stroke-width="3" stroke-dasharray="${(2*Math.PI*(C.r-8)*.47).toFixed(0)} 999" transform="translate(${2*C.cx} 0) scale(-1 1) rotate(-90 ${C.cx} ${C.cy})" class="a-draw" style="--len:${(2*Math.PI*(C.r-8)*.47).toFixed(0)};--d:.4s"/>`;
   [-1,1].forEach(sg=>{const a=Math.PI/2+sg*.32,x=C.cx+C.r*Math.cos(a),y=C.cy+C.r*Math.sin(a);s+=G('a-pop',2.8,`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${TUS}" stroke="${INK}" transform="rotate(${a*180/Math.PI} ${x} ${y})"/>`);});
-  s+=G('a-fade',3.0,T(C.cx,C.cy+C.r+22,n?'forks meet at ter; Tus traps':'forks meet at ter, held by Tus–Ter traps','note mid f12')+T(C.cx,C.cy-4,'4.6 Mb','mono mid f13')+T(C.cx,C.cy+14,n?'~40 min':'~1,000 nt/s per fork','note mid f12')+(n?'':T(C.cx,C.cy+32,'about 40 minutes','note mid f12')));
+  s+=G('a-fade',3.0,T(C.cx,C.cy+C.r+22,n?'forks meet at ter; Tus–Ter traps':'forks meet at ter (MatP/matS), held by Tus–Ter traps','note mid f12')+T(C.cx,C.cy-4,'4.6 Mb','mono mid f13')+T(C.cx,C.cy+14,n?'≈40 min':'≈1,000 nt/s per fork','note mid f12')+(n?'':T(C.cx,C.cy+32,'about 40 minutes','note mid f12')));
   const D=n?{x:56,y:C.cy+C.r+100,r:32}:{x:332,y:150,r:36};
   const ring=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="5"/>`;
   s+=G('a-fade',3.6,ring(D.x,D.y,D.r,'#7FA7C9')+ring(D.x+D.r*1.1,D.y,D.r,'#5A7FA6')+T(D.x+D.r*.55,D.y+D.r+22,'linked daughters','note mid f12'));
@@ -567,15 +567,15 @@ function scFinish(n){
 
 /* ================= Part III · break it ================= */
 const MUTS=[
- {g:'dnaA',p:'initiator DnaA',off:'',cls:'slow stop',col:'#C99A2E',text:'Forks already running finish the chromosome, but no new round can start at oriC. Synthesis winds down over one cycle.'},
- {g:'dnaB',p:'helicase',off:'heli',cls:'fast stop',col:RED,text:'Without the helicase the parental strands cannot be opened. Synthesis stops at once.'},
- {g:'dnaG',p:'primase',off:'primase',cls:'fast stop',col:RED,text:'No new primers. Okazaki fragments cannot start, and the replisome stalls.'},
- {g:'dnaE',p:'Pol III α subunit',off:'pol3',cls:'fast stop',col:RED,text:'The replicase itself is gone. Both strands stop.'},
- {g:'dnaQ',p:'Pol III ε (proofreading)',off:'eps',cls:'mutator',col:'#7D4A98',text:'Replication carries on, but errors go uncorrected. Mutation rates rise by orders of magnitude.'},
- {g:'polA',p:'Pol I',off:'pol1',cls:'slow joining',col:'#8C8270',text:'Primers are removed and gaps filled slowly. polA1 cells survive, but are sensitive to UV light.'},
- {g:'ligA',p:'DNA ligase',off:'lig',cls:'lethal',col:RED,text:'Okazaki fragments are made but never joined. Nicks pile up on the lagging strand.'},
- {g:'gyrA',p:'gyrase (target of quinolones)',off:'gyr',cls:'fast stop',col:RED,text:'Positive supercoils build up ahead of the fork until it can no longer advance.'},
- {g:'ssb',p:'single-strand binding protein',off:'ssb',cls:'lethal',col:RED,text:'Exposed single strands fold back and are degraded, and the fork collapses.'}];
+ {g:'dnaA',p:'initiator DnaA (AAA+ ATPase)',off:'',cls:'slow stop',col:'#C99A2E',text:'Active forks finish the chromosome, but no new DnaA–ATP filament can assemble at oriC to melt the DUE. DNA synthesis winds down over one round.'},
+ {g:'dnaB',p:'ring helicase (5′→3′)',off:'heli',cls:'fast stop',col:RED,text:'Without the hexameric DnaB helicase, parental duplex cannot unwind and the replisome loses its central anchor. Synthesis halts immediately.'},
+ {g:'dnaG',p:'primase',off:'primase',cls:'fast stop',col:RED,text:'No new ≈10–12 nt RNA primers can be laid on the lagging strand via DnaG–DnaB coupling; Okazaki initiation fails and the fork stalls.'},
+ {g:'dnaE',p:'Pol III α catalytic subunit',off:'pol3',cls:'fast stop',col:RED,text:'The replicase catalytic core is lost on both leading and lagging strands (in E. coli); chromosomal DNA synthesis stops immediately.'},
+ {g:'dnaQ',p:'Pol III ε (3′→5′ proofreading)',off:'eps',cls:'mutator',col:'#7D4A98',text:'Replication proceeds, but mispaired 3′ ends are not excised by ε. Spontaneous mutation rates jump by 100- to 1,000-fold, saturating MutSLH mismatch repair.'},
+ {g:'polA',p:'Pol I (nick translation)',off:'pol1',cls:'slow joining',col:'#8C8270',text:'RNA-primer removal and gap filling slow sharply. polA1 cells remain viable (RNase H and Pol III compensate partially) but are hypersensitive to UV and alkylating damage.'},
+ {g:'ligA',p:'NAD⁺-dependent DNA ligase',off:'lig',cls:'lethal',col:RED,text:'Okazaki fragments are synthesised and matured but never sealed. Unligated lagging-strand nicks convert into double-strand breaks on the next round.'},
+ {g:'gyrA',p:'gyrase (fluoroquinolone target)',off:'gyr',cls:'fast stop',col:RED,text:'Positive supercoils accumulate ahead of the fork until it stalls; fluoroquinolones also trap GyrA–DNA cleavage complexes, generating lethal double-strand breaks.'},
+ {g:'ssb',p:'single-strand binding protein',off:'ssb',cls:'lethal',col:RED,text:'Exposed lagging-strand ssDNA forms hairpins and is degraded, and loss of the SSB C-terminal hub disrupts PriA/RecG/χ recruitment — causing rapid fork collapse.'}];
 let mutSel=1;
 function scBreak(n){
   const m=MUTS[mutSel], f=fork(n,{off:m.off,labels:true});
@@ -600,30 +600,30 @@ function cmpTable(n,head,rows,o={}){
   return {s,y:y0+18+rows.length*dy};
 }
 function scCompare(n){
-  const rows=[['Chromosome','several, linear','one, circular'],['Origins','thousands (ORC)','one: oriC (DnaA)','many, ORC','oriC, DnaA'],['Helicase','MCM2–7 (CMG)','DnaB'],['Helicase loader','Cdc6, Cdt1','DnaC'],
-    ['Primase','Pol α–primase','DnaG'],['Replicase','Pol ε (lead), Pol δ (lag)','Pol III (both strands)','Pol ε, Pol δ','Pol III'],['Sliding clamp','PCNA, a trimer','β clamp, a dimer','PCNA','β clamp'],
-    ['Primer removal','FEN1, RNase H','Pol I, RNase H'],['Ends','telomeres, telomerase','none: forks meet at ter','telomerase','none (circle)'],['Fork speed','~50 nt/s','~1,000 nt/s']];
-  const t=cmpTable(n,['Eukaryotes','Bacteria (E. coli)'],rows,{w1:200,w2:404});
+  const rows=[['Chromosome','several, linear','one, circular'],['Origins','thousands (ORC)','one: oriC (DnaA)','many, ORC','oriC, DnaA'],['Helicase','MCM2–7 (CMG)','DnaB₆ (5′→3′)'],['Helicase loader','Cdc6, Cdt1','DnaC (AAA+)'],
+    ['Primase','Pol α–primase','DnaG'],['Replicase','Pol ε (lead), Pol δ (lag)','Pol III (3 cores, τ₃δδ′)','Pol ε, Pol δ','Pol III (×3)'],['Sliding clamp','PCNA, a trimer','β₂ clamp, a dimer','PCNA','β₂ clamp'],
+    ['Primer removal','FEN1, RNase H','Pol I, RNase H'],['Segregation','mitotic spindle','ParABS / MukBEF + SMC','spindle','ParABS / MukBEF'],['Fork speed','≈50 nt/s','≈1,000 nt/s']];
+  const t=cmpTable(n,['Eukaryotes','Bacteria (<tspan font-style="italic">E. coli</tspan>)'],rows,{w1:200,w2:404});
   let s=t.s+G('a-fade',1.8,T(n?180:320,t.y+(n?14:18),n?'Same problem, two toolkits':'Same problem, two toolkits. From here on we follow the bacterial one.','lab mid'));
   return {vb:n?slim(t.y+26):wide(t.y+30),s};
 }
 
 function scControl(n){
   const W=n?340:196, H=n?150:240, pos=n?[[10,10],[10,172],[10,334]]:[[10,20],[222,20],[434,20]];
-  const P=[['Use up DnaA-ATP','Hda and the β clamp make DnaA hydrolyse its ATP'],['Hide oriC','SeqA grips half-methylated GATC sites'],['Soak up DnaA','the datA site traps and inactivates DnaA']];
+  const P=[['RIDA: DnaA–ATP off','Hda + β₂ clamp trigger DnaA–ATP hydrolysis'],['SeqA: hide oriC','SeqA grips hemimethylated GATC sites until Dam acts'],['DDAH: datA sink','datA (+ IHF) stimulates DnaA–ATP hydrolysis']];
   let s='';
   P.forEach((p,i)=>{const [x,y]=pos[i],cx=x+W/2,cy=y+(n?94:140);
-    let g=box(x,y,W,H,'#E7DEC9',4)+badge(x+14,y+14,i+1)+T(x+28,y+19,p[0],'lab start f14')+wrap(p[1],n?46:28).map((l,j)=>T(x+14,y+40+j*16,l,'note start f12')).join('');
-    if(i===0)g+=blob(cx-50,cy,20,14,'#9C7FB0')+Tc(cx-50,cy+4,'ATP','#3A2E22',12,'mono mid','600')+`<path d="M${cx-24} ${cy} h44" class="arrow"/>`+blob(cx+50,cy,20,14,'#C9BFAB')+Tc(cx+50,cy+4,'ADP','#3A2E22',12,'mono mid','600')+T(cx,cy-16,'Hda + β','mono mid f12')+T(cx-50,cy+32,'active','note mid f12')+T(cx+50,cy+32,'inactive','note mid f12');
+    let g=box(x,y,W,H,'#E7DEC9',4)+badge(x+14,y+14,i+1)+T(x+28,y+19,p[0],'lab start f13')+wrap(p[1],n?46:28).map((l,j)=>T(x+14,y+40+j*16,l,'note start f12')).join('');
+    if(i===0)g+=blob(cx-50,cy,20,14,'#9C7FB0')+Tc(cx-50,cy+4,'ATP','#3A2E22',12,'mono mid','600')+`<path d="M${cx-24} ${cy} h44" class="arrow"/>`+blob(cx+50,cy,20,14,'#C9BFAB')+Tc(cx+50,cy+4,'ADP','#3A2E22',12,'mono mid','600')+T(cx,cy-16,'Hda + β₂','mono mid f12')+T(cx-50,cy+32,'active','note mid f12')+T(cx+50,cy+32,'inactive','note mid f12');
     if(i===1){const x1=x+16,x2=x+W-16;g+=`<path d="M${x1} ${cy-6} H${x2} M${x1} ${cy+6} H${x2}" stroke="${OLD}" stroke-width="2"/>`;
-      [0,1,2].forEach(j=>{const gx=x1+(x2-x1)*(.2+j*.3);g+=Tc(gx,cy-12,'CH₃','#A4473A',12,'mono mid')+blob(gx,cy+20,12,8,'#5E7F7A');});
+      [0,1,2].forEach(j=>{const gx=x1+(x2-x1)*(.2+j*.3);g+=Tc(gx,cy-12,'CH₃','#C17A2C',12,'mono mid')+blob(gx,cy+20,12,8,'#5E7F7A');});
       g+=T(x2,cy+44,'SeqA','mono end f12');
       g+=T(x1,cy+(n?44:64),'new strand unmethylated','note start f12');}
     if(i===2){g+=`<circle cx="${cx}" cy="${cy}" r="${n?30:40}" fill="none" stroke="${OLD}" stroke-width="2.4"/>`+`<rect x="${cx+(n?24:34)}" y="${cy-6}" width="14" height="12" fill="${TUS}"/>`+T(cx+(n?44:56),cy-10,'datA','mono start f12');
       const f=n?.62:1;[[-.4,-1.1],[-1.1,-.3],[.9,-.8]].forEach(([a,b])=>g+=`<path d="M${cx+a*60*(n?1.6:1)} ${cy+b*50*f} L${cx+(n?30:40)} ${cy}" stroke="#9C7FB0" stroke-dasharray="3 3"/>`+blob(cx+a*60*(n?1.6:1),cy+b*50*f,10,7,'#9C7FB0'));}
     s+=G('a-fade',(i*.8).toFixed(1),g);});
   const yb=n?334+H+22:H+48;
-  s+=G('a-fade',2.6,T(n?180:320,yb,n?'One start per origin per cell cycle':'Three locks make sure oriC fires once, and only once, per cell cycle','lab mid'));
+  s+=G('a-fade',2.6,T(n?180:320,yb,n?'One start per origin per cell cycle':'RIDA, SeqA and DDAH enforce once-per-cycle firing; DARS1/2 regenerate DnaA–ATP','lab mid f15'));
   return {vb:n?slim(yb+12):wide(yb+14),s};
 }
 
@@ -647,30 +647,31 @@ function scMultifork(n){
 }
 
 function scSOS(n){
-  const steps=[['Damage','UV or a quinolone stalls the fork'],['RecA','coats exposed single strands'],['LexA cuts itself','the repressor lets go'],['SOS genes on','repair, bypass, delay division']];
+  const steps=[['Fork stalls','UV, quinolone or head-on RNAP collision'],['RecA filament','RecFOR (gaps) or RecBCD (DSBs) loads RecA'],['LexA self-cut','LexA repressor cleaves itself and lets go'],['SOS + restart','repair, TLS bypass, PriA primosome reload']];
   const W=n?340:146, H=n?66:120;
   let s='';
   steps.forEach((st,i)=>{const x=n?10:10+i*156, y=n?10+i*78:20;
-    let g=box(x,y,W,H,'#E7DEC9',4)+badge(x+14,y+14,i+1)+T(x+28,y+19,st[0],'lab start f14')+wrap(st[1],n?44:20).map((l,j)=>T(x+14,y+40+j*16,l,'note start f12')).join('');
+    let g=box(x,y,W,H,'#E7DEC9',4)+badge(x+14,y+14,i+1)+T(x+28,y+19,st[0],'lab start f13')+wrap(st[1],n?44:20).map((l,j)=>T(x+14,y+40+j*16,l,'note start f12')).join('');
     if(!n&&i===1)g+=[0,1,2,3,4].map(j=>blob(x+26+j*22,y+96,10,8,'#C99A2E')).join('')+`<path d="M${x+14} ${y+104} H${x+W-14}" stroke="${OLD}" stroke-width="2"/>`;
     if(!n&&i===2)g+=blob(x+50,y+96,14,10,'#B4766E')+`<text x="${x+74}" y="${y+102}" class="mid" style="fill:${RED};font-size:16px">✂</text>`+blob(x+98,y+96,14,10,'#B4766E');
     s+=G('a-fade',(i*.6).toFixed(1),g+(i<3&&!n?`<path d="M${x+W+1} ${y+H/2} h8" class="arrow"/>`:''));});
   const gy=n?10+4*78+16:H+50;
-  const genes=[['recA, lexA','more sensor and repressor'],['uvrA, uvrB','nucleotide excision repair'],['sulA','blocks FtsZ: cells grow long'],['dinB → Pol IV','bypasses lesions, error-prone'],['umuDC → Pol V','bypasses lesions, mutagenic']];
+  const genes=[['recA, lexA','more ssDNA sensor and negative feedback'],['uvrA, uvrB; polB','nucleotide excision repair; Pol II restart'],['sulA','inhibits FtsZ ring: cells filament while repairing'],['dinB → Pol IV','translesion bypass across alkylation adducts'],['umuDC → Pol V','mutagenic TLS across bulky UV lesions (RecA*-activated)']];
   genes.forEach((g,i)=>{const r=i,x=n?14:40,y=gy+r*(n?36:26);
-    s+=G('a-fade',(2.4+i*.2).toFixed(1),Tc(x,y,g[0],'#2F5276',13,'mono start','600').replace('mono start','mono start')+T(x+(n?150:180),y,g[1],'note start '+(n?'f12':'f13')));});
+    s+=G('a-fade',(2.4+i*.2).toFixed(1),Tc(x,y,g[0],'#2F5276',13,'mono start','600').replace('style="','style="font-style:italic;')+T(x+(n?150:180),y,g[1],'note start '+(n?'f12':'f13')));});
   const yb=gy+(n?5*36+6:5*26+10);
-  s+=G('a-fade',3.6,T(n?180:320,yb,n?'Survival at the price of mutations':'Survival at the price of mutations: SOS speeds the evolution of antibiotic resistance','lab mid'));
+  s+=G('a-fade',3.6,T(n?180:320,yb,n?'Fork restart and survival at the cost of mutations':'PriA/PriB/PriC reload collapsed forks; SOS survival speeds antibiotic-resistance evolution','lab mid f15'));
   return {vb:n?slim(yb+12):wide(yb+14),s};
 }
 
 function scFirm(n){
-  const rows=[['Replicase','Pol III (α = DnaE)','PolC; DnaE helps start fragments','Pol III','PolC + DnaE'],['Helicase','DnaB','DnaC (same family as DnaB)','DnaB','DnaC (!)'],['Helicase loader','DnaC','DnaI, with DnaD and DnaB','DnaC','DnaI, DnaD, DnaB'],
-    ['Fork trap','Tus–Ter','Rtp–Ter','Tus–Ter','Rtp–Ter'],['Origin','oriC ~40 kb from dnaA','oriC split around dnaA','oriC, apart from dnaA','oriC split by dnaA']];
-  const t=cmpTable(n,['E. coli','B. subtilis'],rows,{w1:200,w2:400,n1:104,n2:224});
+  const rows=[['Replicase','Pol III (α = DnaE)','PolC; DnaE primes lagging strand','Pol III','PolC + DnaE'],['Helicase','DnaB','DnaC (homologue of DnaB)','DnaB','DnaC (!)'],['Helicase loader','DnaC','DnaI, with DnaD and DnaB','DnaC','DnaI, DnaD, DnaB'],
+    ['Fork trap','Tus–Ter','Rtp–Ter','Tus–Ter','Rtp–Ter'],['Origin','oriC ≈40 kb from dnaA','oriC split around dnaA','oriC, apart from dnaA','oriC split by dnaA'],
+    ['Segregation','MukBEF; MatP (no ParABS)','ParABS (Spo0J–parS) + SMC','MukBEF (no ParABS)','ParABS + SMC']];
+  const t=cmpTable(n,['<tspan font-style="italic">E. coli</tspan>','<tspan font-style="italic">B. subtilis</tspan>'],rows,{w1:200,w2:396,n1:104,n2:222});
   let s=t.s;
-  const L=wrap(n?'Low-GC Gram-positives, including staphylococci and streptococci such as the pneumococcus, use PolC. Watch the names: their DnaC is the helicase.':'Low-GC Gram-positives, including staphylococci and streptococci such as the pneumococcus, use PolC as their main replicase. Watch the names: in these bacteria, DnaC is the helicase.',n?46:84);
-  s+=G('a-fade',1.6,L.map((l,i)=>T(n?12:24,t.y+(n?16:20)+i*20,l,'lab start '+(n?'f13':''))).join(''));
+  const L=wrap(n?'Firmicutes (B. subtilis, S. aureus, S. pneumoniae) use PolC + DnaE, and ParB–parS CTP-clamps recruit SMC to zip sister arms (S. pneumoniae lacks ParA).':'Low-GC Gram-positives (B. subtilis, S. aureus, S. pneumoniae) use PolC + DnaE, and their helicase is named DnaC. Most bacteria segregate origins via ParABS: ParB binds parS and uses CTP to clamp and slide along DNA, recruiting SMC (Soh et al., 2019; Osorio-Valeriano et al., 2019); S. pneumoniae retains ParB–parS + SMC without ParA.',n?46:84);
+  s+=G('a-fade',1.6,L.map((l,i)=>T(n?12:24,t.y+(n?16:20)+i*20,l,'lab start '+(n?'f13':'f14'))).join(''));
   return {vb:n?slim(t.y+24+L.length*20):wide(t.y+28+L.length*20),s};
 }
 
@@ -687,41 +688,41 @@ const S=[
  {p:1,title:'What the enzyme needs',draw:scNeeds,
   text:"The purified enzyme, now called DNA polymerase I, would only work with everything present: all four deoxynucleoside triphosphates, magnesium, and existing DNA to copy. The new DNA mirrored its template. Given DNA rich in G and C, it made G+C-rich DNA; given A+T-rich DNA, it made A+T-rich DNA. The enzyme was not choosing the sequence. The template was."},
  {p:1,title:'The papers that came back',draw:scRejected,
-  text:"In 1957 Kornberg's group sent their results to the Journal of Biological Chemistry. The papers were returned: reviewers doubted that the product deserved to be called DNA. They were published in 1958, after a new editor, John Edsall, took over the journal. The following year Kornberg shared the Nobel Prize in Physiology or Medicine with Severo Ochoa."},
+  text:"In 1957 Kornberg’s group sent their results to the Journal of Biological Chemistry. The papers were returned: reviewers doubted that the product deserved to be called DNA. They were published in 1958, after a new editor, John Edsall, took over the journal. The following year Kornberg shared the Nobel Prize in Physiology or Medicine with Severo Ochoa."},
  {p:1,title:'Life in a test tube, 1967',draw:scPhiX,
   text:"Critics still asked whether Pol I made real, working DNA. In 1967 Mehran Goulian, Kornberg and Robert Sinsheimer answered. Using Pol I and the newly found DNA ligase, they copied the circular genome of phage φX174, then copied the copy. The fully synthetic DNA was infectious and produced new phage in E. coli. President Lyndon Johnson hailed it in a speech."},
  {p:1,title:'The twist: a mutant without Pol I',draw:scTwist,
-  text:"In 1969 Paula De Lucia and John Cairns screened thousands of E. coli colonies, one by one, for Pol I activity. One mutant, polA1, had almost none. Yet it grew and copied its chromosome normally, though it was sensitive to UV light. Pol I could not be the main replicating enzyme. Searches in polA extracts soon found Pol II and Pol III, the latter purified by Kornberg's son Thomas with Malcolm Gefter. Pol III is the replicase. Pol I mostly removes primers and repairs."},
+  text:"In 1969 Paula De Lucia and John Cairns screened thousands of E. coli colonies, one by one, for Pol I activity. One mutant, polA1, had almost none. Yet it grew and copied its chromosome normally, though it was sensitive to UV light. Pol I could not be the main replicating enzyme. Searches in polA extracts soon found Pol II and Pol III, the latter purified by Kornberg’s son Thomas with Malcolm Gefter. Pol III is the replicase; Pol I removes primers and repairs."},
  {p:1,title:'Okazaki’s short pieces, 1968',draw:scOkazaki,
-  text:"Every polymerase works 5′ to 3′, yet the two strands of a fork run in opposite directions. How could both be copied as the fork advanced? Reiji and Tsuneko Okazaki fed growing cells radioactive thymidine for just a few seconds. Most of the label appeared in short pieces of DNA, about 1,000 to 2,000 nucleotides in bacteria. After a longer chase, the pieces had been joined into long strands. One strand is made in fragments."},
+  text:"Every polymerase works 5′ to 3′, yet the two strands of a fork run in opposite directions. Reiji and Tsuneko Okazaki fed growing cells radioactive thymidine for just a few seconds: most label appeared in short pieces (≈1,000–2,000 nucleotides in bacteria) that chased into long strands. In 1972 they showed each fragment begins with a short RNA primer."},
  {p:2,title:'Same problem, two toolkits',draw:scCompare,
-  text:"Eukaryotes copy several linear chromosomes from thousands of origins, using MCM helicase, Pol α–primase, and Pol ε and Pol δ held by the PCNA clamp. Telomerase solves the end problem. Bacteria copy one circular chromosome from a single origin with a much smaller kit: DnaA, DnaB helicase, DnaG primase and Pol III on a β clamp, twenty times faster and with no ends to worry about. The rest of this primer follows E. coli."},
+  text:"Eukaryotes copy several linear chromosomes from thousands of origins using MCM2–7 (CMG), Pol α–primase, and Pol ε/Pol δ held by trimeric PCNA, segregating chromosomes with a mitotic spindle. Bacteria copy one circular chromosome from a single oriC with DnaA, hexameric DnaB, DnaG primase and Pol III on a dimeric β₂ clamp, twenty times faster, and segregate daughters with ParABS or MukBEF + SMC."},
  {p:2,title:'Two rules for every polymerase',draw:scRules,
-  text:"Each new nucleotide arrives as a triphosphate. The polymerase joins it to the free 3′-OH at the end of the growing chain, pairing it with the template, and releases pyrophosphate. So chains grow only 5′ to 3′. And because a polymerase can only extend an existing end, it cannot begin a chain on bare template. Something must lay down a primer first."},
+  text:"Each new nucleotide arrives as a triphosphate. The polymerase catalyses nucleophilic attack by the free 3′-OH on the α-phosphate, pairing the base with the template and releasing pyrophosphate (hydrolysed to drive synthesis forward). Chains therefore grow strictly 5′ to 3′, and because polymerases can only extend an existing 3′-OH, a primase must lay down an RNA primer first."},
  {p:2,title:'Leading and lagging strands',draw:scStrands,
-  text:"At a fork the two template strands run in opposite directions. On one, the new strand can grow continuously in the direction the fork moves: the leading strand. On the other, synthesis must run away from the fork, so it is made in short Okazaki fragments, each starting from its own RNA primer: the lagging strand."},
+  text:"At a fork the two template strands run antiparallel. On one, the new strand grows continuously in the direction of fork advance (the leading strand, though single-molecule work shows it too can pause and reprime past lesions). On the other, synthesis runs away from the fork in short Okazaki fragments, each primed separately: the lagging strand."},
  {p:2,title:'Starting at oriC',draw:scOrigin,
-  text:"E. coli has a single origin, oriC. Initiator DnaA, bound to ATP, gathers on a set of 9-base DnaA boxes and pries open the neighbouring AT-rich region. DnaC then loads two ring-shaped DnaB helicases, one on each strand, and two forks set off in opposite directions. In 1963 John Cairns caught a replicating chromosome on film: a circle with an inner loop, the theta form."},
+  text:"E. coli has a single origin, oriC. Guided by architectural proteins IHF and FIS, initiator DnaA–ATP assembles a right-handed helical filament across high- and low-affinity 9-bp DnaA boxes and melts the adjacent AT-rich DNA unwinding element (DUE). AAA+ loader DnaC cracks open two hexameric DnaB helicase rings onto the single strands, launching bidirectional forks in the θ (theta) form first imaged by John Cairns in 1963."},
  {p:2,title:'Once, and only once',draw:scControl,
-  text:"A bacterium must fire oriC exactly once per cell cycle. Three locks see to it. After initiation, the protein Hda working with the β clamp makes DnaA hydrolyse its ATP, inactivating it. The newly copied GATC sites at oriC are methylated only on the old strand, and SeqA binds these half-methylated sites, hiding the origin until Dam methylase catches up. And the datA locus soaks up and inactivates spare DnaA."},
+  text:"Bacteria couple initiation to cell growth so oriC fires once per cycle. Three locks block re-initiation in E. coli: RIDA (Hda + the DNA-loaded β₂ clamp stimulate DnaA–ATP hydrolysis), SeqA sequestration of hemimethylated GATC sites at oriC and the dnaA promoter for ≈1/3 of the cycle until Dam methylase catches up, and DDAH (datA + IHF promoting DnaA–ATP hydrolysis). Later in the cycle, DARS1/2 sites rejuvenate DnaA–ADP back to DnaA–ATP."},
  {p:2,title:'Faster than it can copy',draw:scMultifork,
-  text:"E. coli needs about 40 minutes to copy its chromosome and another 20 to divide, yet in rich broth it doubles every 20 minutes. Stephen Cooper and Charles Helmstetter worked out how in 1968: the cell starts new rounds of replication before earlier ones have finished. A fast-growing cell carries chromosomes with several generations of forks at once, and is born with replication already under way."},
+  text:"E. coli needs C ≈ 40 minutes to copy its chromosome and D ≈ 20 minutes to divide, yet doubles every 20 minutes in rich broth. Cooper and Helmstetter (1968) showed that cells launch new rounds at oriC before earlier forks reach ter, raising the ori/ter copy ratio above 4 so fast-growing cells are born with overlapping generations of forks already running."},
  {p:2,title:'The replication fork',draw:scFork,
-  text:"At the fork, DnaB helicase unwinds the parental DNA while gyrase relieves the twisting ahead of it. SSB coats the exposed single strand. Primase lays down short RNA primers on the lagging strand. Pol III, held on the DNA by its β sliding clamp, extends both strands at about 1,000 nucleotides a second. Behind it, Pol I replaces the primers with DNA and ligase seals the nicks."},
+  text:"At the fork, hexameric DnaB helicase unwinds parental DNA 5′→3′ on the lagging template while gyrase relieves positive supercoils ahead. SSB tetramers coat exposed ssDNA and recruit repair factors via their C-terminal tails. DnaG primase lays ≈10–12 nt RNA primers, Pol III (three αεθ cores linked by the τ₃δδ′ clamp loader) extends both strands on β₂ clamps at ≈1,000 nt/s, and Pol I plus NAD⁺-dependent LigA mature the lagging strand."},
  {p:2,title:'The trombone',draw:scTrombone,
-  text:"The Pol III cores, two or often three, are tied together in one replisome, so they move with the fork in the same direction. To copy the lagging strand 5′ to 3′, its template loops out behind the replisome, and the loop grows as each Okazaki fragment is made. When the fragment is finished, the loop is released and a new one begins from the next primer, like a trombone slide."},
+  text:"Pol III cores (two or three per replisome, tethered by τ subunits of the DnaX clamp loader) travel together with DnaB, so the lagging template loops out like a trombone slide and releases as each fragment finishes. Single-molecule imaging (Beattie et al., 2017; Lewis et al., 2017) overturned the static-machine view: Pol III* exchanges dynamically with cytosolic copies every ≈4 seconds while DnaB stays stably bound, balancing processivity with obstacle bypass."},
  {p:2,title:'Finishing the lagging strand',draw:scMature,
-  text:"An Okazaki fragment begins with about a dozen nucleotides of RNA. When the next fragment reaches it, Pol I takes over. Its 5′ to 3′ exonuclease chews away the RNA primer as its polymerase fills the gap with DNA. A single nick remains, and DNA ligase seals it, using NAD⁺ in E. coli. This is the job Pol I was doing all along."},
+  text:"Each Okazaki fragment begins with ≈10–12 nucleotides of RNA. When the upstream fragment collides with it, Pol I performs nick translation: its 5′→3′ exonuclease removes the RNA primer while its polymerase domain fills the gap with DNA. NAD⁺-dependent DNA ligase (LigA) then seals the final phosphodiester nick."},
  {p:2,title:'Proofreading',draw:scProof,
-  text:"Pol III picks the correct nucleotide most of the time, but now and then it adds a wrong one. The mispaired end fits poorly, so the polymerase pauses and passes it to its ε subunit, a 3′ to 5′ exonuclease, which snips it off. Synthesis then resumes. Proofreading and later mismatch repair bring errors down to about one in a billion bases or fewer."},
+  text:"Pol III’s α subunit selects the right nucleotide with an error rate of ≈1 in 10⁵. A mispaired 3′ end distorts the active site, stalling extension and transferring the primer terminus to the ε subunit (3′→5′ exonuclease), improving fidelity ≈100-fold. Post-replicative MutS/MutL/MutH mismatch repair — guided to the newly made, unmethylated strand by Dam hemimethylation in E. coli — drives the final error rate down to ≈1 in 10⁹–10¹⁰."},
  {p:2,title:'When the fork meets damage: SOS',draw:scSOS,
-  text:"UV light or a quinolone antibiotic stalls replication forks and leaves single-stranded DNA. RecA coats it, and the RecA filament prompts the LexA repressor to cut itself in two. About 40 genes switch on. Some repair DNA; SulA blocks FtsZ, so cells stop dividing and grow into filaments; and the error-prone polymerases Pol IV and Pol V copy past lesions, often inserting the wrong base. Cells survive, but mutate."},
+  text:"UV lesions, fluoroquinolones or head-on collisions with transcribing RNA polymerase stall forks and expose ssDNA or breaks. RecFOR (at gaps) or RecBCD (at double-strand breaks) loads RecA filaments, triggering LexA autocleavage and inducing ≈40–50 SOS genes: excision repair (UvrAB), division delay (SulA ⊣ FtsZ), and error-prone translesion polymerases (Pol II, Pol IV, Pol V). Collapsed forks are restarted away from oriC by PriA/PriB/PriC primosome reloading."},
  {p:2,title:'Finishing the chromosome',draw:scFinish,
-  text:"The two forks travel around the 4.6-megabase chromosome and meet in the terminus region, opposite oriC. There, Tus proteins bound to Ter sites act as one-way gates, letting forks in but not out. The finished daughter chromosomes are interlinked like two rings of a chain, and topoisomerase IV unlinks them so they can be pulled apart. If recombination has fused the two circles into a dimer, XerC and XerD cut it apart at the dif site, guided by the division protein FtsK."},
+  text:"Bidirectional forks traverse the 4.6-Mb chromosome and converge in the terminus macrodomain, organised by MatP/matS and bounded by one-way Tus–Ter fork traps. Topoisomerase IV decatenates the interlinked daughter rings, and if homologous recombination fuses them into a dimer, the division translocase FtsK activates XerC–XerD site-specific recombination at dif to resolve two free chromosomes."},
  {p:2,title:'Not every bacterium is E. coli',draw:scFirm,
-  text:"E. coli is the textbook, but low-GC Gram-positives such as Bacillus subtilis, staphylococci and streptococci do things differently. Their main replicase is PolC, with a DnaE polymerase helping to start lagging-strand fragments. Their helicase, confusingly, is called DnaC, and it is loaded by DnaI with DnaD and DnaB. B. subtilis traps its forks with Rtp rather than Tus."},
+  text:"Firmicutes such as Bacillus subtilis, Staphylococcus aureus and Streptococcus pneumoniae use two replicative polymerases (PolC plus lagging-strand DnaE) and call their helicase DnaC (loaded by DnaI, DnaD and DnaB). Chromosome segregation also diverges: whereas E. coli lacks ParABS and uses MukBEF, most bacteria use ParA–ParB–parS — where ParB is a CTP-dependent sliding clamp that spreads from parS to recruit SMC condensin (Soh et al., 2019; Osorio-Valeriano et al., 2019). S. pneumoniae retains ParB–parS + SMC without ParA."},
  {p:3,title:'Break the replisome',chips:true,draw:scBreak,
-  text:"Many replication proteins were first found as temperature-sensitive mutants that stop making DNA when warmed. Some stop at once, the fast-stop mutants that hit the fork. Others stop slowly, the slow-stop mutants that block new rounds from starting. Pick a gene to see which part fails and what happens."}
+  text:"Classic temperature-sensitive mutants separated replication genes into slow-stop initiation mutants (dnaA, dnaC) that finish ongoing rounds and fast-stop elongation mutants (dnaB, dnaE, dnaG, gyrA) that halt at once. Pick a gene to see which replisome component fails, how the fork responds, and why drugs such as fluoroquinolones exploit these vulnerabilities."}
 ];
 
 /* cover: written by tools/covers.py */
