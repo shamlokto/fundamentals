@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Damage, direct reversal, excision and mismatch repair, recombination, SOS and translesion synthesis.">
+<meta name="description" content="DNA damage and repair in bacteria: direct reversal, base and nucleotide excision, mismatch repair (MutHLS and the pneumococcal Hex system), recombination, Evelyn Witkin’s SOS response, Pol V and translesion synthesis.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="Repairing DNA">
-<meta property="og:description" content="Damage, direct reversal, excision and mismatch repair, recombination, SOS and translesion synthesis.">
+<meta property="og:description" content="DNA damage and repair in bacteria: direct reversal, base and nucleotide excision, mismatch repair (MutHLS and the pneumococcal Hex system), recombination, Evelyn Witkin’s SOS response, Pol V and translesion synthesis.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/dna-repair/">
 <meta name="twitter:card" content="summary">
 <title>Repairing DNA</title>
@@ -148,7 +148,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <a class="hubback" href="../../">← All primers</a>
   <header>
     <p class="eyebrow">DNA repair · an animated primer</p>
-    <h1>Keeping the genome intact</h1>
+    <h1>Keeping the genome intact: repair, recombination and the SOS response</h1>
   </header>
   <nav class="parts" aria-label="Parts">
     <button id="part1" type="button">I · Damage</button>
@@ -169,7 +169,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Protein names are from <i>E. coli</i> unless another organism is named; the main eukaryotic counterparts are given on each plate. Strands are drawn 5′→3′ left to right on top. DNA and proteins are schematics, not to scale.</p>
+  <p class="foot">Research-grade primer (Pass 2: primary literature, with first authors and years on the plates). Protein names are from <i>E. coli</i> unless another organism is named; <i>S. pneumoniae</i> D39 is flagged where it differs; the main eukaryotic counterparts are given on each plate. Strands are drawn 5′→3′ left to right on top. DNA and proteins are schematics, not to scale.</p>
 </div>
 <script>
 
@@ -371,9 +371,9 @@ function scConseq(n){
 }
 
 const HIST=[['1949','Albert Kelner and Renato Dulbecco find that visible light rescues UV-killed bacteria and phage: photoreactivation'],
- ['1964','Setlow and Carrier, and Boyce and Howard-Flanders, show that E. coli cuts thymine dimers out in the dark; Pettijohn and Hanawalt detect repair synthesis'],
+ ['1964','Setlow and Carrier, and Boyce and Howard-Flanders, show that E. coli cuts thymine dimers out in the dark; Pettijohn and Hanawalt detect repair synthesis'],
  ['1968','Rupp and Howard-Flanders find that gaps left opposite lesions are filled by recombination'],
- ['1974','Tomas Lindahl discovers uracil-DNA glycosylase in E. coli, the first base-excision enzyme; Miroslav Radman proposes the SOS response'],
+ ['1974','Tomas Lindahl discovers uracil-DNA glycosylase in E. coli, the first base-excision enzyme; Miroslav Radman’s SOS repair hypothesis goes to print (1975)'],
  ['1976','Wagner and Meselson propose that methylation marks the old strand for mismatch repair'],
  ['1977','Leona Samson and John Cairns describe the adaptive response to alkylation'],
  ['1983','Aziz Sancar and Dean Rupp reconstitute the UvrABC excision nuclease'],
@@ -407,8 +407,8 @@ function scPhotolyase(n){
       if(i<2)s+=G('a-fade',(i*.8+.5).toFixed(1),arw(cx[i]+80,ly+12,cx[i+1]-82,ly+12));});
     y=ly+48+3*16+28;}
   else{y=30;P.forEach((p,i)=>{const L=wrap(p[1],22);s+=G('a-fade',(i*.8).toFixed(1),T(14,y,p[0],'cname start f13')+L.map((l,j)=>T(14,y+18+j*15,l,'note start f11')).join('')+phPanel(i,262,y+66));y+=128;});y+=6;}
-  const b=bullets(n?24:30,y,[['Two cofactors','Reduced FAD does the chemistry. A second chromophore, methenyltetrahydrofolate in E. coli, harvests light like an antenna and passes the energy on.'],
-   ['One enzyme, one lesion','E. coli photolyase (phr) repairs cyclobutane pyrimidine dimers. Some organisms have a separate (6–4) photolyase for the other major UV lesion.'],
+  const b=bullets(n?24:30,y,[['Two cofactors','Reduced FAD does the chemistry. A second chromophore, methenyltetrahydrofolate in E. coli, harvests light like an antenna and passes the energy on.'],
+   ['One enzyme, one lesion','E. coli photolyase (phr) repairs cyclobutane pyrimidine dimers. Some organisms have a separate (6–4) photolyase for the other major UV lesion.'],
    ['In eukaryotes','Many have photolyases, but placental mammals lost them and rely on nucleotide excision repair. Their relatives, the cryptochromes, became blue-light receptors and clock proteins.']],n?44:88,{d0:2.4,gap:26});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
@@ -418,7 +418,7 @@ function adaLoop(ox,oy){
   let s=G('a-fade',1.6,T(ox+130,oy+30,'The adaptive response','cname mid f14')+prot(ox+60,oy+76,34,16,E3,'Ada')+`<circle cx="${ox+92}" cy="${oy+66}" r="4" fill="${METH}" stroke="${INK}" stroke-width=".7"/>`
     +T(ox+102,oy+72,'methylated at Cys38','note start f11')+T(ox+102,oy+86,'(from a methyl-phosphotriester)','note start f11'));
   s+=G('a-fade',2.2,arw(ox+50,oy+94,ox+28,oy+146)+T(ox+50,oy+126,'activates','note start f11'));
-  s+=G('a-fade',2.4,dsDNA(ox,ox+272,oy+168)+`<rect x="${ox+6}" y="${oy+164}" width="12" height="16" fill="${LESU}" opacity=".75"/>`+`<rect x="${ox+144}" y="${oy+164}" width="12" height="16" fill="${LESU}" opacity=".75"/>`
+  s+=G('a-fade',2.4,dsDNA(ox,ox+272,oy+168)+`<rect x="${ox+6}" y="${oy+164}" width="12" height="16" fill="#8C8270" opacity=".9"/>`+`<rect x="${ox+144}" y="${oy+164}" width="12" height="16" fill="#8C8270" opacity=".9"/>`
     +geneArrow(ox+20,oy+156,58,'ada',E3)+geneArrow(ox+80,oy+156,58,'alkB',E5)+geneArrow(ox+158,oy+156,54,'alkA',E4)+geneArrow(ox+214,oy+156,54,'aidB','#D6C79F')
     +T(ox+12,oy+196,'Ada box','note start f11')+T(ox+80,oy+210,'more Ada; AlkB demethylase','note mid f11')+T(ox+214,oy+210,'AlkA glycosylase','note mid f11'));
   return s;
@@ -480,7 +480,7 @@ function scGO(n){
     s+=G('a-fade',3,T(16,y-42,'Cleaning the nucleotide pool','cname start f14')+tbox(xs[0],y,76,'dGTP',{fs:11})+arw(xs[0]+40,y,xs[1]-48,y)+T((xs[0]+xs[1])/2-4,y-18,'ROS','note mid f11')
       +tbox(xs[1],y,92,'8-oxo-dGTP',{tc:OXO,fs:11})+arw(xs[1]+48,y,xs[2]-48,y,{blue:1})+Tc((xs[1]+xs[2])/2+4,y-18,'MutT','#2F5276',10,'mono mid','600')+tbox(xs[2],y,92,'8-oxo-dGMP',{fs:11}));
     y+=52;}
-  const t=wtable(n,['Mutant','What accumulates'],[['mutT','A·T → C·G, up to ~1000-fold; 8-oxo-dGTP is inserted opposite A'],['mutM','G·C → T·A, a few-fold'],['mutY','G·C → T·A, a few-fold'],['mutM mutY','G·C → T·A, strongly synergistic']],
+  const t=wtable(n,['Mutant','What accumulates'],[['mutT','A·T → C·G, up to ≈1000-fold; 8-oxo-dGTP is inserted opposite A'],['mutM','G·C → T·A, a few-fold'],['mutY','G·C → T·A, a few-fold'],['mutM mutY','G·C → T·A, strongly synergistic']],
     n?[[14,12],[110,38]]:[[24,14],[160,70]],{y0:y,d0:3.4});
   const p=para(n?16:24,t.y+12,'In humans the same three jobs are done by MTH1 (the pool), OGG1 (excises 8-oxoG) and MUTYH (excises A); inherited MUTYH defects cause MUTYH-associated polyposis.',n?50:92,'note start f13',17,3.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
@@ -518,8 +518,8 @@ function scTCR(n){
     if(k===2)d+=G('a-move',.3,`<g opacity=".4">${rnap(c(L+4),ly-26,.9)}</g>`,'--dx:-40px;--dy:30px')+prot(c(L-4),ly+g/2,22,15,E2,'Mfd')+prot(c(L-.5),ly-20,17,11,E2,'A')+prot(c(L+1.9),ly-20,17,11,E2,'A')+prot(c(L+.7),ly-2,18,9,E5,'B');
     s+=G('a-fade',(k*.9).toFixed(1),badge(n?24:28,y-4,k+1)+T(n?40:44,y,r[0],'cname start f14')+L1.map((l,j)=>T(n?16:24,y+20+j*16,l,'note start f12')).join('')+d);
     y=ly+g+36;});
-  const b=bullets(n?24:30,y+4,[['Template strand first','Lesions in the transcribed strand of an active E. coli gene are removed several times faster than in the other strand (Mellon and Hanawalt, 1989).'],
-   ['Mfd','The transcription-repair coupling factor (Selby and Sancar, 1993). A second route, in which UvrD pulls RNA polymerase backwards, has been proposed and is debated.'],
+  const b=bullets(n?24:30,y+4,[['Template strand first','Lesions in the transcribed strand of an active E. coli gene are removed several times faster than in the other strand (Mellon and Hanawalt, 1989).'],
+   ['Mfd','The transcription-repair coupling factor (Selby and Sancar, 1993); cryo-EM followed its ATP-driven loading onto stalled RNA polymerase (Kang et al., 2021). A second route, in which UvrD and UvrA travel with RNA polymerase and UvrD pulls it backwards, has been argued to be the main one (Bharati et al., 2022). The balance is debated.'],
    ['Beyond repair','Mfd also promotes mutagenesis; mfd mutants evolve antibiotic resistance more slowly (Ragheb et al., 2019).'],
    ['In eukaryotes','CSB plays Mfd’s part; its loss causes Cockayne syndrome.']],n?44:88,{d0:2.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
@@ -539,7 +539,7 @@ function scMMR(n){
    {h:'Excise',t:'UvrD unwinds from the nick past the mismatch, and exonucleases digest the new strand.',d:mmrD(2),top:24,dh:56},
    {h:'Resynthesise',t:'Pol III fills the gap, ligase seals it, and Dam then methylates the new strand.',d:mmrD(3),top:24,dh:56}];
   const r=stepsLad(n,st,{y0:26});
-  const p=para(n?16:24,r.y+4,'Mismatch repair makes replication 100–1000 times more accurate. Dam and MutH occur only in E. coli and its close relatives; most bacteria and all eukaryotes lack them, and MutL itself nicks the new strand, guided by strand ends and the β clamp (PCNA). Human MSH2–MSH6 and MLH1–PMS2 defects cause Lynch syndrome.',n?50:92,'note start f13',17,3);
+  const p=para(n?16:24,r.y+4,'Mismatch repair makes replication 100–1000 times more accurate. Dam and MutH occur only in E. coli and its close relatives. Most bacteria, B. subtilis and S. pneumoniae among them, and all eukaryotes lack both: there MutL is itself the endonuclease (Pillon et al., 2010), guided by strand ends and the β clamp (PCNA). Cryo-EM has captured MutS as a sliding clamp recruiting MutL (Fernandez-Leiro et al., 2021). Human MSH2–MSH6 and MLH1–PMS2 defects cause Lynch syndrome.',n?50:92,'note start f13',17,3);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:r.s+p.s};
 }
 
@@ -548,14 +548,14 @@ const LES=[{n:'Uracil',o:{mk:{9:{t:LESU}},lab:[{i:9,t:'U',col:LESU}]},path:'Base
  {n:'O⁶-Methylguanine',o:{mk:{9:{t:METH}},me:[{i:9,s:'t'}],lab:[{i:9,t:'O⁶-meG',col:'#8C5A1E',dy:14}]},path:'Direct reversal',eco:'Ada, Ogt',hum:'MGMT',un:'G·C → A·T transitions'},
  {n:'3-Methyladenine',o:{mk:{9:{t:METH}},me:[{i:9,s:'t'}],lab:[{i:9,t:'3-meA',col:'#8C5A1E',dy:14}]},path:'Base excision repair',eco:'AlkA, Tag',hum:'AAG (MPG)',un:'blocks replication'},
  {n:'Thymine dimer',o:{mk:{9:{t:CPDC},10:{t:CPDC}},dimer:[9]},path:'Photoreactivation or nucleotide excision repair',eco:'PhrB; UvrA, UvrB, UvrC, UvrD; Mfd',hum:'NER only: XPC, TFIIH, XPA, XPF–ERCC1, XPG; CSB',un:'stalls polymerases; mutagenic bypass by Pol V'},
- {n:'Mismatch',o:{mk:{9:{b:LESU}},lab:[{i:9,t:'G'},{i:9,s:'b',t:'T',col:LESU}]},path:'Mismatch repair',eco:'MutS, MutL, MutH, UvrD; Dam',hum:'MSH2–MSH6, MSH2–MSH3, MLH1–PMS2',un:'fixed as a point mutation'},
+ {n:'Mismatch',o:{mk:{9:{b:LESU}},lab:[{i:9,t:'G'},{i:9,s:'b',t:'T',col:LESU}]},path:'Mismatch repair',eco:'MutS, MutL, MutH, UvrD; Dam (in S. pneumoniae: HexA, HexB)',hum:'MSH2–MSH6, MSH2–MSH3, MLH1–PMS2',un:'fixed as a point mutation'},
  {n:'Double-strand break',dsb:1,path:'Homologous recombination',eco:'RecBCD, RecA, RuvABC',hum:'MRN, RAD51, BRCA1 and BRCA2; or NHEJ (Ku, DNA-PKcs, ligase IV)',un:'chromosome lost; usually lethal'},
  {n:'Interstrand crosslink',o:{mk:{9:{t:LESU,b:LESU}},lab:[{i:9,t:'ICL',col:LESU}]},path:'Excision plus recombination',eco:'UvrABC incises one strand; RecA fills the gap from the sister',hum:'Fanconi anaemia pathway with NER, HR and TLS',un:'blocks replication and transcription'}];
 let lesSel=0;
 function scWhich(n){
   const L=LES[lesSel], dx=14, g=26, x=n?40:180, y=56;
   let s=G('a-fade',0,L.dsb?lad(x,y,10,{dx,g,ends:1})+G('a-move',.3,lad(x+10*dx+28,y,10,{dx,g}),'--dx:-24px'):lad(x,y,20,{dx,g,ends:1,...L.o}));
-  const rows=[['Pathway',L.path],['In E. coli',L.eco],['In humans',L.hum],['If left',L.un]];
+  const rows=[['Pathway',L.path],['In E. coli',L.eco],['In humans',L.hum],['If left',L.un]];
   let yy=y+g+54;
   rows.forEach((r,i)=>{const W=wrap(r[1],n?28:56);
     s+=G('a-fade',(.3+i*.25).toFixed(2),T(n?16:60,yy,r[0],'cname start f14')+W.map((l,j)=>T(n?120:190,yy+j*18,l,(i===0?'lab':'note')+' start '+(i===0?'f15':'f13'))).join('')+ln(n?16:60,yy+W.length*18-6,n?344:580,yy+W.length*18-6,'#6A5B47',.4,'2 4'));
@@ -583,8 +583,8 @@ function scDSB(n){
         +`<circle cx="${x0+nn*dx-14}" cy="${ly-6}" r="5" fill="${LESU}" stroke="${INK}"/><circle cx="${x0+nn*dx+24}" cy="${ly+g+6}" r="5" fill="${LESU}" stroke="${INK}"/>`+Tc(x0+nn*dx+5,ly+g+24,'ciprofloxacin ⊣ gyrase','#A4473A',12,'note mid');}
     s+=G('a-fade',(k*.9).toFixed(1),badge(n?24:28,y-4,k+1)+T(n?40:44,y,r[0],'cname start f14')+L.map((l,j)=>T(n?16:24,y+20+j*16,l,'note start f12')).join('')+d);
     y=ly+g+(k<2?(n?80:100):44);});
-  const b=bullets(n?24:30,y+6,[['Why one break matters','A circular chromosome with a break cannot be finished or segregated. E. coli has no end-joining, so it must copy the missing information from an intact sister.'],
-   ['Where the sister comes from','Fast-growing E. coli runs overlapping rounds of replication, so most of the chromosome is present in two or more copies.'],
+  const b=bullets(n?24:30,y+6,[['Why one break matters','A circular chromosome with a break cannot be finished or segregated. E. coli has no end-joining, so it must copy the missing information from an intact sister.'],
+   ['Where the sister comes from','Fast-growing E. coli runs overlapping rounds of replication, so most of the chromosome is present in two or more copies.'],
    ['Other sources','Ionising radiation, clusters of oxidative lesions repaired at the same time, and the processing of interstrand crosslinks.']],n?44:88,{d0:2.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
@@ -602,7 +602,7 @@ function scRecBCD(n){
    {h:'Chi',t:'At a Chi site (5′-GCTGGTGG-3′) on the 3′-ended strand, RecBCD stops cutting that strand.',d:recbcdD(1),top:28,dh:50},
    {h:'Load RecA',t:'It keeps unwinding and loads RecA onto the 3′ single-stranded tail it now leaves behind.',d:recbcdD(2),top:28,dh:52}];
   const r=stepsLad(n,st,{y0:26});
-  const p=para(n?16:24,r.y+4,'Chi occurs about 1000 times in the E. coli chromosome, far more often than chance, mostly oriented toward the origin. DNA without Chi, such as an entering phage genome, is simply destroyed, so RecBCD doubles as a defence. Many Gram-positive bacteria use AddAB, with their own Chi (5′-AGCGG-3′ in B. subtilis). In eukaryotes MRN–CtIP, EXO1 and DNA2 resect the ends, and BRCA2 loads RAD51.',n?50:92,'note start f13',17,2.4);
+  const p=para(n?16:24,r.y+4,'Chi occurs about 1000 times in the E. coli chromosome, far more often than chance, mostly oriented toward the origin. DNA without Chi, such as an entering phage genome, is simply destroyed, so RecBCD doubles as a defence. Many Gram-positive bacteria use AddAB, with their own Chi (5′-AGCGG-3′ in B. subtilis). In eukaryotes MRN–CtIP, EXO1 and DNA2 resect the ends, and BRCA2 loads RAD51.',n?50:92,'note start f13',17,2.4);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:r.s+p.s};
 }
 
@@ -630,7 +630,7 @@ function scRecA(n){
    {h:'Extend and migrate',t:'A polymerase extends the invading 3′ end. The crossed strands form a Holliday junction, which RuvAB pushes along.',d:recaD(2),top:20,dh:90},
    {h:'Resolve',t:'RuvC cuts the junction apart, or the D-loop is used by PriA to restart a replication fork.',d:recaD(3),top:24,dh:90}];
   const r=stepsLad(n,st,{y0:26});
-  const p=para(n?16:24,r.y+4,'RecA was found through the recombination-deficient mutants of Alvin John Clark and Ann Dee Margulies (1965). Its eukaryotic relative is RAD51; RecG, RecQ and RecJ work alongside RuvABC in E. coli.',n?50:92,'note start f13',17,2.8);
+  const p=para(n?16:24,r.y+4,'RecA was found through the recombination-deficient mutants of Alvin John Clark and Ann Dee Margulies (1965). Its eukaryotic relative is RAD51; RecG, RecQ and RecJ work alongside RuvABC in E. coli. Cryo-EM structures of RecA synaptic and D-loop complexes show the strand-exchange intermediates directly (Yang et al., 2020).',n?50:92,'note start f13',17,2.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:r.s+p.s};
 }
 
@@ -648,7 +648,7 @@ function scGaps(n){
     if(k===2)d=lad(x,ly,N,{dx,g,...les,bot:[[0,L-2,NEW],[L-2,gapEnd,INV],[gapEnd,N,NEW]]})+T(c(L+2),ly+g+18,'patch from sister','note mid f11');
     s+=G('a-fade',(k*.9).toFixed(1),badge(n?24:28,y-4,k+1)+T(n?40:44,y,r[0],'cname start f14')+W.map((l,j)=>T(n?16:24,y+20+j*16,l,'note start f12')).join('')+d);
     y=ly+g+(k===1?54:40);});
-  const b=bullets(n?24:30,y+4,[['Daughter-strand gap repair','Rupp and Howard-Flanders found in 1968 that UV-irradiated, excision-deficient E. coli make new DNA with gaps that are later filled by recombination.'],
+  const b=bullets(n?24:30,y+4,[['Daughter-strand gap repair','Rupp and Howard-Flanders found in 1968 that UV-irradiated, excision-deficient E. coli make new DNA with gaps that are later filled by recombination.'],
    ['Two loaders, one recombinase','RecBCD loads RecA at broken ends; RecFOR loads it at gaps.'],
    ['The alternative','Translesion polymerases can fill the same gap by copying the damaged template: faster, but error-prone (Part V).']],n?44:88,{d0:2.8,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
@@ -662,20 +662,20 @@ function scNHEJ(n){
   const y2=y+g+84;
   s+=G('a-fade',1.6,arw(x+nn*dx+12,y+g+44,x+nn*dx+12,y2-10)+lad(x+12,y2,2*nn,{dx,g,mk:{[nn]:{t:LESU,b:LESU}}})+T(x+12+nn*dx+dx/2,y2+g+18,'often a small insertion or deletion','note mid f11'));
   const t=wtable(n,n?['','HR','NHEJ']:['','Homologous recombination','End joining'],[['Template','sister copy','none'],['Accuracy','faithful','small insertions or deletions'],
-    ['When','growing cells with a sister','stationary phase, spores, latency'],['Bacteria','RecBCD or AddAB, RecA, RuvABC','Ku and LigD, in Mycobacterium, Bacillus spores, Pseudomonas; absent from E. coli'],
+    ['When','growing cells with a sister','stationary phase, spores, latency'],['Bacteria','RecBCD or AddAB, RecA, RuvABC','Ku and LigD, in Mycobacterium, Bacillus spores, Pseudomonas; absent from E. coli'],
     ['Eukaryotes','MRN, RAD51, BRCA2','Ku70–Ku80, DNA-PKcs, XRCC4–ligase IV']],n?[[10,10],[86,20],[218,21]]:[[24,14],[150,32],[380,38]],{y0:y2+g+56,d0:2});
-  const p=para(n?16:24,t.y+12,'Bacterial NHEJ was found in 2002 (Weller, Doherty and colleagues). LigD combines polymerase, nuclease and ligase activities in one protein, and helps Mycobacterium tuberculosis survive when it is not dividing.',n?50:92,'note start f13',17,2.8);
+  const p=para(n?16:24,t.y+12,'Bacterial NHEJ was found in 2002 (Weller, Doherty and colleagues). LigD combines polymerase, nuclease and ligase activities in one protein, and helps Mycobacterium tuberculosis survive when it is not dividing.',n?50:92,'note start f13',17,2.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 
 /* ===================== Part V · SOS & tolerance ===================== */
 function sosPanel(k,x,y){
   let s='';
-  if(k===0)return dsDNA(x,x+270,y)+`<rect x="${x+40}" y="${y-3}" width="34" height="14" fill="${LESU}" opacity=".65"/>`+prot(x+48,y-9,11,9,E2,'')+prot(x+68,y-9,11,9,E2,'')
+  if(k===0)return dsDNA(x,x+270,y)+`<rect x="${x+40}" y="${y-3}" width="34" height="14" fill="#8C8270" opacity=".9"/>`+prot(x+48,y-9,11,9,E2,'')+prot(x+68,y-9,11,9,E2,'')
     +Tc(x+58,y-22,'LexA','#3A2E22',11,'mono mid','600')+geneArrow(x+110,y+4,90,'recA',RECAC)+T(x,y-24,'off','cname start f13');
   if(k===1)return `<path d="M${x} ${y+4} H${x+200}" stroke="${BB}" stroke-width="2.4"/>`+recaFil(x+6,x+190,y+4,{label:'RecA* on ssDNA'})
     +G('a-move',.8,prot(x+226,y-6,10,8,E2,'')+prot(x+246,y+12,8,7,E2,''),'--dx:-24px;--dy:-6px')+T(x+236,y-22,'LexA cut','note mid f11');
-  return dsDNA(x,x+270,y)+`<rect x="${x+40}" y="${y-3}" width="34" height="14" fill="${LESU}" opacity=".35"/>`+geneArrow(x+110,y+4,90,'recA',RECAC)
+  return dsDNA(x,x+270,y)+`<rect x="${x+40}" y="${y-3}" width="34" height="14" fill="#8C8270" opacity=".45"/>`+geneArrow(x+110,y+4,90,'recA',RECAC)
     +G('a-move',.6,rnap(x+100,y+4,.7),'--dx:-40px')+T(x,y-24,'on','cname start f13');
 }
 const SOSG=[['lexA',0,.5],['uvrA',0,.5],['uvrB',0,.5],['uvrD',0,.5],['recA',.05,.7],['sulA',.2,.7],['umuDC',.42,1]];
@@ -685,18 +685,19 @@ function scSOS(n){
   [0,1,2].forEach(k=>s+=G('a-fade',(k*.8).toFixed(1),sosPanel(k,px,ys[k])));
   const cx0=n?92:410, cw=n?240:200, cy0=n?250:58, rh=24;
   s+=G('a-fade',2.4,T(n?16:330,cy0-20,'Induction after damage (schematic)','cname start f13')
-    +SOSG.map((r,i)=>{const yy=cy0+i*rh;return T(cx0-10,yy+12,r[0],'lab end f13')+`<rect x="${FX(cx0+r[1]*cw)}" y="${yy}" width="${FX((r[2]-r[1])*cw)}" height="15" rx="3" fill="${i<4?E5:i<6?RECAC:LESU}" stroke="${INK}" stroke-width=".7" opacity=".9"/>`;}).join('')
+    +SOSG.map((r,i)=>{const yy=cy0+i*rh;return T(cx0-10,yy+12,r[0],'lab end f13')+`<rect x="${FX(cx0+r[1]*cw)}" y="${yy}" width="${FX((r[2]-r[1])*cw)}" height="15" rx="3" fill="${i<4?E5:i<6?RECAC:E6}" stroke="${INK}" stroke-width=".7" opacity=".9"/>`;}).join('')
     +ln(cx0,cy0+SOSG.length*rh+2,cx0+cw,cy0+SOSG.length*rh+2)+T(cx0,cy0+SOSG.length*rh+18,'damage','note start f11')+T(cx0+cw,cy0+SOSG.length*rh+18,'time','note end f11'));
   const by=n?cy0+SOSG.length*rh+52:276;
-  const b=bullets(n?24:30,by,[['About 40 genes','LexA represses them by binding SOS boxes (CTGT-N₈-ACAG in E. coli). Genes with weak boxes, such as uvrA and uvrB, come on first; umuDC, tightly bound, comes on last.'],
-   ['RecA* is the sensor','RecA bound to single-stranded DNA, from stalled forks or processed breaks, stimulates LexA to cleave itself between Ala84 and Gly85.'],
+  const b=bullets(n?24:30,by,[['About 40 genes','LexA dimers repress them by binding SOS boxes (CTGT-N₈-ACAG in E. coli). Genes with weak boxes, such as uvrA and uvrB, come on first; umuDC, tightly bound, comes on last. Kenyon and Walker found the first of these din genes in 1980.'],
+   ['RecA* is the sensor','RecA bound to single-stranded DNA, from stalled forks or processed breaks, is a co-protease. LexA is a latent serine protease that can cut itself (Little, 1984): Ser119 and Lys156 cleave its own Ala84–Gly85 bond, and RecA* holds it in the cleavable form. Cryo-EM shows full-length LexA bound on the RecA* filament (Cory et al., 2024).'],
+   ['One switch, several targets','RecA* triggers the same self-cleavage in UmuD and in phage repressors such as λ CI, which is how Witkin could link prophage induction to mutagenesis.'],
    ['Shut-off','Once the single-stranded DNA is gone, fresh LexA represses the genes again.']],n?44:88,{d0:3,gap:24});
   return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 function scTLS(n){
   const N=n?22:30, dx=n?14:16, x=n?26:60, g=24, L=n?11:15, c=i=>x+i*dx+dx/2, les={mk:{[L]:{t:CPDC},[L+1]:{t:CPDC}},dimer:[L]};
-  const rows=[['Pol III stalls','The replicative polymerase cannot read past the dimer.'],['Pol V inserts','Pol V (UmuD′₂C with RecA*) takes over and puts nucleotides opposite the lesion, often the wrong ones.'],['Pol III resumes','The replicative polymerase returns and carries on.']];
+  const rows=[['Pol III stalls','The replicative polymerase cannot read past the dimer.'],['Pol V inserts','Pol V Mut (UmuD′₂C–RecA–ATP) takes over and puts nucleotides opposite the lesion, often the wrong ones.'],['Pol III resumes','The replicative polymerase returns and carries on.']];
   let s='',y=28;
   rows.forEach((r,k)=>{const W=wrap(r[1],n?52:90), ly=y+18+W.length*16+22; let d='';
     const bc=(i)=>`<ellipse cx="${FX(c(i))}" cy="${ly+g/2}" rx="9" ry="22" fill="${E3}" fill-opacity=".45" stroke="${INK}" stroke-width="1"/>`;
@@ -705,9 +706,9 @@ function scTLS(n){
     if(k===2)d=lad(x,ly,N,{dx,g,...les,bot:[[0,L,NEW],[L,L+2,INV],[L+2,N-3,NEW]],mk:{...les.mk,[L]:{t:CPDC,b:INV},[L+1]:{t:CPDC,b:INV}}})+bc(N-4)+prot(c(N-5),ly+g+16,34,12,E5,'Pol III');
     s+=G('a-fade',(k*.9).toFixed(1),badge(n?24:28,y-4,k+1)+T(n?40:44,y,r[0],'cname start f14')+W.map((l,j)=>T(n?16:24,y+20+j*16,l,'note start f12')).join('')+d);
     y=ly+g+(k===1?64:50);});
-  const t=wtable(n,['Polymerase','Gene','What it does'],[['Pol II','polB','restarts stalled forks; bypasses some adducts'],['Pol IV','dinB','bypasses some guanine adducts; makes −1 frameshifts'],['Pol V','umuD′₂C','copies past UV lesions and abasic sites; most UV mutagenesis']],
+  const t=wtable(n,['Polymerase','Gene','What it does'],[['Pol II','polB','restarts stalled forks; bypasses some adducts'],['Pol IV','dinB','bypasses some guanine adducts; makes −1 frameshifts'],['Pol V','umuDC','UmuD′₂C: copies past UV lesions and abasic sites; most UV mutagenesis']],
     n?[[10,10],[84,10],[156,30]]:[[24,14],[150,14],[260,56]],{y0:y,d0:2.6});
-  const p=para(n?16:24,t.y+12,'Pol V is made late in the SOS response and only works after RecA* cleaves UmuD to UmuD′, a double safeguard against needless mutation. In eukaryotes, Pol η copies past thymine dimers correctly, inserting AA; its loss causes the variant form of xeroderma pigmentosum. Pol ι, κ, ζ and Rev1 handle other lesions.',n?50:92,'note start f13',17,3);
+  const p=para(n?16:24,t.y+12,'Pol V is guarded at four levels. umuDC is induced last. RecA* must then cleave UmuD at Cys24–Gly25 to give UmuD′ (1988). UmuC is held at the inner membrane until that cleavage (Robinson et al., 2015). And UmuD′₂C is active only as Pol V Mut, after RecA* passes it one RecA–ATP from its 3′ end (Jiang et al., 2009). In eukaryotes, Pol η copies past thymine dimers correctly, inserting AA; its loss causes the variant form of xeroderma pigmentosum. Pol ι, κ, ζ and Rev1 handle other lesions.',n?50:92,'note start f13',17,3);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 
@@ -715,15 +716,15 @@ function scAntibio(n){
   let s='';const chain=n?[['quinolone',47],['ssDNA',135],['RecA*',223],['LexA cut',311]]:[['ciprofloxacin',100],['breaks, ssDNA',250],['RecA*',390],['LexA cleaved',530]];
   const bw=n?70:122;
   chain.forEach((c,i)=>{s+=G('a-fade',(i*.3).toFixed(1),tbox(c[1],40,bw,c[0],{fs:n?10:12,fill:i===3?'#E9C9C1':'#EFE6D2'})+(i<3?arw(c[1]+bw/2+2,40,chain[i+1][1]-bw/2-4,40):''));});
-  const C=[['Mutation and resistance','Ciprofloxacin induces Pol IV and Pol V. E. coli carrying uncleavable LexA barely evolved resistance in a mouse infection model (Cirz et al., 2005).'],
+  const C=[['Mutation and resistance','Ciprofloxacin induces Pol IV and Pol V. E. coli carrying uncleavable LexA barely evolved resistance in a mouse infection model (Cirz et al., 2005).'],
    ['Gene transfer','SOS boosts transfer of the SXT integrative element (Beaber et al., 2004) and induces integron integrases that shuffle resistance cassettes (Guerin et al., 2009).'],
-   ['Prophage induction','RecA* also triggers self-cleavage of phage repressors such as λ CI. In Shiga-toxin-producing E. coli this releases toxin-carrying phage, one reason antibiotics are avoided in that infection.'],
+   ['Prophage induction','RecA* also triggers self-cleavage of phage repressors such as λ CI. In Shiga-toxin-producing E. coli this releases toxin-carrying phage, one reason antibiotics are avoided in that infection.'],
    ['Filaments and persisters','SulA halts division until repair is done. The SOS-induced toxin TisB helps some cells survive ciprofloxacin as dormant persisters (Dörr et al., 2010).']];
   let y=78;
   if(n){C.forEach((c,i)=>{const b=boxItem(14,y,332,c[0],c[1],{num:i+1,cw:6.1});s+=G('a-fade',(1.2+i*.3).toFixed(1),b.s);y+=b.h+10;});}
   else{for(let r=0;r<2;r++){const a=boxItem(20,y,292,C[2*r][0],C[2*r][1],{num:2*r+1}),b=boxItem(328,y,292,C[2*r+1][0],C[2*r+1][1],{num:2*r+2}),h=Math.max(a.h,b.h);
       s+=G('a-fade',(1.2+r*.5).toFixed(1),boxItem(20,y,292,C[2*r][0],C[2*r][1],{num:2*r+1,H:h}).s+boxItem(328,y,292,C[2*r+1][0],C[2*r+1][1],{num:2*r+2,H:h}).s);y+=h+12;}}
-  const pn=boxItem(n?14:20,y+4,n?332:600,'Bacteria without SOS','Streptococcus pneumoniae has no LexA. Antibiotics and DNA damage instead induce competence, and with it recA and the uptake of DNA from neighbours (Prudhomme et al., 2006).',{fill:'#D9E2D3',cw:n?6.1:6.3});
+  const pn=boxItem(n?14:20,y+4,n?332:600,'Bacteria without SOS','S. pneumoniae has no LexA and is not mutated by UV (Gasc et al., 1980). Mitomycin C and fluoroquinolones instead induce competence (Prudhomme et al., 2006): stalled forks raise the copy number of the com genes near the origin (Slager et al., 2014). Competence brings recA, DprA to load RecA on incoming strands, and DNA from neighbours.',{fill:'#D9E2D3',cw:n?6.1:6.3});
   s+=G('a-fade',2.6,pn.s);
   const p=para(n?16:24,y+pn.h+30,'Blocking LexA cleavage or RecA activity is being explored as a way to make existing antibiotics less likely to select for resistance.',n?50:92,'note start f13',17,3);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
@@ -735,8 +736,8 @@ const BRK=[{g:'recA',uv:'+++',mu:'none induced',p:'Recombination and SOS',t:'No 
  {g:'uvrA',uv:'+++',mu:'raised after UV',p:'Nucleotide excision repair',t:'No excision repair. Very UV-sensitive in the dark; in light, photolyase rescues some cells.'},
  {g:'mfd',uv:'+',mu:'slightly lower',p:'Transcription-coupled repair',t:'Loses transcription-coupled repair; mildly UV-sensitive, and slower to evolve antibiotic resistance.'},
  {g:'umuDC',uv:'+',mu:'little UV mutagenesis',p:'Translesion synthesis',t:'No Pol V. UV now causes few mutations, because most UV mutagenesis is Pol V copying past lesions.'},
- {g:'mutS',uv:'normal',mu:'~100×',p:'Mismatch repair',t:'About 100-fold more mutations, mostly transitions and frameshifts. MMR also blocks recombination between diverged DNA, so mutS cells accept foreign DNA more readily. Such hypermutators are common in chronic infections, such as Pseudomonas aeruginosa in cystic fibrosis.'},
- {g:'mutT',uv:'normal',mu:'~1000×',p:'The GO system',t:'Cannot clear 8-oxo-dGTP from the nucleotide pool. A·T → C·G transversions rise up to a thousand-fold.'},
+ {g:'mutS',uv:'normal',mu:'≈100×',p:'Mismatch repair',t:'About 100-fold more mutations, mostly transitions and frameshifts. MMR also blocks recombination between diverged DNA, so mutS cells accept foreign DNA more readily. Such hypermutators are common in chronic infections, such as Pseudomonas aeruginosa in cystic fibrosis.'},
+ {g:'mutT',uv:'normal',mu:'≈1000×',p:'The GO system',t:'Cannot clear 8-oxo-dGTP from the nucleotide pool. A·T → C·G transversions rise up to a thousand-fold.'},
  {g:'dam',uv:'normal',mu:'mildly raised',p:'Strand signal for MMR',t:'MutH can no longer tell old strand from new. A mild mutator; because mismatches can now be cut on both strands, dam cells are killed by the base analogue 2-aminopurine unless MMR is also lost.'}];
 let brkSel=0;
 function scBreakR(n){
@@ -752,55 +753,119 @@ function scCompare(n){
   const rows=[['Direct reversal','PhrB; Ada, Ogt; AlkB','MGMT; ALKBH; no photolyase in placental mammals'],
    ['Base excision','Ung, MutM, MutY, Nth, AlkA; Xth, Nfo; Pol I; LigA','UNG, OGG1, MUTYH, NTHL1, AAG; APE1; Pol β; ligase III'],
    ['Nucleotide excision','UvrA, UvrB, UvrC, UvrD; Mfd','XPC, TFIIH, XPA, XPF–ERCC1, XPG; CSB'],
-   ['Mismatch repair','MutS, MutL, MutH; Dam','MSH2–MSH6, MSH2–MSH3, MLH1–PMS2'],
+   ['Mismatch repair','MutS, MutL, MutH; Dam (pneumococcus: HexA, HexB)','MSH2–MSH6, MSH2–MSH3, MLH1–PMS2'],
    ['Recombination','RecBCD, RecFOR, RecA, RuvABC','MRN, CtIP, BRCA2, RAD51, resolvases'],
    ['End joining','none (Ku, LigD in other bacteria)','Ku70–Ku80, DNA-PKcs, XRCC4–ligase IV'],
    ['Translesion synthesis','Pol II, Pol IV, Pol V','Pol η, ι, κ, ζ; Rev1'],
-   ['Damage signalling','SOS: RecA*, LexA','ATM, ATR, p53']];
-  const t=wtable(n,['Pathway','E. coli','Humans'],rows,n?[[8,12],[104,16],[220,14]]:[[24,22],[200,32],[420,28]],{y0:30});
+   ['Damage signalling','SOS: RecA*, LexA (pneumococcus: competence)','ATM, ATR, p53']];
+  const t=wtable(n,['Pathway','E. coli','Humans'],rows,n?[[8,12],[104,16],[220,14]]:[[24,22],[200,32],[420,28]],{y0:30});
   const p=para(n?16:24,t.y+14,'Some pathways use clearly related proteins: RecA and RAD51 and the glycosylase families in all domains of life, MutS and MutL in bacteria and eukaryotes. Others solved the same chemical problem with unrelated machinery (nucleotide excision repair, damage signalling).',n?50:92,'note start f13',17,1.4);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
+/* ================= Pass 2 additions: Hex mismatch repair of the pneumococcus; Witkin and the SOS hypothesis ================= */
+function hexD(k){return (x,y,w)=>{const n=26,dx=w/n,g=24,c=i=>x+i*dx+dx/2;
+  const end=Tc(x-4,y+4,'5′','#6A5B47',10,'mono end')+Tc(x-4,y+g+4,'3′','#6A5B47',10,'mono end')+Tc(x+w+4,y+4,'3′','#6A5B47',10,'mono start')+Tc(x+w+4,y+g+4,'5′','#6A5B47',10,'mono start');
+  const don=[[0,5],[5,21,INV],[21,n]], nick=[{i:5,s:'t'},{i:21,s:'t'}];
+  if(k===0)return lad(x,y,n,{dx,g,top:don,nick,mk:{13:{t:LESU}},lab:[{i:13,t:'A',col:LESU},{i:13,s:'b',t:'C'}]})+end+T(c(18.5),y-9,'donor strand','note mid f11');
+  if(k===1)return lad(x,y,n,{dx,g,top:don,nick,mk:{13:{t:LESU}},lab:[{i:13,t:'A',col:LESU,dy:28},{i:13,s:'b',t:'C',dy:28}]})+end+ring(c(13),y+g/2,15,22,E4,'HexA',{ldx:40,ldy:-16})+prot(c(13)-35,y-9,22,10,E5,'HexB');
+  if(k===2)return lad(x,y,n,{dx,g,top:[[0,5],[21,n]],lab:[{i:13,s:'b',t:'C'}]})+end+G('a-move',.3,`<path d="M${FX(x+5*dx)} ${FX(y-22)} H${FX(x+21*dx)}" stroke="${INV}" stroke-width="2.8"/>`+Tc(FX(c(13)),FX(y-28),'A',LESU,10,'mono mid','600'),'--dy:20px');
+  return lad(x,y,n,{dx,g,top:[[0,5],[5,21,NEW],[21,n]],lab:[{i:13,t:'G',col:NEW},{i:13,s:'b',t:'C'}]})+end+T(c(18.5),y-9,'recipient sequence','note mid f11');};}
+function scHex(n){
+  const st=[{h:'Heteroduplex',t:'In transformation a single donor strand (orange) replaces a stretch of one recipient strand. Where the two differ a mismatch is left, here A opposite C.',d:hexD(0),top:36},
+   {h:'HexA and HexB',t:'HexA, the MutS homologue, binds the mismatch and HexB, the MutL homologue, joins it. There is no MutH and no Dam methylation.',d:hexD(1),top:40,dh:44},
+   {h:'Donor strand out',t:'In the model of Balganesh and Lacks (1985), the strand is excised between the breaks that still flank the newly inserted donor segment.',d:hexD(2),top:44,dh:44},
+   {h:'Copy the recipient',t:'The gap is refilled from the recipient strand. The donor marker is lost, which is why such markers transform poorly.',d:hexD(3),top:34}];
+  const r=stepsLad(n,st,{y0:26});
+  const p=para(n?16:24,r.y+4,'Hex recognises some mismatches far better than others: markers that leave a well-recognised mismatch transform about twenty times less efficiently than markers Hex ignores (Claverys et al., 1983). Hex also corrects replication errors, so hex mutants are mutators (Tiraby and Fox, 1973). Too many mismatches at once saturate it, which makes it a leaky barrier to recombination with diverged DNA (Humbert et al., 1995). S. pneumoniae D39 and its derivative R6 are Hex-proficient; the standard recipient Rx1 carries a nonsense mutation in hexB (Cuppone et al., 2021).',n?50:92,'note start f13',17,3);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:r.s+p.s};
+}
+const WITK=[['1944','In her first experiment at Cold Spring Harbor, Evelyn Witkin isolates E. coli B/r, a mutant of strain B that survives a hundred times more UV'],
+ ['1967','Witkin proposes that filament formation and prophage induction share one cause: DNA damage inactivates a repressor like that of phage λ'],
+ ['1970','In a privately circulated letter, Miroslav Radman proposes error-prone “SOS replication” under the control of recA and lexA; in print in 1975'],
+ ['1976','Witkin’s review of UV mutagenesis and inducible repair sets out the genetic evidence'],
+ ['1977','Kato and Shinoura isolate umuC mutants, which UV cannot mutate'],
+ ['1980','Kenyon and Walker find damage-inducible (din) genes with Mu d(lac) fusions; Little, Mount and colleagues show LexA cleaved in a RecA-dependent reaction'],
+ ['1988','RecA-mediated cleavage of UmuD to UmuD′ is shown to activate it for mutagenesis'],
+ ['1999','UmuD′₂C proves to be a DNA polymerase, Pol V (Tang et al.)'],
+ ['2015','Witkin shares the Lasker Basic Medical Research Award with Stephen Elledge']];
+function scWitkin(n){
+  const cell=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="16" rx="8" fill="#E4E8D4" stroke="${INK}" stroke-width="1.4" class="tint"/>`;
+  const X=n?16:24, cx=n?96:130, ax=cx+46, fx=ax+(n?40:56);
+  let s=G('a-fade',0,T(X,36,'E. coli B','cname start f14')+cell(cx,23,36)+arw(ax,31,fx-8,31)+T((ax+fx-8)/2,23,'UV','mono mid f10')+cell(fx,23,n?120:170)
+      +T(fx+(n?60:182),n?58:36,n?'a filament: no division':'grows into a filament: division is blocked','note '+(n?'mid':'start')+' f12'));
+  const y2=n?84:66;
+  s+=G('a-fade',.6,T(X,y2+13,'B/r','cname start f14')+cell(cx,y2,36)+arw(ax,y2+8,fx-8,y2+8)+T((ax+fx-8)/2,y2,'UV','mono mid f10')+cell(fx,y2,36)+cell(fx+42,y2,36)
+      +T(n?fx+60:fx+94,n?y2+35:y2+13,n?'divides':'keeps dividing: its division inhibitor is inactive','note '+(n?'mid':'start')+' f12'));
+  const t=n?timeline(14,y2+70,WITK,44,'f13',46,10,1):timeline(24,y2+52,WITK,76,'f13',58,10,1);
+  s+=t.s;
+  const p=para(n?16:24,t.y+8,'B/r turned out to carry a mutation in sfiA, now sulA, the SOS-induced division inhibitor of the next plate. Witkin died in 2023, aged 102.',n?50:92,'note start f13',17,4.4);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
+}
+
+/* House rule: species and gene names in italics. Applied to plate text nodes and to the caption after each render. */
+const ITAL_RE=/(?:Escherichia|Bacillus|Streptococcus|Staphylococcus|Thermus|Mycobacterium|Mycoplasma|Pseudomonas|Clostridioides|Streptomyces)[\u00a0 ](?:coli|subtilis|pneumoniae|pyogenes|aureus|aquaticus|thermophilus|tuberculosis|aeruginosa|difficile|lydicus)|\b[EBSMTPC]\.[\u00a0 ](?:coli|subtilis|pneumoniae|pyogenes|aureus|aquaticus|thermophilus|tuberculosis|aeruginosa|difficile)|\b(?:Amycolatopsis|Dactylosporangium|Myxococcus|Streptomyces|Cordyceps|Mycobacterium|Pseudomonas|Bacillus)\b|(?<![\w-])(?:[a-z]{3}[A-Z]{1,4}\d*|relSpn|lac|trp|phr|ada|dam|mfd|ogt|hex|rrn|nut|rut|tif-1|hok\/sok|his(?=[\u00a0 ](?:pause|leader|operon))|(?:din|com)(?=\)?[\u00a0 ]genes))(?![\w′])/g;
+const escHTML=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const italHTML=t=>escHTML(t).replace(ITAL_RE,'<i>$&</i>');
+function italSVG(root){const NS='http://www.w3.org/2000/svg', w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(nd=>{const t=nd.nodeValue;ITAL_RE.lastIndex=0;if(!ITAL_RE.test(t))return;ITAL_RE.lastIndex=0;
+    const f=document.createDocumentFragment();let i=0,m;
+    while((m=ITAL_RE.exec(t))){if(m.index>i)f.appendChild(document.createTextNode(t.slice(i,m.index)));
+      const ts=document.createElementNS(NS,'tspan');ts.setAttribute('font-style','italic');ts.textContent=m[0];f.appendChild(ts);i=m.index+m[0].length;}
+    if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));nd.parentNode.replaceChild(f,nd);});}
+function subSVG(root){const NS='http://www.w3.org/2000/svg', SUB='₀₁₂₃₄₅₆₇₈₉', RE=/[₀-₉]+/g, w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(nd=>{const t=nd.nodeValue;RE.lastIndex=0;if(!RE.test(t))return;RE.lastIndex=0;
+    const f=document.createDocumentFragment(), mk=(txt,dy,fs)=>{const ts=document.createElementNS(NS,'tspan');ts.setAttribute('dy',dy);if(fs)ts.setAttribute('font-size',fs);ts.textContent=txt;f.appendChild(ts);};
+    let i=0,m,low=false;
+    while((m=RE.exec(t))){if(m.index>i){low?mk(t.slice(i,m.index),-3):f.appendChild(document.createTextNode(t.slice(i,m.index)));}
+      else if(low)mk('\u200b',-3);
+      mk([...m[0]].map(ch=>SUB.indexOf(ch)).join(''),3,12);low=true;i=m.index+m[0].length;}
+    mk(i<t.length?t.slice(i):'\u200b',-3);nd.parentNode.replaceChild(f,nd);});}
 const NAR='Narrator';
 const S=[
  {p:1,title:'A genome under attack',draw:scDamage,
-  text:"DNA is chemically fragile. Bases fall off their sugars, cytosine loses its amino group, guanine is oxidised, alkylating agents add methyl groups, UV light fuses neighbouring pyrimidines, and both strands can break. Tomas Lindahl's measurements in the 1970s and 1990s showed that much of this happens spontaneously in water at body temperature. The genome survives only because it is constantly repaired."},
+  text:"DNA is chemically fragile. Bases fall off their sugars, cytosine loses its amino group, guanine is oxidised, alkylating agents add methyl groups, UV light fuses neighbouring pyrimidines, and both strands can break. Tomas Lindahl’s measurements in the 1970s and 1990s showed that much of this happens spontaneously in water at body temperature. The genome survives only because it is constantly repaired."},
  {p:1,title:'Why lesions matter',draw:scConseq,
   text:"Damage matters in two ways. Some lesions are read wrongly, so the next round of replication fixes a mutation into both strands: uracil from deaminated cytosine pairs with adenine, and after two rounds a C·G pair has become T·A. Others cannot be read at all. They stall replication forks and RNA polymerase, and an unrepaired break can cost the cell its chromosome."},
  {p:1,title:'How repair was discovered',draw:scHistory,
-  text:"Repair was found in bacteria and their phages. Visible light rescued UV-irradiated cells in 1949; in 1964 three groups showed that E. coli cuts thymine dimers out in the dark and fills the gap. Tomas Lindahl found the first DNA glycosylase in E. coli in 1974. Aziz Sancar worked out the photolyase and UvrABC systems, and Paul Modrich reconstituted mismatch repair from E. coli proteins. The three shared the 2015 Nobel Prize in Chemistry."},
+  text:"Repair was found in bacteria and their phages. Visible light rescued UV-irradiated cells in 1949; in 1964 three groups showed that E. coli cuts thymine dimers out in the dark and fills the gap. Tomas Lindahl found the first DNA glycosylase in E. coli in 1974. Aziz Sancar worked out the photolyase and UvrABC systems, and Paul Modrich reconstituted mismatch repair from E. coli proteins. The three shared the 2015 Nobel Prize in Chemistry."},
  {p:2,title:'Photolyase: repair by light',draw:scPhotolyase,
-  text:"The simplest repair is to undo the damage. Photolyase binds a thymine dimer, flips it out of the helix, and uses the energy of a blue photon to push an electron from its reduced flavin into the dimer. The extra electron makes the bond between the two thymines fall apart, and the electron then goes back to the flavin. Nothing is cut and nothing is resynthesised. Aziz Sancar cloned and purified the E. coli enzyme in the late 1970s and early 1980s."},
+  text:"The simplest repair is to undo the damage. Photolyase binds a thymine dimer, flips it out of the helix, and uses the energy of a blue photon to push an electron from its reduced flavin into the dimer. The extra electron makes the bond between the two thymines fall apart, and the electron then goes back to the flavin. Nothing is cut and nothing is resynthesised. Aziz Sancar cloned and purified the E. coli enzyme in the late 1970s and early 1980s."},
  {p:2,title:'Ada and the adaptive response',draw:scAda,
-  text:"O6-methylguanine pairs with thymine and causes G·C to A·T transitions. E. coli's Ada protein simply takes the methyl group onto one of its own cysteines. The reaction is stoichiometric: each Ada molecule repairs one lesion and is then spent. Methylation of a second cysteine turns Ada into a transcriptional activator for its own gene and others, so cells exposed to a low dose of an alkylating agent become resistant to a higher one. Leona Samson and John Cairns called this the adaptive response."},
+  text:"O6-methylguanine pairs with thymine and causes G·C to A·T transitions. E. coli’s Ada protein simply takes the methyl group onto one of its own cysteines. The reaction is stoichiometric: each Ada molecule repairs one lesion and is then spent. Methylation of a second cysteine turns Ada into a transcriptional activator for its own gene and others, so cells exposed to a low dose of an alkylating agent become resistant to a higher one. Leona Samson and John Cairns called this the adaptive response."},
  {p:3,title:'Base excision repair',draw:scBER,
-  text:"Small base lesions are removed one base at a time. A DNA glycosylase recognises the damaged base, flips it out of the helix into a pocket, and cuts the bond to its sugar. The abasic site that remains is cut by an AP endonuclease, filled by DNA polymerase I, and sealed by ligase. Lindahl found the first glycosylase, Ung, by looking for an activity that removed uracil from DNA in E. coli extracts."},
+  text:"Small base lesions are removed one base at a time. A DNA glycosylase recognises the damaged base, flips it out of the helix into a pocket, and cuts the bond to its sugar. The abasic site that remains is cut by an AP endonuclease, filled by DNA polymerase I, and sealed by ligase. Lindahl found the first glycosylase, Ung, by looking for an activity that removed uracil from DNA in E. coli extracts."},
  {p:3,title:'The GO system',draw:scGO,
-  text:"Oxidised guanine, 8-oxoG, is common and dangerous because it pairs with adenine as well as cytosine. E. coli handles it with three enzymes. MutM removes 8-oxoG paired with C. If replication has already put an A opposite it, MutY removes the A instead, giving MutM another chance. And MutT destroys 8-oxo-dGTP in the nucleotide pool so it is never built into DNA. Jeffrey Miller's group worked out the system from mutator mutants."},
+  text:"Oxidised guanine, 8-oxoG, is common and dangerous because it pairs with adenine as well as cytosine. E. coli handles it with three enzymes. MutM removes 8-oxoG paired with C. If replication has already put an A opposite it, MutY removes the A instead, giving MutM another chance. And MutT destroys 8-oxo-dGTP in the nucleotide pool so it is never built into DNA. Jeffrey Miller’s group worked out the system from mutator mutants."},
  {p:3,title:'Nucleotide excision repair',draw:scNER,
   text:"Bulky lesions such as UV dimers are removed as part of a short oligonucleotide. UvrA and UvrB scan the DNA for distortion, UvrB verifies it, and UvrC cuts the damaged strand on both sides. UvrD helicase releases the fragment, and polymerase I and ligase fill the gap. Because it detects distortion rather than one chemical structure, this pathway removes a very wide range of damage. Sancar and Rupp reconstituted the excision nuclease from purified proteins in 1983."},
  {p:3,title:'Transcription-coupled repair',draw:scTCR,
-  text:"A lesion in the strand being transcribed stops RNA polymerase, and the stalled polymerase covers the damage. Rather than wait, the cell uses the stall as an alarm. Mfd, the transcription-repair coupling factor, binds behind the polymerase, pushes it off the DNA, and recruits UvrA. So genes that are in use are repaired first."},
+  text:"A lesion in the strand being transcribed stops RNA polymerase, and the stalled polymerase covers the damage. Rather than wait, the cell uses the stall as an alarm. Mfd, the transcription-repair coupling factor, binds behind the polymerase, pushes it off the DNA, and recruits UvrA, so genes that are in use are repaired first. Cryo-EM has since followed Mfd through its ATP-driven engagement of the stalled polymerase (Kang et al., 2021). A second route, in which RNA polymerase travelling with UvrD and UvrA is itself the damage sensor, has been argued to be the main one (Bharati et al., 2022); how the two share the work is not settled."},
  {p:3,title:'Mismatch repair',draw:scMMR,
-  text:"Even with proofreading, DNA polymerase III leaves an occasional mismatch. To fix it the cell must know which base is the error, and in E. coli the answer is methylation. Dam methylase marks the adenine of every GATC, but only after a lag, so for a few minutes the new strand is unmethylated. MutS finds the mismatch, MutL relays the signal, and MutH nicks the unmethylated strand, which is then removed past the mismatch and resynthesised."},
+  text:"Even with proofreading, DNA polymerase III leaves an occasional mismatch. To fix it the cell must know which base is the error, and in E. coli the answer is methylation. Dam methylase marks the adenine of every GATC, but only after a lag, so for a few minutes the new strand is unmethylated. MutS finds the mismatch, MutL relays the signal, and MutH nicks the unmethylated strand, which is then removed past the mismatch and resynthesised. Only E. coli and its close relatives mark strands this way; the next plate shows a bacterium that does not."},
+ {p:3,title:'Hex: mismatch repair without methylation',draw:scHex,
+  text:"The pneumococcus has no Dam and no MutH. Its mismatch repair system, Hex, was found through transformation: some donor markers gave about twenty-fold fewer transformants than others, and hex mutants lost the difference. HexA and HexB are the MutS and MutL of this system. They act on the heteroduplex made when a donor strand is integrated, remove the donor strand across the mismatch, and so reject the marker. The same proteins correct replication errors, which is why hex mutants are also mutators. How the strand is chosen is less clear than in E. coli; the ends of the donor strand are the likely signal."},
  {p:3,title:'Which pathway?',chips:'les',draw:scWhich,
-  text:"Each kind of damage is matched to a pathway. Pick a lesion to see which pathway repairs it, the E. coli and human proteins involved, and what happens if it is not repaired."},
+  text:"Each kind of damage is matched to a pathway. Pick a lesion to see which pathway repairs it, the E. coli and human proteins involved, and what happens if it is not repaired."},
  {p:4,title:'Double-strand breaks',draw:scDSB,
-  text:"A break through both strands is the most dangerous lesion of all. In bacteria most breaks are made by the cell's own replication: a fork that runs into a nick collapses, leaving a broken arm. Quinolone antibiotics kill largely by trapping topoisomerases on cut DNA. Repair needs a template, and in E. coli that template is the sister chromosome."},
+  text:"A break through both strands is the most dangerous lesion of all. In bacteria most breaks are made by the cell’s own replication: a fork that runs into a nick collapses, leaving a broken arm. Quinolone antibiotics kill largely by trapping topoisomerases on cut DNA. Repair needs a template, and in E. coli that template is the sister chromosome."},
  {p:4,title:'RecBCD and Chi',draw:scRecBCD,
-  text:"RecBCD is a helicase–nuclease that enters at a broken end. At first it destroys both strands as it unwinds, but when it reads the eight-base Chi sequence its behaviour changes: it spares the strand with the 3′ end and loads RecA onto it. Chi is far more common in the E. coli chromosome than in foreign DNA, so the same enzyme both repairs the cell's own breaks and degrades invading phage DNA."},
+  text:"RecBCD is a helicase–nuclease that enters at a broken end. At first it destroys both strands as it unwinds, but when it reads the eight-base Chi sequence its behaviour changes: it spares the strand with the 3′ end and loads RecA onto it. Chi is far more common in the E. coli chromosome than in foreign DNA, so the same enzyme both repairs the cell’s own breaks and degrades invading phage DNA."},
  {p:4,title:'RecA and strand exchange',draw:scRecA,
-  text:"RecA coats single-stranded DNA as a helical filament and searches the cell for a matching sequence. When it finds one, it pairs the single strand with its complement and displaces the other strand. The invading 3′ end primes DNA synthesis; RuvAB migrates the resulting Holliday junction, and RuvC cuts it apart. Often, instead, the D-loop becomes a new replication fork, which is how a collapsed fork is rebuilt."},
+  text:"RecA coats single-stranded DNA as a helical filament and searches the cell for a matching sequence. When it finds one, it pairs the single strand with its complement and displaces the other strand. The invading 3′ end primes DNA synthesis; RuvAB migrates the resulting Holliday junction, and RuvC cuts it apart. Often, instead, the D-loop becomes a new replication fork, which is how a collapsed fork is rebuilt. In living E. coli the search takes only minutes: a thin RecA filament stretches through the cell, which reduces the dimensionality of the search (Wiktor et al., 2021)."},
  {p:4,title:'Filling gaps behind the fork',draw:scGaps,
   text:"Replication does not always stop at a lesion. The replisome can skip it and restart beyond, leaving a gap in the new strand opposite the damage. These gaps are filled by recombination with the sister: RecF, RecO and RecR load RecA onto the gap, and a patch of intact sister strand is copied across. The original lesion remains, now paired with good DNA, and can be removed by excision repair."},
  {p:4,title:'End joining in bacteria',draw:scNHEJ,
-  text:"E. coli can repair breaks only by recombination, but many bacteria can also join broken ends directly. Mycobacteria, Bacillus spores and Pseudomonas use a two-component version of eukaryotic non-homologous end joining: Ku, which binds the ends, and LigD, a multifunctional ligase. End joining needs no template, which matters in cells that are not replicating, but it often leaves small insertions or deletions."},
+  text:"E. coli can repair breaks only by recombination, but many bacteria can also join broken ends directly. Mycobacteria, Bacillus spores and Pseudomonas use a two-component version of eukaryotic non-homologous end joining: Ku, which binds the ends, and LigD, a multifunctional ligase. End joining needs no template, which matters in cells that are not replicating, but it often leaves small insertions or deletions."},
+ {p:5,title:'Evelyn Witkin and the SOS hypothesis',draw:scWitkin,
+  text:"The SOS response began as an argument from genetics. In 1944 Evelyn Witkin, a graduate student in her first experiment at Cold Spring Harbor, isolated a radiation-resistant mutant of E. coli strain B. Work on why strain B forms filaments after UV, and on mutants that UV could kill but not mutate, led her in 1967 to propose that DNA damage inactivates a repressor, as it does when a prophage is induced. In 1970 Miroslav Radman’s letter gave the idea its name, SOS, and tied error-prone repair to recA and lexA. The repressor proved to be LexA, and the mutagenic function Pol V."},
  {p:5,title:'The SOS response',draw:scSOS,
-  text:"When damage overwhelms the constitutive repair systems, E. coli switches on the SOS response. Single-stranded DNA from stalled forks and processed breaks activates RecA, and activated RecA stimulates the repressor LexA to cut itself in half. About 40 genes are released in a defined order: excision repair first, then recombination and the division inhibitor SulA, and last the error-prone polymerase Pol V. Miroslav Radman proposed the idea, and Evelyn Witkin assembled much of the evidence."},
+  text:"When damage overwhelms the constitutive repair systems, E. coli switches on the SOS response. Single-stranded DNA from stalled forks and processed breaks is coated by RecA, and this filament, RecA*, stimulates the repressor LexA to cut itself between Ala84 and Gly85. About 40 genes are released in a defined order: excision repair first, then recombination and the division inhibitor SulA, and last the error-prone polymerase Pol V. LexA is a latent protease and RecA* its co-protease, a mechanism worked out by John Little and David Mount; a cryo-EM structure published in 2024 shows LexA bound on the RecA* filament."},
  {p:5,title:'Translesion synthesis',draw:scTLS,
-  text:"When a lesion cannot be repaired in time, it can be tolerated instead. Specialised polymerases with roomy active sites copy past damaged bases that stop the replicative polymerase. They keep replication going, but often insert the wrong nucleotide, and most UV-induced mutation in E. coli comes from Pol V. Survival is bought with mutation."},
+  text:"When a lesion cannot be repaired in time, it can be tolerated instead. Specialised polymerases with roomy active sites copy past damaged bases that stop the replicative polymerase. They keep replication going, but often insert the wrong nucleotide, and most UV-induced mutation in E. coli comes from Pol V. The cell keeps Pol V on a short leash: late induction, cleavage of UmuD to UmuD′, and a final step in which RecA* hands a single RecA–ATP to UmuD′₂C. Survival is bought with mutation."},
  {p:5,title:'SOS, mutation and antibiotics',draw:scAntibio,
-  text:"Several antibiotics, quinolones especially, induce the SOS response. That has consequences beyond repair: error-prone polymerases raise the mutation rate, mobile elements and integrons move resistance genes, prophages are induced, and cells filament or become tolerant persisters. Not every bacterium has this circuit; the pneumococcus has no LexA and responds to the same stresses by becoming competent for transformation."},
+  text:"Several antibiotics, quinolones especially, induce the SOS response. That has consequences beyond repair: error-prone polymerases raise the mutation rate, mobile elements and integrons move resistance genes, prophages are induced, and cells filament or become tolerant persisters. Not every bacterium has this circuit; the pneumococcus has no LexA and no SOS mutagenesis, and responds to the same stresses by becoming competent for transformation."},
  {p:5,title:'Break the repair systems',chips:'brk',draw:scBreakR,
   text:"Most of these pathways were discovered through mutants that were sensitive to UV, could not recombine, or mutated too often. Pick a mutant to see its phenotype and what it reveals. The table summarises them all."},
  {p:5,title:'Bacteria and eukaryotes compared',draw:scCompare,
@@ -828,9 +893,9 @@ function buildChips(sc){chips.innerHTML='';if(!sc.chips){chips.hidden=true;retur
 function render(){
   const sc=S[cur], n=isNarrow(); lastNarrow=n;
   const out=sc.draw(n);
-  stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s;
+  stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s; italSVG(stage); subSVG(stage);
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
-  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').textContent=sc.text;
+  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').innerHTML=italHTML(sc.text);
   stage.setAttribute('aria-label',sc.title+'. '+sc.text);
   buildChips(sc);
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));

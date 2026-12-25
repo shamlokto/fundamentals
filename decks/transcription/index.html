@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="RNA polymerase, sigma factors, termination and regulation in bacteria, with eukaryotic comparisons.">
+<meta name="description" content="Bacterial RNA polymerase from σ factors to cryo-EM: initiation, elongation, pausing, intrinsic and Rho-dependent termination, antitermination, ppGpp and the expressome, with eukaryotic comparisons.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fundamentals">
 <meta property="og:title" content="How Genes Are Transcribed">
-<meta property="og:description" content="RNA polymerase, sigma factors, termination and regulation in bacteria, with eukaryotic comparisons.">
+<meta property="og:description" content="Bacterial RNA polymerase from σ factors to cryo-EM: initiation, elongation, pausing, intrinsic and Rho-dependent termination, antitermination, ppGpp and the expressome, with eukaryotic comparisons.">
 <meta property="og:url" content="https://shamlokto.github.io/fundamentals/decks/transcription/">
 <meta name="twitter:card" content="summary">
 <title>How Genes Are Transcribed</title>
@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #stage .cname{font-family:var(--plate);font-size:18px}
 #stage .big{font-family:var(--plate);font-style:italic;font-size:40px}
 #stage .acc{fill:var(--accent);font-weight:600}
-#stage .gl{font-family:var(--mono);font-size:11px;font-style:italic;fill:#F3EDE0}
+#stage .gl{font-family:var(--mono);font-size:12px;font-style:italic;fill:#F3EDE0}
 #stage .f10{font-size:12px} #stage .f11{font-size:12.5px} #stage .f12{font-size:13.5px} #stage .f13{font-size:14.5px} #stage .f14{font-size:15.5px} #stage .f15{font-size:16.5px} #stage .f16{font-size:17.5px}
 #stage .card{fill:var(--surface2);stroke:var(--line)}
 #stage .arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#ah)}
@@ -125,6 +125,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <defs>
   <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#6A5B47"/></marker>
   <marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#3A2E22"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#A4473A"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2F5276"/></marker>
+  <marker id="tbar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M9 0 V10" stroke="#A4473A" stroke-width="2.4"/></marker>
   <marker id="ahn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#3E5F82"/></marker>
   <filter id="plate" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="warp"/>
@@ -143,7 +146,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <a class="hubback" href="../../">← All primers</a>
   <header>
     <p class="eyebrow">Transcription · an animated primer</p>
-    <h1>Reading a gene into RNA</h1>
+    <h1>Reading a gene into RNA, from σ factors to cryo-EM</h1>
   </header>
   <nav class="parts" aria-label="Parts">
     <button id="part1" type="button">I · The discoveries</button>
@@ -162,7 +165,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button id="replay" type="button">Replay</button>
     <button id="next" type="button" class="primary">Next</button>
   </div>
-  <p class="foot">Bacterial examples are from <i>E. coli</i> unless named; eukaryotic systems are shown for comparison. Structures are drawn as schematics, not to scale.</p>
+  <p class="foot">Research-grade primer (Pass 2: primary literature, with first authors and years on the plates). Bacterial examples are from <i>E. coli</i> unless named; <i>B. subtilis</i> and <i>S. pneumoniae</i> D39 are flagged where they differ. Eukaryotic systems are shown for comparison. Structures are drawn as schematics, not to scale; rates and resolutions are rounded.</p>
 </div>
 
 <script>
@@ -272,14 +275,14 @@ function scRoger(n){
     s+=G('a-fade',.8,T(250,40,'1959','mono acc start f13')+T(300,40,'aged 12, in Stockholm for his father’s Nobel','lab start f15'));
     s+=G('a-fade',1.4,T(250,80,'1974','mono acc start f13')+T(300,80,'at the MRC lab in Cambridge, he proposes','lab start f15')+T(300,100,'the nucleosome: DNA wound on histone spools','lab start f15'));
     s+=G('a-fade',2.0,nucleosomes(250,620,170,1.1,4));
-    s+=G('a-fade',2.6,T(435,222,'~147 bp around 8 histones (2 each of H2A, H2B,','note mid f12')+T(435,238,'H3, H4), repeating every ~200 bp','note mid f12')+T(435,262,'Chromatin, not bare DNA, is what','lab mid f15')+T(435,281,'RNA polymerase must read','lab mid f15'));
+    s+=G('a-fade',2.6,T(435,222,'≈147 bp around 8 histones (2 each of H2A, H2B,','note mid f12')+T(435,238,'H3, H4), repeating every ≈200 bp','note mid f12')+T(435,262,'Chromatin, not bare DNA, is what','lab mid f15')+T(435,281,'RNA polymerase must read','lab mid f15'));
     return {vb:wide(296),s};
   }
   let s=G('a-pop',0,portrait(70,72,.5,false))+G('a-fade',.4,T(130,52,'Roger D. Kornberg','cname start')+T(130,72,'born 1947','note start')+T(130,90,'son of Arthur Kornberg','note start f12'));
   s+=G('a-fade',.8,T(14,152,'1959','mono acc start f13')+T(56,152,'aged 12, at his father’s Nobel','lab start f14'));
   s+=G('a-fade',1.4,T(14,184,'1974','mono acc start f13')+T(56,184,'proposes the nucleosome:','lab start f14')+T(56,202,'DNA wound on histone spools','lab start f14'));
   s+=G('a-fade',2.0,nucleosomes(10,350,250,.85,4));
-  s+=G('a-fade',2.6,T(180,292,'~147 bp around 8 histones, every ~200 bp','note mid f12'));
+  s+=G('a-fade',2.6,T(180,292,'≈147 bp around 8 histones, every ≈200 bp','note mid f12'));
   return {vb:slim(306),s};
 }
 
@@ -304,16 +307,16 @@ function scStructure(n){
   const steps=[['1980s','2D crystals of polymerase on lipid layers'],['1990s','3D crystals of yeast Pol II'],['2000','first structure, a 3 Å backbone model'],['2001','2.8 Å, and Pol II caught mid-transcription with DNA and RNA']];
   let s='';
   const L=n?{x:14,y:30,dy:46,wrap:40}:{x:30,y:40,dy:48,wrap:60};
-  steps.forEach((st,i)=>{const y=L.y+i*L.dy;s+=G('a-fade',(i*.5).toFixed(1),`<circle cx="${L.x+6}" cy="${y-5}" r="5" fill="${i===3?RED:'#2F5276'}"/>`+T(L.x+20,y,st[0],'mono acc start f13')+wrap(st[1],n?38:46).map((l,j)=>T(L.x+(n?72:80),y+j*18,l,'lab start '+(n?'f14':''))).join(''));});
+  steps.forEach((st,i)=>{const y=L.y+i*L.dy;s+=G('a-fade',(i*.5).toFixed(1),`<circle cx="${L.x+6}" cy="${y-5}" r="5" fill="${i===3?GREEN:'#2F5276'}"/>`+T(L.x+20,y,st[0],'mono acc start f13')+wrap(st[1],n?38:46).map((l,j)=>T(L.x+(n?72:80),y+j*18,l,'lab start '+(n?'f14':''))).join(''));});
   s+=`<line x1="${L.x+6}" y1="${L.y-5}" x2="${L.x+6}" y2="${L.y+3*L.dy-5}" stroke="#B9A889" stroke-width="2"/>`;
   if(!n){
     s+=G('a-fade',2.2,`<g transform="translate(470 120)">`+[[-.9,-.5],[0,-.8],[.8,-.4],[-1,.5],[.1,.2],[.9,.6],[-.3,.9],[.5,-.1]].map(([a,b])=>`<circle cx="${a*70}" cy="${b*60}" r="${12+Math.abs(a*b)*8}" fill="${POLC}" opacity=".6" stroke="${INK}" stroke-width=".6" class="tint"/>`).join('')
-      +`<path d="M-90 10 C -40 -30, 40 -30, 90 -10" stroke="${DNA}" stroke-width="5" fill="none"/><path d="M-20 0 C 0 30, 20 50, 40 80" stroke="${RNAC}" stroke-width="3.4" fill="none"/></g>`+T(470,230,'12 subunits, ~500 kDa','note mid f12'));
+      +`<path d="M-90 10 C -40 -30, 40 -30, 90 -10" stroke="${DNA}" stroke-width="5" fill="none"/><path d="M-20 0 C 0 30, 20 50, 40 80" stroke="${RNAC}" stroke-width="3.4" fill="none"/></g>`+T(470,230,'crystals held 10 of the 12 subunits (≈500 kDa)','note mid f12'));
     s+=G('a-fade',3.0,T(320,270,'More than twenty years from the first crystals to a picture of transcription','lab mid'));
     return {vb:wide(290),s};
   }
   s+=G('a-fade',2.2,`<g transform="translate(180 270) scale(.7)">`+[[-.9,-.5],[0,-.8],[.8,-.4],[-1,.5],[.1,.2],[.9,.6],[-.3,.9],[.5,-.1]].map(([a,b])=>`<circle cx="${a*70}" cy="${b*60}" r="${12+Math.abs(a*b)*8}" fill="${POLC}" opacity=".6" stroke="${INK}" stroke-width=".6" class="tint"/>`).join('')
-    +`<path d="M-90 10 C -40 -30, 40 -30, 90 -10" stroke="${DNA}" stroke-width="5" fill="none"/><path d="M-20 0 C 0 30, 20 50, 40 80" stroke="${RNAC}" stroke-width="3.4" fill="none"/></g>`+T(180,342,'12 subunits, ~500 kDa','note mid f12'));
+    +`<path d="M-90 10 C -40 -30, 40 -30, 90 -10" stroke="${DNA}" stroke-width="5" fill="none"/><path d="M-20 0 C 0 30, 20 50, 40 80" stroke="${RNAC}" stroke-width="3.4" fill="none"/></g>`+T(180,342,'crystals held 10 of the 12 subunits (≈500 kDa)','note mid f12'));
   s+=G('a-fade',3.0,T(180,370,'Two decades to a picture','lab mid'));
   return {vb:slim(384),s};
 }
@@ -335,13 +338,13 @@ function scFamily(n){
 
 /* ===================== Part II · the machine ===================== */
 function scVs(n){
-  const rows=[['Template','both strands','one strand'],['Primer','required','not needed'],['Building blocks','dNTPs (T)','NTPs (U)'],['Product','stays paired','peels off'],['Errors','~1 in 10⁷','~1 in 10⁴–10⁵'],['Speed (E. coli)','~1,000 nt/s','~40–80 nt/s']];
+  const rows=[['Template','both strands','one strand'],['Primer','required','not needed'],['Building blocks','dNTPs (T)','NTPs (U)'],['Product','stays paired','peels off'],['Errors','≈1 in 10⁷','≈1 in 10⁴–10⁵'],['Speed (E. coli)','≈1,000 nt/s','≈40–80 nt/s']];
   const x0=n?12:120, c1=n?146:320, c2=n?266:480, y0=n?40:46, dy=n?32:34;
   let s=G('a-fade',0,T(c1,y0-14,'DNA polymerase','cname mid '+(n?'f14':''))+T(c2,y0-14,'RNA polymerase','cname mid '+(n?'f14':''))+ln(x0,y0-4,n?350:560,y0-4));
   rows.forEach((r,i)=>{const y=y0+20+i*dy;s+=G('a-fade',(.3+i*.3).toFixed(1),T(x0,y,r[0],'lab start '+(n?'f13':''))+T(c1,y,r[1],'note mid '+(n?'f13':''))+T(c2,y,r[2],'note mid '+(n?'f13':'')).replace('class="note mid','class="note mid acc'));});
   const yb=y0+20+rows.length*dy+(n?14:14);
   const tx1=n?20:120, tx2=n?340:560;
-  // a transcription bubble: duplex upstream, ~9-bp RNA–DNA hybrid at the polymerase, RNA 5' end peeling away
+  // a transcription bubble: duplex upstream, 9-bp RNA–DNA hybrid at the polymerase, RNA 5' end peeling away
   const hb=tx2-74, bs=tx2-92, rx=tx1+(tx2-tx1)*.2;
   s+=G('a-fade',2.4,`<path d="M${tx1} ${yb+30} H${tx2}" stroke="${DNA}" stroke-width="2.4"/>`+`<path d="M${tx1} ${yb+40} H${bs} Q${bs+10} ${yb+52} ${bs+24} ${yb+52} H${tx2}" stroke="${DNA}" stroke-width="2.2" fill="none" opacity=".75"/>`+rungs(tx1,bs,yb+30,yb+40)
     +T(tx1-4,yb+32,'3′','mono end f12')+T(tx1-4,yb+50,'5′','mono end f12')+T(tx1,yb+68,'below: non-template strand','note start f12')+T(tx1,yb+20,'template strand','note start f12'));
@@ -364,7 +367,7 @@ function stIcon(i,cx,cy,k){
 }
 function scCycle(n){
   const C=n?{cx:180,cy:130,r:96}:{cx:320,cy:212,r:130};
-  const names=[['Find the promoter','closed complex'],['Melt the DNA','open complex, ~13 bp'],['Abortive tries','short RNAs released'],['Escape','σ is released'],['Elongate','~40–80 nt/s'],['Terminate','RNA and polymerase let go']];
+  const names=[['Find the promoter','closed complex'],['Melt the DNA','open complex, ≈13 bp'],['Abortive tries','short RNAs released'],['Escape','σ is released'],['Elongate','≈40–80 nt/s'],['Terminate','RNA and polymerase let go']];
   let s=`<circle cx="${C.cx}" cy="${C.cy}" r="${C.r}" fill="none" stroke="#B9A889" stroke-width="1.6" stroke-dasharray="5 5"/>`;
   names.forEach((nm,i)=>{const a=-Math.PI/2+i*Math.PI/3, x=C.cx+C.r*Math.cos(a), y=C.cy+C.r*Math.sin(a);
     const k=n?.85:1;
@@ -404,11 +407,11 @@ function ecShapes(o={}){
   s+=`<path d="M350 300 C 348 260, 346 230, 342 192" stroke="${INK}" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#ahp)"/>`+`<circle cx="351" cy="286" r="6" fill="${BLUE}" stroke="${INK}"/>`;
   return s;
 }
-const ECL={down:[575,128,'downstream DNA'],clamp:[236,52,'clamp'],wall:[216,240,'wall'],up:[290,26,'upstream DNA'],hyb:[296,190,'RNA–DNA hybrid, ~9 bp'],rna:[120,284,'RNA exits'],mg:[300,152,'active site (Mg²⁺)'],bh:[412,138,'bridge helix'],tl:[440,232,'trigger loop'],ntp:[372,300,'NTPs enter via the pore'],jaw:[548,200,'jaws']};
+const ECL={down:[575,128,'downstream DNA'],clamp:[236,52,'clamp'],wall:[216,240,'wall'],up:[290,26,'upstream DNA'],hyb:[296,190,'RNA–DNA hybrid, ≈9 bp'],rna:[120,284,'RNA exits'],mg:[300,152,'active site (Mg²⁺)'],bh:[412,138,'bridge helix'],tl:[440,232,'trigger loop'],ntp:[372,300,'NTPs enter via the pore'],jaw:[548,200,'jaws']};
 function scInside(n){
   const k=n?.56:1, ox=n?-22:0;
   let s=G('a-fade',0,`<g transform="translate(${ox} 0) scale(${k})">${ecShapes()}</g>`);
-  const pos=[[598,128,'downstream DNA'],[222,30,'upstream DNA'],[300,124,'RNA–DNA hybrid, ~9 bp'],[150,256,'RNA exit, under the β flap'],[324,190,'active site, Mg²⁺'],[384,112,'β′ bridge helix'],[408,232,'β′ trigger loop'],[372,284,'secondary channel (NTPs)'],[200,74,'β′ clamp'],[214,236,'β wall'],[500,206,'β′ jaw']];
+  const pos=[[598,128,'downstream DNA'],[222,30,'upstream DNA'],[300,124,'RNA–DNA hybrid, ≈9 bp'],[150,256,'RNA exit, under the β flap'],[324,190,'active site, Mg²⁺'],[384,112,'β′ bridge helix'],[408,232,'β′ trigger loop'],[372,284,'secondary channel (NTPs)'],[200,74,'β′ clamp'],[214,236,'β wall'],[500,206,'β′ jaw']];
   pos.forEach((p,i)=>s+=G('a-pop',(1+i*.08).toFixed(2),badge(ox+p[0]*k,p[1]*k,i+1)));
   const top=n?186:330, cols=n?1:3, cw=n?172:210;
   pos.forEach((p,i)=>{const c=i%cols,r=Math.floor(i/cols),x=(n?16:30)+c*cw,y=top+r*(n?22:24);s+=G('a-fade',(1.8+i*.05).toFixed(2),badge(x,y,i+1)+T(x+14,y+5,p[2],'lab start '+(n?'f13':'f14')));});
@@ -433,7 +436,7 @@ function scAdd(n){
     g+=wrap(p[1],n?40:22).map((l,j)=>T(ox+(pw-6)/2,oy+40+j*15,l,'note mid f12')).join('');
     s+=G('a-fade',(i*.7).toFixed(1),g);});
   const H=n?(10+2*(ph+30)):(20+ph+30);
-  s+=G('a-fade',3.0,T(n?180:320,H+(n?4:6),n?'Repeat ~50 times a second':'Repeat about 50 times every second','lab mid'));
+  s+=G('a-fade',3.0,T(n?180:320,H+(n?4:6),n?'Repeat ≈50 times a second':'Repeat about 50 times every second','lab mid'));
   return {vb:n?slim(H+18):wide(H+20),s};
 }
 
@@ -453,7 +456,7 @@ function scBack(n){
     if(i===2)g+=`<text x="${as-8}" y="${ty+18}" class="mid" style="fill:${RED};font-size:16px">✂</text><rect x="${as+14}" y="${ty+8}" width="8" height="8" fill="${RED}" opacity=".5"/>`+blob(as+(n?44:36),ty+(n?12:24),12,8,'#9C7FB0')+(n?T(as+60,ty+16,'GreA','mono start f12'):T(as+36,ty+45,'GreA','mono mid f12'));
     s+=G('a-fade',(i*.9).toFixed(1),g);});
   const H=n?10+3*(ph+14):20+ph+16;
-  s+=G('a-fade',2.8,T(n?180:320,H+8,n?'Accuracy: ~1 error in 10⁴–10⁵':'Backtracking and cleavage keep errors near 1 in 10⁴–10⁵','lab mid'));
+  s+=G('a-fade',2.8,T(n?180:320,H+8,n?'Accuracy: ≈1 error in 10⁴–10⁵':'Backtracking and cleavage keep errors near 1 in 10⁴–10⁵','lab mid'));
   return {vb:n?slim(H+20):wide(H+22),s};
 }
 
@@ -466,7 +469,7 @@ function scPIC(n){
   P.forEach((p,i)=>s+=G('a-drop',(.4+i*.5).toFixed(1),blob(p[1],p[2],p[3],p[4],p[5])+T(p[1],p[2]+4,p[0],'lab mid '+(n?'f11':'f13'))));
   const ax=n?36:110;
   s+=G('a-fade',3.4,box(ax-22,y-7,44,14,PURP)+blob(ax,y-22,16,10,'#B4766E')+T(ax,y+28,'activator','note mid f12')+`<path d="M${ax+12} ${y-32} C ${ax+40} ${y-(n?110:130)}, ${P[5][1]-P[5][3]-60} ${P[5][2]}, ${P[5][1]-P[5][3]} ${P[5][2]}" stroke="${PURP}" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/>`);
-  s+=G('a-fade',3.8,n?T(10,y+64,'TBP bends DNA ~90°; TFIIH unwinds it','note start f13'):T(x1,y+64,'TBP bends the DNA by about 90°; TFIIH unwinds it and marks the polymerase tail','note start'));
+  s+=G('a-fade',3.8,n?T(10,y+64,'TBP bends DNA ≈90°; TFIIH unwinds it','note start f13'):T(x1,y+64,'TBP bends the DNA by about 90°; TFIIH unwinds it and marks the polymerase tail','note start'));
   return {vb:n?slim(y+78):wide(y+82),s};
 }
 
@@ -479,7 +482,7 @@ function scCTD(n){
   const gx0=n?20:80, gx1=n?340:560, gy=n?250:270, gh=n?90:110;
   s+=G('a-fade',1.2,`<path d="M${gx0} ${gy} H${gx1}" stroke="#6A5B47" stroke-width="1.4"/>`+bend(gx0+6,gy-2,14,12)+T(gx0,gy+20,'promoter','note start f12')+T(gx1,gy+20,'3′ end','note end f12')+T((gx0+gx1)/2,gy+20,'along the gene','note mid f12'));
   const curve=(f,c)=>{let p='';for(let i=0;i<=40;i++){const t=i/40,x=gx0+t*(gx1-gx0),y=gy-gh*f(t);p+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';}return `<path d="${p}" stroke="${c}" stroke-width="2.6" fill="none"/>`;};
-  s+=G('a-fade',1.8,curve(t=>.9*Math.exp(-t*5)+.05,RED)+T(gx0+30,gy-gh*.8,'Ser5-P','mono start f12').replace('class="mono start f12"',`class="mono start f12" style="fill:${RED}"`));
+  s+=G('a-fade',1.8,curve(t=>.9*Math.exp(-t*5)+.05,TEAL)+T(gx0+30,gy-gh*.8,'Ser5-P','mono start f12').replace('class="mono start f12"',`class="mono start f12" style="fill:${TEAL}"`));
   s+=G('a-fade',2.4,curve(t=>.08+.82/(1+Math.exp(-(t-.5)*10)),BLUE)+T(gx1-10,gy-gh*.95,'Ser2-P','mono end f12').replace('class="mono end f12"',`class="mono end f12" style="fill:${BLUE}"`));
   s+=G('a-fade',3.0,T(gx0+(n?0:20),gy+(n?44:46),n?'Ser5-P: capping enzyme':'early, Ser5-P recruits the capping enzyme','note start')+T(gx0+(n?0:20),gy+(n?64:66),n?'Ser2-P: splicing, 3′-end factors':'later, Ser2-P recruits splicing and 3′-end factors','note start'));
   return {vb:n?slim(gy+76):wide(gy+78),s};
@@ -487,11 +490,12 @@ function scCTD(n){
 
 /* ===================== Part III · drugs ===================== */
 const DRUGS=[
- {d:'Rifampicin',org:'bacteria',k:'rna',at:[300,140],step:2,src:'semisynthetic, from Amycolatopsis rifamycin',text:'Binds the β subunit in the RNA exit path. The RNA cannot grow past 2–3 nucleotides. A first-line tuberculosis drug; resistance arises from mutations in rpoB.'},
- {d:'Fidaxomicin',org:'bacteria',k:'clamp',at:[282,84],step:1,src:'from Dactylosporangium',text:'Jams the β′ clamp at its hinge, so the polymerase cannot hold melted promoter DNA. Used against Clostridioides difficile.'},
+ {d:'Rifampicin',org:'bacteria',k:'rna',at:[300,140],step:2,src:'semisynthetic, from Amycolatopsis rifamycin',text:'Binds a pocket in the β subunit beside the RNA–DNA hybrid, close to the active site but not in it. The growing RNA collides with the drug after 2–3 nucleotides and is released. A first-line tuberculosis drug; resistance maps to the same pocket in rpoB.'},
+ {d:'Fidaxomicin',org:'bacteria',k:'clamp',at:[282,84],step:1,src:'from Dactylosporangium',text:'Wedges into the base of the β′ clamp and traps the clamp open, so the polymerase cannot close on promoter DNA and melt it (Lin et al., 2018). Used against Clostridioides difficile.'},
  {d:'Myxopyronin',org:'bacteria',k:'clamp',at:[214,106],step:1,src:'from Myxococcus',text:'Binds the switch region, a different site at the clamp hinge, and stops the clamp from opening to admit promoter DNA.'},
- {d:'Streptolydigin',org:'bacteria',k:'bh',at:[384,150],step:3,src:'from Streptomyces lydicus',text:'Binds beside the bridge helix and freezes the trigger loop, so no more nucleotides can be added.'},
- {d:'Actinomycin D',org:'all cells',k:'down',at:[560,152],step:3,src:'from Streptomyces',text:'Slides between G·C base pairs of the DNA itself and blocks the advancing polymerase. Used as an anticancer drug.'},
+ {d:'Streptolydigin',org:'bacteria',k:'bh',at:[384,150],step:3,src:'from Streptomyces lydicus',text:'Binds beside the bridge helix and freezes the trigger loop, so no more nucleotides can be added.'},
+ {d:'Pseudouridimycin',org:'bacteria',k:'mg',at:[340,178],step:3,src:'from a Streptomyces species',text:'A nucleoside analogue found in 2017 by screening microbial extracts (Maffioli et al.). It competes with UTP for the NTP addition site. Resistance arises rarely, because the active centre tolerates few substitutions.'},
+ {d:'Actinomycin D',org:'all cells',k:'down',at:[560,152],step:3,src:'from Streptomyces',text:'Intercalates into the DNA itself, between G·C base pairs, and blocks the advancing polymerase. Used as an anticancer drug.'},
  {d:'Cordycepin',org:'many polymerases',k:'mg',at:[340,178],step:3,src:'3′-deoxyadenosine, from Cordyceps fungi',text:'Added like ATP, but has no 3′-OH. The next nucleotide has nothing to join to, so the chain ends.'},
  {d:'α-Amanitin',org:'eukaryotic Pol II, and Pol III weakly',k:'bh',at:[392,186],step:4,src:'from the death cap mushroom',text:'The eukaryotic contrast: it traps Pol II’s trigger loop and blocks translocation, but leaves bacterial RNA polymerase untouched.'}];
 let drugSel=0;
@@ -532,7 +536,7 @@ function scOnePol(n){
 
 function scNucleoid(n){
   const W=n?170:150, H=n?150:170, pos=n?[[6,10],[184,10],[6,172],[184,172]]:[[6,20],[164,20],[322,20],[480,20]];
-  const P=[['HU','bends and flexes DNA, all over'],['IHF','turns DNA by ~160° at specific sites'],['H-NS','bridges DNA; silences AT-rich foreign genes'],['Fis','abundant in fast growth; boosts rRNA']];
+  const P=[['HU','bends and flexes DNA, all over'],['IHF','turns DNA by ≈160° at specific sites'],['H-NS','bridges DNA; silences AT-rich foreign genes'],['Fis','abundant in fast growth; boosts rRNA']];
   let s='';
   P.forEach((p,i)=>{const [x,y]=pos[i],cx=x+(W-6)/2,cy=y+H-46;
     let g=box(x,y,W-6,H,'#E7DEC9',4)+Tc(x+12,y+24,p[0],'#2F5276',16,'mono start','600')+wrap(p[1],n?26:22).map((l,j)=>T(x+12,y+44+j*15,l,'note start f11')).join('');
@@ -553,11 +557,11 @@ function scActivators(n){
   s+=G('a-fade',0,T(x1,r1-62,n?'CAP at lac':'CAP–cAMP at the lac promoter','cname start '+(n?'f15':''))+`<path d="M${x1} ${r1} H${x2}" stroke="${OLD}" stroke-width="2.6"/>`+box(n?150:330,r1-6,n?30:40,12,'#7D4A98')+box(n?206:400,r1-6,n?30:40,12,'#7D4A98')+T(n?165:350,r1+24,'−35','mono mid f11')+T(n?221:420,r1+24,'−10','mono mid f11'));
   s+=G('a-pop',.6,blob(n?84:220,r1-14,n?22:28,13,'#C99A2E')+T(n?84:220,r1-10,'CAP','mono mid f12')+T(n?84:220,r1+24,'−61.5','mono mid f11'));
   // holoenzyme sitting on the promoter: σ70 contacts the −35 and −10 boxes; αCTD reaches back to CAP
-  s+=G('a-pop',1.0,rnapCore(n?206:390,r1-(n?46:48),n?.42:.55,{})+`<ellipse cx="${n?193:385}" cy="${r1-11}" rx="${n?45:58}" ry="6" fill="${SIG}" stroke="${INK}" stroke-width="1"/>`+T(n?242:448,r1-10,'σ<tspan baseline-shift="super" font-size="70%">70</tspan>','lab start f14')+`<path d="M${n?118:258} ${r1-16} C ${n?150:300} ${r1-6}, ${n?170:340} ${r1-14}, ${n?190:372} ${r1-28}" stroke="#8C7A55" stroke-width="1.6" fill="none"/>`+blob(n?115:257,r1-16,n?8:9,n?6:7,'#C9B892')+T(n?115:257,r1-30,n?'αCTD':'αCTD touches CAP','note mid f11'));
+  s+=G('a-pop',1.0,rnapCore(n?206:390,r1-(n?46:48),n?.42:.55,{})+`<ellipse cx="${n?193:385}" cy="${r1-11}" rx="${n?45:58}" ry="6" fill="${SIG}" stroke="${INK}" stroke-width="1"/>`+T(n?242:448,r1-10,'σ<tspan baseline-shift="super" font-size="12px">70</tspan>','lab start f14')+`<path d="M${n?118:258} ${r1-16} C ${n?150:300} ${r1-6}, ${n?170:340} ${r1-14}, ${n?190:372} ${r1-28}" stroke="#8C7A55" stroke-width="1.6" fill="none"/>`+blob(n?115:257,r1-16,n?8:9,n?6:7,'#C9B892')+T(n?115:257,r1-30,n?'αCTD':'αCTD touches CAP','note mid f11'));
   const r2=n?250:262;
   s+=G('a-fade',1.6,T(x1,r2-(n?98:108),n?'σ⁵⁴ and an enhancer':'σ⁵⁴ waits for an enhancer-binding protein','cname start '+(n?'f15':''))
     +`<path d="M${x1} ${r2} H${n?110:200} C ${n?150:260} ${r2}, ${n?150:260} ${r2-70}, ${n?200:330} ${r2-70} C ${n?250:400} ${r2-70}, ${n?250:400} ${r2}, ${n?290:470} ${r2} H${x2}" stroke="${OLD}" stroke-width="2.6" fill="none"/>`);
-  s+=G('a-pop',2.0,blob(n?60:120,r2-12,n?22:28,12,'#9C7FB0')+T(n?60:120,r2-8,'NtrC~P','mono mid f11')+T(n?60:120,r2+24,n?'~100 bp up':'~100 bp upstream','note mid f11'));
+  s+=G('a-pop',2.0,blob(n?60:120,r2-12,n?22:28,12,'#9C7FB0')+T(n?60:120,r2-8,'NtrC-P','mono mid f11')+T(n?60:120,r2+24,n?'≈100 bp up':'≈100 bp upstream','note mid f11'));
   s+=G('a-pop',2.2,blob(n?200:330,r2-62,n?14:16,10,'#7D3F5A')+T(n?200:330,r2-80,'IHF','mono mid f11'));
   s+=G('a-pop',2.4,rnapCore(n?310:510,r2-26,n?.36:.5,{})+`<ellipse cx="${n?286:478}" cy="${r2-4}" rx="${n?14:18}" ry="7" fill="${SIG}" stroke="${INK}"/>`+T(n?310:510,r2+24,'σ⁵⁴ at −24/−12','note mid f11'));
   s+=G('a-fade',2.8,`<path d="M${n?80:150} ${r2-26} C ${n?150:250} ${r2-110}, ${n?240:420} ${r2-110}, ${n?290:480} ${r2-24}" stroke="#9C7FB0" stroke-dasharray="4 3" fill="none"/>`+T(n?180:320,r2+(n?50:52),n?'ATP from the activator opens the DNA':'The activator loops over and uses ATP to open the DNA: a bacterial enhancer','lab mid'));
@@ -567,23 +571,23 @@ function scActivators(n){
 function scBactStruct(n){
   let s=G('a-pop',0,rnapCore(n?180:170,n?120:150,n?1:1.3,{labels:true}));
   const tx=n?14:330, ty=n?220:50;
-  const ev=[['1999','Seth Darst’s lab: core RNA polymerase of Thermus aquaticus, 3.3 Å'],['2002','Holoenzymes with σ, from the Darst and Yokoyama labs'],['2007','Elongation complexes with DNA, RNA and NTP in place']];
+  const ev=[['1999','Seth Darst’s lab: core RNA polymerase of Thermus aquaticus, 3.3 Å'],['2002','Holoenzymes with σ, from the Darst and Yokoyama labs'],['2007','Elongation complexes with DNA, RNA and NTP in place'],['2018','Cryo-EM: E. coli complexes paused at an RNA hairpin']];
   let yy=ty;ev.forEach((e,i)=>{const L=wrap(e[1],n?40:30);s+=G('a-fade',(.8+i*.4).toFixed(1),T(tx,yy,e[0],'mono acc start f13')+L.map((l,j)=>T(tx+50,yy+j*18,l,'lab start '+(n?'f13':'f14'))).join(''));yy+=L.length*18+14;});
   s+=G('a-fade',2.2,wrap(n?'A crab claw, made of β′ and β, around a cleft that holds the DNA. Pol II has the same core.':'A crab claw of β′ and β around the DNA-binding cleft. Bacterial RNAP and Pol II share the same core.',n?44:40).map((l,i)=>T(tx,yy+8+i*20,l,'lab start '+(n?'f14':''))).join(''));
   return {vb:n?slim(yy+62):wide(Math.max(290,yy+60)),s};
 }
 
 function scSigmas(n){
-  const sp=t=>`σ<tspan baseline-shift="super" font-size="68%">${t}</tspan>`;const rows=[[sp('70'),'rpoD','housekeeping genes'],[sp('54'),'rpoN','nitrogen use; needs an activator'],[sp('38')+' / '+sp('S'),'rpoS','stationary phase, general stress'],[sp('32'),'rpoH','heat shock'],[sp('28'),'fliA','flagella and chemotaxis'],[sp('24')+' / '+sp('E'),'rpoE','envelope stress'],[sp('19'),'fecI','iron citrate uptake']];
+  const sp=t=>`σ<tspan baseline-shift="super" font-size="12px">${t}</tspan>`;const rows=[[sp('70'),'rpoD','housekeeping genes'],[sp('54'),'rpoN','nitrogen use; needs an activator'],[sp('38')+' / '+sp('S'),'rpoS','stationary phase, general stress'],[sp('32'),'rpoH','heat shock'],[sp('28'),'fliA','flagella and chemotaxis'],[sp('24')+' / '+sp('E'),'rpoE','envelope stress'],[sp('19'),'fecI','iron citrate uptake']];
   const x0=n?12:30, y0=n?36:40, dy=n?26:28;
-  let s=G('a-fade',0,T(x0,y0-14,'E. coli σ factors','cname start')+ln(x0,y0-4,n?350:420,y0-4));
+  let s=G('a-fade',0,T(x0,y0-14,'E. coli σ factors','cname start')+ln(x0,y0-4,n?350:420,y0-4));
   rows.forEach((r,i)=>{const y=y0+18+i*dy;s+=G('a-fade',(.2+i*.15).toFixed(2),Tc(x0,y,r[0],'#2F5276',15,'start','600')+Tc(x0+(n?82:100),y,r[1],'#6A5B47',12,'mono start')+T(x0+(n?132:160),y,r[2],'lab start '+(n?'f12':'f14')).replace('lab start','note start'));});
   const bx=n?12:450, by=n?y0+18+7*dy+14:30;
-  s+=G('a-fade',1.6,box(bx,by,n?338:170,n?86:118,'#E7DEC9',4)+T(bx+12,by+22,'B. subtilis spores','lab start f14')+Tc(bx+(n?12:10),by+50,'σF → σE → σG → σK','#2F5276',n?13:12,'mono start','600')+T(bx+12,by+72,n?'a cascade sets the timing':'a cascade times each step','note start f12'));
+  s+=G('a-fade',1.6,box(bx,by,n?338:170,n?86:118,'#E7DEC9',4)+T(bx+12,by+22,'B. subtilis spores','lab start f14')+Tc(bx+(n?12:10),by+50,'σF → σE → σG → σK','#2F5276',n?13:12,'mono start','600')+T(bx+12,by+72,n?'a cascade sets the timing':'a cascade times each step','note start f12'));
   const cy=n?by+100:by+132;
-  s+=G('a-fade',2.2,box(bx,cy,n?338:170,n?66:96,'#E7DEC9',4)+T(bx+12,cy+22,n?'S. pneumoniae competence':'S. pneumoniae','lab start f14')+Tc(bx+12,cy+48,n?'σX (ComX) → DNA uptake genes':'σX (ComX)','#2F5276',13,'mono start','600')+(n?'':T(bx+12,cy+72,'switches on competence','note start f12')));
+  s+=G('a-fade',2.2,box(bx,cy,n?338:170,n?66:96,'#E7DEC9',4)+T(bx+12,cy+22,n?'S. pneumoniae competence':'S. pneumoniae','lab start f14')+Tc(bx+12,cy+48,n?'σX (ComX) → DNA uptake genes':'σX (ComX)','#2F5276',13,'mono start','600')+(n?'':T(bx+12,cy+72,'its only alternative σ','note start f12')));
   const yb=n?cy+66+22:y0+18+7*dy+18;
-  s+=G('a-fade',2.6,T(n?180:x0,yb,n?'Swap the σ, swap the program':'Swap the σ, swap the program. Anti-σ factors hold some in reserve.','lab '+(n?'mid':'start')));
+  s+=G('a-fade',2.6,T(n?180:x0,yb,n?'Swap the σ, swap the programme':'Swap the σ, swap the programme. Anti-σ factors hold some in reserve.','lab '+(n?'mid':'start')));
   return {vb:n?slim(yb+12):wide(Math.max(yb+14,cy+110)),s};
 }
 
@@ -593,7 +597,7 @@ function scAtten(n){
     const w=x2-x1, seg=[.08,.26,.44,.62,.8].map(f=>x1+w*f);
     let g=`<path d="M${x1} ${y} H${x2}" stroke="${RNAC}" stroke-width="2.4"/>`;
     ['1','2','3','4'].forEach((t,i)=>g+=box(seg[i],y-7,w*.12,14,['#C99A2E','#8FB1CF','#B4766E','#7D4A98'][i])+Tc(seg[i]+w*.06,y+4,t,'#3A2E22',11,'mono mid','600'));
-    g+=Tc(seg[0]+w*.06,y+24,'Trp Trp','#A4473A',10,'mono mid');
+    g+=Tc(seg[0]+w*.06,y+24,'Trp Trp','#2F5276',10,'mono mid');
     if(mode==='high')g+=hairpin(seg[2]+w*.04,y-8,26,w*.18-6,'#7D4A98')+Tc(seg[3]+w*.05,y-(n?72:92),'3:4 terminator','#7D4A98',11,'mono mid','600')+ribo(seg[1]+w*.06,y-14,1.1)+mark(x2-14,y-24,false,9);
     else g+=hairpin(seg[1]+w*.04,y-8,26,w*.18-6,'#8FB1CF')+Tc(seg[2]+w*.0,y-(n?72:92),'2:3 antiterminator','#2F5276',11,'mono mid','600')+ribo(seg[0]+w*.06,y-14,1.1)+mark(x2-14,y-24,true,9);
     return g;};
@@ -628,7 +632,7 @@ function scSRNA(n){
     +box(x1+w*.26,yA-7,w*.10,14,'#8FB1CF')+Tc(x1+w*.31,yA+4,'RBS','#1E2632',10,'mono mid','600')
     +box(x1+w*.44,yA-7,w*.30,14,BLUE)+Tc(x1+w*.59,yA+4,'gene','#F3EDE0',11,'mono mid','600'));
   s+=G('a-fade',.9,pair(x1+w*.22,x1+w*.40,yA)
-    +blob(x1+w*.16,yA-22,17,10,'#C17A2C')+Tc(x1+w*.16,yA-18,'Hfq','#1E2632',10,'mono mid','600')
+    +blob(x1+w*.16,yA-22,17,10,'#9DB4AE')+Tc(x1+w*.16,yA-18,'Hfq','#1E2632',10,'mono mid','600')
     +Tc(x1+w*.42,yA-30,'sRNA','#7D4A98',11,'mono start','600'));
   s+=G('a-fade',1.4,ribo(x1+w*.31,yA+34,n?1.3:1.6)+mark(x1+w*.31+(n?20:24),yA+30,false,8)
     +T(x1,yA+(n?60:64),n?'RBS covered: no initiation; RNase E degrades both':'the ribosome binding site is covered: no initiation, and RNase E then degrades both RNAs','note start f12'));
@@ -667,63 +671,223 @@ function scExpressome(n){
   s+=G('a-pop',1.6,`<path d="M${px-30} ${y-34} L${px-(n?78:94)} ${y-(n?56:62)}" stroke="#7D4A98" stroke-width="4"/>`+blob(px-30,y-34,8,6,'#7D4A98')+blob(px-(n?78:94),y-(n?56:62),8,6,'#7D4A98')+T(px-(n?40:50),y-(n?70:78),'NusG','mono start f12'));
   [0,1].forEach(i=>s+=G('a-pop',(2+i*.3).toFixed(1),ribo(px-(n?150:190)-i*(n?50:70),y-(n?62:66),n?1.6:2)));
   s+=G('a-fade',2.6,T(n?180:320,y+(n?40:44),n?'NusG ties RNAP to the lead ribosome':'NusG holds RNA polymerase and the leading ribosome together: the expressome','lab mid')
-    +T(n?180:320,y+(n?60:66),n?'Rho cannot get on; no nucleus needed':'Eukaryotes process mRNA in the nucleus instead; bacteria translate as they go','note mid'));
+    +T(n?180:320,y+(n?60:66),n?'Rho cannot get on; no nucleus needed':'E. coli couples the two; in B. subtilis the polymerase outruns the ribosome','note mid'));
   return {vb:n?slim(y+74):wide(y+80),s};
 }
 
+/* ================= Pass 2 additions: pausing, termination, antitermination, ppGpp ================= */
+const FX=(v,d=1)=>Number(v).toFixed(d);
+function arw(x1,y1,x2,y2,o={}){const m=o.red?'ahr':o.blue?'ahb':'ahp', c=o.red?'#A4473A':o.blue?'#2F5276':(o.col||'#6A5B47');
+  return `<path d="M${FX(x1)} ${FX(y1)} ${o.q?`Q${FX(o.q[0])} ${FX(o.q[1])} `:'L'}${FX(x2)} ${FX(y2)}" stroke="${c}" stroke-width="${o.w||1.6}" fill="none" marker-end="url(#${m})"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;}
+/* inhibition: red line ending in a perpendicular bar at (x2,y2), inhibitor named in red italics at the tail */
+function inh(x1,y1,x2,y2,o={}){const L=Math.hypot(x2-x1,y2-y1)||1, ux=(x1-x2)/L, uy=(y1-y2)/L;
+  let s=`<path d="M${FX(x1)} ${FX(y1)} L${FX(x2)} ${FX(y2)}" stroke="${RED}" stroke-width="${o.w||1.6}" fill="none" marker-end="url(#tbar)"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;
+  if(o.drug){const hz=Math.abs(ux)>=Math.abs(uy), tx=x1+ux*6+(o.dx||0), ty=y1+uy*6+(hz?4:uy>0?12:-4)+(o.dy||0);
+    s+=Tc(FX(tx),FX(ty),o.drug,RED,11,'note '+(hz?(ux>0?'start':'end'):'mid'));}
+  return s;}
+function bullets(x,y,items,wrapN,o={}){
+  let s='',yy=y;
+  items.forEach((it,i)=>{const L=wrap(it[1],wrapN);
+    s+=G('a-fade',((o.d0||0)+i*.3).toFixed(1),badge(x,yy-4,i+1)+T(x+16,yy,it[0],'cname start f14')
+      +L.map((l,j)=>T(x+16,yy+18+j*17,l,'note start f13')).join(''));
+    yy+=L.length*17+(o.gap||30);});
+  return {s,y:yy};
+}
+function wtable(n,head,rows,cols,o={}){
+  let y=o.y0||30, s=''; const R2=o.R||(n?350:620);
+  s+=G('a-fade',o.d0||0,head.map((h,i)=>T(cols[i][0],y,h,'cname start '+(n?'f13':'f14'))).join('')+ln(cols[0][0]-4,y+7,R2,y+7));
+  y+=26;
+  rows.forEach((r,i)=>{const W=r.map((c,j)=>wrap(c,cols[j][1])); const L=Math.max(...W.map(w=>w.length)); const h=L*16+10;
+    s+=G('a-fade',((o.d0||0)+.1*i).toFixed(2),(i%2?'':`<rect x="${cols[0][0]-6}" y="${y-15}" width="${R2-cols[0][0]+8}" height="${h}" fill="#E7DEC9" opacity=".5"/>`)
+      +W.map((w,j)=>w.map((l,k)=>T(cols[j][0],y+k*16,l,(j===0?'lab':'note')+' start '+(n?'f12':'f13'))).join('')).join(''));
+    y+=h;});
+  return {s,y};
+}
+/* a small elongation complex on a single template line: RNA 5′ end leaves to the upper left, 3′ end at the active site */
+function ecTrack(x0,x1,ty,as,o={}){
+  const end=o.end===undefined?as-8:o.end, h0=as-49;
+  let g=`<path d="M${x0} ${ty} H${x1}" stroke="${DNA}" stroke-width="2.2"/>`;
+  g+=`<ellipse cx="${as-8}" cy="${ty-10}" rx="${o.rx||46}" ry="${o.ry||27}" fill="${POLC}" opacity=".35" stroke="${INK}" stroke-width=".8"/>`;
+  g+=`<path d="M${h0} ${ty-12} H${end}" stroke="${RNAC}" stroke-width="2.6"/>`+rungs(h0,end,ty-12,ty);
+  if(!o.noexit)g+=`<path d="M${h0} ${ty-12} q-12 -2 -18 -26" stroke="${RNAC}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`+Tc(h0-22,ty-42,'5′','#C17A2C',11,'mono end');
+  g+=`<circle cx="${as}" cy="${ty-26}" r="4.5" fill="${SIG}" stroke="${INK}"/>`;
+  return g;
+}
+function scPause(n){
+  const P=[['Elemental pause','RNA has stepped forward but the template base has not: half-translocated'],
+           ['Hairpin pause','an RNA hairpin in the exit channel swivels the enzyme; NusA holds it there'],
+           ['Backtrack pause','the enzyme slides back and the 3′ end leaves the active site']];
+  const pw=n?340:200, ph=n?150:196; let s='';
+  P.forEach((p,i)=>{const ox=n?10:10+i*210, oy=n?10+i*(ph+12):20;
+    let g=box(ox,oy,pw,ph,'#E7DEC9',4)+badge(ox+14,oy+14,i+1)+T(ox+28,oy+19,p[0],'lab start f14')+wrap(p[1],n?52:28).map((l,j)=>T(ox+pw/2,oy+38+j*15,l,'note mid f12')).join('');
+    const ty=oy+ph-(n?26:34), x0=ox+(n?60:16), x1=ox+pw-(n?60:16), as=x0+(x1-x0)*.66;
+    if(i===0){g+=ecTrack(x0,x1,ty,as);
+      g+=`<path d="M${as} ${ty} v9" stroke="${INK}" stroke-width="2.2"/>`+T(as,ty+22,'base not loaded','note mid f10');
+      g+=`<circle cx="${as+26}" cy="${ty-50}" r="6" fill="${BLUE}" stroke="${INK}"/>`+T(as+36,ty-46,'NTP','mono start f10')+`<path d="M${as+21} ${ty-44} L${as+6} ${ty-30}" stroke="#6A5B47" stroke-width="1.2" stroke-dasharray="3 3"/>`+Tc(as+15,ty-31,'✕',RED,12,'mono mid','600');}
+    if(i===1){g+=ecTrack(x0,x1,ty,as,{noexit:1});
+      const hx=as-93;
+      g+=`<path d="M${as-49} ${ty-12} H${hx+12}" stroke="${RNAC}" stroke-width="2.6"/>`+hairpin(hx,ty-12,26,12)+`<path d="M${hx} ${ty-12} h-10" stroke="${RNAC}" stroke-width="2.6" stroke-linecap="round"/>`+Tc(hx-13,ty-8,'5′','#C17A2C',11,'mono end');
+      g+=blob(hx+6,ty-56,19,9,'#C9A9D6')+T(hx+6,ty-52,'NusA','mono mid f10');
+      g+=`<path d="M${as-34} ${ty-42} Q${as-6} ${ty-58} ${as+24} ${ty-42}" stroke="#2F5276" stroke-width="1.4" fill="none" marker-end="url(#ahb)" marker-start="url(#ahb)"/>`+Tc(as-4,ty-58,'swivel','#2F5276',11,'note mid');}
+    if(i===2){g+=ecTrack(x0,x1,ty,as-18);
+      g+=`<path d="M${as-26} ${ty-12} q12 3 17 20" stroke="${RNAC}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`+Tc(as-6,ty+22,'3′','#C17A2C',11,'mono start');}
+    s+=G('a-fade',(i*.8).toFixed(1),g);});
+  const y0=n?10+3*(ph+12)+18:20+ph+34;
+  const b=bullets(n?24:30,y0,[['Where','A consensus pause sequence, G at −10, a pyrimidine at −1 and G at +1, accounts for about 20,000 pause sites in E. coli, many of them near start codons (Larson et al.; Vvedenskaya et al., 2014).'],
+   ['Seen by cryo-EM','In 2018 the Darst–Landick and Weixlbaumer groups solved E. coli RNA polymerase paused at the his leader hairpin: the RNA is translocated, the DNA is not, and a swivel module of the enzyme has rotated.'],
+   ['Why pause','Pauses let RNA fold, let the ribosome keep up, recruit regulators, and are the first step of termination. NusG also differs by species: in B. subtilis it stimulates pausing at TTNTTT motifs (Yakhnin et al., 2020).']],n?44:88,{d0:2.4,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+}
+function rhoRing(cx,cy,r){let s='';for(let i=0;i<6;i++){const a=i*Math.PI/3;s+=`<circle cx="${FX(cx+r*Math.cos(a))}" cy="${FX(cy+r*Math.sin(a))}" r="${FX(r*.52)}" fill="#C9A9D6" stroke="${INK}" stroke-width=".8" class="tint"/>`;}return s;}
+function scTerm(n){
+  const x1=n?26:40, x2=n?334:600, W=x2-x1; let s='';
+  const row=(y,k)=>{const px=x1+W*(n?.7:.72);
+    let g=dsDNA(x1,x2,y,DNA,8)+Tc(x1-4,y+4,'5′','#6A5B47',11,'mono end')+Tc(x1-4,y+18,'3′','#6A5B47',11,'mono end')+Tc(x2+4,y+4,'3′','#6A5B47',11,'mono start')+Tc(x2+4,y+18,'5′','#6A5B47',11,'mono start');
+    g+=rnap(px,y+4,n?.9:1.05,false);
+    if(k===0){const hx=px-(n?58:70);
+      g+=`<path d="M${px-22} ${y-12} Q${px-30} ${y-30} ${hx+14} ${y-30}" stroke="${RNAC}" stroke-width="2.6" fill="none"/>`+hairpin(hx,y-30,30,14)+wave(x1+(n?30:60),hx,y-30,RNAC,2.6,3,10)
+        +Tc(x1+(n?26:56),y-26,'5′','#C17A2C',11,'mono end')+T(hx+7,y-78,n?'GC hairpin':'GC-rich hairpin','note mid f12')+Tc(px-(n?6:4),y-34,'UUUUUUU','#C17A2C',11,'mono start','600')+T(px+(n?26:60),y-(n?52:34),n?'weak U·A hybrid':'weak rU·dA hybrid','note '+(n?'mid':'start')+' f12');}
+    else{const rx=x1+W*(n?.36:.4), ry=y-44;
+      g+=`<path d="M${px-22} ${y-12} Q${px-34} ${y-44} ${rx+18} ${ry}" stroke="${RNAC}" stroke-width="2.6" fill="none"/>`+wave(x1+(n?30:60),rx-16,ry,RNAC,2.6,3,10)+Tc(x1+(n?26:56),ry+4,'5′','#C17A2C',11,'mono end')
+        +rhoRing(rx,ry,13)+T(rx,ry-28,'Rho','lab mid f13')+arw(rx+24,ry-16,rx+(n?52:70),ry-16,{blue:1,w:1.4})+T(rx+(n?40:48),ry-24,'ATP','mono mid f10')
+        +box(x1+(n?44:84),ry-7,n?34:52,14,'#E0C88A')+T(x1+(n?61:110),ry+24,n?'rut':'rut: C-rich, no ribosomes','note mid f12')
+        +(n?Tc(x2,ry-40,'bicyclomycin ⊣ Rho',RED,11,'note end'):inh(rx-64,ry-34,rx-17,ry-9,{drug:'bicyclomycin'}));}
+    return g;};
+  const r1=n?130:132, r2=r1+(n?164:150);
+  s+=G('a-fade',0,T(x1,28,n?'Intrinsic terminator':'Intrinsic terminator: a hairpin and a run of U','cname start '+(n?'f15':''))+row(r1,0));
+  s+=G('a-fade',1.2,T(x1,r1+(n?52:48),n?'Rho-dependent':'Rho-dependent: a ring helicase chases the polymerase','cname start '+(n?'f15':''))+row(r2,1));
+  const b=bullets(n?24:30,r2+(n?72:58),[['Intrinsic','The U-tract pauses the enzyme on a weak hybrid while a GC-rich hairpin forms in the RNA exit channel. Cryo-EM caught the steps in 2023: pause, hairpin formation, release (You et al.).'],
+   ['Rho','A ring of six subunits, found by Jeffrey Roberts in 1969. It binds C-rich RNA that no ribosome covers (rut) and burns ATP to move 5′→3′. Cryo-EM in 2021 found Rho already bound to RNA polymerase with NusA and NusG before it engages the RNA (Said et al.); a 2023 structure supports the classic picture of Rho pulling on the RNA (Molodtsov et al.).'],
+   ['Who has Rho','Essential in E. coli, dispensable in Staphylococcus aureus, and missing altogether from S. pneumoniae and S. pyogenes (Washburn et al., 2001), which must terminate without it.']],n?44:88,{d0:2.2,gap:24});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+}
+function scAntiterm(n){
+  const x1=n?26:40, x2=n?334:600, W=x2-x1; let s='';
+  const row=(y,mod)=>{const tx=x1+W*.56, px=mod?x1+W*(n?.8:.8):tx-(n?6:8);
+    let g=`<path d="M${x1} ${y} H${x2}" stroke="${DNA}" stroke-width="2.4"/>`+box(tx-(n?13:16),y-6,n?26:32,12,'#8C8270')+T(tx,y+24,'terminator','note mid f12');
+    if(mod){g+=wave(x1+(n?20:40),px-28,y-24,RNAC,2.6,3,10)+Tc(x1+(n?16:36),y-20,'5′','#C17A2C',11,'mono end')+box(x1+W*.2,y-31,n?30:44,14,'#E0C88A')+T(x1+W*.2+(n?15:22),y-38,'nut','note mid f12')+rnap(px,y-6,n?.9:1.05,false)
+        +blob(px-(n?26:30),y-34,n?13:15,9,'#C9A9D6')+blob(px-(n?4:4),y-40,n?13:15,9,'#A9C4DC')+blob(px+(n?18:22),y-34,n?13:15,9,'#E0C88A')+T(px,y-56,n?'N + Nus factors':'λ N with NusA, NusB, NusE, NusG','note mid f12')+mark(x2-12,y-24,true,9);}
+    else{g+=wave(x1+(n?20:40),px-52,y-24,RNAC,2.6,3,10)+Tc(x1+(n?16:36),y-20,'5′','#C17A2C',11,'mono end')+`<path d="M${px-52} ${y-24} H${px-24}" stroke="${RNAC}" stroke-width="2.6"/>`+hairpin(px-50,y-24,24,12)+rnap(px,y-6,n?.9:1.05,false)+mark(x2-12,y-24,false,9);}
+    return g;};
+  const r1=n?96:98, r2=r1+(n?132:130);
+  s+=G('a-fade',0,T(x1,28,n?'Unmodified: stops':'Unmodified polymerase stops at the terminator','cname start '+(n?'f15':''))+row(r1,0));
+  s+=G('a-fade',1.2,T(x1,r1+(n?50:48),n?'Modified: reads through':'Modified at an upstream site, it reads through','cname start '+(n?'f15':''))+row(r2,1));
+  const t=wtable(n,['System','Loads at','What it does'],[
+    ['λ N','nut RNA (boxA, boxB)','With NusA, NusB, NusE (S10) and NusG, N remodels the RNA exit channel so pause and terminator hairpins cannot act, and keeps NusG away from Rho (Krupp et al., 2019).'],
+    ['Q of phage 21','DNA site at a σ-paused complex','Q forms a nozzle on the RNA exit channel that is too narrow for hairpins to form (Yin et al.; Shi et al., 2019).'],
+    ['rrn operons','boxA RNA in the leader','NusA, NusB, NusE, NusG, SuhB and S4 make the enzyme fast and Rho-resistant, and chaperone rRNA folding (Huang et al., 2020).']],
+    n?[[10,9],[84,13],[176,27]]:[[24,14],[140,24],[318,46]],{y0:r2+(n?52:54),d0:2.2});
+  const p=G('a-fade',3,wrap('Antitermination is processive: the polymerase is modified once and then ignores terminators for kilobases. The Nus factors were named for the N-utilisation substances that λ N needs from its host.',n?50:92).map((l,j)=>T(n?16:24,t.y+14+j*17,l,'note start f13')).join(''));
+  const yb=t.y+14+wrap('Antitermination is processive: the polymerase is modified once and then ignores terminators for kilobases. The Nus factors were named for the N-utilisation substances that λ N needs from its host.',n?50:92).length*17;
+  return {vb:n?slim(yb+2):wide(yb+4),s:s+t.s+p};
+}
+function scPpGpp(n){
+  let s='';
+  const L=n?{rb:[60,74],pp:[60,188],pol:[222,110],k:.5,o1:[92,278],o2:[268,278]}:{rb:[70,96],pp:[218,96],pol:[384,104],k:.58,o1:[556,58],o2:[556,150]};
+  const [px,py]=L.pol, k=L.k;
+  s+=G('a-fade',0,ribo(L.rb[0],L.rb[1],n?2.2:2.6)+blob(L.rb[0]+(n?36:42),L.rb[1]-(n?24:28),n?17:19,10,'#C9A9D6')+T(L.rb[0]+(n?36:42),L.rb[1]-(n?20:24),'RelA','mono mid f10')
+    +T(L.rb[0],L.rb[1]+(n?40:46),n?'uncharged tRNA':'uncharged tRNA in the','note mid f12')+T(L.rb[0],L.rb[1]+(n?56:62),n?'in the A site':'ribosome’s A site','note mid f12'));
+  s+=G('a-fade',.6,(n?arw(L.rb[0],L.rb[1]+64,L.pp[0],L.pp[1]-18):arw(L.rb[0]+70,L.rb[1],L.pp[0]-50,L.pp[1]))
+    +box(L.pp[0]-44,L.pp[1]-14,88,28,SIG,14)+Tc(L.pp[0],L.pp[1]+4,'(p)ppGpp','#3A2E22',12,'mono mid','600')
+    +(n?arw(L.pp[0]+48,L.pp[1]-6,px-52,py+42):arw(L.pp[0]+48,L.pp[1],px-70,py)));
+  s+=G('a-pop',1.1,rnapCore(px,py,k,{labels:true}))
+    +G('a-pop',1.5,badge(px-74*k-8,py+62*k,1)+badge(px-44*k,py-70*k-6,2)+blob(px-84*k-(n?10:8),py-74*k,n?17:19,9,'#A9C4DC')+T(px-84*k-(n?10:8),py-74*k+4,'DksA','mono mid f10'));
+  if(n)s+=G('a-fade',2,inh(px-34,py+52,L.o1[0]+24,L.o1[1]-26)+arw(px+36,py+52,L.o2[0]-4,L.o2[1]-26));
+  else s+=G('a-fade',2,inh(px+68,py-18,L.o1[0]-70,L.o1[1]+4)+arw(px+68,py+20,L.o2[0]-72,L.o2[1]-4));
+  s+=G('a-fade',2,box(L.o1[0]-68,L.o1[1]-22,136,44,'#E7DEC9',4)+T(L.o1[0],L.o1[1]-3,'rRNA and tRNA','lab mid f13')+T(L.o1[0],L.o1[1]+14,'promoters: off','lab mid f13')
+    +box(L.o2[0]-68,L.o2[1]-22,136,44,'#A9C49A',4)+T(L.o2[0],L.o2[1]-3,'amino-acid','lab mid f13')+T(L.o2[0],L.o2[1]+14,'promoters: on','lab mid f13'));
+  const ky=n?L.o2[1]+48:py+96;
+  s+=G('a-fade',2.4,badge(n?24:30,ky-4,1)+T(n?38:44,ky,'site 1: the β′–ω interface','note start f12')+badge(n?24:30,ky+16,2)+T(n?38:44,ky+20,n?'site 2: β′ rim with DksA':'site 2: the β′ rim with DksA, at the secondary channel','note start f12'));
+  const t=wtable(n,['Organism','How (p)ppGpp reaches transcription'],[
+    ['E. coli','ppGpp binds RNA polymerase at two sites about 60 Å apart; site 2 forms only with DksA. Short-lived open complexes at rRNA promoters collapse, while amino-acid promoters are helped (Ross et al., 2013, 2016).'],
+    ['B. subtilis','(p)ppGpp does not act on the polymerase. It inhibits GTP synthesis (Gmk, HprT), and rRNA promoters, which start with GTP, fall silent as GTP drops (Krásný and Gourse, 2004; Kriel et al., 2012).'],
+    ['S. pneumoniae D39','One bifunctional RelA/SpoT homologue, RelSpn, is the main source of (p)ppGpp. A ΔrelSpn mutant grows in defined medium only with added copper and manganese (Kazmierczak et al., 2009).']],
+    n?[[10,13],[106,38]]:[[24,18],[176,70]],{y0:ky+54,d0:2.8});
+  return {vb:n?slim(t.y+2):wide(t.y+4),s:s+t.s};
+}
+
+/* House rule: species and gene names in italics. Applied to plate text nodes and to the caption after each render. */
+const ITAL_RE=/(?:Escherichia|Bacillus|Streptococcus|Staphylococcus|Thermus|Mycobacterium|Mycoplasma|Pseudomonas|Clostridioides|Streptomyces)[\u00a0 ](?:coli|subtilis|pneumoniae|pyogenes|aureus|aquaticus|thermophilus|tuberculosis|aeruginosa|difficile|lydicus)|\b[EBSMTPC]\.[\u00a0 ](?:coli|subtilis|pneumoniae|pyogenes|aureus|aquaticus|thermophilus|tuberculosis|aeruginosa|difficile)|\b(?:Amycolatopsis|Dactylosporangium|Myxococcus|Streptomyces|Cordyceps|Mycobacterium|Pseudomonas|Bacillus)\b|(?<![\w-])(?:[a-z]{3}[A-Z]{1,4}\d*|relSpn|lac|trp|phr|ada|dam|mfd|ogt|hex|rrn|nut|rut|tif-1|hok\/sok|his(?=[\u00a0 ](?:pause|leader|operon))|(?:din|com)(?=\)?[\u00a0 ]genes))(?![\w′])/g;
+const escHTML=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const italHTML=t=>escHTML(t).replace(ITAL_RE,'<i>$&</i>');
+function italSVG(root){const NS='http://www.w3.org/2000/svg', w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(nd=>{const t=nd.nodeValue;ITAL_RE.lastIndex=0;if(!ITAL_RE.test(t))return;ITAL_RE.lastIndex=0;
+    const f=document.createDocumentFragment();let i=0,m;
+    while((m=ITAL_RE.exec(t))){if(m.index>i)f.appendChild(document.createTextNode(t.slice(i,m.index)));
+      const ts=document.createElementNS(NS,'tspan');ts.setAttribute('font-style','italic');ts.textContent=m[0];f.appendChild(ts);i=m.index+m[0].length;}
+    if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));nd.parentNode.replaceChild(f,nd);});}
+function subSVG(root){const NS='http://www.w3.org/2000/svg', SUB='₀₁₂₃₄₅₆₇₈₉', RE=/[₀-₉]+/g, w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(nd=>{const t=nd.nodeValue;RE.lastIndex=0;if(!RE.test(t))return;RE.lastIndex=0;
+    const f=document.createDocumentFragment(), mk=(txt,dy,fs)=>{const ts=document.createElementNS(NS,'tspan');ts.setAttribute('dy',dy);if(fs)ts.setAttribute('font-size',fs);ts.textContent=txt;f.appendChild(ts);};
+    let i=0,m,low=false;
+    while((m=RE.exec(t))){if(m.index>i){low?mk(t.slice(i,m.index),-3):f.appendChild(document.createTextNode(t.slice(i,m.index)));}
+      else if(low)mk('\u200b',-3);
+      mk([...m[0]].map(ch=>SUB.indexOf(ch)).join(''),3,12);low=true;i=m.index+m[0].length;}
+    mk(i<t.length?t.slice(i):'\u200b',-3);nd.parentNode.replaceChild(f,nd);});}
 const NAR='Narrator';
 const S=[
  {p:1,title:'The missing messenger, 1961',draw:scMessenger,
-  text:"By 1960 it was clear that proteins are made on ribosomes, but not how a gene's instructions reach them. Sydney Brenner, François Jacob and Matthew Meselson grew E. coli in heavy isotopes, then infected it with phage T4 in light medium. New phage RNA turned up on the cell's old, heavy ribosomes. No new ribosomes were needed: genes send short-lived copies, messenger RNA, as Jacob and Jacques Monod had proposed."},
+  text:"By 1960 it was clear that proteins are made on ribosomes, but not how a gene’s instructions reach them. Sydney Brenner, François Jacob and Matthew Meselson grew E. coli in heavy isotopes, then infected it with phage T4 in light medium. New phage RNA turned up on the cell’s old, heavy ribosomes. No new ribosomes were needed: genes send short-lived copies, messenger RNA, as Jacob and Jacques Monod had proposed. In the same month, May 1961, François Gros, Walter Gilbert, James Watson and colleagues reported an unstable RNA in uninfected E. coli by pulse labelling."},
  {p:1,title:'Finding the enzyme',draw:scFindPol,
   text:"Severo Ochoa, who shared the 1959 Nobel with Arthur Kornberg, had found an enzyme that strings ribonucleotides together. But it needed no template and made random RNA, so it could not make messages. In 1959 and 1960 Samuel Weiss, Jerard Hurwitz, Audrey Stevens and others independently found the real one: a DNA-dependent RNA polymerase that copies a DNA template into complementary RNA."},
  {p:1,title:'σ: the starting factor, 1969',draw:scSigma,
-  text:"Purified RNA polymerase worked in the test tube, but it often started in the wrong places. In 1969 Richard Burgess, Andrew Travers, John Dunn and Ekkehard Bautz found why: a column stripped away a loosely bound subunit, σ. The remaining core enzyme could make RNA but started almost anywhere. Adding σ back restored starts at true promoters."},
+  text:"Purified RNA polymerase worked in the test tube, but it often started in the wrong places. In 1969 Richard Burgess, Andrew Travers, John Dunn and Ekkehard Bautz found why: a phosphocellulose column stripped away a loosely bound subunit, σ. The remaining core enzyme could make RNA but started almost anywhere. Adding σ back restored starts at true promoters."},
  {p:1,title:'Three polymerases in eukaryotes, 1969',draw:scThree,
   text:"Bacteria use one RNA polymerase for everything. In 1969 Robert Roeder and William Rutter separated nuclear extracts on a column and found three. Pol I makes ribosomal RNA in the nucleolus, Pol II makes messenger RNA, and Pol III makes transfer RNA and 5S RNA. The mushroom toxin α-amanitin tells them apart: Pol II is very sensitive, Pol III less so, and Pol I is resistant."},
  {p:1,title:'One polymerase in bacteria',draw:scOnePol,
-  text:"Bacteria manage with a single RNA polymerase. Its core has five subunits: two α, β, β′ and ω. Add σ and it becomes the holoenzyme that can find promoters. Each core subunit has a counterpart in Pol II: β′ matches Rpb1, β matches Rpb2, the α pair matches Rpb3 and Rpb11, and ω matches Rpb6. The machine is ancient and shared."},
+  text:"Bacteria manage with a single RNA polymerase. Its core has five subunits: two α, β, β′ and ω. Add σ and it becomes the holoenzyme that can find promoters. Each core subunit has a counterpart in Pol II: β′ matches Rpb1, β matches Rpb2, the α pair matches Rpb3 and Rpb11, and ω matches Rpb6. The machine is ancient and shared, with lineage-specific additions: Gram-positive bacteria such as B. subtilis carry two further small subunits, δ and ε (Keller et al., 2014)."},
  {p:1,title:'Another Dr. Kornberg',draw:scRoger,
-  text:"Roger Kornberg, Arthur's eldest son, was twelve when he watched his father receive the Nobel Prize in Stockholm. In 1974, working in Cambridge, he proposed the structure of chromatin: DNA wound around spools of eight histone proteins, repeating like beads on a string. This was the nucleosome. It meant that in eukaryotes, RNA polymerase must read DNA packed into chromatin, not bare DNA."},
+  text:"Roger Kornberg, Arthur’s eldest son, was twelve when he watched his father receive the Nobel Prize in Stockholm. In 1974, working in Cambridge, he proposed the structure of chromatin: DNA wound around spools of eight histone proteins, repeating like beads on a string. This was the nucleosome. It meant that in eukaryotes, RNA polymerase must read DNA packed into chromatin, not bare DNA."},
  {p:1,title:'The bacterial nucleoid',draw:scNucleoid,
   text:"Bacteria have no histones or nucleosomes. Their chromosome is packed into a nucleoid by a handful of abundant proteins. HU bends DNA anywhere; IHF bends it sharply at specific sites; Fis peaks in fast growth and helps rRNA promoters. H-NS bridges DNA strands and silences AT-rich genes picked up from other microbes. Supercoiling, set by gyrase and topoisomerase I, does much of the rest and tunes promoter activity."},
  {p:1,title:'Mediator, 1990',draw:scMediator,
-  text:"Back at Stanford, Kornberg's group rebuilt yeast transcription from purified parts: Pol II and the general factors. It made RNA from a promoter, but it ignored activators bound to enhancers upstream. Adding back a crude fraction restored the response. The missing piece was a large complex they called Mediator. It bridges activators and Pol II, carrying the 'on' signal from distant DNA to the polymerase."},
+  text:"Back at Stanford, Kornberg’s group rebuilt yeast transcription from purified parts: Pol II and the general factors. It made RNA from a promoter, but it ignored activators bound to enhancers upstream. Adding back a crude fraction restored the response. The missing piece was a large complex they called Mediator. It bridges activators and Pol II, carrying the ‘on’ signal from distant DNA to the polymerase."},
  {p:1,title:'Bacterial activators touch the polymerase',draw:scActivators,
-  text:"Bacteria need no Mediator. Their activators contact RNA polymerase directly. CAP, bound to cAMP when glucose is scarce, sits just upstream of the lac promoter and touches the α subunit's C-terminal domain, recruiting the enzyme. Bacteria even have enhancers. Promoters read by σ⁵⁴ stay closed until an activator such as phosphorylated NtrC, bound about 100 bp away, loops over, often with IHF's help, and uses ATP to open the DNA."},
+  text:"Bacteria need no Mediator. Their activators contact RNA polymerase directly. CAP, bound to cAMP when glucose is scarce, sits just upstream of the lac promoter and touches the α subunit’s C-terminal domain, recruiting the enzyme; a cryo-EM structure of a complete CAP-dependent activation complex in 2017 showed these contacts directly (Liu et al.). Bacteria even have enhancers. Promoters read by σ⁵⁴ stay closed until an activator such as phosphorylated NtrC, bound about 100 bp away, loops over, often with IHF’s help, and uses ATP to open the DNA."},
  {p:1,title:'Twenty years to a picture, 2001',draw:scStructure,
-  text:"Kornberg wanted to see Pol II at work. It took more than two decades: growing two-dimensional crystals on lipid layers in the 1980s, then three-dimensional crystals of yeast Pol II, then solving the phase problem. In 2001 his group published Pol II at 2.8 Å resolution, and Pol II caught in the act, holding DNA and a growing RNA chain."},
+  text:"Kornberg wanted to see Pol II at work. It took more than two decades: growing two-dimensional crystals on lipid layers in the 1980s, then three-dimensional crystals of yeast Pol II, then solving the phase problem. In 2001 his group published the ten-subunit form of Pol II at 2.8 Å resolution, and Pol II caught in the act, holding DNA and a growing RNA chain."},
  {p:1,title:'The bacterial enzyme, seen',draw:scBactStruct,
-  text:"The bacterial enzyme was solved in parallel. In 1999 Seth Darst's lab published core RNA polymerase from Thermus aquaticus, shaped like a crab claw with β′ and β as the pincers. Holoenzymes with σ followed in 2002, from the Darst and Shigeyuki Yokoyama labs, and elongation complexes after that. Laid side by side, the bacterial enzyme and Pol II share the same core."},
+  text:"The bacterial enzyme was solved in parallel. In 1999 Seth Darst’s lab published core RNA polymerase from Thermus aquaticus, shaped like a crab claw with β′ and β as the pincers. Holoenzymes with σ followed in 2002, from the Darst and Shigeyuki Yokoyama labs, and elongation complexes after that. Laid side by side, the bacterial enzyme and Pol II share the same core. Since 2018, cryo-EM of the E. coli enzyme has captured states that crystals could not hold still, among them complexes paused at an RNA hairpin, backtracked, or bound by Rho."},
  {p:1,title:'Father and son',draw:scFamily,
-  text:"In 2006 Roger Kornberg alone received the Nobel Prize in Chemistry 'for his studies of the molecular basis of eukaryotic transcription'. Forty-seven years after Arthur's prize for copying DNA, his son was honoured for showing how DNA is read. Another son, Thomas, had purified DNA polymerase III."},
+  text:"In 2006 Roger Kornberg alone received the Nobel Prize in Chemistry “for his studies of the molecular basis of eukaryotic transcription”. Forty-seven years after Arthur’s prize for copying DNA, his son was honoured for showing how DNA is read. Another son, Thomas, had purified DNA polymerase III."},
  {p:2,title:'RNA polymerase vs DNA polymerase',draw:scVs,
   text:"RNA polymerase shares the 5′ to 3′ chemistry of DNA polymerase, but works differently. It copies one strand, needs no primer, and uses NTPs with U in place of T. The RNA peels away from the template a few bases behind the active site. It is slower and less accurate, which a short-lived message can afford."},
  {p:2,title:'Many σ factors',draw:scSigmas,
-  text:"E. coli makes seven σ factors. σ⁷⁰ runs housekeeping genes; the others redirect the core enzyme to new sets of promoters for heat shock, starvation, flagella, envelope stress, nitrogen or iron citrate uptake. Anti-σ factors hold some in reserve until needed. B. subtilis times spore formation with a cascade of σ factors, and the pneumococcus switches on competence for DNA uptake with its own σ, ComX."},
+  text:"E. coli makes seven σ factors. σ⁷⁰ runs housekeeping genes; the others redirect the core enzyme to new sets of promoters for heat shock, starvation, flagella, envelope stress, nitrogen or iron citrate uptake. Anti-σ factors hold some in reserve until needed. B. subtilis times spore formation with a cascade of σ factors. The pneumococcus is far more sparing: beside its housekeeping σ it has σX (ComX), the only alternative σ known in streptococci, which switches on competence for DNA uptake."},
  {p:2,title:'The transcription cycle',draw:scCycle,
-  text:"In bacteria, σ guides the polymerase to a promoter. It melts about 13 base pairs to form the open complex. The enzyme then makes many short RNAs it cannot hold, until one grows long enough to push the polymerase off the promoter. σ is usually released, the core elongates, and a terminator ends the cycle."},
+  text:"In bacteria, σ guides the polymerase to a promoter. It melts about 13 base pairs to form the open complex; cryo-EM has resolved intermediates along this melting pathway, showing that it happens in steps (Chen et al., 2020). The enzyme then makes many short RNAs it cannot hold, until one grows long enough to push the polymerase off the promoter. σ is usually released, the core elongates, and a terminator ends the cycle."},
  {p:2,title:'Inside the elongation complex',draw:scInside,
   text:"Bacterial RNA polymerase and Pol II are built the same way, so the bacterial names are used here. The enzyme grips DNA in a deep cleft under the mobile β′ clamp. Downstream DNA enters between the jaws and unwinds. The template strand reaches the active site, where a magnesium ion catalyses each bond. The β wall blocks a straight path, so the template turns sharply there. About nine bases of new RNA stay paired with the template before the RNA peels off and leaves under the β flap. NTPs arrive through the secondary channel, the same route Gre factors use."},
  {p:2,title:'Adding one nucleotide',draw:scAdd,
   text:"Each step is a small cycle. An NTP enters through the pore and pairs with the template. The trigger loop folds over it, checking the fit; only a correct pair lets it close fully. The bond forms and pyrophosphate leaves. Then the polymerase translocates one base forward, ratcheting along with the help of the bridge helix, and the active site is free again."},
  {p:2,title:'Backtracking',draw:scBack,
-  text:"When a wrong nucleotide gets in, the mispaired end does not fit. The polymerase slides backwards, threading the RNA's 3′ end out through the pore. A cleavage factor, GreA (GreB for longer backtracks) in bacteria or TFIIS in eukaryotes, reaches into the active site and helps cut off the last few nucleotides, including the error. Transcription then resumes from a correct end."},
+  text:"When a wrong nucleotide gets in, the mispaired end does not fit. The polymerase slides backwards, threading the RNA’s 3′ end out through the pore. A cleavage factor, GreA (GreB for longer backtracks) in bacteria or TFIIS in eukaryotes, reaches into the active site and helps cut off the last few nucleotides, including the error. Transcription then resumes from a correct end. Cryo-EM of E. coli complexes in 2019 followed the whole sequence, from backtracking through GreB-assisted cleavage to reactivation (Abdelkareem et al.)."},
+ {p:2,title:'Pausing',draw:scPause,
+  text:"RNA polymerase does not run at a steady rate. At certain sequences it slips into an elemental pause, in which the RNA has stepped forward but the next template base has not entered the active site. From there a hairpin in the new RNA, or backtracking, can hold the pause for seconds. Cryo-EM structures of the pause in the his leader, solved in 2018, show the hairpin sitting in the RNA exit channel and a whole module of the enzyme swivelled, with NusA bracing the hairpin. Pauses time RNA folding, keep transcription in step with translation, and are the entry point to termination."},
+ {p:2,title:'Two ways to stop',draw:scTerm,
+  text:"Bacteria end transcripts in two ways. An intrinsic terminator needs no factor: a GC-rich hairpin followed by a run of uridines pauses the enzyme and frees the weakly paired RNA. The other route needs Rho, a ring-shaped helicase that Jeffrey Roberts discovered in 1969. Rho loads onto C-rich RNA that no ribosome is covering and uses ATP to dislodge the polymerase, which is how an untranslated message gets cut short. Not every bacterium has Rho: the pneumococcus has no gene for it."},
+ {p:2,title:'Antitermination',draw:scAntiterm,
+  text:"Terminators can be overridden. Phage λ’s N protein binds the nut site in the new RNA and, together with the host’s Nus factors, converts RNA polymerase into a form that reads through terminators far downstream. The Q protein of lambdoid phages does the same from a DNA site near its promoter. Cells use the trick themselves: ribosomal RNA operons assemble a similar complex so that their long, untranslated transcripts are not cut short by Rho. Cryo-EM structures from 2019 and 2020 show each of them at work around the RNA exit channel."},
  {p:2,title:'Attenuation: translation decides',draw:scAtten,
   text:"Bacteria can decide whether to finish a transcript while it is being made. The trp operon leader carries two Trp codons and four regions that can pair in different ways. With tryptophan plentiful, the ribosome races through region 1 and covers region 2, so regions 3 and 4 form a terminator and transcription stops. When tryptophan is scarce, the ribosome stalls at the Trp codons, regions 2 and 3 pair instead, and the polymerase continues into the trp genes."},
  {p:2,title:'Riboswitches',draw:scRiboswitch,
-  text:"Some leaders sense metabolites without any protein. A riboswitch's aptamer folds around a specific small molecule, such as a vitamin, an amino acid or a nucleobase. Binding shifts the RNA's shape, usually to form a terminator or hide the ribosome binding site and switch the downstream genes off; a few riboswitches work the other way and switch genes on. They were described in 2002 by Ronald Breaker, Evgeny Nudler and others, and are common in bacteria."},
+  text:"Some leaders sense metabolites without any protein. A riboswitch’s aptamer folds around a specific small molecule, such as a vitamin, an amino acid or a nucleobase. Binding shifts the RNA’s shape, usually to form a terminator or hide the ribosome binding site and switch the downstream genes off; a few riboswitches work the other way and switch genes on. They were described in 2002 by Ronald Breaker, Evgeny Nudler and others, and are common in bacteria."},
  {p:2,title:'Small RNAs',draw:scSRNA,
   text:"Not all regulation happens at the promoter. Small RNAs of fifty to three hundred nucleotides base-pair with messages and change their fate: most block the ribosome binding site and recruit degradation, while some open a sequestered site and switch translation on. Trans-encoded sRNAs pair imperfectly and need the chaperone Hfq to find their targets, so one sRNA can control a whole set of genes. Others work without pairing at all, sequestering a regulatory protein or, in the case of 6S RNA, the polymerase itself."},
+ {p:2,title:'ppGpp: the stringent response',draw:scPpGpp,
+  text:"When amino acids run short, uncharged tRNA enters the ribosome’s A site and RelA makes the alarmones ppGpp and pppGpp, the ‘magic spots’ that Michael Cashel and Jonathan Gallant found in 1969. In E. coli, ppGpp binds RNA polymerase itself at two sites, the second formed together with the protein DksA, shutting down ribosomal RNA promoters and favouring amino-acid biosynthesis. B. subtilis reaches the same end differently: (p)ppGpp lowers GTP, and its rRNA promoters need GTP to start. In the pneumococcal strain D39 a single enzyme, RelSpn, both makes and degrades the alarmone."},
  {p:2,title:'Eukaryotes need helpers',draw:scPIC,
-  text:"With σ⁷⁰, bacterial RNA polymerase needs no other factor and no ATP to find and open a promoter. Pol II cannot find promoters by itself. TFIID's TATA-binding protein grips the TATA box and bends the DNA sharply. TFIIB, then Pol II with TFIIF, then TFIIE and TFIIH join to form the preinitiation complex. TFIIH unwinds the DNA and phosphorylates the polymerase tail. Mediator relays signals from activators bound far upstream."},
+  text:"With σ⁷⁰, bacterial RNA polymerase needs no other factor and no ATP to find and open a promoter. Pol II cannot find promoters by itself. TFIID’s TATA-binding protein grips the TATA box and bends the DNA sharply. TFIIB, then Pol II with TFIIF, then TFIIE and TFIIH join to form the preinitiation complex. TFIIH unwinds the DNA and phosphorylates the polymerase tail. Mediator relays signals from activators bound far upstream."},
  {p:2,title:'The CTD: a tail that coordinates',draw:scCTD,
-  text:"Pol II's largest subunit ends in a long tail of repeated heptads, YSPTSPS. Its phosphorylation changes as the polymerase moves. Near the promoter, serine 5 is phosphorylated, recruiting the enzyme that caps the RNA. Further along, serine 2 phosphorylation builds up, recruiting splicing and 3′-end processing factors. The mRNA is processed while it is still being made."},
+  text:"Pol II’s largest subunit ends in a long tail of repeated heptads, YSPTSPS. Its phosphorylation changes as the polymerase moves. Near the promoter, serine 5 is phosphorylated, recruiting the enzyme that caps the RNA. Further along, serine 2 phosphorylation builds up, recruiting splicing and 3′-end processing factors. The mRNA is processed while it is still being made."},
  {p:2,title:'Bacteria couple instead',draw:scExpressome,
-  text:"Bacteria have no CTD and no nucleus. Their mRNA is translated while it is still being made, and the two machines are physically linked: NusG binds RNA polymerase with one domain and ribosomal protein S10 with the other, forming the expressome. The ribosome keeps the RNA covered, which keeps Rho off, as in the Anatomy of a Prokaryotic Gene primer."},
+  text:"Bacteria have no CTD and no nucleus. In E. coli, mRNA is translated while it is still being made, and the two machines can be physically linked: NusG binds RNA polymerase with one domain and ribosomal protein S10 with the other (Burmann et al., 2010). Cryo-EM structures of this expressome followed from 2017, and in 2020 it was seen inside Mycoplasma pneumoniae cells, where NusA sits at the interface. The ribosome keeps the RNA covered, which keeps Rho off, as in the Anatomy of a Prokaryotic Gene primer. Coupling is not universal: in B. subtilis the polymerase outruns the ribosome (Johnson et al., 2020)."},
  {p:3,title:'Jam the polymerase',chips:true,draw:scDrugs,
   text:"Because RNA polymerase is essential, many natural poisons target it, and several are medicines. Pick a drug to see where it binds and which step of transcription it blocks."}
 ];
+
 
 /* cover: written by tools/covers.py */
 const COVER={"src": "cover.webp", "w": 900, "h": 527};
@@ -745,9 +909,9 @@ function isNarrow(){return stage.parentElement.clientWidth<560;}
 function render(){
   const sc=S[cur], n=isNarrow(); lastNarrow=n;
   const out=sc.draw(n);
-  stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s;
+  stage.setAttribute('viewBox',out.vb); stage.innerHTML=out.s; italSVG(stage); subSVG(stage);
   $('sceneNo').textContent=`Part ${roman(sc.p)} · Plate ${roman(cur+1)}`;
-  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').textContent=sc.text;
+  $('sceneTitle').textContent=sc.title; $('speaker').textContent=NAR; $('narr').innerHTML=italHTML(sc.text);
   stage.setAttribute('aria-label',sc.title+'. '+sc.text);
   chips.hidden=!sc.chips;
   [...chips.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===drugSel));
