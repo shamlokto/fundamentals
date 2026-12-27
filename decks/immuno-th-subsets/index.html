@@ -682,14 +682,14 @@ function artBullets(n,art,artW,artH,items,o={}){
 
 /* ===================== deck ===================== */
 const SUB=[
- {k:'Th1 & CD4 CTL',rows:[['Drivers','IL-12 (STAT4) and IFN-γ (STAT1)'],['Factors','T-bet (Eomes / RUNX3 in cytotoxic CD4 CTLs)'],['Outputs','IFN-γ, TNF; CD4 CTLs also secrete perforin & granzyme B against MHC-II⁺ infected or tumour cells'],['Pathology','granulomatous immunopathology, type 1 diabetes, coeliac enteropathy']]},
- {k:'Th2',rows:[['Drivers','IL-4 (STAT6) plus epithelial alarmins TSLP, IL-33 and IL-25'],['Factors','GATA3; tissue Th2 cells express ST2 (IL-33R) and CRTH2'],['Outputs','IL-4 (IgE/IgG4), IL-5 (eosinophils), IL-13 (mucus, goblet hyperplasia, fibrosis)'],['Role & pathology','helminth expulsion & wound repair; asthma, atopic dermatitis and food allergy']]},
- {k:'Th17 (two states)',rows:[['Homeostatic','TGF-β1 + IL-6 → RORγt⁺ IL-17A⁺ IL-10⁺ barrier-protective cells (commensal SFB)'],['Pathogenic','IL-1β + IL-6 + IL-23 (and TGF-β3) → RORγt⁺ T-bet⁺ GM-CSF⁺ IFN-γ⁺ (“ex-Th17”) cells (Kuchroo lab)'],['Role','neutrophil recruitment and epithelial AMPs against Candida and extracellular bacteria'],['Pathology','psoriasis, spondyloarthritis, MS and Crohn’s disease (targeted by anti-IL-17 and anti-IL-23p19)']]},
- {k:'Tfh & Tph',rows:[['Tfh','Bcl6⁺ CXCR5⁺ PD-1⁺ in follicles/GCs; IL-21 + CD40L + ICOS drive affinity maturation (IL-6/21 in mice; IL-12/TGF-β also in humans)'],['Tph (peripheral helper)','PD-1ʰⁱ CXCR5⁻ T cells (Rao et al., Nature 2017) that express IL-21 and CXCL13 to drive B-cell differentiation inside inflamed non-lymphoid tissues'],['Role','Tfh govern lymphoid GCs; Tph drive ectopic lymphoid structures in rheumatoid arthritis, SLE and tumours']]},
- {k:'Treg (specialized)',rows:[['Lineage','Foxp3⁺ (STAT5, CNS2 demethylated); tTreg (thymus) vs pTreg (gut RORγt⁺)'],['Modular mimicry','Tregs co-opt T-bet, GATA3, RORγt or Bcl6 (Tfr) to home to and suppress the matching effector class'],['Tissue-repair Tregs','visceral fat, muscle, lung and skin Tregs express ST2 (IL-33R) and secrete amphiregulin (AREG) to promote parenchymal repair — beyond immunosuppression']]}];
+ {k:'Th1 & CD4 CTL',rows:[['Drivers','IL-12 (STAT4) and interferon-γ (IFN-γ; STAT1)'],['Factors','T-bet (Eomes / RUNX3 in cytotoxic CD4 T lymphocytes [CTLs])'],['Outputs','IFN-γ, tumour necrosis factor (TNF); CD4 CTLs also secrete perforin & granzyme B against major histocompatibility complex class II (MHC-II)⁺ infected or tumour cells'],['Pathology','granulomatous immunopathology, type 1 diabetes, coeliac enteropathy']]},
+ {k:'Th2',rows:[['Drivers','IL-4 (STAT6) plus epithelial alarmins thymic stromal lymphopoietin (TSLP), IL-33 and IL-25'],['Factors','GATA3; tissue Th2 cells express ST2 (IL-33R) and CRTH2'],['Outputs','IL-4 (IgE/IgG4), IL-5 (eosinophils), IL-13 (mucus, goblet hyperplasia, fibrosis)'],['Role & pathology','helminth expulsion & wound repair; asthma, atopic dermatitis and food allergy']]},
+ {k:'Th17 (two states)',rows:[['Homeostatic','transforming growth factor-β1 (TGF-β1) + IL-6 → RORγt⁺ IL-17A⁺ IL-10⁺ barrier-protective cells (commensal segmented filamentous bacteria [SFB])'],['Pathogenic','IL-1β + IL-6 + IL-23 (and TGF-β3) → RORγt⁺ T-bet⁺ granulocyte–macrophage colony-stimulating factor (GM-CSF)⁺ IFN-γ⁺ (“ex-Th17”) cells (Kuchroo lab)'],['Role','neutrophil recruitment and epithelial antimicrobial peptides (AMPs) against Candida and extracellular bacteria'],['Pathology','psoriasis, spondyloarthritis, multiple sclerosis (MS) and Crohn’s disease (targeted by anti-IL-17 and anti-IL-23p19)']]},
+ {k:'Tfh & Tph',rows:[['Tfh','T follicular helper (Tfh): Bcl6⁺ CXCR5⁺ PD-1⁺ in follicles/germinal centres (GCs); IL-21 + CD40L + ICOS drive affinity maturation (IL-6/21 in mice; IL-12/TGF-β also in humans)'],['Tph (peripheral helper)','PD-1ʰⁱ CXCR5⁻ T cells (Rao et al., Nature 2017) that express IL-21 and CXCL13 to drive B-cell differentiation inside inflamed non-lymphoid tissues'],['Role','Tfh govern lymphoid GCs; Tph drive ectopic lymphoid structures in rheumatoid arthritis, systemic lupus erythematosus (SLE) and tumours']]},
+ {k:'Treg (specialized)',rows:[['Lineage','Foxp3⁺ (STAT5, CNS2 demethylated); thymic Treg (tTreg) vs peripheral Treg (pTreg; gut RORγt⁺)'],['Modular mimicry','Tregs co-opt T-bet, GATA3, RORγt or Bcl6 (follicular regulatory T [Tfr]) to home to and suppress the matching effector class'],['Tissue-repair Tregs','visceral fat, muscle, lung and skin Tregs express ST2 (IL-33R) and secrete amphiregulin (AREG) to promote parenchymal repair — beyond immunosuppression']]}];
 let subSel=0;
 function scH1(n){return introPlate(n,{q:'Are CD4 T-cell subsets discrete lineages, or modular programmes along a tissue-shaped continuum?',
-  belief:'Single-cell transcriptomics has replaced the rigid 5-box textbook scheme with a plastic continuum of cytokine modules. It also uncovered pathogenic vs barrier Th17 states, non-lymphoid Tph helpers, cytotoxic CD4 CTLs, tissue-repair Tregs and TOX-driven T-cell exhaustion.',
+  belief:'Single-cell transcriptomics has replaced the rigid 5-box textbook scheme with a plastic continuum of cytokine modules. It also uncovered pathogenic vs barrier Th17 states, non-lymphoid peripheral helper T (Tph) cells, cytotoxic CD4 T lymphocytes (CTLs), tissue-repair regulatory T cells (Tregs) and TOX-driven T-cell exhaustion.',
   items:['Activation and transcriptional continuum','Th1/CD4 CTL, Th2, two Th17 states, Tfh/Tph, specialized Tregs','Cross-regulation and JAK–STAT pharmacology','Tissue-resident memory (TRM) and exhaustion (TCF1⁺ Tpex)','Mouse vs human differences & primary milestones'],
   art:(cx,cy)=>blob(cx,cy,24,22,CAT[6])+T(cx,cy+4,'CD4','lab mid f12')+[-110,-55,0,55,110].map((d,i)=>arw(cx+d*.25,cy+20,cx+d,cy+52,{w:1.1})+blob(cx+d,cy+66,16,14,CAT[i])).join(''),artH:140});}
 function scH2(n){
@@ -697,8 +697,8 @@ function scH2(n){
     :{dc:{x:105,y:60,w:170,t:'DC niche + TCR|strength & dwell',f:CAT[3]},t:{x:315,y:60,w:180,t:'pioneer TFs (BATF, IRF4)|open enhancers',f:CAT[6]},c:{x:530,y:60,w:170,t:'cytokines →|JAK–STAT',f:CAT[2]},m:{x:530,y:170,w:170,t:'lineage TFs +|super-enhancers',f:CAT[1]},e:{x:295,y:170,w:210,t:'effector continuum,|TRM & memory',f:CAT[0]}};
   const E=[['dc','t','',{}],['t','c','',{}],['c','m','',{}],['m','e','',{}]];
   let s=G('a-fade',0,flow(N,E));
-  const it=[['Pioneer TFs before master TFs','TCR signalling first activates BATF and IRF4, which open chromatin at cytokine loci before STATs and master TFs (T-bet, GATA3, RORγt, Bcl6) bind.'],
-   ['Single-cell continuum','In vivo scRNA-seq (Kiner et al., Nat Immunol 2021; Cano-Gamez et al., 2020) shows CD4 effectors occupy a continuous transcriptional spectrum shaped strongly by the tissue they enter, rather than pure in vitro Th1/Th2/Th17 bins.'],
+  const it=[['Pioneer TFs before master TFs','T-cell receptor (TCR) signalling from the dendritic-cell (DC) niche first activates pioneer transcription factors (TFs: BATF and IRF4), which open chromatin at cytokine loci before Janus kinase (JAK)–STAT signals and master TFs (T-bet, GATA3, RORγt, Bcl6) bind.'],
+   ['Single-cell continuum','In vivo single-cell RNA sequencing (scRNA-seq; Kiner et al., Nat Immunol 2021; Cano-Gamez et al., 2020) shows CD4 effectors occupy a continuous transcriptional spectrum shaped strongly by the tissue they enter, rather than pure in vitro Th1/Th2/Th17 bins.'],
    ['Metabolic coupling','Effector Th1/Th17 cells switch to mTORC1-driven aerobic glycolysis, whereas Tregs and memory T cells rely more on fatty-acid oxidation and AMPK.']];
   const b=bullets(n?24:30,n?420:240,it,n?44:88,{d0:.6,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
@@ -714,7 +714,7 @@ function scH4(n){
   s+=G('a-fade',.9,T((P.t1[0]+P.t2[0])/2,P.t1[1]-24,'T-bet ⊣ GATA3 (reciprocal)','note mid f12')+T((P.t17[0]+P.tr[0])/2,P.t17[1]-24,'IL-6 vs IL-2 / bile acids','note mid f12'));
   const it=[['T-bet vs GATA3 & Bcl6 vs Blimp-1','Lineage TFs physically sequester each other and recruit opposing chromatin modifiers; similarly, Bcl6 (Tfh) and Blimp-1 (non-Tfh effectors) form a bistable switch.'],
    ['Th17 vs Treg balance','Both need TGF-β: IL-6/STAT3 and 3-oxoLCA (blocked by butyrate/isoalloLCA) tip the balance, while RORγt⁺Foxp3⁺ double-positive Tregs stably co-exist in the colon.'],
-   ['Epigenetic plasticity','Th17 and Tfh loci keep bivalent (H3K4me3 + H3K27me3) histone marks, letting Th17 cells convert to pathogenic IFN-γ⁺ “ex-Th17” cells in inflamed joints or CNS.']];
+   ['Epigenetic plasticity','Th17 and Tfh loci keep bivalent (H3K4me3 + H3K27me3) histone marks, letting Th17 cells convert to pathogenic IFN-γ⁺ “ex-Th17” cells in inflamed joints or the central nervous system (CNS).']];
   const b=bullets(n?24:30,n?250:260,it,n?44:88,{d0:1,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
@@ -725,9 +725,9 @@ function scH5(n){
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 function scH6(n){
-  const items=[['T-cell exhaustion (TOX & Tpex)','Under chronic antigen (tumours, LCMV clone 13, HIV), NFAT without AP-1 induces the epigenetic regulator TOX (2019 Nature papers), driving exhaustion (PD-1, TIM-3, LAG-3). TCF1⁺ stem-like progenitor exhausted (Tpex) cells — not terminally exhausted cells — expand upon anti-PD-1 checkpoint blockade.'],
+  const items=[['T-cell exhaustion (TOX & Tpex)','Under chronic antigen (tumours, lymphocytic choriomeningitis virus [LCMV] clone 13, HIV), NFAT without AP-1 induces the epigenetic regulator TOX (2019 Nature papers), driving exhaustion (PD-1, TIM-3, LAG-3). TCF1⁺ stem-like progenitor exhausted (Tpex) cells — not terminally exhausted cells — expand upon anti-PD-1 checkpoint blockade.'],
    ['Tissue-resident memory (TRM)','CD69⁺CD103⁺ TRM cells (driven by Hobit/Blimp-1 and TGF-β) permanently patrol skin, lung and gut without recirculating, sounding an immediate IFN-γ alarm on re-infection.'],
-   ['CD4 help for CD8 memory','CD4 help via CD40L-licensed cDC1s and IL-2 prevents CD8 exhaustion and programmes recallable CD8 memory; helpless CD8 cells upregulate TRAIL and die on re-stimulation.'],
+   ['CD4 help for CD8 memory','CD4 help via CD40L-licensed conventional type 1 dendritic cells (cDC1s) and IL-2 prevents CD8 exhaustion and programmes recallable CD8 memory; helpless CD8 cells upregulate TRAIL and die on re-stimulation.'],
    ['Cytotoxic CD4 & Tph','Single-cell atlases of viral infections and tumours revealed abundant granzyme⁺ CD4 CTLs that kill MHC-II⁺ targets directly, alongside CXCR5⁻ Tph cells helping B cells inside inflamed tissues.']];
   const c=cards(n,items,{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
@@ -735,7 +735,7 @@ function scH6(n){
 function scH7(n){
   const items=[['Cleaner in mice','The Th1/Th2 dichotomy came from inbred mouse clones (BALB/c Th2-skewed vs C57BL/6 Th1-skewed); human T cells are routinely polyfunctional (e.g., Th1/Th17 hybrids).'],
    ['Tfh & Th17 recipes','Mouse Tfh differentiation depends mainly on IL-6/IL-21, whereas human Tfh also responds strongly to IL-12 + TGF-β/Activin A; human Th17 requires IL-1β + IL-6 + IL-23.'],
-   ['Transient Foxp3 in humans','Unlike mice, activated human conventional CD4 T cells transiently express FOXP3 without becoming suppressive — so human Tregs must be confirmed by CD25ʰⁱCD127ˡᵒ and CNS2 (TSDR) demethylation.'],
+   ['Transient Foxp3 in humans','Unlike mice, activated human conventional CD4 T cells transiently express FOXP3 without becoming suppressive — so human Tregs must be confirmed by CD25ʰⁱCD127ˡᵒ and CNS2 Treg-specific demethylated region (TSDR) demethylation.'],
    ['Antibody read-outs','Mouse Th1 → IgG2a/c and Th2 → IgG1/IgE do not map onto human IgG1–4 (where human IgG4 and IgE reflect type 2 / chronic responses).']];
   const c=cards(n,items,{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};

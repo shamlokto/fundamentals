@@ -682,15 +682,15 @@ function artBullets(n,art,artW,artH,items,o={}){
 
 /* ===================== deck ===================== */
 const PRRS=[
- {k:'TLRs, surface',h:'Toll-like receptors on the plasma membrane',rows:[['Examples','TLR2 (with TLR1 or TLR6), TLR4 (with MD-2 and CD14), TLR5'],['Ligands','tri-/diacylated bacterial lipoproteins, LPS lipid A, flagellin'],['Adaptor','MyD88 (TIRAP/MAL); TLR4 moves to endosomes to engage TRIF (TRAM)'],['Output','NF-κB, MAPK and (from endosomal TLR4–TRIF) IRF3 / type I IFN']]},
+ {k:'TLRs, surface',h:'Toll-like receptors on the plasma membrane',rows:[['Examples','TLR2 (with TLR1 or TLR6), TLR4 (with MD-2 and CD14), TLR5'],['Ligands','tri-/diacylated bacterial lipoproteins, lipopolysaccharide (LPS) lipid A, flagellin'],['Adaptor','MyD88 (TIRAP/MAL); TLR4 moves to endosomes to engage TRIF (TRAM)'],['Output','NF-κB, MAPK and (from endosomal TLR4–TRIF) IRF3 / type I interferon (IFN)']]},
  {k:'TLRs, endosomal',h:'Nucleic-acid sensing TLRs in endosomes',rows:[['Examples','TLR3, TLR7, TLR8, TLR9 (chaperoned from ER by UNC93B1)'],['Ligands','dsRNA (TLR3); ssRNA breakdown products (TLR7/8); unmethylated CpG DNA (TLR9)'],['Safeguard','proteolytic cleavage in endolysosomes + UNC93B1 sorting prevent self-nucleic-acid autoimmunity'],['Output','IRF7/IRF3 type I interferons and inflammatory cytokines']]},
  {k:'CLRs',h:'C-type lectin receptors',rows:[['Examples','Dectin-1 (CLEC7A), Dectin-2, Mincle (CLEC4E), DNGR-1 (CLEC9A)'],['Ligands','fungal β-glucans and mannans, mycobacterial trehalose dimycolate, necrotic F-actin (DNGR-1)'],['Adaptor','hemITAM / FcRγ → Syk → CARD9–BCL10–MALT1 (or Syk–NOX2 for DNGR-1)'],['Output','IL-1β, IL-6 and IL-23 (Th17 bias); DNGR-1 drives cross-presentation']]},
- {k:'NLRs & Guard',h:'Cytosolic NLRs and effector-triggered sensors',rows:[['Examples','NOD1/NOD2; NAIP–NLRC4, NLRP3, NLRP1, Pyrin'],['Ligands','muropeptides (NODs); T3SS/flagellin (NAIP–NLRC4); K⁺ efflux/dTGN (NLRP3); viral proteases (NLRP1); RhoA inactivation (Pyrin)'],['Adaptor','RIPK2 (NODs); ASC speck → caspase-1 (canonical) or caspase-4/5/11 (non-canonical LPS)'],['Output','IL-1β/IL-18 maturation + GSDMD pore formation and NINJ1 membrane rupture']]},
+ {k:'NLRs & Guard',h:'Cytosolic NLRs and guard sensors',rows:[['Examples','NOD-like receptors (NLRs): NOD1/2, NAIP–NLRC4, NLRP3, NLRP1; Pyrin'],['Ligands','muropeptides (NODs); type III secretion system (T3SS)/flagellin (NAIP–NLRC4); K⁺ efflux/dTGN (NLRP3); viral proteases (NLRP1); RhoA inactivation (Pyrin)'],['Adaptor','RIPK2 (NODs); apoptosis-associated speck-like protein (ASC) speck → caspase-1 (canonical) or caspase-4/5/11 (non-canonical LPS)'],['Output','IL-1β/IL-18 maturation + Gasdermin D (GSDMD) pore formation and NINJ1 membrane rupture']]},
  {k:'RLRs',h:'RIG-I-like receptors in the cytosol',rows:[['Examples','RIG-I, MDA5, LGP2'],['Ligands','5′-triphosphate/diphosphate short dsRNA (RIG-I); long dsRNA filaments & modified mRNA (MDA5)'],['Adaptor','CARD–CARD oligomerisation on mitochondrial MAVS filaments'],['Output','TBK1–IRF3 type I and III interferons']]},
- {k:'cGAS–STING',h:'Cytosolic DNA sensing & bacterial origins',rows:[['Sensor','cGAS (tethered to nuclear nucleosome acidic patches to prevent self-DNA activation)'],['Second messenger','2′3′-cGAMP binds ER-resident STING, driving Golgi trafficking and TBK1–IRF3 activation'],['Evolution','evolved from bacterial anti-phage CBASS systems (alongside bacterial gasdermins and TIR domains)'],['Output','type I interferons, autophagy and senescence signalling']]}];
+ {k:'cGAS–STING',h:'Cytosolic DNA sensing & bacterial origins',rows:[['Sensor','cyclic GMP–AMP synthase (cGAS; tethered to nuclear nucleosome acidic patches to prevent self-DNA activation)'],['Second messenger','2′3′-cGAMP binds ER-resident stimulator of interferon genes (STING), driving Golgi trafficking and TBK1–IRF3 activation'],['Evolution','evolved from bacterial anti-phage cyclic oligonucleotide-based antiphage signalling systems (CBASS; alongside bacterial gasdermins and TIR domains)'],['Output','type I interferons, autophagy and senescence signalling']]}];
 let prrSel=0;
 function scA1(n){return introPlate(n,{q:'How does a naive T cell know that a peptide comes from a pathogen rather than harmless self or food?',
-  belief:'A naive T cell cannot judge danger from peptide sequence alone. Innate sensors — from TLRs and cGAS–STING to guard inflammasomes — activate specialised dendritic-cell subsets, which migrate to distinct lymph-node niches and deliver signals 1, 2 and 3.',
+  belief:'A naive T cell cannot judge danger from peptide sequence alone. Innate sensors — from Toll-like receptors (TLRs) and cGAS–STING to guard inflammasomes — activate specialised dendritic-cell (DC) subsets, which migrate to distinct lymph-node (LN) niches and deliver signals 1, 2 and 3.',
   items:['Signals 1, 2 and 3','PRRs, cGAS–STING and guard sensors','Canonical & non-canonical inflammasomes (GSDMD, NINJ1)','Modern DC taxonomy (cDC1/2A/2B, DC3, mregDC, Thetis)','Migration, XCL1–XCR1 and spatial choreography','Mouse vs human innate differences'],
   art:(cx,cy)=>blob(cx-60,cy,34,26,PAL.lilac)+T(cx-60,cy+4,'DC','lab mid f13')+blob(cx+60,cy,26,26,PAL.blue)+T(cx+60,cy+4,'T','lab mid f13')
     +arw(cx-24,cy-8,cx+32,cy-8,{w:1.4})+arw(cx-24,cy+4,cx+32,cy+4,{w:1.4})+arw(cx-24,cy+16,cx+32,cy+16,{w:1.4})
@@ -706,9 +706,9 @@ function scA2(n){
       +arw(x1+4,y,x2-4,y,{w:1.6,blue:i==2,dash:i==2?'5 4':0})+badge(n?(x1+x2)/2:x1+22,y-16,String(i+1))
       +(n?'':T(x1+36,y-12,Q[i],'note start f12')));});
   s+=G('a-fade',1.6,T(W/2,top+h+22,n?'dashed: soluble cytokine signal':'1 and 2 require immunological synapse contact; 3 is secreted (dashed)','note mid f12'));
-  const it=[['Signal 1: specificity','Peptide–MHC engages TCR. Without costimulation (or with coinhibitors PD-L1/CTLA-4), signal 1 drives anergy or peripheral Treg induction.'],
-   ['Signal 2: innate licensing','PRR activation raises CD80/CD86 (binding CD28) and CD40. CD4 helper T cells further license cDC1 via CD40L–CD40 to cross-prime CD8 T cells.'],
-   ['Signal 3: effector class','DC cytokines (IL-12, IL-6, IL-23, TGF-β, type I IFN) plus tissue metabolites (retinoic acid) instruct transcription-factor fate and tissue homing.']];
+  const it=[['Signal 1: specificity','Peptide–major histocompatibility complex (MHC) engages the T-cell receptor (TCR). Without costimulation (or with coinhibitors PD-L1/CTLA-4), signal 1 drives anergy or peripheral regulatory T-cell (Treg) induction.'],
+   ['Signal 2: innate licensing','Pattern-recognition receptor (PRR) activation raises CD80/CD86 (binding CD28) and CD40. CD4 helper T cells further license conventional type 1 dendritic cells (cDC1) via CD40L–CD40 to cross-prime CD8 T cells.'],
+   ['Signal 3: effector class','DC cytokines (IL-12, IL-6, IL-23, transforming growth factor-β [TGF-β], type I interferon [IFN]) plus tissue metabolites (retinoic acid) instruct transcription-factor fate and tissue homing.']];
   const b=bullets(n?24:30,top+h+52,it,n?44:88,{d0:.6,gap:22});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
@@ -725,7 +725,7 @@ function scA3(n){
 }
 function scA4(n){
   const c=PRRS[prrSel];
-  return explorer(n,{h:c.h,sub:c.k,rows:c.rows,note:'Innate sensing combines direct PAMP detection (TLRs, CLRs, RLRs, cGAS) with guard / effector-triggered sensing of pathogen virulence (NLRP1, Pyrin).'},{y:32});
+  return explorer(n,{h:c.h,sub:c.k,rows:c.rows,note:'Innate sensing combines direct pathogen-associated molecular pattern (PAMP) detection (TLRs, CLRs, RLRs, cGAS) with guard / effector-triggered sensing of pathogen virulence (NLRP1, Pyrin).'},{y:32});
 }
 function scA5(n){
   const W=n?360:640, x1=n?20:40, x2=W-(n?20:40), my=n?70:70;
@@ -753,7 +753,7 @@ function scA6(n){
       e:{x:548,y:170,w:145,t:'GSDMD pores →|IL-1β/18 & NINJ1',f:PAL.gold}};
   const E=[['a','b',''],['b','d',''],['c','d',''],['d','e','']];
   let s=G('a-fade',0,flow(N,E));
-  const b=bullets(n?24:30,n?370:240,[['GSDMD pores and NINJ1 rupture','Caspase-1 (or cytosolic LPS-sensing caspase-4/5 in humans, caspase-11 in mice) cleaves Gasdermin D (GSDMD). The N-terminal fragment forms ~21 nm membrane pores releasing mature IL-1β/IL-18; NINJ1 then actively ruptures the plasma membrane to release large DAMPs.'],
+  const b=bullets(n?24:30,n?370:240,[['GSDMD pores and NINJ1 rupture','Caspase-1 (or cytosolic LPS-sensing caspase-4/5 in humans, caspase-11 in mice) cleaves Gasdermin D (GSDMD). The N-terminal fragment forms ~21 nm membrane pores releasing mature IL-1β/IL-18; NINJ1 then actively ruptures the plasma membrane to release large damage-associated molecular patterns (DAMPs).'],
    ['Hyperactivation without death','Dendritic cells can form sub-lytic GSDMD pores to secrete IL-1β while staying alive to migrate and prime T cells — decoupling cytokine release from pyroptotic death.']],n?44:88,{d0:1,gap:22});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
@@ -764,7 +764,7 @@ function scA7(n){
    ['pDC & Thetis','Siglec-H⁺ pDC; RORγt⁺ Thetis (gut)','CD123⁺CD303⁺ pDC; RORγt⁺ APCs','type I IFN (pDC); gut pTreg tolerance (Thetis)']];
   const t=n?wtable(n,['Subset','Mouse / human','Main job'],rows.map(r=>[r[0],r[1]+' / '+r[2],r[3]]),[[10,9],[92,20],[234,15]],{y0:30,R:354})
     :wtable(n,['Subset','Mouse','Human','Main job'],rows,[[24,14],[145,22],[320,18],[455,22]],{y0:30,R:620});
-  const p=para(n?16:24,t.y+14,'Single-cell RNA-seq overturned the simple 4-subset textbook table: cDC2 splits into T-bet⁺ (2A) and RORγt⁺ (2B) states, DC3 arises from a separate monocyte-DC branch, mregDCs represent a conserved CCR7⁺ regulatory state, and RORγt⁺ Thetis cells govern gut tolerance.',n?50:92,'note start f13',17,.8);
+  const p=para(n?16:24,t.y+14,'Single-cell RNA-seq overturned the simple 4-subset textbook table: cDC2 splits into T-bet⁺ (2A) and RORγt⁺ (2B) states, DC3 arises from a separate monocyte-DC branch, mature regulatory DCs (mregDCs) represent a conserved CCR7⁺ regulatory state, plasmacytoid DCs (pDCs) make type I IFN, and RORγt⁺ Thetis cells govern gut tolerance.',n?50:92,'note start f13',17,.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 function scA8(n){
@@ -784,10 +784,10 @@ function P8B(n,s){
 }
 const POL=[
  {k:'IL-12',h:'Th1',rows:[['Made by','cDC1 (IRF8⁺) after TLR/MyD88 or Toxoplasma/bacterial cues'],['Master factor','T-bet (STAT4, STAT1)'],['Cytokine','IFN-γ'],['Role','macrophage activation and CD8 licensing against intracellular pathogens']]},
- {k:'IL-4 / TSLP',h:'Th2',rows:[['Made by','epithelia (TSLP, IL-33, IL-25) licensing cDC2 + early basophil/ILC2 IL-4'],['Master factor','GATA3 (STAT6)'],['Cytokines','IL-4, IL-5, IL-13'],['Role','helminth expulsion and barrier repair; drives allergy']]},
- {k:'IL-6 + TGF-β / IL-23',h:'Th17 (homeostatic vs pathogenic)',rows:[['Split','TGF-β1 + IL-6 → barrier IL-10⁺ Th17; IL-1β + IL-6 + IL-23 → pathogenic GM-CSF⁺/IFN-γ⁺ Th17'],['Made by','cDC2 after CLR/CARD9 or microbial adhesion cues'],['Master factor','RORγt (STAT3)'],['Role','neutrophil recruitment and epithelial AMPs against fungi and extracellular bacteria']]},
- {k:'TGF-β (αvβ8) + RA',h:'induced pTreg',rows:[['Made by','RORγt⁺ Thetis cells and tolerogenic gut DCs activating latent TGF-β via integrin αvβ8'],['Master factor','Foxp3 (and RORγt in gut commensal pTregs; STAT5)'],['Cytokines','IL-10, TGF-β'],['Role','active oral and microbiota tolerance']]},
- {k:'IL-6 / IL-12 + ICOSL',h:'Tfh',rows:[['Species','IL-6 + IL-21 in mice; IL-12 + TGF-β/Activin A also strong in humans'],['Made by','outer-T-zone cDC2s, then sustained by cognate B cells via ICOSL–ICOS'],['Master factor','Bcl6 (STAT3/STAT4)'],['Role','germinal-centre selection and affinity maturation']]}];
+ {k:'IL-4 / TSLP',h:'Th2',rows:[['Made by','epithelia (thymic stromal lymphopoietin [TSLP], IL-33, IL-25) licensing cDC2 + early basophil/type 2 innate lymphoid cell (ILC2) IL-4'],['Master factor','GATA3 (STAT6)'],['Cytokines','IL-4, IL-5, IL-13'],['Role','helminth expulsion and barrier repair; drives allergy']]},
+ {k:'IL-6 + TGF-β / IL-23',h:'Th17 (homeostatic vs pathogenic)',rows:[['Split','TGF-β1 + IL-6 → barrier IL-10⁺ Th17; IL-1β + IL-6 + IL-23 → pathogenic granulocyte–macrophage colony-stimulating factor (GM-CSF)⁺/IFN-γ⁺ Th17'],['Made by','cDC2 after CLR/CARD9 or microbial adhesion cues'],['Master factor','RORγt (STAT3)'],['Role','neutrophil recruitment and epithelial antimicrobial peptides (AMPs) against fungi and extracellular bacteria']]},
+ {k:'TGF-β (αvβ8) + RA',h:'induced peripheral Treg (pTreg)',rows:[['Made by','RORγt⁺ Thetis cells and tolerogenic gut DCs activating latent TGF-β via integrin αvβ8 with retinoic acid (RA)'],['Master factor','Foxp3 (and RORγt in gut commensal pTregs; STAT5)'],['Cytokines','IL-10, TGF-β'],['Role','active oral and microbiota tolerance']]},
+ {k:'IL-6 / IL-12 + ICOSL',h:'T follicular helper (Tfh)',rows:[['Species','IL-6 + IL-21 in mice; IL-12 + TGF-β/Activin A also strong in humans'],['Made by','outer-T-zone cDC2s, then sustained by cognate B cells via ICOSL–ICOS'],['Master factor','Bcl6 (STAT3/STAT4)'],['Role','germinal-centre selection and affinity maturation']]}];
 let polSel=0;
 function scA9(n){const c=POL[polSel];return explorer(n,{h:c.h,sub:'signal 3: '+c.k,rows:c.rows,note:'Real in vivo CD4 responses form a transcriptional continuum shaped by tissue cytokines and metabolites rather than rigid binary bins.'},{y:32});}
 function scA10(n){

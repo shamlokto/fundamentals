@@ -682,17 +682,17 @@ function artBullets(n,art,artW,artH,items,o={}){
 
 /* ===================== deck ===================== */
 function scC1(n){return introPlate(n,{q:'How does an antibody’s constant region fine-tune complement, phagocytes, half-life and even intracellular viral destruction?',
-  belief:'Effector function is far richer than five static isotypes: cohesin loop extrusion aligns switch regions for deletional CSR, Fc N297 afucosylation tunes ADCC 10–100-fold, IgG assembles into hexamers to recruit C1q, IgG4 swaps Fab arms in vivo, and cytosolic TRIM21 destroys antibody-coated viruses inside cells.',
+  belief:'Effector function is far richer than five static isotypes: cohesin loop extrusion aligns switch regions for deletional class-switch recombination (CSR), crystallisable fragment (Fc) N297 afucosylation tunes antibody-dependent cellular cytotoxicity (ADCC) 10–100-fold, IgG assembles into hexamers to recruit C1q, IgG4 swaps antigen-binding (Fab) arms in vivo, and cytosolic TRIM21 destroys antibody-coated viruses inside cells.',
   items:['Asymmetric IgM, boomerang SIgA & IgG4 arm exchange','Cohesin loop-extrusion CSR & 53BP1–Shieldin','Fc receptors & N297 Fc glycosylation (afucosylation)','Hexameric IgG & C1q complement geometry','FcRn recycling, biologics & cytosolic TRIM21','Human vs mouse IgG subclasses & milestones'],
   art:(cx,cy)=>['IgM','IgG','IgA','IgE'].map((t,i)=>{const x=cx-117+i*60;return box(x,cy-14,54,28,CAT[i],4)+T(x+27,cy+5,t,'mono mid f12');}).join('')+T(cx,cy+40,'same V region,','note mid f12')+T(cx,cy+56,'engineered C effector','note mid f12'),artH:120});}
 function scC2(n){
   const rows=[['IgM','asymmetric pentamer + J chain (+ serum AIM/CD5L in 50° gap; cryo-EM 2020)','~1.5','potent C1q fixer; decavalent avidity'],
    ['IgD','monomer (long flexible hinge)','~0.03','co-expressed on naive B cells; mucosal basophil arming'],
-   ['IgG1–4','monomer (IgG4 undergoes Fab-arm exchange → bispecific monovalent)','~12','main serum Ab; FcRn-recycled; crosses placenta'],
-   ['IgA1–2','monomer (blood); asymmetric boomerang dimer + SC (secretions)','~3','mucosal guard & microbiota sculptor'],
+   ['IgG1–4','monomer (IgG4 undergoes Fab-arm exchange → bispecific monovalent)','~12','main serum antibody; neonatal Fc receptor (FcRn)-recycled; crosses placenta'],
+   ['IgA1–2','monomer (blood); asymmetric boomerang dimer + secretory component (SC; secretions)','~3','mucosal guard & microbiota sculptor'],
    ['IgE','monomer (rigid bent Fcε3–4)','trace','ultra-high affinity (Kd ~0.1 nM) for FcεRI on mast cells']];
   const t=wtable(n,['Class','Modern structural form','mg/mL','Key role'],rows,n?[[10,5],[58,12],[160,6],[214,16]]:[[24,6],[85,26],[320,8],[395,29]],{y0:30,R:n?354:620});
-  const p=para(n?16:24,t.y+14,'Two major structural updates: (1) serum IgM is not a symmetric 5-pointed star — cryo-EM (Li et al., Science 2020) shows a pentagon with a 50° gap occupied by J chain and AIM/CD5L; (2) human IgG4 dynamically swaps half-molecules in vivo (Fab-arm exchange), becoming functionally monovalent and non-cross-linking — prominent after allergen immunotherapy and repeated mRNA boosts.',n?50:92,'note start f13',17,.8);
+  const p=para(n?16:24,t.y+14,'Two major structural updates: (1) serum IgM is not a symmetric 5-pointed star — cryo-electron microscopy (cryo-EM; Li et al., Science 2020) shows a pentagon with a 50° gap occupied by J chain and AIM/CD5L; (2) human IgG4 dynamically swaps half-molecules in vivo (Fab-arm exchange), becoming functionally monovalent and non-cross-linking — prominent after allergen immunotherapy and repeated mRNA boosts.',n?50:92,'note start f13',17,.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 function scC3(n){
@@ -709,22 +709,22 @@ function scC3(n){
   const cx=x0+after.length*(gw+gap)+(n?34:40), cr=n?19:20;
   r+=`<circle cx="${cx}" cy="${y2}" r="${cr}" fill="none" stroke="${INK}" stroke-dasharray="3 2"/>`+T(cx,y2+4,n?'μδγ3':'μ δ γ3','mono mid f10');
   s+=G('a-fade',1.2,r+T(x0,y2+34,n?'after IgG1: μ, δ, γ3 excised as switch circle':'after IgG1: μ, δ, γ3 excised as a switch circle; sequential switching (e.g., IgG1 → IgE) remains possible','note start f12'));
-  const it=[['Cohesin loop extrusion & R-loops','Cytokine-induced germline transcription opens G-rich switch regions into stable R-loops (ssDNA exposed for AID) while cohesin extrudes the 3′ regulatory region (3′RR) to align donor Sμ and acceptor Sx in deletional orientation (Zhang, Alt et al., Nature 2019).'],
-   ['53BP1–Shieldin enforces NHEJ','Double-strand breaks at Sμ and Sx are protected from end resection by 53BP1–RIF1–Shieldin so classical NHEJ joins them productively rather than inverting or deleting via homologous recombination.'],
+  const it=[['Cohesin loop extrusion & R-loops','Cytokine-induced germline transcription opens G-rich switch regions into stable R-loops (ssDNA exposed for activation-induced cytidine deaminase [AID]) while cohesin extrudes the 3′ regulatory region (3′RR) to align donor Sμ and acceptor Sx in deletional orientation (Zhang, Alt et al., Nature 2019).'],
+   ['53BP1–Shieldin enforces NHEJ','Double-strand breaks at Sμ and Sx are protected from end resection by 53BP1–RIF1–Shieldin so classical non-homologous end joining (NHEJ) joins them productively rather than inverting or deleting via homologous recombination.'],
    ['Sequential switching','High-affinity IgE rarely switches directly from IgM; it usually arises via sequential switching (IgM → IgG1 memory B cell → IgE) to inherit affinity-matured V regions.']];
   const b=bullets(n?24:30,y2+62,it,n?44:88,{d0:1.4,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 const CYT=[
- {k:'IL-4 / IL-13',rows:[['Source','Th2 and Tfh2/Tfh13 cells (Tfh13 drives high-affinity anaphylactic IgE; Gowthaman et al., Science 2019)'],['Human','IgG4 and IgE (via STAT6)'],['Mouse','IgG1 and IgE'],['Clinical note','dupilumab (anti-IL-4Rα) blocks this axis in asthma and atopic dermatitis']]},
- {k:'IFN-γ',rows:[['Source','Th1, NK and Tfh1 cells'],['Human','favours IgG1 and IgG3 (plus T-bet⁺ B cells)'],['Mouse','IgG2a (IgG2c in C57BL/6)'],['Setting','viral and intracellular bacterial infections']]},
- {k:'TGF-β (αvβ8)',rows:[['Source','activated locally by DC integrin αvβ8 in Peyer’s patches & ILFs'],['Human','IgA1 and IgA2 (APRIL boosts colonic IgA2)'],['Mouse','IgA and IgG2b'],['Setting','mucosal tissues, coupled with retinoic acid']]},
- {k:'IL-21',rows:[['Source','Tfh and Tph cells'],['Human','drives IgG1, IgG3 and Blimp-1 plasma-cell differentiation; suppresses IgE in mice'],['Mouse','co-operates with IL-4/IFN-γ and sustains GC B-cell proliferation'],['Setting','T–B border and germinal centres']]}];
+ {k:'IL-4 / IL-13',rows:[['Source','T helper 2 (Th2) and T follicular helper (Tfh2/Tfh13) cells (Tfh13 drives high-affinity anaphylactic IgE; Gowthaman et al., Science 2019)'],['Human','IgG4 and IgE (via STAT6)'],['Mouse','IgG1 and IgE'],['Clinical note','dupilumab (anti-IL-4Rα) blocks this axis in asthma and atopic dermatitis']]},
+ {k:'IFN-γ',rows:[['Source','Th1, natural killer (NK) and Tfh1 cells'],['Human','favours IgG1 and IgG3 (plus T-bet⁺ B cells)'],['Mouse','IgG2a (IgG2c in C57BL/6)'],['Setting','viral and intracellular bacterial infections']]},
+ {k:'TGF-β (αvβ8)',rows:[['Source','activated locally by dendritic-cell (DC) integrin αvβ8 in Peyer’s patches & isolated lymphoid follicles (ILFs)'],['Human','IgA1 and IgA2 (APRIL boosts colonic IgA2)'],['Mouse','IgA and IgG2b'],['Setting','mucosal tissues, coupled with retinoic acid']]},
+ {k:'IL-21',rows:[['Source','Tfh and T peripheral helper (Tph) cells'],['Human','drives IgG1, IgG3 and Blimp-1 plasma-cell differentiation; suppresses IgE in mice'],['Mouse','co-operates with IL-4/interferon-γ (IFN-γ) and sustains germinal-centre (GC) B-cell proliferation'],['Setting','T–B border and germinal centres']]}];
 let cytSel=0;
 function scC4(n){const c=CYT[cytSel];return explorer(n,{h:c.k,sub:'cytokine directing germline switch transcription',rows:c.rows,note:'Recall from Primer LX (Roco et al., 2019): most CSR occurs at the T–B border before germinal-centre entry, requiring CD40L + NF-κB alongside cytokine-driven STAT/SMAD germline transcripts.'},{y:32});}
 function scC5(n){
-  const items=[['FcγR activating vs inhibitory balance','Activating receptors (FcγRI, FcγRIIA, FcγRIIIA) signal via ITAMs; FcγRIIB is the sole inhibitory FcγR (ITIM → SHIP1). The activating-to-inhibitory (A/I) ratio sets the threshold for phagocytosis and ADCC.'],
-   ['N297 Fc glycosylation (critical!)','Every IgG CH2 domain carries a biantennary glycan at Asn297. Loss of core fucose (afucosylation) boosts FcγRIIIA affinity 10–100-fold — driving potent NK ADCC (used in obinutuzumab) but also severe inflammation in dengue ADE and COVID-19. Terminal α2,6-sialylation shifts IgG toward anti-inflammatory activity.'],
+  const items=[['FcγR activating vs inhibitory balance','Activating receptors (FcγRI, FcγRIIA, FcγRIIIA) signal via immunoreceptor tyrosine-based activation motifs (ITAMs); FcγRIIB is the sole inhibitory FcγR (immunoreceptor tyrosine-based inhibition motif [ITIM] → SHIP1). The activating-to-inhibitory (A/I) ratio sets the threshold for phagocytosis and ADCC.'],
+   ['N297 Fc glycosylation (critical!)','Every IgG CH2 domain carries a biantennary glycan at Asn297. Loss of core fucose (afucosylation) boosts FcγRIIIA affinity 10–100-fold — driving potent NK ADCC (used in obinutuzumab) but also severe inflammation in dengue antibody-dependent enhancement (ADE) and COVID-19. Terminal α2,6-sialylation shifts IgG toward anti-inflammatory activity.'],
    ['FcεRI & FcαRI','Mast-cell/basophil FcεRI binds IgE at Kd ~0.1 nM; human myeloid FcαRI (CD89, absent in mice) toggles between inhibitory ITAMi (monomeric IgA) and activating ITAM (IgA immune complexes).'],
    ['Polymorphisms matter','FcγRIIA H131R (IgG2 binding in pneumococcal immunity) and FcγRIIIA V158F (NK ADCC efficacy of rituximab/trastuzumab) directly alter clinical outcomes.']];
   const c=cards(n,items,{y:24});
@@ -738,7 +738,7 @@ function scC6(n){
 }
 function scC7(n){
   const items=[['FcRn pH-dependent recycling','Endothelial and myeloid cells pinocytose IgG and albumin; at endosomal pH ~6.0, FcRn binds IgG Fc (His310/His435) and recycles it to pH 7.4 blood — giving IgG1/2/4 a ~21-day half-life (IgG3 ~7 days due to Arg435).'],
-   ['Placental transport & engineering','FcRn transports maternal IgG across syncytiotrophoblasts. Half-life-extended mAbs (YTE/LS mutations, e.g., nirsevimab for infant RSV) last ~3–6 months; FcRn blockers (efgartigimod, rozanolixizumab) rapidly deplete pathogenic autoantibodies in myasthenia gravis.'],
+   ['Placental transport & engineering','FcRn transports maternal IgG across syncytiotrophoblasts. Half-life-extended monoclonal antibodies (mAbs; YTE/LS mutations, e.g., nirsevimab for infant respiratory syncytial virus [RSV]) last ~3–6 months; FcRn blockers (efgartigimod, rozanolixizumab) rapidly deplete pathogenic autoantibodies in myasthenia gravis.'],
    ['TRIM21 — intracellular antibody immunity','Non-enveloped viruses (adenovirus, rotavirus, norovirus) enter the cytosol still coated with IgG/IgA/IgM. The cytosolic Fc receptor and E3 ubiquitin ligase TRIM21 binds Fc, targets the virion to the proteasome and triggers NF-κB/IRF3 antiviral signalling (James lab).'],
    ['Antibody-dependent enhancement (ADE)','Sub-neutralising, afucosylated anti-dengue IgG cross-links FcγRIIIA/IIA on myeloid cells, enhancing viral entry and cytokine storm — a key hurdle in dengue vaccine design.']];
   const c=cards(n,items,{y:24});
@@ -751,7 +751,7 @@ function scC8(n){
    ['Anti-carbohydrate bias','IgG2 (FcγRIIA-H131 dependent)','IgG3 (forms self-associating cooperative arrays)'],
    ['FcγR & FcαRI','FcγRIIA, FcγRIIIB (GPI-linked on neutrophils), FcαRI','FcγRIV (no IIA, no IIIB, no FcαRI)']];
   const t=wtable(n,['','Human','Mouse'],rows,n?[[10,12],[120,16],[240,16]]:[[24,22],[225,31],[440,28]],{y0:30,R:n?354:620});
-  const p=para(n?16:24,t.y+14,'Human and mouse IgG subclasses diverged independently after speciation: never equate mouse IgG1 with human IgG1. Moreover, human neutrophils use FcγRIIA/IIIB and FcαRI whereas mice rely on FcγRIII/IV, so therapeutic mAb effector testing requires humanised FcγR mice.',n?50:92,'note start f13',17,.8);
+  const p=para(n?16:24,t.y+14,'Human and mouse IgG subclasses diverged independently after speciation: never equate mouse IgG1 with human IgG1. Moreover, human neutrophils use FcγRIIA, glycosylphosphatidylinositol (GPI)-linked FcγRIIIB and FcαRI whereas mice rely on FcγRIII/IV, so therapeutic mAb effector testing requires humanised FcγR mice.',n?50:92,'note start f13',17,.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 function scC9(n){

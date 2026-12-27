@@ -7,7 +7,7 @@ const FATE=[
  {k:'Dark-zone re-entry',rows:[['Timer mechanism','Tfh help (CD40L + ICOSL–ICOS feedforward loop) induces c-Myc and mTORC1 in proportion to pMHC-II density (Victora/Nussenzweig)'],['Division count','c-Myc/mTORC1 and Cyclin D3 programme 1 to 6 consecutive dark-zone divisions without returning to the light zone (“inertial cycling”)'],['Selection','clones failing to capture antigen or win Tfh help die by apoptosis and are cleared by tingible-body macrophages']]}];
 let fateSel=0;
 function scG1(n){return introPlate(n,{q:'How do germinal centres balance rapid affinity maturation with keeping enough diversity to handle mutating pathogens?',
-  belief:'Live multiphoton imaging and Brainbow/Confetti fate-mapping transformed germinal-centre biology: class switching actually happens mostly before GC entry, Tfh help programmes a c-Myc/mTORC1 division timer, early GCs export broad memory B cells before late GCs export high-affinity plasma cells, and secreted antibody feeds back to mask immunodominant epitopes.',
+  belief:'Live multiphoton imaging and Brainbow/Confetti fate-mapping transformed germinal-centre (GC) biology: class switching actually happens mostly before GC entry, T follicular helper (Tfh) help programmes a c-Myc/mTORC1 division timer, early GCs export broad memory B cells before late GCs export high-affinity plasma cells, and secreted antibody feeds back to mask immunodominant epitopes.',
   items:['Pre-GC switching at the T–B border (Roco 2019)','DZ/LZ cycling and c-Myc/mTORC1 timers','AID, SHM and off-target translocations','Clonal bursts, permissive selection & antibody feedback','Early memory vs late LLPC temporal switch','Tfr cells, human FNA studies & milestones'],
   art:(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="52" fill="${CAT[6]}" stroke="${INK}"/>`+`<path d="M${cx-52} ${cy} a52 52 0 0 1 104 0 z" fill="${CAT[0]}" stroke="${INK}"/>`+T(cx,cy-18,'dark zone','note mid f12')+T(cx,cy+24,'light zone','note mid f12'),artH:130});}
 function scG2(n){
@@ -15,9 +15,9 @@ function scG2(n){
     :{b:{x:110,y:60,w:185,t:'B cell binds antigen;|CCR7 & EBI2 up',f:CAT[0]},t:{x:335,y:60,w:210,t:'T–B border: Tfh help &|pre-GC class switching!',f:CAT[1]},x:{x:225,y:170,w:185,t:'extrafollicular|plasmablasts',f:CAT[2]},g:{x:465,y:170,w:175,t:'germinal centre|(Bcl6⁺ S1PR2⁺)',f:CAT[3]}};
   const E=[['b','t','',{}],['t','x','',{}],['t','g','',{}]];
   let s=G('a-fade',0,flow(N,E));
-  const it=[['Textbook correction — CSR precedes the GC','Roco et al. (Immunity, 2019) proved that class-switch recombination (CSR) occurs overwhelmingly at the T–B border BEFORE germinal-centre entry, triggered by early AID and T-cell cytokines; once inside the GC, CSR drops sharply while somatic hypermutation (SHM) dominates.'],
-   ['Chemotactic confinement','B cells entering the GC switch on Bcl6 and S1PR2 (which confines them to the follicle centre against surrounding S1P gradients), while early extrafollicular plasmablasts supply rapid low-affinity IgM/IgG.'],
-   ['Linked recognition','The B cell endocytoses intact antigen via its BCR and presents peptides on MHC-II to a cognate Tfh cell — enabling non-protein antigens (like polysaccharides in conjugates) to recruit T-cell help.']];
+  const it=[['Textbook correction — CSR precedes the GC','Roco et al. (Immunity, 2019) proved that class-switch recombination (CSR) occurs overwhelmingly at the T–B border BEFORE germinal-centre entry, triggered by early activation-induced cytidine deaminase (AID) and T-cell cytokines; once inside the GC, CSR drops sharply while somatic hypermutation (SHM) dominates.'],
+   ['Chemotactic confinement','B cells entering the GC switch on Bcl6 and S1PR2 (which confines them to the follicle centre against surrounding sphingosine-1-phosphate [S1P] gradients), while early extrafollicular plasmablasts supply rapid low-affinity IgM/IgG.'],
+   ['Linked recognition','The B cell endocytoses intact antigen via its B-cell receptor (BCR) and presents peptides on major histocompatibility complex class II (MHC-II) to a cognate Tfh cell — enabling non-protein antigens (like polysaccharides in conjugates) to recruit T-cell help.']];
   const b=bullets(n?24:30,n?290:240,it,n?44:88,{d0:.6,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
@@ -27,15 +27,15 @@ function scG3(n){
   s+=G('a-fade',.3,T(cx,cy-R/2,'dark zone (CXCR4ʰⁱ)','lab mid f13')+T(cx,cy-R/2+18,'FOXO1, AID, 1–6 divisions','note mid f12')+T(cx,cy+R/2-6,'light zone (CXCR5⁺)','lab mid f13')+T(cx,cy+R/2+12,'FDC capture & Tfh help','note mid f12'));
   s+=G('a-fade',.6,arw(cx+R*0.55,cy-12,cx+R*0.55,cy+22,{w:1.6})+arw(cx-R*0.55,cy+22,cx-R*0.55,cy-12,{w:1.6})+T(cx+R*0.55+7,cy+16,'test','note start f12 halo')+T(cx-R*0.55-7,cy+16,'c-Myc','note end f12 halo'));
   const it=[['Dark zone (CXCR4 → CXCL12)','FOXO1 sustains the dark-zone programme: B cells divide every 6–12 h while AID mutates V(D)J exons.'],
-   ['Light zone (CXCR5 → CXCL13)','Centrocytes mechanically pull intact immune complexes off follicular dendritic cells (FDCs) using myosin IIA — a physical affinity test — then present pMHC-II to Tfh cells.'],
-   ['ICOSL–ICOS feedforward loop','Strong Tfh CD40L upregulates B-cell ICOSL, which binds Tfh ICOS to enlarge the T–B contact area and trigger c-Myc and mTORC1 (Liu et al., Nature 2015).']];
+   ['Light zone (CXCR5 → CXCL13)','Centrocytes mechanically pull intact immune complexes off follicular dendritic cells (FDCs) using myosin IIA — a physical affinity test — then present peptide–MHC-II (pMHC-II) to Tfh cells.'],
+   ['ICOSL–ICOS feedforward loop','Strong Tfh CD40L upregulates B-cell inducible T-cell costimulator ligand (ICOSL), which binds Tfh ICOS to enlarge the T–B contact area and trigger c-Myc and mTORC1 (Liu et al., Nature 2015).']];
   const b=bullets(n?24:300,n?cy+R+24:40,it,n?44:44,{d0:.9,gap:20});
   const h=n?b.y:Math.max(b.y,cy+R+20);
   return {vb:n?slim(h-4):wide(h),s:s+b.s};
 }
 function scG4(n){
   const items=[['Mechanism of AID','Activation-induced cytidine deaminase deaminates cytosine to uracil specifically in single-stranded DNA exposed during RNA Pol II pausing and R-loop formation at WRCY hotspots in Ig loci.'],
-   ['Error-prone repair = SHM','Replication over U gives C→T transitions; UNG base excision + Rev1 yields transversions; MSH2/MSH6 mismatch repair + Pol η mutates A:T pairs — yielding ~10⁻³ mutations/bp/division (~1 per V region).'],
+   ['Error-prone repair = SHM','Replication over U gives C→T transitions; uracil-DNA glycosylase (UNG) base excision + Rev1 yields transversions; MSH2/MSH6 mismatch repair + Pol η mutates A:T pairs — yielding ~10⁻³ mutations/bp/division (~1 per V region).'],
    ['Off-target hazard','AID also hits highly transcribed super-enhancer oncogenes (MYC, BCL6), causing the t(8;14) MYC–IGH translocation of Burkitt lymphoma and mutations in diffuse large B-cell lymphoma (DLBCL).'],
    ['Hyper-IgM type 2','Biallelic AICDA mutations abolish both CSR and SHM, leaving patients with elevated unmutated IgM and recurrent bacterial infections.']];
   const c=cards(n,items,{y:24});
@@ -65,7 +65,7 @@ function scG7(n){
 function scG8(n){
   const items=[['Human FNA revolution','Historically human GCs were studied only in resected tonsils; serial ultrasound-guided lymph-node FNA now tracks live human vaccine GCs longitudinally in healthy volunteers.'],
    ['GC duration','Protein-in-alum GCs in mice typically peak at 2 weeks and wane by 4–6 weeks; human mRNA-vaccine and mucosal Peyer’s patch GCs persist for many months.'],
-   ['Chronic mucosal GCs','Human gut and tonsils run continuous microbiota-driven GCs; SPF laboratory mice have far quieter baseline GCs.'],
+   ['Chronic mucosal GCs','Human gut and tonsils run continuous microbiota-driven GCs; specific-pathogen-free (SPF) laboratory mice have far quieter baseline GCs.'],
    ['IgG subclass mapping','Mouse GC outputs (IgG1, IgG2a/c, IgG2b, IgG3) do not map 1:1 onto human IgG1–4 and IgA1/2.']];
   const c=cards(n,items,{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};

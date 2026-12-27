@@ -695,7 +695,7 @@ function abY(cx,cy,k,o={}){
   return s;
 }
 function scR1(n){return introPlate(n,{q:'How do developing lymphocytes scan megabases of DNA to assemble functional receptors, and how do those receptors transduce force?',
-  belief:'V(D)J recombination is not random collision in solution: cohesin extrudes chromatin loops past tethered RAG complexes until convergent CTCF barriers stall scanning. Once expressed, intact cryo-EM BCR and TCR complexes decode antigen via kinetic proofreading and mechanosensing.',
+  belief:'V(D)J recombination is not random collision in solution: cohesin extrudes chromatin loops past tethered recombination-activating gene (RAG) complexes until convergent CTCF barriers stall scanning. Once expressed, intact cryo-electron microscopy (cryo-EM) B-cell receptor (BCR) and T-cell receptor (TCR) complexes decode antigen via kinetic proofreading and mechanosensing.',
   items:['Antibody & intact cryo-EM BCR/TCR complexes','Catch-bond mechanosensing & kinetic proofreading','Cohesin loop extrusion & RAG linear scanning','The 12/23 rule, ProtoRAG & Artemis hairpins','Real vs theoretical repertoire & germline VH bias','Allelic exclusion and primary milestones'],
   art:(cx,cy)=>abY(cx,cy+6,1.25),artH:150});}
 function scR2(n){
@@ -703,19 +703,19 @@ function scR2(n){
   let s=G('a-fade',0,abY(cx,cy,n?1.5:1.7,{lab:1}));
   const lx=n?20:330;
   if(!n){s+=G('a-fade',.4,T(cx,cy-100,'CDR1–3 loops form the paratope','note mid f12')+T(cx,cy+92,'Fc stem + N297 glycan: effector functions','note mid f12'));}
-  const it=[['Paratope architecture','Six hypervariable CDR loops (3 on VH, 3 on VL) form the binding surface. CDR1 and CDR2 are germline-encoded; CDR3 spans the V(D)J junction and carries the greatest diversity.'],
+  const it=[['Paratope architecture','Six hypervariable complementarity-determining region (CDR) loops (3 on heavy-chain variable [VH], 3 on light-chain variable [VL]) form the binding surface. CDR1 and CDR2 are germline-encoded; CDR3 spans the V(D)J junction and carries the greatest diversity.'],
    ['Intact BCR cryo-EM (2022)','Cryo-EM of full IgM and IgG BCRs (Ma; Dong; Su, Science 2022) revealed 1:1 asymmetric docking of the Igα/Igβ heterodimer onto one face of the transmembrane heavy-chain dimer via polar transmembrane contacts.'],
-   ['Fc stem & glycan','The CH2–CH3 Fc stem carries a conserved N297 glycan that tunes FcγR and C1q binding; the hinge controls Fab reach and complement hexamerisation.']];
+   ['Fc stem & glycan','The CH2–CH3 crystallisable (Fc) stem carries a conserved N297 glycan that tunes FcγR and C1q binding; the hinge controls antigen-binding (Fab) reach and complement hexamerisation.']];
   const b=bullets(lx,n?260:40,it,n?44:40,{d0:.6,gap:20});
   const h=n?b.y:Math.max(b.y,cy+110);
   return {vb:n?slim(h-4):wide(h),s:s+b.s};
 }
 function scR3(n){
-  const rows=[['Stoichiometry','mIg + 1 Igα/Igβ heterodimer (asymmetric; Science 2022)','αβ + CD3δε + CD3γε + ζζ octamer (Nature 2019)'],
-   ['Signalling motifs','2 ITAMs (Igα/Igβ) → Syk kinase','10 ITAMs (CD3/ζ) → Lck & ZAP-70'],
-   ['Biophysics','multivalent cross-linking + mechanical antigen pulling off FDCs','kinetic proofreading + catch bonds (~10 pN force prolongs agonist lifetime)'],
-   ['Ligand','intact proteins, glycans, lipids, small molecules','αβ: pMHC; γδ: butyrophilins (BTN3A1/2A1), CD1, EPCR, stress ligands'],
-   ['Post-activation','CSR (pre-GC) and SHM (GC)','fixed sequence; affinity never matures']];
+  const rows=[['Stoichiometry','membrane immunoglobulin (mIg) + 1 Igα/Igβ heterodimer (asymmetric; Science 2022)','αβ + CD3δε + CD3γε + ζζ octamer (Nature 2019)'],
+   ['Signalling motifs','2 immunoreceptor tyrosine-based activation motifs (ITAMs; Igα/Igβ) → Syk kinase','10 ITAMs (CD3/ζ) → Lck & ZAP-70'],
+   ['Biophysics','multivalent cross-linking + mechanical antigen pulling off follicular dendritic cells (FDCs)','kinetic proofreading + catch bonds (~10 pN force prolongs agonist lifetime)'],
+   ['Ligand','intact proteins, glycans, lipids, small molecules','αβ: peptide–MHC (pMHC); γδ: butyrophilins (BTN3A1/2A1), CD1, EPCR, stress ligands'],
+   ['Post-activation','class-switch recombination (CSR; pre-germinal centre [GC]) and somatic hypermutation (SHM; GC)','fixed sequence; affinity never matures']];
   const t=wtable(n,['','B-cell receptor','T-cell receptor'],rows,n?[[10,12],[110,16],[240,16]]:[[24,18],[195,31],[420,29]],{y0:30,R:n?354:620});
   const p=para(n?16:24,t.y+14,'TCRs distinguish a single foreign peptide among 10⁴ self peptides via kinetic proofreading (requiring a minimum dwell time for sequential ITAM phosphorylation) and mechanical catch bonds, where ~10 pN pulling force stabilises agonist pMHC contacts whereas antagonists slip apart.',n?50:92,'note start f13',17,.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
@@ -730,7 +730,7 @@ function scR4(n){
   seg.forEach(([lab,f,k],j)=>{for(let i=0;i<k;i++){s+=G('a-pop',(.7+j*.15).toFixed(2),box(x,y-9,n?10:12,18,f,2));x+=n?13:15;}
     s+=G('a-fade',(.8+j*.15).toFixed(2),T(x-(n?13:15)*k/2-2,y+26,lab,'mono mid f12'));x+=n?12:22;});
   s+=G('a-fade',1.4,T(x1,y-16,'human IGH locus (~1.2 Mb), not to scale','note end f12'));
-  const p=para(n?16:24,y+50,'Long-read sequencing revealed huge human IGH structural polymorphism: individuals differ by dozens of deleted, duplicated or inverted V alleles, directly shaping who can make potent germline-encoded neutralising antibodies (e.g., IGHV1-69*01 for influenza stem).',n?50:92,'note start f13',17,1.6);
+  const p=para(n?16:24,y+50,'Long-read sequencing revealed huge human immunoglobulin heavy-chain (IGH) structural polymorphism: individuals differ by dozens of deleted, duplicated or inverted V alleles, directly shaping who can make potent germline-encoded neutralising antibodies (e.g., IGHV1-69*01 for influenza stem).',n?50:92,'note start f13',17,1.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+bOrEmpty(p)};
 }
 function bOrEmpty(p){return p.s;}
@@ -754,8 +754,8 @@ function scR5(n){
     s+=G('a-fade',d,lab+R.s+(lost[i]?T(R.x+(n?14:20),y+5,lost[i],'note start f12'):''));
     if(i<3)s+=G('a-fade',d,arw(x0+(n?150:180),y+16,x0+(n?150:180),y+dy-(n?36:18),{w:1.2}));});
   const yb=y0+3*dy+(n?40:44);
-  const it=[['Cohesin loop extrusion (Alt lab, 2019–20)','RAG1/2 binds a J segment in the recombination centre; cohesin reels upstream chromatin linearly past RAG until convergent CTCF sites (CBEs) stall extrusion, presenting deletional-orientation D and V segments.'],
-   ['Hairpins and Artemis','RAG nicks one strand and catalyses transesterification to form sealed coding hairpins. DNA-PKcs + Artemis nick the hairpins off-centre (generating P nucleotides) before Ku70/80–XRCC4–Ligase IV (NHEJ) joins them.'],
+  const it=[['Cohesin loop extrusion (Alt lab, 2019–20)','RAG1/2 binds a J segment in the recombination centre; cohesin reels upstream chromatin linearly past RAG until convergent CTCF-binding elements (CBEs) stall extrusion, presenting deletional-orientation D and V segments.'],
+   ['Hairpins and Artemis','RAG nicks one strand and catalyses transesterification to form sealed coding hairpins. DNA-PKcs + Artemis nick the hairpins off-centre (generating P nucleotides) before Ku70/80–XRCC4–Ligase IV non-homologous end joining (NHEJ) joins them.'],
    ['WAPL downregulation','Pro-B cells downregulate the cohesin-unloader WAPL so cohesin extrudes across the entire megabase VH locus, giving distal VH segments access to the DJ junction.']];
   const b=bullets(n?24:30,yb,it,n?44:88,{d0:2,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
@@ -774,15 +774,15 @@ function scR6(n){
   s+=G('a-pop',.6,rss(23)+seg('J',CAT[2]));
   s+=G('a-fade',.8,`<rect x="${x0+(n?4:20)}" y="${y+24}" width="22" height="10" fill="${CAT[4]}" stroke="${INK}"/>`+T(x0+(n?32:48),y+33,'12-bp (~1 helix turn)',"note start f12")
     +`<rect x="${x0+(n?165:210)}" y="${y+24}" width="38" height="10" fill="${CAT[5]}" stroke="${INK}"/>`+T(x0+(n?208:254),y+33,'23-bp (~2 turns)',"note start f12"));
-  s+=G('a-fade',.9,T(x0+(n?4:20),y+54,'recombination signal sequences: heptamer (CACAGTG) – spacer – nonamer','note start f12'));
-  const it=[['12/23 rule + beyond-12/23','RAG synapsis requires one 12-RSS and one 23-RSS, preventing direct V–J joining on IGH. On TCRβ, Vβ–Jβ is further blocked by RSS sequence affinity (“beyond-12/23” restriction).'],
+  s+=G('a-fade',.9,T(x0+(n?4:20),y+54,n?'RSS: heptamer (CACAGTG) – spacer – nonamer':'recombination signal sequences (RSS): heptamer (CACAGTG) – spacer – nonamer','note start f12'));
+  const it=[['12/23 rule + beyond-12/23','RAG synapsis requires one 12-bp and one 23-bp recombination signal sequence (RSS), preventing direct V–J joining on IGH. On TCRβ, Vβ–Jβ is further blocked by RSS sequence affinity (“beyond-12/23” restriction).'],
    ['ProtoRAG transposon origin','RAG1/2 evolved from a domesticated cut-and-paste DNA transposon ~500 million years ago; a living ancestor (ProtoRAG) survives in amphioxus (Huang et al., 2016).'],
    ['Off-target hazard','Cryptic RSS sites outside Ig/TCR loci cause RAG-mediated translocations and deletions in acute lymphoblastic leukaemia (ALL).']];
   const b=bullets(n?24:30,y+80,it,n?44:88,{d0:.8,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 const DIV=[
- {h:'Combinatorial & germline bias',rows:[['Raw arithmetic','~40 V × 23 D × 6 J ≈ 5,500 heavy × ~320 light ≈ 1.8 million pairs'],['Reality (not uniform)','V-gene usage is strongly biased by RSS strength, CTCF loops and haplotype copy number'],['Germline-encoded recognition','certain V genes carry built-in motifs for conserved pathogen structures (e.g., IGHV1-69 for flu HA stem; IGHV3-53/3-66 for SARS-CoV-2 RBD; canonical anti-glycan V genes)']]},
+ {h:'Combinatorial & germline bias',rows:[['Raw arithmetic','~40 V × 23 D × 6 J ≈ 5,500 heavy × ~320 light ≈ 1.8 million pairs'],['Reality (not uniform)','V-gene usage is strongly biased by RSS strength, CTCF loops and haplotype copy number'],['Germline-encoded recognition','certain V genes carry built-in motifs for conserved pathogen structures (e.g., IGHV1-69 for flu haemagglutinin [HA] stem; IGHV3-53/3-66 for SARS-CoV-2 receptor-binding domain [RBD]; canonical anti-glycan V genes)']]},
  {h:'Junctional diversity (CDR3)',rows:[['Trimming & P-nucleotides','exonuclease nibbling + asymmetric Artemis hairpin opening create short palindromic P-nucleotides'],['N-nucleotides (TdT)','template-independent addition by terminal deoxynucleotidyl transferase; expressed in pro-B (heavy chain) and downregulated in pre-B (light chain), but active for both TCRα and TCRβ'],['Impact','CDR3 sits at the centre of the binding site and contributes >99.9% of theoretical sequence diversity']]},
  {h:'Real vs theoretical repertoire',rows:[['Theoretical space','often quoted at >10¹⁵ possible BCRs or TCRs'],['Actual human repertoire','a human body holds ~10¹¹–10¹² lymphocytes total, with ~10⁸–10¹⁰ unique naive clonotypes at any time'],['Public clonotypes','near-zero-N-addition rearrangements (often fetal or convergent) recur in many unrelated individuals and dominate early responses to common pathogens']]}];
 function scR7(n){const c=DIV[divSel];return explorer(n,{h:c.h,sub:'receptor repertoire diversity',rows:c.rows,note:'Deep AIRR-seq (adaptive immune receptor repertoire sequencing) shows that real repertoires are vastly smaller and more structured than textbook combinatorics suggest.'},{y:32});}

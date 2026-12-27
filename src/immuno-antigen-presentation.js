@@ -11,17 +11,17 @@ function mhcIcon(cx,cy,k,f,lab,two,sub){
    +(lab?T(cx,FX(cy+38*k),lab,'note mid f12'):'')+(sub?T(cx,FX(cy+38*k+20),sub,'mono mid f11'):'');
 }
 function scP1(n){return introPlate(n,{q:'How do cells sample their internal proteome, rupture phagosomes to cross-present, and display bacterial metabolites?',
-  belief:'Antigen presentation is not a passive conveyor belt. Dedicated molecular editors (tapasin, TAPBPR, HLA-DM/DO) sculpt the immunopeptidome, cDC1s actively rupture phagosomes via DNGR-1 and NOX2, and non-classical MR1 and CD1 molecules expose microbial metabolites and lipids.',
+  belief:'Antigen presentation is not a passive conveyor belt. Dedicated molecular editors (tapasin, TAPBPR, human leukocyte antigen [HLA]-DM/DO) sculpt the immunopeptidome, conventional type 1 dendritic cells (cDC1s) actively rupture phagosomes via DNGR-1 and NADPH oxidase 2 (NOX2), and non-classical MR1 and CD1 molecules expose microbial metabolites and lipids.',
   items:['MHC class I and class II architecture','Class I PLC cryo-EM, TAPBPR, DRiPs & splicing','Class II HLA-DM/DO editing & autophagy','Cross-presentation: DNGR-1/NOX2 rupture & cross-dressing','CD1a–d lipids and MR1 (5-OP-RU & cancer MR1T)','HLA polymorphism, restriction and species'],
   art:(cx,cy)=>mhcIcon(cx-60,cy+10,1.4,CAT[0],'class I',0,'α + β₂m')+mhcIcon(cx+60,cy+10,1.4,CAT[1],'class II',1,'α + β'),artH:170});}
 function scP2(n){
-  const rows=[['Distribution','almost all nucleated cells (downregulated by many viruses/tumours → NK missing-self)','professional APCs, thymic epithelium, and IFN-γ-induced epithelia/endothelia'],
-   ['Chains & groove','polymorphic α + invariant β2m; closed ends (8–10 aa; bulged up to 14 aa)','α + β; open ends (13–25+ aa; flanking residues affect TCR binding)'],
-   ['Peptide editors','tapasin (in PLC) + TAPBPR (PLC-independent)','HLA-DM (catalyses exchange) modulated by HLA-DO'],
-   ['Antigen source','cytosolic proteins, DRiPs and cross-presented cargo','endocytosed proteins + cytosolic/nuclear proteins via autophagy'],
-   ['Coreceptor & output','CD8 (α3 domain) → cytolysis & IFN-γ','CD4 (β2 domain) → Tfh, macrophage & CD8 licensing']];
+  const rows=[['Distribution','almost all nucleated cells (downregulated by many viruses/tumours → natural killer [NK] missing-self)','professional antigen-presenting cells (APCs), thymic epithelium, and interferon-γ (IFN-γ)-induced epithelia/endothelia'],
+   ['Chains & groove','polymorphic α + invariant β₂-microglobulin (β2m); closed ends (8–10 amino acids; bulged up to 14)','α + β; open ends (13–25+ amino acids; flanking residues affect T-cell receptor [TCR] binding)'],
+   ['Peptide editors','tapasin (in peptide-loading complex [PLC]) + TAPBPR (PLC-independent)','HLA-DM (catalyses exchange) modulated by HLA-DO'],
+   ['Antigen source','cytosolic proteins, defective ribosomal products (DRiPs) and cross-presented cargo','endocytosed proteins + cytosolic/nuclear proteins via autophagy'],
+   ['Coreceptor & output','CD8 (α3 domain) → cytolysis & IFN-γ','CD4 (β2 domain) → T follicular helper (Tfh), macrophage & CD8 licensing']];
   const t=wtable(n,['','MHC class I','MHC class II'],rows,n?[[10,11],[100,17],[236,18]]:[[24,18],[180,30],[410,32]],{y0:30,R:n?354:620});
-  const p=para(n?16:24,t.y+14,'Both pathways rely on active peptide editors that widen the groove and strip weak binders so only kinetically stable peptide–MHC complexes reach the plasma membrane.',n?50:92,'note start f13',17,.8);
+  const p=para(n?16:24,t.y+14,'Both major histocompatibility complex (MHC) pathways rely on active peptide editors that widen the groove and strip weak binders so only kinetically stable peptide–MHC (pMHC) complexes reach the plasma membrane.',n?50:92,'note start f13',17,.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
 function scP3(n){
@@ -30,8 +30,8 @@ function scP3(n){
   const E=[['c','p','',{}],['p','t','',{}],['t','l','',{}],['l','s','',{}]];
   let s=G('a-fade',0,flow(N,E));
   const it=[['DRiPs & proteasome splicing','A major fraction of MHC-I peptides comes within minutes from Defective Ribosomal Products (DRiPs; Yewdell), not old proteins. Proteasomes can also transpeptidate two non-contiguous fragments into spliced epitopes.'],
-   ['PLC cryo-EM & TAPBPR','Cryo-EM of the native peptide-loading complex (Blees et al., Nature 2017) showed two symmetrical editing modules (tapasin–ERp57–calreticulin) flanking TAP1/2. A second editor, TAPBPR, performs quality control outside the PLC in the ER and cis-Golgi.'],
-   ['ERAP1/2 molecular ruler','Human ERAP1 (and heterodimeric ERAP2, absent in mice) trims N-terminally extended precursors down to 8–9 residues; ERAP1 polymorphisms are major risk factors for ankylosing spondylitis.']];
+   ['PLC cryo-EM & TAPBPR','Cryo-electron microscopy (cryo-EM) of the native peptide-loading complex (Blees et al., Nature 2017) showed two symmetrical editing modules (tapasin–ERp57–calreticulin) flanking transporter associated with antigen processing (TAP1/2). A second editor, TAPBPR, performs quality control outside the PLC in the ER and cis-Golgi.'],
+   ['ERAP1/2 molecular ruler','Human endoplasmic reticulum aminopeptidase 1 (ERAP1, and heterodimeric ERAP2, absent in mice) trims N-terminally extended precursors down to 8–9 residues; ERAP1 polymorphisms are major risk factors for ankylosing spondylitis.']];
   const b=bullets(n?24:30,n?400:240,it,n?44:88,{d0:.6,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
@@ -40,15 +40,15 @@ function scP4(n){
     :{e:{x:100,y:60,w:175,t:'MHC-II in ER: groove|plugged by Ii (CD74)',f:CAT[1]},m:{x:305,y:60,w:175,t:'MIIC: cathepsins|cut Ii to CLIP',f:CAT[3]},d:{x:505,y:60,w:175,t:'HLA-DM (tuned by DO)|swaps CLIP',f:CAT[4]},u:{x:505,y:170,w:200,t:'endocytosed + autophagic|peptides load',f:CAT[2]},s:{x:245,y:170,w:210,t:'surface (stabilised when|MARCH1 turns off)',f:CAT[0]}};
   const E=[['e','m','',{}],['m','d','',{}],['d','u','',{}],['u','s','',{}]];
   let s=G('a-fade',0,flow(N,E));
-  const it=[['HLA-DM & HLA-DO','HLA-DM wedges open the P1 pocket of MHC-II to eject CLIP and weak peptides, selecting kinetically stable binders. B cells and thymic DCs also express HLA-DO, a competitive inhibitor of HLA-DM that broadens the displayed self/BCR-captured repertoire.'],
+  const it=[['HLA-DM & HLA-DO','In the MHC class II compartment (MIIC), cathepsins trim the invariant chain (Ii) down to class II-associated invariant-chain peptide (CLIP). HLA-DM then wedges open the P1 pocket of MHC-II to eject CLIP and weak peptides, selecting kinetically stable binders. B cells and thymic dendritic cells (DCs) also express HLA-DO, a competitive inhibitor of HLA-DM that broadens the displayed self/B-cell receptor (BCR)-captured repertoire.'],
    ['Autophagy feeds MHC-II','Up to ~20–30% of MHC-II peptides derive from cytosolic and nuclear proteins delivered into MIIC endosomes via macroautophagy and chaperone-mediated autophagy — letting CD4 T cells detect intracellular viruses.'],
-   ['MARCH1 ubiquitin switch','Immature DCs constantly internalise and degrade surface MHC-II via the E3 ligase MARCH1; PRR maturation switches MARCH1 off, locking pathogen peptides at the surface.']];
+   ['MARCH1 ubiquitin switch','Immature DCs constantly internalise and degrade surface MHC-II via the E3 ligase MARCH1; pattern-recognition receptor (PRR) maturation switches MARCH1 off, locking pathogen peptides at the surface.']];
   const b=bullets(n?24:30,n?400:240,it,n?44:88,{d0:.6,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 function scP5(n){
   const items=[['DNGR-1 & phagosomal rupture (2021)','cDC1 express DNGR-1 (CLEC9A), which binds exposed F-actin on necrotic cell corpses and triggers SYK → NADPH oxidase (NOX2) lipid peroxidation, actively rupturing phagosomal membranes to spill cargo into the cytosol (Canton et al., Nature 2021).'],
-   ['Cytosolic vs vacuolar routes','In the dominant cytosolic route, exported proteins enter the proteasome and TAP (recruited to phagosomes via ER SNARE SEC22B). In the vacuolar route, cathepsin S and IRAP trim peptides directly inside endosomes without TAP.'],
+   ['Cytosolic vs vacuolar routes','In the dominant cytosolic route, exported proteins enter the proteasome and TAP (recruited to phagosomes via ER SNARE SEC22B). In the vacuolar route, cathepsin S and insulin-regulated aminopeptidase (IRAP) trim peptides directly inside endosomes without TAP.'],
    ['Cross-dressing','Dendritic cells can also acquire intact, pre-loaded peptide–MHC-I complexes directly from infected or dead cells via trogocytosis or extracellular vesicles — bypassing intracellular processing altogether.'],
    ['CD40 licensing & tumours','Effective CD8 cross-priming requires cDC1 licensing by CD4 T cells (CD40L–CD40) and type I IFN; tumour evasion often targets cDC1 recruitment (Wnt/β-catenin blocking CCL4).']];
   const c=cards(n,items,{y:24});
@@ -57,8 +57,8 @@ function scP5(n){
 const PRES=[
  {h:'MHC class I',rows:[['Holds','8–10 aa peptides (occasionally bulged 11–14 aa)'],['Editors','tapasin (PLC), TAPBPR, ERAP1/2'],['Read by','CD8 T cells + NK KIR/Ly49 receptors (missing-self)'],['Note','extreme HLA-A/B/C polymorphism']]},
  {h:'MHC class II',rows:[['Holds','13–25+ aa peptides (open groove; flanking residues contact TCR)'],['Editors','HLA-DM modulated by HLA-DO'],['Source','endocytosed cargo + autophagy of cytosolic/nuclear proteins'],['Read by','CD4 T cells']]},
- {h:'CD1 (a, b, c, d)',rows:[['Holds','hydrophobic lipids & glycolipids in deep A′/C′/F′ pockets'],['Human breadth','CD1a (skin Langerhans cells; headless lipids), CD1b (mycobacterial mycolic acids, GMM), CD1c, CD1d (α-GalCer / iNKT)'],['Mouse limit','mice possess only CD1d — human group 1 CD1 (a/b/c) biology is invisible in standard mice'],['Polymorphism','essentially non-polymorphic across humans']]},
- {h:'MR1 (MAIT & MR1T)',rows:[['Canonical ligands','unstable adducts 5-OP-RU and 5-OE-RU formed non-enzymatically from microbial riboflavin precursor 5-A-RU + host/microbial methylglyoxal or glyoxal (Corbett et al., Nature 2014)'],['Read by','MAIT cells (1–10% of human blood T cells; up to 40% of liver T cells); also respond to tissue repair cues'],['Frontier — MR1T','non-MAIT MR1-restricted T cells recognise altered cancer-cell metabolites (including nucleobase adducts) across diverse tumour types independently of HLA (Crowther et al., Nat Immunol 2020)'],['Polymorphism','monomorphic — attractive for universal off-the-shelf T-cell therapies']]}];
+ {h:'CD1 (a, b, c, d)',rows:[['Holds','hydrophobic lipids & glycolipids in deep A′/C′/F′ pockets'],['Human breadth','CD1a (skin Langerhans cells; headless lipids), CD1b (mycobacterial mycolic acids, GMM), CD1c, CD1d (α-GalCer / invariant natural killer T [iNKT])'],['Mouse limit','mice possess only CD1d — human group 1 CD1 (a/b/c) biology is invisible in standard mice'],['Polymorphism','essentially non-polymorphic across humans']]},
+ {h:'MR1 (MAIT & MR1T)',rows:[['Canonical ligands','unstable adducts 5-OP-RU and 5-OE-RU formed non-enzymatically from microbial riboflavin precursor 5-A-RU + host/microbial methylglyoxal or glyoxal (Corbett et al., Nature 2014)'],['Read by','mucosal-associated invariant T (MAIT) cells (1–10% of human blood T cells; up to 40% of liver T cells); also respond to tissue repair cues'],['Frontier — MR1T','non-MAIT MR1-restricted T (MR1T) cells recognise altered cancer-cell metabolites (including nucleobase adducts) across diverse tumour types independently of HLA (Crowther et al., Nat Immunol 2020)'],['Polymorphism','monomorphic — attractive for universal off-the-shelf T-cell therapies']]}];
 function scP6(n){const c=PRES[presSel];return explorer(n,{h:c.h,sub:'antigen-presenting molecule',rows:c.rows,note:'Classical MHC molecules are hyperpolymorphic; non-classical CD1 and MR1 are virtually monomorphic, enabling donor-unrestricted T-cell responses.'},{y:32});}
 function scP7(n){
   const W=n?360:640, cy=n?70:80;
@@ -73,7 +73,7 @@ function scP7(n){
   s+=G('a-fade',.9,T(x0+(n?78:110),cy-24,'class II','note start f12')+T(x0+(n?78:110)+3*(gw+(n?2:4)),cy-24,'class I','note start f12'));
   const it=[['Balancing selection','Over 35,000 HLA alleles are catalogued (IPD-IMGT/HLA), maintained by pathogen-driven balancing selection and heterozygote advantage: wider peptide breadth slows viral escape (e.g., HIV-1).'],
    ['Immunodominance & anchor motifs','Polymorphisms cluster in peptide-binding pockets (A–F), dictating allele-specific anchor residues and causing stark HLA associations with disease (HLA-B*27 in ankylosing spondylitis; HLA-B*57 in HIV elite control; HLA-DQ2/8 in coeliac disease).'],
-   ['Non-classical MHC-Ib','HLA-E presents leader peptides of classical HLA-A/B/C to inhibitory NK NKG2A receptors — and can also present pathogen peptides (CMV, M. tuberculosis) to HLA-E-restricted CD8 T cells.']];
+   ['Non-classical MHC-Ib','HLA-E presents leader peptides of classical HLA-A/B/C to inhibitory NK NKG2A receptors — and can also present pathogen peptides (cytomegalovirus [CMV], M. tuberculosis) to HLA-E-restricted CD8 T cells.']];
   const b=bullets(n?24:30,cy+100,it,n?44:88,{d0:1,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
@@ -84,14 +84,14 @@ function scP8(n){
   tg.forEach(([lab,ok],i)=>{const x=n?196:420, y=y0+i*(n?56:56);
     s+=G('a-fade',(.4+i*.3).toFixed(1),arw(cx+40,y0+60,x-36,y+4,{w:1.2})+blob(x,y+4,28,20,CAT[2])+T(x+(n?36:40),y+8,lab,'note start f12')+mark(x,y+4,ok,10));});
   s+=G('a-fade',1.4,T(n?196:420,y0+(n?168:168),'✓ target killed   ✗ not killed','note mid f12'));
-  const p=para(n?16:24,y0+(n?196:198),'Zinkernagel and Doherty (1974; Nobel 1996) showed LCMV-specific killer T cells lyse infected targets only when self MHC matches. Townsend (1985–86) proved T cells see short viral peptides, and Bjorkman and Wiley (1987) solved HLA-A2 showing the peptide nestled in the groove — still occupied by mysterious extra electron density in the first crystal.',n?50:92,'note start f13',17,1.4);
+  const p=para(n?16:24,y0+(n?196:198),'Zinkernagel and Doherty (1974; Nobel 1996) showed lymphocytic choriomeningitis virus (LCMV)-specific killer T cells lyse infected targets only when self MHC matches. Townsend (1985–86) proved T cells see short viral peptides, and Bjorkman and Wiley (1987) solved HLA-A2 showing the peptide nestled in the groove — still occupied by mysterious extra electron density in the first crystal.',n?50:92,'note start f13',17,1.4);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 function scP9(n){
   const items=[['HLA vs H-2 & ERAP2','Human HLA (chr 6: A/B/C, DP/DQ/DR) vs mouse H-2 (chr 17: K/D/L, I-A/I-E; C57BL/6 lacks I-E and L). Mice also lack ERAP2, altering N-terminal peptide trimming.'],
    ['Inbred vs outbred','Inbred mouse strains carry one homozygous haplotype (H-2ᵇ in C57BL/6, H-2ᵈ in BALB/c), masking the HLA heterozygosity and linkage disequilibrium that shape human vaccine and checkpoint responses.'],
    ['CD1 group 1 absence','Humans express CD1a, b, c and d; mice have only CD1d, so human T-cell responses to mycobacterial mycolic acids and skin lipids require humanised CD1 transgenic mice.'],
-   ['MAIT abundance','MAIT cells are 1–10% of human blood T cells (up to 40% in liver) but <0.1% in SPF lab mice; mouse studies often require CAST/EiJ strains or microbial priming to match human MAIT numbers.']];
+   ['MAIT abundance','MAIT cells are 1–10% of human blood T cells (up to 40% in liver) but <0.1% in specific-pathogen-free (SPF) lab mice; mouse studies often require CAST/EiJ strains or microbial priming to match human MAIT numbers.']];
   const c=cards(n,items,{y:24});
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
