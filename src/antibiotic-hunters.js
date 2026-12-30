@@ -61,7 +61,7 @@ function scAH2(n){
     ['b','c','screen in rabbits',{side:1,blue:1}]
   ]:[
     ['a','b','modify',{side:-1}],
-    ['b','c','Hata’s rabbit assay',{bend:24,side:1,blue:1}]
+    ['b','c','Hata’s rabbit assay',{bend:28,off:18,side:1,blue:1}]
   ];
   s+=G('a-fade',.5,flow(N,E));
 

@@ -699,9 +699,9 @@ function scB1(n){return introPlate(n,{q:'Bacteria double in 20 minutes. How do s
 function scB2(n){
   let s='';
   if(n){
-    const N={cl:{x:180,y:34,w:256,t:'Classical: C1q on IgG hexamer|/ IgM → C4b2a',f:CAT[0]},
-      le:{x:180,y:98,w:256,t:'Lectin: MBL / ficolins +|MASP-2 → C4b2a',f:CAT[3]},
-      al:{x:180,y:162,w:256,t:'Alternative: C3(H₂O) tick-over|+ Factor B, D, properdin → C3bBb',f:CAT[2]},
+    const N={cl:{x:180,y:34,w:278,t:'Classical: C1q on IgG hexamer|/ IgM → C4b2a',f:CAT[0]},
+      le:{x:180,y:98,w:278,t:'Lectin: MBL / ficolins +|MASP-2 → C4b2a',f:CAT[3]},
+      al:{x:180,y:162,w:278,t:'Alternative: C3(H₂O) tick-over|+ Factor B, D, properdin → C3bBb',f:CAT[2]},
       c3:{x:180,y:236,w:256,t:'C3 cleavage: C3b opsonin|amplifies loop (>10⁶ tags)',f:CAT[1]},
       ef:{x:180,y:308,w:256,t:'C5a neutrophil alarm +|C5b–9 MAC pore',f:CAT[4]}};
     s+=G('a-fade',.1,flow(N,[['cl','le','',{}],['le','al','',{}],['al','c3','converge',{blue:1}],['c3','ef','C5 convertase',{blue:1}]]));

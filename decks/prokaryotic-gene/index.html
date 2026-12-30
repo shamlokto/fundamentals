@@ -253,7 +253,7 @@ function scPromoter(n){
   const cx=(P.b35[0]+P.p1)/2+(n?6:10), cy=y-(n?52:60);
   s+=G('a-drop',1.6,rnap(cx,cy,P.sc*1.8,false)+`<ellipse cx="${(P.b35[0]+P.b35[1])/2}" cy="${y-24}" rx="${P.bw/2+4}" ry="12" fill="${SIG}" stroke="${INK}" class="tint"/>`+`<ellipse cx="${(P.b10[0]+P.b10[1])/2}" cy="${y-24}" rx="${P.bw/2+4}" ry="12" fill="${SIG}" stroke="${INK}" class="tint"/>`
     +ln((P.b35[0]+P.b35[1])/2+P.bw/2,y-24,(P.b10[0]+P.b10[1])/2-P.bw/2,y-24,SIG,5)
-    +T(cx,cy+2,'RNA polymerase','lab mid'+(n?' f13':'')))+G('a-fade',2.1,n?T(P.x1,18,'σ⁷⁰ (gold): reg. 4.2 (−35), 2.4 (−10)','note start f12'):T(cx+80,cy+4,'σ⁷⁰ (gold) reads −35 and −10','note start'));
+    +T(cx,cy+2,'RNA polymerase','lab mid'+(n?' f13':'')))+G('a-fade',2.1,n?T(P.x1,18,'σ⁷⁰ (gold): reg. 4.2 (−35), 2.4 (−10)','note start f12'):T(cx+86,cy-18,'σ⁷⁰ (gold) reads −35 and −10','note start f12'));
   const bx1=P.b10[0]+P.bw*.4, bx2=P.p1+8, by=y+(n?112:120);
   s+=G('a-fade',2.6,T(P.x1+4,by-28,n?'Open complex:':'Then the DNA melts at −10 into an open complex:','note start'));
   s+=G('a-fade',2.9,`<path d="M${P.x1} ${by} H${bx1} q${(bx2-bx1)/2} -22 ${bx2-bx1} 0 H${P.x2}" stroke="${INK}" stroke-width="2" fill="none"/><path d="M${P.x1} ${by+9} H${bx1} q${(bx2-bx1)/2} 26 ${bx2-bx1} 0 H${P.x2}" stroke="${INK}" stroke-width="2" fill="none"/>`

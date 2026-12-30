@@ -694,7 +694,7 @@ function scH3(n){
     +`<path d="M${kx+(n?150:200)} ${ky-1} h18" stroke="${NEW}" stroke-width="3"/>`+T(kx+(n?174:224),ky+3,'new DNA','note start f12'));
   let y=ky+(n?24:26);
   const steps=[['Relaxosome nicks oriT','A relaxase (e.g. TraI in plasmid F) with accessory proteins cuts one strand at the nic site via a catalytic tyrosine and remains covalently linked to the 5′ end of the T-strand.'],
-   ['T4CP and T4SS pump the nucleoprotein','The type IV coupling protein (e.g. TraD) docks the relaxosome to the T4SS. In F-like plasmids, pilus retraction pulls cells together and donor TraN variants lock onto specific recipient porins (OmpA, OmpK36, OmpW or OmpF) for mating-pair stabilisation.'],
+   ['T4CP and T4SS pump the T-strand','The type IV coupling protein (e.g. TraD) docks the relaxosome to the T4SS. In F-like plasmids, pilus retraction pulls cells together and donor TraN variants lock onto specific recipient porins (OmpA, OmpK36, OmpW or OmpF) for mating-pair stabilisation.'],
    ['Leading-region zygotic induction','The first ssDNA entering the recipient carries anti-defence islands (ardA anti-restriction, psiB anti-SOS, ssb, anti-CRISPRs) driven by hairpin ssDNA promoters (Frpo/ssi) before the complementary strand is synthesised.'],
    ['Both cells finish with a duplex copy','Rolling-circle replication restores the donor plasmid while the recipient converts the incoming T-strand to dsDNA and circularises it via the relaxase, turning the recipient into a new donor.']];
   if(n){steps.forEach((st,i)=>{const b=boxItem(16,y,332,st[0],st[1],{num:i+1,cw:6.1});s+=G('a-fade',(1.6+i*.3).toFixed(1),b.s);y+=b.h+9;});}

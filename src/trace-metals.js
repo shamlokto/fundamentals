@@ -72,7 +72,7 @@ function scM3(n){
   let s='';
   const N=n?{
     an:{x:92,y:42,w:152,t:'Anaerobic Earth|soluble Fe²⁺',f:PAL.blue},
-    ox:{x:268,y:42,w:152,t:'+ O₂ → Fe(OH)₃|free Fe³⁺ ≈ 10⁻¹⁸ M',f:PAL.gold}
+    ox:{x:268,y:42,w:166,t:'+ O₂ → Fe(OH)₃|free Fe³⁺ ≈ 10⁻¹⁸ M',f:PAL.gold}
   }:{
     an:{x:164,y:46,w:224,t:'Anaerobic early oceans',sub:'abundant soluble Fe²⁺',f:PAL.blue},
     ox:{x:476,y:46,w:236,t:'Great Oxidation Event (+ O₂)',sub:'rusts to Fe³⁺ ≈ 10⁻¹⁸ M at pH 7',f:PAL.gold}
@@ -212,9 +212,9 @@ function scM6(n){
     return {vb:wide(218),s};
   }
   const N={
-    gn:{x:180,y:36,w:296,t:'Gram−: salmochelin (+Glc evades NGAL)',sub:'OM IroN plug opened by PMF TonB–ExbBD',f:PAL.blue},
-    gp:{x:180,y:116,w:296,t:'Gram+: S. aureus Isd NEAT relay',sub:'IsdB/H → IsdA → IsdC → IsdEF → IsdG/I',f:PAL.gold},
-    ps:{x:180,y:196,w:296,t:'S. pneumoniae PsaBCA lipoprotein ABC',sub:'high-affinity Mn²⁺ capture below capsule',f:PAL.teal}
+    gn:{x:180,y:36,w:320,t:'Gram−: salmochelin (+Glc evades NGAL)',sub:'OM IroN plug opened by PMF TonB–ExbBD',f:PAL.blue},
+    gp:{x:180,y:116,w:320,t:'Gram+: S. aureus Isd NEAT relay',sub:'IsdB/H → IsdA → IsdC → IsdEF → IsdG/I',f:PAL.gold},
+    ps:{x:180,y:196,w:320,t:'S. pneumoniae PsaBCA lipoprotein ABC',sub:'high-affinity Mn²⁺ capture below capsule',f:PAL.teal}
   };
   return {vb:slim(240),s:G('a-fade',0,flow(N,[['gn','gp','',{none:1}],['gp','ps','',{none:1}]]))};
 }

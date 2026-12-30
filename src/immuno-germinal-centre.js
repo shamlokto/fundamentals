@@ -105,7 +105,7 @@ function scG4(n){
     /* Top: Dark Zone */
     s+=G('a-fade',.2,T(cx,cy-76,'Dark zone (CXCR4ʰⁱ → CXCL12)','cname mid f14')
       +T(cx,cy-56,'FOXO1⁺ centroblasts','note mid f12')
-      +box(cx-86,cy-44,172,30,PAL.cream,5)+T(cx,cy-25,'1–6 divisions + AID SHM','mono mid f11'));
+      +box(cx-96,cy-44,192,30,PAL.cream,5)+T(cx,cy-25,'1–6 divisions + AID SHM','mono mid f11'));
     /* Bottom: Light Zone */
     s+=G('a-fade',.4,T(cx,cy+24,'Light zone (CXCR5⁺ → CXCL13)','cname mid f14')
       +box(cx-92,cy+34,86,32,PAL.gold,5)+T(cx-49,cy+54,'1. FDC pull','mono mid f10')

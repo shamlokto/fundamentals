@@ -694,12 +694,12 @@ const BIO=[
   out:'association rate k_on, dissociation rate k_off and equilibrium affinity K_D = k_off / k_on from a multi-concentration global fit',
   pit:'Mass-transport limitation (use low immobilisation R_max and fast flow), heterogeneous ligand orientation, and bulk refractive-index jumps (subtract an empty reference channel).',
   note:'Gold standard for label-free kinetics down to picomolar affinities and small-molecule analytes, but requires microfluidics and purified, aggregate-free samples.'},
- {k:'BLI',h:'Biolayer interferometry (dip-and-read kinetics)',
+ {k:'BLI',h:'Biolayer interferometry (BLI)',
   meas:'white-light interference shift (nm) at the tip of an optical fibre as analyte thickens the immobilised biolayer',
   out:'k_on, k_off and K_D across 96- or 384-well plates in parallel, without microfluidic channels',
   pit:'Lower sensitivity for small molecules (<1 kDa); bivalent analytes (IgG, dimeric proteins) create avidity artefacts unless immobilised on the tip; check non-specific binding with quenched reference tips.',
   note:'Fluidics-free dipping tolerates crude lysates, serum and detergent-solubilised membrane proteins, making BLI ideal for high-throughput antibody and mutant screening.'},
- {k:'ITC',h:'Isothermal titration calorimetry (in-solution thermodynamics)',
+ {k:'ITC',h:'Isothermal titration calorimetry (ITC)',
   meas:'differential power (μcal s⁻¹) needed to hold a sample cell at constant temperature as ligand is titrated in',
   out:'enthalpy ΔH, stoichiometry n and K_D directly in one run, giving ΔG = RT ln(K_D) and entropy −TΔS = ΔG − ΔH',
   pit:'High sample consumption (≈10–50 μM macromolecule in cell, 10× ligand in syringe); buffer mismatch creates huge dilution heats (dialyse both in the same buffer); keep Wiseman c = n[M]/K_D between 10 and 500.',
@@ -770,7 +770,7 @@ function scL6(n){
     :axes(410,40,190,160,{xr:[2,7],yr:[14,32],xt:[[2,'10²'],[4,'10⁴'],[6,'10⁶']],yt:[[15,'15'],[25,'25']],xlab:'starting copies (log₁₀)',ylab:'Cq'});
   const ct=x=>18+3.32*(6-x);
   s+=G('a-fade',1.2,B.s+curve(B,ct,{col:'#6A5B47',w:1.4,from:2,to:7})+[2,3,4,5,6,7].map(x=>`<circle cx="${FX(B.px(x))}" cy="${FX(B.py(ct(x)))}" r="3.2" fill="#2F5276"/>`).join('')+T(FX(B.px(5.6)),FX(B.py(29)),'slope −3.32','note mid f11 halo')+T(FX(B.px(5.6)),FX(B.py(26.5)),'= 100% efficient','note mid f11 halo'));
-  const b=bullets(n?24:30,B.y+B.h+62,[['MIQE standard (Bustin et al., 2009; MIQE 2.0, 2025)','Report primer sequences, amplicon size (75–150 bp), standard-curve slope, R² ≥ 0.98 and efficiency E = 10^(−1/slope) − 1 (90–110%). Use Cq (quantification cycle) rather than Ct.'],['Relative quantification: ΔΔCq vs Pfaffl','Livak & Schmittgen (2001) fold change ≈ 2^(−ΔΔCq) assumes equal ≈100% efficiency for target and reference. When efficiencies differ, use Pfaffl (2001): (1+E_target)^ΔCq_target / (1+E_ref)^ΔCq_ref, with ΔCq = Cq_ctrl − Cq_sample.'],['Essential bacterial RT-qPCR controls','Because bacterial genes lack introns, DNase-treat RNA and run a no-RT control on every sample to detect gDNA carry-over, plus no-template controls (NTC). Normalise to ≥2 validated reference genes (e.g. gyrA, rpoB; avoid 16S rRNA, which is vastly overabundant and growth-rate dependent).'],['Chemistry and digital PCR','SYBR Green binds any dsDNA and requires a single-peak melt curve; TaqMan hydrolysis probes add sequence specificity. Digital PCR (dPCR) partitions templates into thousands of droplets for absolute Poisson counting without standard curves.']],n?44:88,{d0:1.4,gap:18});
+  const b=bullets(n?24:30,B.y+B.h+62,[['The MIQE standard (2009; MIQE 2.0, 2025)','Report primer sequences, amplicon size (75–150 bp), standard-curve slope, R² ≥ 0.98 and efficiency E = 10^(−1/slope) − 1 (90–110%). Use Cq (quantification cycle) rather than Ct.'],['Relative quantification: ΔΔCq vs Pfaffl','Livak & Schmittgen (2001) fold change ≈ 2^(−ΔΔCq) assumes equal ≈100% efficiency for target and reference. When efficiencies differ, use Pfaffl (2001): (1+E_target)^ΔCq_target / (1+E_ref)^ΔCq_ref, with ΔCq = Cq_ctrl − Cq_sample.'],['Essential bacterial RT-qPCR controls','Because bacterial genes lack introns, DNase-treat RNA and run a no-RT control on every sample to detect gDNA carry-over, plus no-template controls (NTC). Normalise to ≥2 validated reference genes (e.g. gyrA, rpoB; avoid 16S rRNA, which is vastly overabundant and growth-rate dependent).'],['Chemistry and digital PCR','SYBR Green binds any dsDNA and requires a single-peak melt curve; TaqMan hydrolysis probes add sequence specificity. Digital PCR (dPCR) partitions templates into thousands of droplets for absolute Poisson counting without standard curves.']],n?44:88,{d0:1.4,gap:18});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 function scL7(n){
@@ -811,13 +811,13 @@ function scL8(n){
       +[.15,.35,.55,.75,.95,1.15,1.35,1.65,2.0,2.3].map(r=>`<circle cx="${FX(A.px(r))}" cy="${FX(A.py(iso(r)))}" r="2.6" fill="${BLUE}"/>`).join('')
       +T(FX(A.px(1.06)),A.y+14,'n = 1','mono start f11 halo')+T(FX(A.px(1.85)),FX(A.py(.42)),'slope → K_D','note mid f11 halo');
   };
-  return explorer(n,{h:m.h,sub:m.k,rows:[['Measures',m.meas],['Parameters',m.out],['Pitfalls & controls',m.pit]],note:m.note,art,artH:n?172:184},{y:20});
+  return explorer(n,{h:m.h,sub:m.k,rows:[['Measures',m.meas],['Parameters',m.out],['Pitfalls',m.pit]],note:m.note,art,artH:n?172:184},{y:20});
 }
 function scL9(n){
   const o=OMX[omxSel];
   const art=(cx,cy)=>{const w=n?134:124, dx=n?164:152, N={};o.steps.forEach((t,i)=>{N['n'+i]=n?{x:cx+(i%2?1:-1)*dx/2,y:cy+(i<2?-34:34),w,t,fs:12,f:i===3?PAL.blue:'#EFE6D2'}:{x:cx+(i-1.5)*dx,y:cy,w,t,fs:12,f:i===3?PAL.blue:'#EFE6D2'};});
     return flow(N,[['n0','n1',''],['n1','n2',''],['n2','n3','']]);};
-  return explorer(n,{h:o.k,rows:[['Measures',o.meas],['Quantification & controls',o.quant],['Pitfalls',o.pit]],note:o.note,art,artH:n?128:70},{y:20});
+  return explorer(n,{h:o.k,rows:[['Measures',o.meas],['Controls',o.quant],['Pitfalls',o.pit]],note:o.note,art,artH:n?128:70},{y:20});
 }
 function scL10(n){
   const mm=(cx,cy)=>{let s=`<rect x="${cx-70}" y="${cy+12}" width="140" height="12" fill="#A9C4DC" opacity=".6"/>`;

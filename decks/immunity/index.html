@@ -711,7 +711,7 @@ function scI2(n){
 function scI3(n){
   const p=PRR[prrSel];
   const ex=explorer(n,{h:p.r,sub:p.k,
-    rows:[['Ligand / trigger',p.lig],['Compartment',p.loc],['Signalling output',p.out]],
+    rows:[['Trigger',p.lig],['Location',p.loc],['Output',p.out]],
     note:'Compartmentalisation prevents autoimmunity: surface TLRs scan extracellular microbes, UNC93B1-sorted endosomal TLRs require proteolytic activation, and nuclear cGAS is tethered to nucleosomes. Many sensors (cGAS, gasdermins, Toll/interleukin-1 receptor [TIR] domains) trace back to bacterial anti-phage defences.'},{y:n?34:40});
   return ex;
 }

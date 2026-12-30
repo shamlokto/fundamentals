@@ -885,7 +885,7 @@ function scP5(n){
   const N={
     hb:{x:180,y:42,w:188,t:'host haemoglobin',f:PAL.rose},
     hm:{x:180,y:116,w:188,t:'toxic free haem (Fe²⁺)',f:PAL.gold},
-    hz:{x:180,y:212,w:188,t:'inert haemozoin crystal',f:PAL.grey}
+    hz:{x:180,y:212,w:204,t:'inert haemozoin crystal',f:PAL.grey}
   };
   s+=G('a-fade',0,flow(N,[['hb','hm','vacuole proteases'],['hm','hz','',{blue:1}]]));
   s+=G('a-fade',.4,

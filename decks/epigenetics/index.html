@@ -607,7 +607,7 @@ function scE4(n){
     return t+T(px,py+72,n?'FimB/FimE flip the 314 bp fimS promoter':'FimB/FimE invert the 314 bp fimS segment','note start f12');},'site-specific inversion (E. coli fim switch)',.8);
   /* 3 methylation: a regulator that binds only unmethylated DNA competes with Dam for the same GATC sites */
   panel(2,(px,py,pw)=>{let t='';const D=px+pw*.10, Q=px+pw*.26;
-    [[true,py+8],[false,py+44]].forEach(([on,yy])=>{t+=dna(px,yy,pw*.62)+gArrow(px+pw*.36,yy,pw*.25,'papBA',on?'#A9C4DC':'#E3DCCD',{h:16,fs:n?11:10,it:1});
+    [[true,py+14],[false,py+48]].forEach(([on,yy])=>{t+=dna(px,yy,pw*.62)+gArrow(px+pw*.36,yy,pw*.25,'papBA',on?'#A9C4DC':'#E3DCCD',{h:16,fs:n?11:10,it:1});
       const L=on?D:Q, M=on?Q:D;
       t+=[D,Q].map(c=>`<rect x="${FX(c-9)}" y="${yy-6}" width="18" height="12" rx="2" fill="#EFE6D2" stroke="${INK}" stroke-width=".6"/>`).join('')
         +blob(FX(L),yy-12,17,8,RECC,'fill-opacity=".55"')+Tc(FX(L),yy-8,'Lrp','#3A2E22',10,'mono mid','600')

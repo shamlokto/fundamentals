@@ -722,7 +722,7 @@ function scA2a(n){
   const gy=sy+66;
   s+=G('a-fade',.8,`<ellipse cx="${cx}" cy="${gy+42}" rx="${n?128:180}" ry="38" fill="${CAT[7]}" stroke="${INK}" stroke-width="1.2"/>`
     +`<circle cx="${cx-48}" cy="${gy+42}" r="15" fill="${CAT[2]}" stroke="${INK}"/>`+Tc(cx-48,gy+46,'Tfh','#3A2E22',11,'mono mid','600')
-    +`<circle cx="${cx+46}" cy="${gy+42}" r="15" fill="${CAT[0]}" stroke="${INK}"/>`+Tc(cx+46,gy+46,'IgA⁺ B','#3A2E22',11,'mono mid','600')
+    +`<circle cx="${cx+52}" cy="${gy+42}" r="20" fill="${CAT[0]}" stroke="${INK}"/>`+Tc(cx+52,gy+46,'IgA⁺ B','#3A2E22',10,'mono mid','600')
     +arw(cx-30,gy+42,cx+28,gy+42,{w:1.5,blue:1})+T(cx-1,gy+33,'IL-21 + TGF-β1','note mid f11 halo')
     +T(cx,gy+68,'Peyer’s patch GC (AID → Cα)','note mid f11'));
   return {vb:n?slim(gy+92):wide(gy+94),s};

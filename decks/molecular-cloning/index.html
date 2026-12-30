@@ -325,7 +325,7 @@ function scVector(n){
   const cx=n?134:200, cy=n?150:170, r=n?80:112;
   const feats=[[.02,.2,ORI,'ori'],[.24,.44,AMP,'bla (AmpR)'],[.5,.56,PROM,'promoter'],[.57,.72,'#D9CDB2','MCS'],[.73,.78,TERM,'term']];
   let s=G('a-fade',0,plasmid(cx,cy,r,feats,{name:'pUC-type',sub:'≈2.7 kb',fs:n?10:12}));
-  const items=[['ori','copy number (pUC ≈500, p15A ≈15, pSC101 ≈5, F-BAC 1–2) and host range'],['selection','antibiotic resistance, auxotrophy or toxin–antitoxin stability'],['promoter','strength and inducibility (T7, lac/tac, araBAD, tet, Zn²⁺)'],['MCS','clustered unique restriction sites, or Type IIS dropout cassette'],['tags','His₆, 3×FLAG, Strep-tag II, sfGFP — fused in frame with linker'],['terminator','intrinsic hairpin stops transcriptional read-through into ori']];
+  const items=[['ori','copy number (pUC ≈500, p15A ≈15, pSC101 ≈5) and host range'],['selection','antibiotic resistance, auxotrophy or toxin–antitoxin stability'],['promoter','strength and inducibility (T7, lac/tac, araBAD, tet, Zn²⁺)'],['MCS','clustered unique restriction sites, or Type IIS dropout cassette'],['tags','His₆, 3×FLAG, Strep-tag II, sfGFP — fused in frame with linker'],['terminator','intrinsic hairpin stops transcriptional read-through into ori']];
   const tx=n?14:350, ty=n?cy+r+40:34;
   let vy=ty;items.forEach((it,i)=>{const yy=vy, VL=wrap(it[1],n?32:26);s+=G('a-fade',(.4+i*.2).toFixed(1),Tc(tx,yy,it[0],'#2F5276',13,'mono start','600')+VL.map((l,j)=>T(tx+(n?100:110),yy+j*17,l,'lab start '+(n?'f13':'f13'))).join(''));vy+=(VL.length-1)*17+(n?28:26);});
   const yb=vy+(n?2:12);
@@ -370,7 +370,7 @@ function scProblems(n){
     s+=G('a-fade',(i*.5).toFixed(1),box(x,y,W,H,'#E7DEC9',4)+mark(x+W-22,y+22,false,10)+T(x+16,y+26,it[0],'cname start '+(n?'f15':''))
       +wrap(it[1],n?42:37).map((l,j)=>T(x+16,y+50+j*17,l,'note start f13')).join(''));});
   const yb=n?10+4*(H+10)+14:20+2*(H+14)+12;
-  s+=G('a-fade',2.4,T(n?180:320,yb,n?'Every later method dodges one of these':'These four bottlenecks are exactly what modern assembly methods were invented to eliminate','lab mid'));
+  s+=G('a-fade',2.4,T(n?180:320,yb,n?'Later methods dodge each bottleneck':'Modern assembly methods were built to bypass these four bottlenecks','lab mid f14'));
   return {vb:n?slim(yb+14):wide(yb+16),s};
 }
 
@@ -413,7 +413,7 @@ function scPCRends(n){
   const y2=y+(n?80:86);
   s+=G('a-fade',1.4,duplex(x1-40,x2+40,y2,{col:INS})+`<rect x="${x1-40}" y="${y2-5}" width="28" height="19" rx="3" fill="${VEC}" opacity=".85"/><rect x="${x2+12}" y="${y2-5}" width="28" height="19" rx="3" fill="${VEC}" opacity=".85"/>`
     +T((x1+x2)/2,y2+32,'product carries whatever ends you designed','note mid f12'));
-  const rows=[['20–40 bp homology','Gibson, NEBuilder HiFi, SLIC, CPEC, IVA'],['Type IIS site + 4-nt tag','Golden Gate, MoClo, CIDAR'],['restriction site + 6-bp clamp','classical cut-and-paste cloning'],['3′-A added by Taq','TA and TOPO-TA cloning']];
+  const rows=[['20–40 bp overlap','Gibson, HiFi, SLIC, CPEC'],['Type IIS site + 4-nt tag','Golden Gate, MoClo, CIDAR'],['restriction site + clamp','classical cut-and-paste cloning'],['3′-A added by Taq','TA and TOPO-TA cloning']];
   const ty=y2+(n?62:66);
   s+=G('a-fade',2,T(n?14:60,ty,'Put in the tail…','cname start '+(n?'f14':''))+T(n?170:330,ty,'…and you get','cname start '+(n?'f14':''))+ln(n?12:58,ty+8,n?350:616,ty+8));
   rows.forEach((r,i)=>{const yy=ty+28+i*(n?26:26);s+=G('a-fade',(2.2+i*.2).toFixed(1),T(n?14:60,yy,r[0],'lab start '+(n?'f12':'f14'))+T(n?170:330,yy,r[1],'note start '+(n?'f12':'f13')));});
@@ -465,7 +465,7 @@ function scGolden(n){
 
 function scGoldenPot(n){
   const x=n?14:30, y0=n?36:42;
-  let s=G('a-fade',0,T(x,y0,'One tube: Type IIS enzyme, T4 ligase, parts and vector','cname start '+(n?'f14':'')));
+  let s=G('a-fade',0,T(x,y0,n?'One tube: Type IIS + T4 ligase':'One tube: Type IIS enzyme, T4 ligase, parts and vector','cname start '+(n?'f14':'')));
   const cy=y0+(n?74:80), cx=n?92:140, r=n?38:44;
   s+=G('a-fade',.4,`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#B9A889" stroke-width="2" stroke-dasharray="5 4"/>`
     +Tc(cx,cy-6,'37 °C','#A4473A',n?12:13,'mono mid','600')+Tc(cx,cy+12,'16 °C','#2F5276',n?12:13,'mono mid','600')
@@ -489,11 +489,11 @@ function scGoldenPot(n){
 
 function scMoClo(n){
   const x=n?14:30;
-  let s=G('a-fade',0,T(x,n?30:36,'Hierarchical assembly: Weber, Engler & Marillonnet (2011)','cname start '+(n?'f14':''))
+  let s=G('a-fade',0,T(x,n?30:36,n?'MoClo levels (Weber et al., 2011)':'Hierarchical assembly: Weber, Engler & Marillonnet (2011)','cname start '+(n?'f14':''))
     +wrap('MoClo splits large constructs into reusable levels and alternates two Type IIS enzymes, assembling up to 33 kb (11 transcription units from 44 modules) in three steps.',n?46:78).map((l,i)=>T(x,(n?52:58)+i*19,l,'note start '+(n?'f12':'f13'))).join(''));
   const y0=n?118:122, W=n?340:188, H=n?114:128;
   const lv=[['Level 0','single domesticated part (promoter, RBS, CDS or terminator)','BpiI','into part vector'],
-   ['Level 1','one transcription unit from 4 Level 0 parts (GGAG–TACT–AATG–GCTT–CGCT)','BsaI','position overhangs'],
+   ['Level 1','one transcription unit built from 4 Level 0 parts (4-nt fusion sites)','BsaI','position overhangs'],
    ['Level 2','multi-gene operon or pathway in one destination plasmid','BpiI','end-linkers close']];
   lv.forEach((l,i)=>{const bx=n?10:10+i*206, by=n?y0+i*(H+12):y0;
     let g=box(bx,by,W,H,'#E7DEC9',4)+T(bx+16,by+24,l[0],'cname start '+(n?'f15':''))+Tc(bx+W-16,by+24,l[2],'#2F5276',12,'mono end','600')
@@ -575,11 +575,11 @@ function scMutagenesis(n){
 
 function scYeastBAC(n){
   const x=n?14:30;
-  let s=G('a-fade',0,T(x,n?30:36,'When constructs outgrow in vitro assembly (50–600 kb)','cname start '+(n?'f14':'')));
+  let s=G('a-fade',0,T(x,n?30:36,n?'Constructs of 50–600 kb':'When constructs outgrow in vitro assembly (50–600 kb)','cname start '+(n?'f14':'')));
   const y1=n?56:60, W=n?340:590, H1=n?144:132;
   /* Top panel: Yeast TAR cloning */
   const bx=n?10:25;
-  let g1=box(bx,y1,W,H1,'#E7DEC9',4)+T(bx+14,y1+22,'Yeast TAR (S. cerevisiae homologous recombination)','cname start '+(n?'f14':'f15'));
+  let g1=box(bx,y1,W,H1,'#E7DEC9',4)+T(bx+14,y1+22,n?'Yeast TAR recombination':'Yeast TAR (S. cerevisiae homologous recombination)','cname start '+(n?'f14':'f15'));
   if(n){
     g1+=duplex(bx+14,bx+104,y1+42,{col:INS})+duplex(bx+94,bx+184,y1+56,{col:INS2})+duplex(bx+174,bx+254,y1+42,{col:VEC})
       +`<path d="M${bx+260} ${y1+52} h20" class="arrow"/>`
@@ -589,8 +589,8 @@ function scYeastBAC(n){
     g1+=duplex(bx+18,bx+124,y1+56,{col:INS})+duplex(bx+112,bx+218,y1+70,{col:INS2})+duplex(bx+206,bx+312,y1+56,{col:INS3})+duplex(bx+300,bx+404,y1+70,{col:VEC})
       +T(bx+210,y1+44,'40–80 bp overlaps + linearised YAC/BAC vector','note mid f11')
       +`<path d="M${bx+416} ${y1+66} h38" class="arrow"/>`+T(bx+435,y1+54,'yeast','note mid f11')
-      +plasmid(bx+518,y1+66,30,[[0,.24,INS,'f1',14],[.25,.49,INS2,'f2',14],[.5,.74,INS3,'f3',14],[.75,.98,VEC,'',14]],{name:'YAC/BAC',w:2.5,fw:6,fs:10,nfs:11});
-    g1+=T(bx+18,y1+112,'Larionov et al. (1996) TAR capture; Gibson et al. (2008) assembled the 583 kb Mycoplasma genitalium genome in yeast.','note start f12');
+      +plasmid(bx+518,y1+60,26,[[0,.24,INS,'f1',13],[.25,.49,INS2,'f2',13],[.5,.74,INS3,'f3',13],[.75,.98,VEC,'',13]],{name:'YAC/BAC',w:2.4,fw:5.5,fs:10,nfs:10});
+    g1+=T(bx+16,y1+121,'Larionov et al. (1996) TAR; Gibson et al. (2008) 583 kb M. genitalium in yeast.','note start f11');
   }
   s+=G('a-fade',.3,g1);
   /* Bottom panel: BACs */
@@ -602,7 +602,7 @@ function scYeastBAC(n){
     g2+=wrap('F-factor single-copy origin (oriS, repE, parA/B; Shizuya et al., 1992) keeps 100–300 kb inserts stable without rearrangement. Inducible oriV boosts copy number for prep.',28).map((l,i)=>T(bx+136,y2+46+i*16,l,'note start f12')).join('');
   }else{
     g2+=plasmid(bx+86,y2+82,38,[[0,.18,ORI,'oriS / par',16],[.22,.36,AMP,'CmR',16],[.44,.92,INS]],{name:'BAC',sub:'100–300 kb',w:2.6,fw:7,fs:10,nfs:12});
-    g2+=wrap('Shizuya et al. (1992): derived from the E. coli F plasmid (oriS, repE, parA/parB), held at 1–2 copies per cell so toxic genes and 100–300 kb biosynthetic clusters stay stable. Adding an arabinose-inducible oriV (CopyControl) raises copy number only for DNA prep, and BACs are readily edited in E. coli by λ Red recombineering.',52).map((l,i)=>T(bx+214,y2+50+i*18,l,'note start f13')).join('');
+    g2+=wrap('Shizuya et al. (1992): F-plasmid BACs (oriS, repE, parAB) stay at 1–2 copies per cell so 100–300 kb clusters stay stable; inducible oriV boosts DNA yield, and λ Red edits BACs in E. coli.',52).map((l,i)=>T(bx+214,y2+52+i*18,l,'note start f13')).join('');
   }
   s+=G('a-fade',.9,g2);
   const yb=y2+H2+(n?22:24);
@@ -665,7 +665,7 @@ function scRecomb(n){
     s+=G('a-fade',(.3+i*.4).toFixed(1),`<rect x="${x}" y="${yy-12}" width="${n?46:54}" height="20" rx="4" fill="${p[2]}" stroke="${INK}"/>`+Tc(x+(n?23:27),yy+3,p[0],'#F3EDE0',12,'mono mid','600')
       +L.map((l,j)=>T(x+(n?58:68),yy+j*17,l,'note start f13')).join(''));yy+=L.length*17+(n?16:14);});
   const dy=yy+(n?14:16);
-  s+=G('a-fade',1.6,T(x,dy,'Short homology, ssDNA oligos and RecET direct capture','cname start '+(n?'f14':'')));
+  s+=G('a-fade',1.6,T(x,dy,n?'Short flanks, oligos & RecET':'Short homology, ssDNA oligos and RecET direct capture','cname start '+(n?'f14':'')));
   const L2=wrap(n?'RecA needs ≈500–1,000 bp flanks; Beta needs 40–50 nt (PCR primer tails). Beta alone with 70–90 nt lagging-strand oligos makes scarless edits (MAGE; evade MutS mismatch repair). RecET enables linear–linear capture of 10–50 kb clusters.':'RecA requires ≈500–1,000 bp flanks, whereas Beta needs only 40–50 nt on PCR primer tails. Supplying Beta alone with 70–90 nt lagging-strand ssDNA oligos (Ellis et al., 2001) makes markerless point edits — boosted >100× by evading MutS mismatch repair (basis of MAGE, Wang et al., 2009). Full-length RecE/RecT (Zhang et al., 1998; Fu et al., 2012) drives linear–linear recombination to capture 10–50 kb gene clusters directly from gDNA.',n?46:78);
   s+=G('a-fade',1.9,L2.map((l,i)=>T(x,dy+(n?24:26)+i*20,l,'note start '+(n?'f12':'f13'))).join(''));
   const py=dy+(n?24:26)+L2.length*20+(n?16:18);
@@ -702,7 +702,7 @@ function scCRISPRedit(n){
    ['Escape the cut','Include a silent PAM or seed mutation in the template so edited cells resist cleavage: markerless, scarless selection.']];
   let s=n?stepRows(n,items,10,10,W,H,10,0):stepBoxes(n,items,10,20,W,H,10,0);
   const yb=n?10+3*(H+10)+8:20+H+26;
-  const EL=wrap(n?'Jiang, Marraffini et al. (2013) in S. pneumoniae and E. coli: lacking efficient NHEJ, bacteria die from an unrepaired DSB. Base editors (nCas9/dCas9–deaminase) and prime editors edit without any DSB.':'Jiang, Marraffini and colleagues (2013) demonstrated Cas9 counterselection in S. pneumoniae and E. coli: because most bacteria lack efficient non-homologous end joining (NHEJ), an unrepaired double-strand break is lethal. For break-free editing, bacterial cytosine/adenine base editors (nCas9–deaminase) convert C·G→T·A or A·T→G·C, and prime editors (nCas9–RT + pegRNA) write short edits without DSBs.',n?46:78);
+  const EL=wrap(n?'Jiang, Marraffini et al. (2013) in S. pneumoniae and E. coli: lacking efficient NHEJ, bacteria die from an unrepaired DSB. Base editors (nCas9/dCas9–deaminase) and prime editors edit without any DSB.':'Jiang, Marraffini and colleagues (2013) demonstrated Cas9 counterselection in S. pneumoniae and E. coli: because most bacteria lack efficient non-homologous end joining (NHEJ), an unrepaired double-strand break is lethal. For break-free editing, bacterial cytosine/adenine base editors (nCas9–deaminase) convert C·G→T·A or A·T→G·C, and prime editors (nCas9–RT + pegRNA) write short edits without DSBs.',n?44:70);
   s+=G('a-fade',1.8,EL.map((l,i)=>T(n?14:30,yb+i*20,l,'lab start '+(n?'f13':''))).join(''));
   return {vb:n?slim(yb+EL.length*20+14):wide(yb+EL.length*20+14),s};
 }

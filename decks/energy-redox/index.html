@@ -842,7 +842,7 @@ function scE10(n){
        :T(320,by+23,'Uphill +17 kJ, downhill −60 kJ per 2 e⁻: net ≈ −42 kJ/mol, so the coupled pair runs','lab mid f13')));
   const b=bullets(n?24:30,by+(n?90:70),[['A flavin splits the pair','A hydride from NADH reduces a flavin, and its two electrons leave separately: one to a high-potential acceptor, one to low-potential ferredoxin. Overall, 2 NADH + ferredoxin + crotonyl-CoA give 2 NAD⁺ + reduced ferredoxin + butyryl-CoA. First shown in 2008 for the butyryl-CoA dehydrogenase–EtfAB complex of Clostridium kluyveri.'],
     ['Why cells want it','Reduced ferredoxin, near −0.5 V in the cell, is the strongest common reductant. The membrane complex Rnf lets it reduce NAD⁺ while pumping Na⁺ or H⁺ (Acetobacterium woodii, 2010), and Ech lets it reduce H⁺ to H₂. Fermenters thereby gain an ion gradient without a respiratory chain.'],
-    ['The same trick elsewhere','Mitchell’s Q cycle (1975) bifurcates at a quinol: one electron to the Rieske cluster, one to haem b of the bc₁ complex. Methanogens bifurcate from H₂ with MvhADG–HdrABC (2011), NfnAB makes NADPH, and some hydrogenases run it backwards to release H₂ (confurcation, Thermotoga maritima, 2009).']],n?44:88,{d0:1.2,gap:22});
+    ['The same trick elsewhere','Mitchell’s Q cycle (1975) bifurcates at a quinol: one electron to the Rieske cluster, one to haem b of the bc₁ complex. Methanogens bifurcate from H₂ with MvhADG–HdrABC (2011), NfnAB makes NADPH, and some hydrogenases run it backwards to release H₂ (confurcation, Thermotoga maritima, 2009).']],n?40:86,{d0:1.2,gap:22});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 function scE7(n){

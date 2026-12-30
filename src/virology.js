@@ -120,7 +120,7 @@ function scV5b(n){
     +T(xs[0]+12,ys[0]+19,'Cap-snatching (flu)','lab start f13')
     +`<circle cx="${xs[0]+26}" cy="${ys[0]+58}" r="7" fill="${PAL.gold}" stroke="${INK}"/>`+Tc(xs[0]+26,ys[0]+61,'m⁷G',INK,8,'mono mid','600')
     +wave(xs[0]+34,xs[0]+154,ys[0]+58,RNAC)
-    +cut(xs[0]+84,ys[0]+52)+Tc(xs[0]+84,ys[0]+33,'PA cut',RED,10,'mono mid','600')
+    +cut(xs[0]+96,ys[0]+54)+Tc(xs[0]+128,ys[0]+45,'PA cut',RED,10,'mono mid','600')
     +T(xs[0]+12,ys[0]+96,'PB2 steals 10–13 nt host cap','note start f11'));
   /* 2. Picornavirus eIF4G cleavage & IRES */
   s+=G('a-fade',.25,box(xs[1],ys[1],w,h,PAL.cream,4)

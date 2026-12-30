@@ -708,7 +708,7 @@ function scPS(n){
   let y=n?410:282;
   s+=G('a-fade',1.2,keyRow(n?16:24,y,[[N+' separate copies',METC]].concat(N>2?[['the same DNA as '+N/2+' dimers','#F3EDE0']]:[]),{cw:n?150:180}));
   y+=30;
-  const rowsT=[['A division gives one plasmid-free daughter',pct(pd(N))],['A given daughter has no plasmid',pct(Math.pow(2,-N))],['Population plasmid-free after 25 generations',pct(free)]];
+  const rowsT=[['A division gives one plasmid-free daughter',pct(pd(N))],['A given daughter has no plasmid',pct(Math.pow(2,-N))],[n?'Plasmid-free after 25 gen':'Population plasmid-free after 25 generations',pct(free)]];
   s+=G('a-fade',1.4,rowsT.map((r,i)=>T(n?16:24,y+i*21,r[0],'note start '+(n?'f11':'f13'))+Tc(n?348:480,y+i*21,r[1],'#2F5276',12,'mono end','600')).join(''));
   y+=rowsT.length*21+18;
   const b=bullets(n?24:30,y,[['What the model assumes','Every copy moves independently, each daughter is equally likely to receive it, and cells with and without the plasmid grow equally fast. The numbers are calculated, not measured.'],

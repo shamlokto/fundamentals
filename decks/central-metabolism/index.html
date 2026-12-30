@@ -799,7 +799,7 @@ function scC3(n){
 }
 function scC4(n){
   const cx=n?180:204, cy=n?200:214, R=n?116:142;
-  const items=n?[{t:'citrate|6C',w:62,fs:10},{t:'isocitrate|6C',w:84,fs:10},{t:'2-oxo-|glutarate 5C',w:96,fs:10,f:PAL.gold},{t:'succinyl-|CoA 4C',w:76,fs:10,f:PAL.gold},{t:'succinate|4C',w:80,fs:10},{t:'fumarate|4C',w:74,fs:10},{t:'malate|4C',w:54,fs:10},{t:'oxalo-|acetate 4C',w:86,fs:10,f:PAL.gold}]
+  const items=n?[{t:'citrate|6C',w:62,fs:10},{t:'isocitrate|6C',w:84,fs:10},{t:'2-oxo-|glutarate 5C',w:112,fs:10,f:PAL.gold},{t:'succinyl-|CoA 4C',w:76,fs:10,f:PAL.gold},{t:'succinate|4C',w:80,fs:10},{t:'fumarate|4C',w:74,fs:10},{t:'malate|4C',w:54,fs:10},{t:'oxalo-|acetate 4C',w:86,fs:10,f:PAL.gold}]
     :[{t:'citrate (6C)',w:110},{t:'isocitrate (6C)',w:126},{t:'2-oxoglutarate (5C)',w:162,f:PAL.gold},{t:'succinyl-CoA (4C)',w:148,f:PAL.gold},{t:'succinate (4C)',w:118},{t:'fumarate (4C)',w:112},{t:'malate (4C)',w:96},{t:'oxaloacetate (4C)',w:150,f:PAL.gold}];
   const labs=n?['','NADPH|CO₂','NADH|CO₂','ATP or|GTP','QH₂|(via FAD)','','NADH','+ acetyl-|CoA (2C)']:['','NADPH, CO₂','NADH, CO₂','ATP (GTP in some)','QH₂ (via FAD,|complex II)','','NADH','+ acetyl-CoA (2C)'];
   let s=G('a-fade',0,cycle(cx,cy,R,items,{labs,lr:n?16:26}));
@@ -895,7 +895,7 @@ function scC8(n){
     +T(X.lacy,my-30,'lactose','mono mid f12')+arw(X.lacy,my-26,X.lacy,my-11,{w:1.5,blue:!glu,dash:glu?'4 3':0}));
   // phosphate relay
   const N={pep:{x:X.pep,y:ry,w:n?44:60,t:'PEP'},ei:{x:X.ei,y:ry,w:n?36:50,t:'EI'},hpr:{x:X.hpr,y:ry,w:n?44:56,t:'HPr'},a:{x:X.a,y:ry,w:n?70:84,t:glu?'EIIA':'P-EIIA',f:PAL.lilac},
-    cya:{x:X.cya,y:cy2,w:n?136:160,t:'adenylate cyclase',f:PAL.lilac},crp:{x:X.crp,y:cy2,w:n?110:130,t:glu?'little cAMP':'cAMP–CRP',f:glu?PAL.sand:PAL.green}};
+    cya:{x:X.cya,y:cy2,w:n?148:160,t:'adenylate cyclase',f:PAL.lilac},crp:{x:X.crp,y:cy2,w:n?110:130,t:glu?'little cAMP':'cAMP–CRP',f:glu?PAL.sand:PAL.green}};
   const E=[['pep','ei','P',{off:10}],['ei','hpr','P',{off:10}],['hpr','a','P',{off:10}],
     ['a','cya',glu?'':'activates',glu?{dash:'4 3',side:n?1:-1,off:10}:{blue:1,side:n?1:-1,off:10}],['cya','crp','',glu?{dash:'4 3'}:{blue:1}]];
   s+=G('a-fade',.4,flow(N,E));
