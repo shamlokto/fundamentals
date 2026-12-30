@@ -135,7 +135,7 @@ function scC4(n){
 function scC5(n){
   const N=n?{pep:{x:62,y:40,w:92,t:'PEP'},pyr:{x:62,y:130,w:92,t:'pyruvate'},aco:{x:62,y:220,w:100,t:'acetyl-CoA'},
       oaa:{x:262,y:40,w:124,t:'oxaloacetate',f:PAL.gold},ici:{x:262,y:130,w:124,t:'citrate →|isocitrate'},
-      og:{x:296,y:226,w:112,t:'2-oxoglutarate|+ CO₂'},glx:{x:160,y:312,w:120,t:'glyoxylate|+ succinate',f:PAL.green},mal:{x:160,y:398,w:150,t:'malate →|oxaloacetate',f:PAL.gold}}
+      og:{x:288,y:226,w:126,t:'2-oxoglutarate|+ CO₂'},glx:{x:160,y:312,w:120,t:'glyoxylate|+ succinate',f:PAL.green},mal:{x:160,y:398,w:150,t:'malate →|oxaloacetate',f:PAL.gold}}
     :{pep:{x:84,y:48,w:96,t:'PEP'},pyr:{x:84,y:140,w:96,t:'pyruvate'},aco:{x:84,y:232,w:104,t:'acetyl-CoA'},
       oaa:{x:292,y:98,w:128,t:'oxaloacetate',f:PAL.gold},ici:{x:488,y:48,w:124,t:'citrate →|isocitrate'},
       og:{x:540,y:150,w:140,t:'2-oxoglutarate|+ CO₂'},glx:{x:438,y:236,w:124,t:'glyoxylate|+ succinate',f:PAL.green},mal:{x:212,y:236,w:84,t:'malate',f:PAL.green}};
@@ -147,7 +147,7 @@ function scC5(n){
       ['oaa','ici','+ acetyl-CoA',{side:-1,off:10,ly:-8,lx:-6}],['ici','og','Icd',{side:-1,off:10}],['ici','glx','ICL',{blue:1,side:1,off:10}],
       ['glx','mal','MS, + acetyl-CoA',{blue:1,side:1,off:8}],['mal','oaa','Mdh',{side:1,off:10}]];
   let s=G('a-fade',0,flow(N,E));
-  s+=G('a-fade',.8,Tc(n?296:540,n?262:186,'AceK ⊣ Icd on acetate',RED,11,'note mid'));
+  s+=G('a-fade',.8,Tc(n?288:540,n?262:186,'AceK ⊣ Icd on acetate',RED,11,'note mid'));
   s+=G('a-fade',1,T(n?16:24,n?446:284,'blue: refilling routes and the glyoxylate shunt','note start f12'));
   const b=bullets(n?24:30,n?476:314,[['Anaplerosis','Biosynthesis drains oxaloacetate, so it is refilled. '+EC+' uses PEP carboxylase (Ppc) and has no pyruvate carboxylase; '+BS+' relies on pyruvate carboxylase (Pyc).'],
     ['Glyoxylate shunt','Kornberg and Krebs, 1957. Isocitrate lyase (ICL) and malate synthase (MS) skip both decarboxylations, so growth on acetate or fatty acids keeps its carbon. '+MTB+' needs ICL to persist in mice (2000).'],
