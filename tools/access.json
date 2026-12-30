@@ -23,7 +23,11 @@
         "autotrophy-cycles",
         "pasteur",
         "koch",
-        "winogradsky"
+        "winogradsky",
+        "anabolism",
+        "clinical-diagnostics",
+        "leeuwenhoek",
+        "antibiotic-hunters"
       ]
     },
     "lsm3225": {
@@ -67,7 +71,13 @@
         "tn-seq",
         "statistics",
         "biosafety-ethics",
-        "koch"
+        "koch",
+        "prions-viroids",
+        "fungi",
+        "parasites",
+        "trace-metals",
+        "proteomics-ms",
+        "clinical-diagnostics"
       ]
     }
   }

@@ -699,14 +699,14 @@ function stack(n,x,y,w,layers,o={}){let s='',yy=y,post='';
   return {s:s+post+`<rect x="${x}" y="${y}" width="${w}" height="${yy-y}" fill="none" stroke="${INK}" stroke-width=".8"/>`,y:yy};}
 const ENV=[
  {k:'Gram-negative',L:[['lps',12],['om',16],['peri',16],['pg',8],['peri',14],['im',16],['cyto',18]],rows:[['Examples','Escherichia coli, Pseudomonas aeruginosa, Neisseria'],['Wall','thin peptidoglycan (≈ 2–7 nm) in the periplasm, tethered to the OM by Lpp and OmpA'],['Outer layer','asymmetric outer membrane: phospholipids inside, LPS outside (delivered by Lpt, maintained by Mla); porins pass small solutes'],['Gram stain','pink: alcohol dissolves the OM so the thin wall loses the crystal-violet–iodine complex']],note:'The asymmetric outer membrane is a major permeability barrier that excludes detergents, bile and large drugs such as vancomycin (> 1.4 kDa).'},
- {k:'Gram-positive',L:[['caps',14],['ta',6],['pgT',44],['im',16],['cyto',18]],rows:[['Examples','Streptococcus pneumoniae D39, Bacillus subtilis, Staphylococcus aureus'],['Wall','thick peptidoglycan (textbook ≈ 20–80 nm; ≈ 16 nm measured in S. pneumoniae R800) threaded with wall teichoic acid (WTA)'],['Outer layer','no outer membrane; lipoteichoic acid (LTA) fills a narrow periplasmic space; many strains add a capsule (CPS)'],['Gram stain','purple: ethanol dehydrates the thick wall and traps the crystal-violet–iodine complex']],note:'Without an outer membrane, lysozyme and β-lactams reach the wall directly, while the thick matrix withstands high turgor (≈ 15–20 atm).'},
+ {k:'Gram-positive',L:[['caps',14],['ta',6],['pgT',44],['im',16],['cyto',18]],rows:[['Examples','Streptococcus pneumoniae D39, Bacillus subtilis, Staphylococcus aureus'],['Wall','thick peptidoglycan (textbook ≈ 20–80 nm; ≈ 16 nm measured in S. pneumoniae R800) threaded with wall teichoic acid (WTA)'],['Outer layer','no outer membrane; lipoteichoic acid (LTA) fills a narrow periplasmic space; many strains add a capsule (CPS)'],['Gram stain','purple: ethanol dehydrates the thick wall and traps the crystal-violet–iodine complex']],note:'With no outer membrane, lysozyme and β-lactams reach the wall directly, while thick PG resists 15–20 atm turgor.'},
  {k:'Acid-fast',L:[['caps',10],['myc',18],['ag',14],['pg',10],['im',16],['cyto',18]],rows:[['Examples','Mycobacterium tuberculosis, M. smegmatis; Corynebacterium has a simpler mycomembrane'],['Wall','peptidoglycan covalently linked to arabinogalactan (AG), esterified to long mycolic acids'],['Outer layer','waxy mycomembrane of C60–C90 mycolic acids plus free glycolipids (trehalose dimycolate, PDIM)'],['Stain','retains carbol fuchsin after acid-alcohol wash: acid-fast (Ziehl–Neelsen)']],note:'The low-permeability mycomembrane drives slow growth and intrinsic drug resistance; tuberculosis therapy targets InhA (isoniazid) and EmbABC (ethambutol).'},
  {k:'Archaeon',L:[['sl',18],['peri',10],['arch',16],['cyto',18]],rows:[['Examples','Haloferax, Sulfolobus, Methanococcus, Promethearchaeum'],['Wall','typically a paracrystalline glycoprotein S-layer; some methanogens build lysozyme-resistant pseudomurein (β1→3)'],['Membrane','isoprenoid chains ether-linked to glycerol-1-phosphate (G1P); hyperthermophiles form membrane-spanning GDGT tetraether monolayers'],['Gram stain','variable and phylogenetically uninformative']],note:'Archaeal lipids have opposite glycerol stereochemistry to bacterial G3P esters; ether bonds and isoprenoids resist heat, acid and hydrolysis.'},
  {k:'No wall',L:[['im',16],['cyto',18]],rows:[['Examples','Mycoplasma pneumoniae, Ureaplasma'],['Wall','none: genome-reduced relatives of Gram-positive Bacillota that lost the peptidoglycan pathway'],['Membrane','stabilised by host-derived sterols (cholesterol)'],['Consequences','pleomorphic, osmotically fragile, intrinsically resistant to all β-lactams and glycopeptides']],note:'Mycoplasmas live in osmotically sheltered host niches; macrolides or tetracyclines are used instead of wall-active drugs.'}];
 let envSel=0;
 function scV1(n){return introPlate(n,{q:'What surrounds a microbial cell, and how do competing envelope pathways stay balanced?',
   belief:'The cell envelope withstands turgor pressure, filters antibiotics, presents antigens to host immunity, and channels a shared lipid carrier (Und-P) across peptidoglycan, teichoic acids and capsule. Its architectures underlie the Gram stain and modern antimicrobial design.',
-  items:['Three bacterial envelopes and the Gram stain','Peptidoglycan chemistry and SEDS–bPBPs','Lipid II, MurJ flipping and antibiotic blocks','Wall turnover, recycling and LytA control','LPS, then the S. pneumoniae D39 envelope','Und-P competition and the capsule machine','Archaeal ether lipids and the three domains'],
+  items:['Three envelopes and the Gram stain','Peptidoglycan, MurJ and SEDS vs aPBPs','Lysozyme evasion: PgdA and OatA / Adr','LPS, D39 section, WTA vs LTA and PCho','Und-P competition and the capsule machine','Archaeal ether lipids and three domains'],
   art:(cx,cy)=>stack(true,cx-110,cy-70,76,[['lps',12],['om',16],['peri',14],['pg',8],['peri',12],['im',16],['cyto',20]]).s,artH:170});}
 function scV2(n){
   const steps=[['Crystal violet','Primary basic dye enters all bacterial cells and stains the cytoplasm purple.'],['Gram’s iodine','Mordant forms a bulky, water-insoluble crystal-violet–iodine complex inside the cell.'],['Decolourise','Ethanol or acetone dissolves the Gram-negative OM and washes dye from thin PG, whereas thick Gram-positive PG dehydrates and traps it.'],['Safranin','Counterstain colours decolourised Gram-negative cells pink while purple cells stay dark.']];
@@ -726,8 +726,8 @@ function scV3(n){
   return {vb:ex.vb,s:st.s+ex.s};
 }
 function explorerAt(x,y,e){let s=T(x,y,e.k,'cname start f16');y+=24;
-  e.rows.forEach(r=>{const V=wrap(r[1],36);s+=T(x,y,r[0],'lab start f13')+V.map((l,j)=>T(x,y+17+j*16,l,'note start f12')).join('');y+=17+V.length*16+8;});
-  const P=wrap(e.note,44);s+=P.map((l,j)=>T(x,y+8+j*16,l,'lab start f12')).join('');return {s,y:y+8+P.length*16};}
+  e.rows.forEach(r=>{const V=wrap(r[1],35);s+=T(x,y,r[0],'lab start f13')+V.map((l,j)=>T(x,y+17+j*16,l,'note start f12')).join('');y+=17+V.length*16+8;});
+  const P=wrap(e.note,38);s+=P.map((l,j)=>T(x,y+8+j*16,l,'lab start f12')).join('');return {s,y:y+8+P.length*16};}
 function scV4(n){
   // two glycan strands; stems hang from MurNAc only; offset so each 4→3 link runs diagonally
   // from D-Ala⁴ of a top stem to m-DAP³ of a bottom stem
@@ -855,12 +855,100 @@ function scV7(n){
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
 /* ---- names in italics: SVG text outside the already-italic .note class, chips and the caption ---- */
-const NAMES=/(Escherichia coli|E\.\scoli|Pseudomonas aeruginosa|Neisseria|Streptococcus pneumoniae|S\.\spneumoniae|Bacillus subtilis|B\.\ssubtilis|Staphylococcus aureus|S\.\saureus|Mycobacterium tuberculosis|M\.\ssmegmatis|Corynebacterium|Haloferax|Sulfolobus|Methanococcus|Promethearchaeum|Mycoplasma pneumoniae|Yersinia pestis|Bdellovibrio|mcr-1|pbp2x|pbp2b|pbp1a|murM|(?<=Δ)cps[A-Z](?:\/[A-Z])?)/g;
+const NAMES=/(Escherichia coli|E\.\scoli|Pseudomonas aeruginosa|Neisseria|Streptococcus pneumoniae|S\.\spneumoniae|Bacillus subtilis|B\.\ssubtilis|Bacillus anthracis|B\.\santhracis|Listeria monocytogenes|L\.\smonocytogenes|Staphylococcus aureus|S\.\saureus|Mycobacterium tuberculosis|M\.\ssmegmatis|Corynebacterium|Haloferax|Sulfolobus|Methanococcus|Promethearchaeum|Mycoplasma pneumoniae|Yersinia pestis|Bdellovibrio|mcr-1|pbp2x|pbp2b|pbp1a|murM|pgdA|oatA|adr|dltABCD|(?<=Δ)cps[A-Z](?:\/[A-Z])?)/g;
 const _wrap=wrap;wrap=(t,m)=>_wrap(String(t).replace(/\b([A-Z]\.) (?=[a-z]{4})/g,'$1\u00a0'),m);  // keep “S. pneumoniae” on one line
 if(typeof render==='function'){const _render=render;render=function(){_render();
   stage.querySelectorAll('text:not(.note)').forEach(t=>{if(!t.children.length&&t.textContent.search(NAMES)>=0)t.innerHTML=t.innerHTML.replace(NAMES,'<tspan font-style="italic">$1</tspan>');});
   [$('narr'),...chips.children].forEach(e=>{e.innerHTML=e.innerHTML.replace(NAMES,'<em>$1</em>');});};}
 
+function scVseds(n){
+  const panel=(x0,w,y0,seds)=>{
+    const cx=x0+w/2, yPG=y0+36, yM=y0+104, mh=22;
+    let g=T(cx,y0+14,seds?'SEDS–bPBP: directional strands':'Class A PBP: autonomous repair','lab mid f13')
+      +`<rect x="${x0+6}" y="${yPG}" width="${w-12}" height="18" fill="#C6D3A8"/>`
+      +`<path d="M${x0+6} ${yPG+5} H${x0+w-6} M${x0+6} ${yPG+13} H${x0+w-6}" stroke="#7E8F5A" stroke-width="1.2" stroke-dasharray="10 3"/>`
+      +membraneBand(x0,x0+w,yM,mh)+T(x0+4,yM-8,'outside','note start f11')+T(x0+4,yM+mh+14,'cytoplasm','note start f11');
+    if(seds){
+      g+=box(cx-58,yM-6,62,mh+12,PAL.teal,6)+Tc(cx-27,yM+mh/2+4,'SEDS',INK,11,'mono mid','600')
+        +box(cx+8,yM-46,66,42,PAL.blue,6)+Tc(cx+41,yM-28,'bPBP',INK,11,'mono mid','600')+Tc(cx+41,yM-13,'TP',INK,10,'mono mid')
+        +`<rect x="${cx+35}" y="${yM-4}" width="12" height="${mh+8}" rx="3" fill="${PAL.blue}" stroke="${INK}"/>`
+        +T(cx-27,yM-16,'GT','mono mid f10 halo')
+        +T(cx,yM+mh+34,'RodA–PBP2b / FtsW–PBP2x','mono mid f11')
+        +Tc(cx,yM+mh+50,'β-lactams ⊣ bPBP TP',RED,11,'note mid');
+    }else{
+      g+=box(cx-54,yM-24,62,24,PAL.lilac,5)+Tc(cx-23,yM-8,'GT51',INK,10,'mono mid','600')
+        +box(cx-54,yM-50,62,24,PAL.blue,5)+Tc(cx-23,yM-34,'TP',INK,10,'mono mid','600')
+        +`<rect x="${cx-29}" y="${yM}" width="12" height="${mh+8}" rx="3" fill="${PAL.lilac}" stroke="${INK}"/>`
+        +box(cx+18,yM-6,62,mh+12,PAL.gold,6)+Tc(cx+49,yM+mh/2+4,'MacP',INK,11,'mono mid','600')
+        +T(cx+49,yM-16,'or LpoA/B','note mid f10')
+        +T(cx,yM+mh+34,'PBP1a / PBP1b (bifunctional)','mono mid f11')
+        +Tc(cx,yM+mh+50,'moenomycin ⊣ GT51; β-lactams ⊣ TP',RED,11,'note mid');
+    }
+    return g;
+  };
+  let s=n?G('a-fade',0,panel(16,328,10,true))+G('a-fade',.5,panel(16,328,196,false))
+    :G('a-fade',0,panel(18,290,12,true))+G('a-fade',.5,panel(332,290,12,false));
+  const by=n?394:208;
+  const b=bullets(n?24:30,by,[
+    ['SEDS–bPBP pairs build strands','Multi-pass SEDS glycosyltransferases (Meeske et al., 2016; Taguchi et al., 2019) polymerise Lipid II while their cognate Class B PBP cross-links stem peptides: RodA–PBP2b in the elongasome and FtsW–PBP2x (activated by DivIB–DivIC–FtsL) in the divisome.'],
+    ['Class A PBPs fortify and repair','Class A PBPs (PBP1a, PBP1b, PBP2a) unite a GT51 polymerase (inhibited by moenomycin) and a transpeptidase in one chain. Operating outside the SEDS tracks, they fill gaps, repair damage and mature nascent peptidoglycan.'],
+    ['Activators: MacP and LpoA/B','Class A PBPs stay idle until licensed by envelope partners: outer-membrane lipoproteins LpoA and LpoB reach across wall pores in E. coli, whereas S. pneumoniae PBP1a requires the StkP-phosphorylated membrane cofactor MacP (Fenton et al., 2018).']],n?42:86,{d0:.9,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
+}
+function scVlyso(n){
+  const W=n?360:640, cx=W/2, xg=cx-(n?80:120), xm=cx+(n?80:120), y=126;
+  let s=G('a-fade',0,
+    blob(cx,42,n?62:74,18,PAL.sand)+Tc(cx,46,'host lysozyme',INK,11,'mono mid','600')
+    +inh(cx,84,cx,63,{w:1.8})+Tc(cx,98,'steric + charge block',RED,11,'note mid halo')
+    +ln(xg+50,y,xm-50,y,INK,2.2)+T(cx,y+16,'β1→4','mono mid f11')
+    +box(xg-50,y-18,100,36,PAL.blue,6)+Tc(xg,y+5,'GlcNAc → GlcN',INK,10,'mono mid','600')
+    +ln(xg,y+18,xg,y+44,INK,1.4)+Tc(xg,y+58,'C2: −NH₃⁺',BLUE,11,'mono mid','600')
+    +box(xg-48,y+68,96,26,PAL.teal,5)+Tc(xg,y+85,'PgdA (Zn²⁺)',INK,10,'mono mid','600')
+    +T(xg,y+108,'removes C2 acetyl','note mid f11')
+    +box(xm-50,y-18,100,36,PAL.lilac,6)+Tc(xm,y+5,'MurNAc',INK,11,'mono mid','600')
+    +ln(xm,y-18,xm,y-42,INK,1.4)+Tc(xm,y-48,'C6: −O-Acetyl',BLUE,11,'mono mid','600')
+    +ln(xm,y+18,xm,y+42,INK,1.4)+T(xm,y+56,'C3: stem peptide','note mid f11')
+    +box(xm-(n?68:90),y+68,n?136:180,26,PAL.gold,5)+Tc(xm,y+85,n?'Adr + SPD_1836':'OatA / Adr + SPD_1836',INK,10,'mono mid','600')
+    +T(xm,y+108,'acetylates MurNAc C6-OH','note mid f11'));
+  const b=bullets(n?24:30,264,[
+    ['Why raw PG is lysozyme-sensitive','Mucosal secretions and neutrophil granules bathe invading bacteria in lysozyme, a muramidase that cleaves the MurNAc β1→4 GlcNAc backbone to trigger osmotic lysis and release NOD2-stimulatory muramyl dipeptides.'],
+    ['GlcNAc N-deacetylation by PgdA','The Zn²⁺-dependent metalloenzyme PgdA strips the C2 acetyl group from GlcNAc in S. pneumoniae (Vollmer and Tomasz, 2000), Listeria monocytogenes and Bacillus anthracis, introducing a positive charge and breaking hydrogen-bond recognition in lysozyme’s active cleft.'],
+    ['O-acetylation: Adr and SPD_1836','Membrane O-acetyltransferases — OatA in S. aureus and Adr in S. pneumoniae (Crisóstomo et al., 2006), assisted by the auxiliary MORN-repeat clamp partner SPD_1836 — add a bulky ester at MurNAc C6-OH that sterically blocks lysozyme binding. Losing both PgdA and Adr renders pneumococci hypersensitive to host clearance.']],n?42:86,{d0:.7,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
+}
+function scVta(n){
+  const panel=(x0,w,y0,spn)=>{
+    const cx=x0+w/2, yPG=y0+52, hPG=36, yM=y0+112, mh=20, xW=x0+w*.3, xL=x0+w*.7;
+    let g=T(cx,y0+14,spn?'S. pneumoniae D39: identical repeat':'B. subtilis / S. aureus: two polymers','lab mid f12')
+      +`<rect x="${x0+4}" y="${yPG}" width="${w-8}" height="${hPG}" fill="#C6D3A8"/>`
+      +`<path d="M${x0+4} ${yPG+10} H${x0+w-4} M${x0+4} ${yPG+24} H${x0+w-4}" stroke="#7E8F5A" stroke-width="1" stroke-dasharray="9 3"/>`
+      +membraneBand(x0,x0+w,yM,mh)+T(x0+4,yPG-6,'outside','note start f10')+T(x0+4,yM+mh+13,'cytoplasm','note start f10');
+    g+=`<path d="M${FX(xW)} ${yPG+16} V${y0+24}" stroke="#8C6D46" stroke-width="2.2"/>`
+      +`<circle cx="${FX(xW)}" cy="${yPG+16}" r="4" fill="${PAL.lilac}" stroke="${INK}" stroke-width=".8"/>`
+      +T(FX(xW),yPG+hPG+14,'LCP → C6','mono mid f10 halo');
+    g+=`<path d="M${FX(xL)} ${yM+2} V${yPG+20}" stroke="#2E7D78" stroke-width="2.2"/>`
+      +`<rect x="${FX(xL-6)}" y="${yM}" width="12" height="10" rx="2" fill="${PAL.gold}" stroke="${INK}" stroke-width=".8"/>`
+      +T(FX(xL),yM+mh+13,spn?'Glc-DAG':'Glc₂-DAG','mono mid f10');
+    if(spn){
+      [y0+28,y0+42,yPG+28,yPG+42].forEach((yy,k)=>{const xx=k<2?xW:xL;g+=`<circle cx="${FX(xx+6)}" cy="${yy}" r="3.5" fill="${PAL.gold}" stroke="${INK}" stroke-width=".6"/>`;});
+      g+=T(cx,y0+34,'P-Cho → LytA, CbpA, PspA','note mid f10 halo')
+        +Tc(cx,yM+mh+30,'TacL (LTA) vs LytR (WTA); Dlt ⊣ CAMPs',RED,10,'note mid');
+    }else{
+      g+=T(FX(xW),y0+34,'WTA: GroP/RboP','note mid f10 halo')
+        +T(FX(xL),yPG+14,'LTA (LtaS)','note mid f10 halo')
+        +Tc(cx,yM+mh+30,'DltABCD (+D-Ala) ⊣ cationic AMPs',RED,10,'note mid');
+    }
+    return g;
+  };
+  let s=n?G('a-fade',0,panel(16,328,10,false))+G('a-fade',.5,panel(16,328,186,true))
+    :G('a-fade',0,panel(18,290,12,false))+G('a-fade',.5,panel(332,290,12,true));
+  const by=n?368:198;
+  const b=bullets(n?24:30,by,[
+    ['Wall WTA versus membrane LTA','In B. subtilis and S. aureus, WTA (poly-glycerol-P or poly-ribitol-P) is built on Und-PP, exported by TagGH, and transferred by LCP phosphotransferases (Cps2A/TagT, LytR/TagU, Psr/TagV) onto MurNAc C6-OH. LTA is polymerised separately outside by LtaS onto a membrane Glc₂-DAG glycolipid.'],
+    ['One P-Cho repeat in pneumococci','Uniquely, pneumococci assemble a single complex repeat unit decorated with phosphorylcholine (P-Cho, added by LicD1/LicD2), flip it via TacF, and split it between TacL (onto Glc-DAG as LTA) and LytR (onto peptidoglycan as WTA) to dock choline-binding proteins LytA, LytB, CbpA and PspA.'],
+    ['DltABCD D-alanylation vs CAMPs','Across Gram-positives, the DltABCD relay esterifies teichoic polyols with positively charged D-alanine, tempering anionic phosphate charge to repel cationic antimicrobial peptides (CAMPs) and tune autolysin activity.']],n?42:86,{d0:.9,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
+}
 function scVpbp(n){
   // ovoid cell with the two synthesis zones at midcell
   const cx=n?180:150, cy=78, rx=n?104:100, ry=44;let s='';
@@ -969,8 +1057,8 @@ function scV9(n){
   return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
 }
 function scV10(n){
-  const rows=[['Membrane lipids','ester-linked fatty acids, G3P','ether-linked isoprenoids, G1P (or GDGT monolayers)','ester-linked fatty acids, G3P'],['Wall','peptidoglycan (most)','S-layer; pseudomurein (β1→3) in some methanogens','none, or cellulose / chitin'],['RNA polymerase','one, 5 core subunits','one, 12+ subunits, eukaryote-like','three or more'],['Translation start','formyl-Met','Met','Met'],['Nucleus, organelles','no','no (Asgards encode eukaryotic signature proteins)','yes'],['Histones','rare (Bdellovibrio); most use HU, H-NS','many encode archaeal histones','yes'],['Introns in genes','rare','rare (tRNA, rRNA)','common']];
-  const t=wtable(n,['Feature','Bacteria','Archaea','Eukarya'],rows,n?[[10,9],[78,13],[178,11],[268,10]]:[[24,16],[170,24],[340,26],[500,20]],{y0:30,R:n?354:620});
+  const rows=[['Membrane lipids','ester-linked fatty acids, G3P','ether-linked isoprenoids, G1P (or GDGT monolayers)','ester-linked fatty acids, G3P'],['Wall','peptidoglycan (most)','S-layer; pseudomurein (β1→3) in some methanogens','none, or cellulose / chitin'],['RNAP','one, 5 core subunits','one, 12+ subunits, eukaryote-like','three or more'],['Translation start','formyl-Met','Met','Met'],['Nucleus, organelles','no','no (Asgards encode eukaryotic signature proteins)','yes'],['Histones','rare (Bdellovibrio); most use HU, H-NS','many encode archaeal histones','yes'],['Introns in genes','rare','rare (tRNA, rRNA)','common']];
+  const t=wtable(n,['Feature','Bacteria','Archaea','Eukarya'],rows,n?[[10,8],[84,12],[180,11],[270,10]]:[[24,15],[166,22],[336,21],[498,19]],{y0:30,R:n?354:620});
   const p=para(n?16:24,t.y+12,'The “lipid divide” between bacterial G3P esters and archaeal G1P ethers is deep but not absolute: some FCB-group bacteria carry archaeal-type lipid genes, and engineered E. coli grows with 20–30% archaeal lipids (Caforio et al., 2018). Archaea pair a prokaryotic cell plan with eukaryote-like information processing.',n?50:92,'note start f13',17,1);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
@@ -980,10 +1068,13 @@ const S=[
  {p:1,title:'Five envelopes compared',chips:'env',draw:scV3,text:"Pick an envelope to compare its layers, representative species, and permeability rules. These architectural differences explain why vancomycin fails against Gram-negatives, why mycobacteria require multi-drug regimens, and why mycoplasmas ignore β-lactams."},
  {p:2,title:'Peptidoglycan',draw:scV4,text:"Peptidoglycan is a single covalent mesh of alternating GlcNAc and MurNAc cross-linked through stem peptides containing D-amino acids. SEDS–bPBP pairs (such as FtsW–PBP2x and RodA–PBP2b in S. pneumoniae D39) drive de novo 4→3 synthesis, while class A PBPs mature the wall and MurM and MurN add short branches."},
  {p:2,title:'Building the wall',draw:scV5,text:"Peptidoglycan synthesis begins in the cytoplasm, moves onto undecaprenyl phosphate as Lipid I and Lipid II, crosses the membrane through the flippase MurJ (YtgP in the pneumococcus), and ends outside with SEDS–bPBP and aPBP polymerisation. Each red label marks an antibiotic block, from fosfomycin on MurA to bacitracin on Und-PP recycling."},
+ {p:2,title:'Two polymerase machines: SEDS–bPBP vs Class A PBPs',draw:scVseds,text:"Bacteria divide wall assembly between two distinct machines: monofunctional SEDS glycosyltransferases paired with Class B transpeptidases lay down directional strands in the elongasome and divisome, while bifunctional Class A PBPs — licensed by MacP or LpoA and LpoB — fortify and repair the mesh."},
  {p:2,title:'Who builds the pneumococcal wall',draw:scVpbp,text:"The pneumococcus is an ovoid cell with two synthesis zones at midcell: FtsW with PBP2x closes the septum, and RodA with PBP2b lengthens the periphery. Class A PBPs then mature the new wall. Resistance to β-lactams comes from mosaic PBPs, with MurM needed in the background."},
  {p:2,title:'Turnover, recycling and autolysins',draw:scV6,text:"A growing wall must be cut as well as built. In S. pneumoniae D39, the autolysin LytA is held on membrane LTA until TacL is lost and teichoic acid shifts to the wall; meanwhile Gram-negatives recycle nearly half their sidewall per generation and reuse shed muropeptides as AmpR–AmpC β-lactam sensors."},
+ {p:2,title:'Evading host lysozyme: PgdA and OatA / Adr',draw:scVlyso,text:"To survive mucosal and phagosomal lysozyme, pathogens remodel peptidoglycan after polymerisation: PgdA strips the C2 acetyl group from GlcNAc, while OatA or pneumococcal Adr (with MORN-clamp partner SPD_1836) acetylates MurNAc C6-OH, sterically blocking lysozyme’s catalytic cleft."},
  {p:3,title:'Lipopolysaccharide and OM asymmetry',draw:scV7,text:"The outer leaflet of the Gram-negative outer membrane is packed with Mg²⁺-bridged lipopolysaccharide delivered by the Lpt bridge while Mla clears mislocalised phospholipids. Hexa-acylated lipid A triggers TLR4–MD-2 septic shock, and colistin resistance works by neutralising its negative phosphates."},
  {p:3,title:'The pneumococcal envelope in section',draw:scVd39,text:"In Streptococcus pneumoniae the wall and the space beneath it are ≈ 16 and ≈ 11 nm deep, and teichoic acids fill them: WTA on peptidoglycan, LTA on a glycolipid in the membrane. Measurements come from the unencapsulated strain R800; how WTA and LTA are balanced, and how capsule is bonded to the wall, are still argued."},
+ {p:3,title:'Wall teichoic acid versus lipoteichoic acid',draw:scVta,text:"Gram-positive envelopes thread covalent wall teichoic acid onto MurNAc C6 via LCP ligases while rooting lipoteichoic acid on a membrane glycolipid. Uniquely, Streptococcus pneumoniae uses an identical phosphorylcholine-decorated chain for both, anchoring LytA, CbpA and PspA while DltABCD D-alanylation repels cationic peptides."},
  {p:3,title:'Three pathways, one carrier: Und-P competition',chips:'und',draw:scVund,text:"Peptidoglycan, teichoic acid and capsule all travel on undecaprenyl phosphate, Und-P. Pick a mutant to see where carriers get stuck. Stopping capsule at its first step leaves the cell viable, but blocking a later step traps the carrier and starves the cell wall."},
  {p:3,title:'CpsABCD and the serotype 2 capsule machine',draw:scVcps,text:"Five glycosyltransferases build the serotype 2 repeat on Und-P, CpsJ flips it and CpsH polymerises it. CpsB, CpsC and CpsD form the regulatory switch that keeps chains long and carriers moving, while CpsA, an LCP-family protein, can be deleted without stopping capsule attachment."},
  {p:3,title:'Surface modifications and mycolic acids',draw:scV9,text:"Gram-positive bacteria tune surface charge by D-alanylation (DltABCD) and, in pneumococci, anchor virulence factors via phosphorylcholine on WTA and LTA. Mycobacteria instead build a waxy C60–C90 mycomembrane linked to arabinogalactan, targeted by isoniazid, ethambutol and MmpL3 inhibitors."},

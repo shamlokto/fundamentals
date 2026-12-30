@@ -179,7 +179,7 @@ const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
 /* species and gene names are set in italics everywhere: spans in SVG text, <i> in captions and chips */
-const NB='\u00a0', ITRE=/(Streptococcus[ \u00a0]pneumoniae|Escherichia[ \u00a0]coli|Bacillus[ \u00a0]subtilis|Neisseria[ \u00a0]meningitidis|Raoultella[ \u00a0]terrigena|Caulobacter|Campylobacter|\b(?:[ESBV]|Sa|St)\.[ \u00a0](?:coli|pneumoniae|subtilis|aureus|cholerae)|\b(?:cps|tts|wzx|wzy|tus|rtp|ssb|recA|uvrA|smc|dif|ter)\b(?:3S|[A-Z](?:[–-][A-Z])?)?|\b(?!mRN|tRN|rRN|dNT|dTT|dGT|dCT|dAT)[a-z]{3}[A-Z]{1,5}\d?(?:–[A-Z])?(?![a-zA-Z]))/g;
+const NB='\u00a0', ITRE=/(Streptococcus[ \u00a0]pneumoniae|Escherichia[ \u00a0]coli|Bacillus[ \u00a0]subtilis|Staphylococcus[ \u00a0]aureus|Haemophilus[ \u00a0]influenzae|Campylobacter[ \u00a0]jejuni|Neisseria[ \u00a0]meningitidis|Raoultella[ \u00a0]terrigena|Acinetobacter|Caulobacter|Campylobacter|\b(?:[ESBV]|Sa|St)\.[ \u00a0](?:coli|pneumoniae|subtilis|aureus|cholerae)|\b(?:cps|tts|wzx|wzy|tus|rtp|ssb|recA|uvrA|smc|dif|ter)\b(?:3S|[A-Z](?:[–-][A-Z])?)?|\b(?!mRN|tRN|rRN|dNT|dTT|dGT|dCT|dAT)[a-z]{3}[A-Z]{1,5}\d?(?:–[A-Z])?(?![a-zA-Z]))/g;
 const nbsp=t=>t.replace(/\b([ESB])\. (coli|pneumoniae|subtilis)/g,'$1.'+NB+'$2');
 const italS=t=>/</.test(t)?t:t.replace(ITRE,'<tspan font-style="italic">$1</tspan>');
 const ital=t=>nbsp(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(ITRE,'<i>$1</i>');
@@ -553,7 +553,7 @@ function scG3(n){
     ['Peptidoglycan','MurNAc β1→4 GlcNAc β1→4','strands cross-linked by peptides; lysozyme cuts MurNAc β1→4 GlcNAc'],
     ['Type 3 capsule','GlcA β1→4 Glc β1→3','linear, two-sugar repeat'],
     ['Serotype 2 (D39) capsule','Glc β1→3 Rha α1→3 Rha α1→3 Rha β1→4, with GlcA α1→6 Glc α1→2 on the first Rha','branched hexasaccharide repeat']];
-  const t=wtable(n,['Polymer','Linkage','Consequence'],rows,n?[[10,13],[106,16],[232,18]]:[[24,20],[180,32],[398,34]],{y0:ce+30,d0:1});
+  const t=wtable(n,['Polymer','Linkage','Consequence'],rows,n?[[10,13],[106,16],[232,18]]:[[24,20],[180,28],[406,33]],{y0:ce+30,d0:1});
   const p=para(n?16:24,t.y+12,'A linkage is read from the non-reducing end: Glc β1→4 Glc joins C1 of a β-glucose to O4 of the next residue. The α and β labels describe O1 relative to the substituent on C5, trans for α and cis for β, in both the D and the L series. The one free anomeric carbon left at the end of a chain is its reducing end.',n?50:92,'note start f13',17,1.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s+s};
 }
@@ -703,8 +703,38 @@ function scLLO(n){
   const rows=[['PGT, monotopic','WbaP, CpsE, PglC','NDP-sugar + Und-P','Asp–phosphosugar intermediate, ping-pong (shown for PglC)'],['PGT, polytopic','WecA, MraY','NDP-sugar + Und-P','ternary complex, no covalent intermediate'],
     ['GT51','class A PBPs','lipid II','inverting; processive'],['SEDS, GT119','RodA, FtsW','lipid II','inverting; works with a class B PBP'],['Wzy, GT122–135','CpsH in D39','Und-PP repeat unit','some families invert, others retain'],
     ['WaaL, GT121','O-antigen ligase','Und-PP-O-antigen','inverting; acceptor is lipid A core'],['PglB, GT66','bacterial OST',n?'Und-PP-glycan':'Und-PP-oligosaccharide','inverting; acceptor is Asn']];
-  const t=wtable(n,n?['Class','Substrate','Mechanism']:['Class','Members','Lipid substrate','Mechanism'],n?rows.map(r=>[r[0]+': '+r[1],r[2],r[3]]):rows,n?[[10,15],[118,16],[240,16]]:[[24,18],[156,18],[284,24],[448,28]],{y0:my+(n?100:92),d0:1.8});
+  const t=wtable(n,n?['Class','Substrate','Mechanism']:['Class','Members','Lipid substrate','Mechanism'],n?rows.map(r=>[r[0]+': '+r[1],r[2],r[3]]):rows,n?[[10,14],[124,15],[240,16]]:[[24,18],[156,18],[284,24],[448,28]],{y0:my+(n?100:92),d0:1.8});
   const p=para(n?16:24,t.y+12,'Growth is at the reducing end in the Wzy and peptidoglycan polymerases: the whole growing chain is moved from its carrier onto the next lipid-linked unit. CAZy gave the SEDS, WaaL and Wzy enzymes family numbers only in 2024, because their sequences are so diverse.',n?50:92,'note start f13',17,2.4);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
+}
+function scGPhos(n){
+  let s='';
+  const drawBox=(x0,w,y0,pt)=>{
+    const cx=x0+w/2, cy=y0+58;
+    let g=box(x0,y0,w,106,'#F3EEE2',6)
+      +T(cx,y0+18,pt?'Phosphotransferase (TagF / LicD / Stealth)':'Classical CAZy glycosyltransferase','lab mid f12');
+    if(!pt){
+      g+=snfg('Glc',cx-56,cy,9)+glink(cx-47,cy,cx-18,cy)+snfg('Rha',cx-9,cy,9)
+        +T(cx+16,cy+4,'+ UDP','mono start f11')
+        +T(cx,y0+94,'glycosidic C1–O–C bond (HF-stable)','note mid f11');
+    }else{
+      g+=snfg('Gal',cx-70,cy,8)+glink(cx-62,cy,cx-38,cy)
+        +`<circle cx="${cx-30}" cy="${cy}" r="8" fill="${E3}" stroke="${INK}"/>`+Tc(cx-30,cy+4,'P',INK,10,'mono mid','600')
+        +glink(cx-22,cy,cx+2,cy)+`<rect x="${cx+2}" y="${cy-6}" width="32" height="12" rx="3" fill="${E1}" stroke="${INK}"/>`
+        +Tc(cx+18,cy+4,'Rbo',INK,9,'mono mid','600')
+        +T(cx+42,cy+4,'+ CMP','mono start f11')
+        +Tc(cx,y0+94,'phosphodiester C–O–PO₂⁻–O–C (HF-labile)',BLUE,10,'note mid');
+    }
+    return g;
+  };
+  s+=n?G('a-fade',0,drawBox(14,332,12,false))+G('a-fade',.4,drawBox(14,332,128,true))
+    :G('a-fade',0,drawBox(18,292,14,false))+G('a-fade',.4,drawBox(330,292,14,true));
+  const rows=[
+    ['TagF / TarL','CDP-glycerol or CDP-ribitol','polymerises 30–50 polyol-phosphate repeats in wall teichoic acids (Bacillus subtilis, Staphylococcus aureus) and teichoic-like capsules'],
+    ['LicD family','CDP-choline or NDP-sugar','attaches phosphorylcholine (P-Cho) to pneumococcal teichoic acids (LicD1/2) and joins sugar-phosphate repeats in pneumococcal serotypes 6B, 19F and 19A'],
+    ['Stealth (CPT)','UDP-GlcNAc or GDP-Man','hexose-1-phosphotransferases building anionic phosphodiester capsules in Neisseria meningitidis (A, X) and Haemophilus influenzae type b (PRP vaccine)']];
+  const t=wtable(n,['Family','Donor','Role in surface polymers'],rows,n?[[10,11],[92,13],[200,23]]:[[24,14],[154,22],[304,48]],{y0:n?254:142,d0:.7});
+  const p=para(n?16:24,t.y+12,'Because these enzymes transfer a sugar-1-phosphate or polyol-phosphate rather than a bare glycosyl ring, they release NMP (CMP or UMP) instead of NDP and sit outside the standard CAZy GT families. Cold aqueous 48% hydrofluoric acid selectively cleaves phosphodiester bridges while sparing glycosidic bonds, providing the classic chemical test for hidden phosphate linkages in capsules and wall ligations.',n?50:92,'note start f13',17,1.2);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 /* ===================== Part III · building polymers ===================== */
@@ -731,6 +761,34 @@ function scG8(n){
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
 
+function scGBioconj(n){
+  const x1=n?10:20, x2=n?350:620, my=118, mh=24;
+  const X=n?[64,178,288]:[116,304,498];
+  let s=G('a-fade',0,T(n?14:24,24,n?'Bioconjugate vaccines in E. coli':'In vivo bioconjugate vaccine assembly inside engineered E. coli','cname start f14')
+    +memb(x1,x2,my,mh)+T(x1+4,my-8,'periplasm','note start f11')+T(x1+4,my+mh+15,'cytoplasm','note start f11'));
+  const L1=undp(X[0],my,mh,'in',2);
+  s+=G('a-fade',.3,badge(X[0]-(n?36:54),my+mh+34,1)+L1.s+sugarChain(X[0],L1.end+7,['Glc','Rha','GlcA'],1,6,13)
+    +T(X[0],my+mh+68,n?'build on':'capsule unit','note mid f10')+T(X[0],my+mh+82,'Und-PP','mono mid f10'));
+  const L2=undp(X[1]+(n?20:28),my,mh,'out',2);
+  s+=G('a-fade',.6,badge(X[1]-(n?36:44),my-34,2)+box(X[1]-22,my-6,44,mh+12,E4,5)+Tc(X[1],my+15,'Wzx',INK,10,'mono mid','600')
+    +L2.s+sugarChain(X[1]+(n?20:28),L2.end-7,['Glc','Rha','GlcA'],-1,6,13)
+    +arw(X[0]+16,my+mh+20,X[1]-10,my+mh+8,{w:1.3}));
+  const cx3=X[2];
+  s+=G('a-fade',.9,badge(cx3-(n?44:64),my-34,3)+box(cx3-26,my-6,52,mh+12,E6,5)+Tc(cx3,my+15,'OTase',INK,10,'mono mid','600')
+    +blob(cx3+(n?16:32),my-46,n?36:46,16,E5)+Tc(cx3+(n?16:32),my-42,n?'carrier':'EPA / CRM₁₉₇',INK,10,'mono mid','600')
+    +glink(cx3+(n?16:32),my-62,cx3+(n?16:32),my-98)+['Glc','Rha','GlcA'].map((t,k)=>snfg(t,cx3+(n?16:32),my-70-k*13,5.5)).join('')
+    +arw(X[1]+(n?32:44),my-38,cx3-(n?24:22),my-44,{blue:1,w:1.5})
+    +T(cx3,my+mh+34,n?'en bloc to':'en bloc onto','note mid f10')+Tc(cx3,my+mh+48,'Asn or Ser',BLUE,10,'mono mid','600'));
+  const rows=[
+    ['PglB (GT66)','Campylobacter jejuni','Asn (D/E-X-N-X-S/T)','requires a C2 acetamido sugar (GlcNAc, Bac) at the reducing end; blocks Glc-initiating capsules'],
+    ['PglL','Neisseria meningitidis','Ser (low-complexity)','O-OTase transferring Gal- and GlcNAc-reducing glycans, but inactive on reducing-end glucose'],
+    ['PglS','Acinetobacter','Ser (ComP tag)','accepts reducing-end glucose, unlocking most Streptococcus pneumoniae capsules (serotypes 2, 8, 9V, 14)']];
+  const t=wtable(n,n?['OTase','Site','Rule and reach']:['OTase','Source','Acceptor site','Reducing-end rule'],
+    n?rows.map(r=>[r[0],r[2],r[1]+': '+r[3]]):rows,
+    n?[[10,11],[102,13],[204,21]]:[[24,14],[138,18],[280,18],[420,31]],{y0:my+mh+98,d0:1.2});
+  const p=para(n?16:24,t.y+12,'Pure polysaccharides stimulate B cells without MHC-II presentation and elicit poor memory in infants. Chemical glycoconjugate vaccines (PCV13, PCV20) solve this by oxidising purified capsule and coupling it randomly to a carrier protein, at the cost of multi-step chemistry that can damage labile epitopes. Expressing a capsule locus, carrier protein and matching bacterial OTase in E. coli manufactures site-specific, T-cell-dependent bioconjugate vaccines in a single fermentation (Feldman et al., 2005; Harding et al., 2019).',n?48:88,'note start f13',17,1.6);
+  return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
+}
 /* ===================== Part IV · the capsule ===================== */
 function scG9(n){
   /* strain D39: 17 cps genes between dexB and aliA, in chromosomal order */
@@ -759,7 +817,7 @@ function scG9(n){
 function scUnit(n){
   let s='';const r=n?10:13, y=n?160:172, gap=n?62:104, x0=n?72:112;
   const X=[0,1,2,3].map(i=>x0+i*gap), res=['Rha','Rha','Rha','Glc'];
-  const bond=(x1,y1,x2,y2,l,e,dl,o={})=>G('a-fade',dl,glink(x1,y1,x2,y2)+(x1===x2?T(x1+r+(n?4:6),(y1+y2)/2+(n?0:-1),l,'lab start f10')+Tc(x1+r+(n?4:6)+(n?34:40),(y1+y2)/2+(n?0:-1),e,'#2F5276',10.7,'mono start','600')
+  const bond=(x1,y1,x2,y2,l,e,dl,o={})=>G('a-fade',dl,glink(x1,y1,x2,y2)+(x1===x2?T(x1+r+(n?4:6),(y1+y2)/2+(n?0:-1),l,'lab start f10')+Tc(x1+r+(n?4:6)+(n?40:44),(y1+y2)/2+(n?0:-1),e,'#2F5276',10.7,'mono start','600')
      :T((x1+x2)/2,y1-(n?9:10),l,'lab mid f10')+Tc((x1+x2)/2,y1+(n?26:30),e,'#2F5276',10.7,'mono mid','600')));
   s+=G('a-fade',0,T(n?12:24,28,'One repeat unit on its carrier','cname start f14')+T(n?12:24,46,n?'enzymes in blue; reducing end at right':'the enzyme for each bond is in blue; the reducing end is at the right','note start f11'));
   const G1=y-(n?52:56), G2=G1-(n?36:38);
@@ -866,7 +924,9 @@ const S=[
  {p:2,title:'Folds and families',draw:scG6,chips:'gt',text:"Glycosyltransferases use a few structural folds and are grouped by sequence in the CAZy database. Pick an enzyme to see its fold, stereochemical outcome and reaction. The fold does not predict the outcome: GT-A and GT-B enzymes can each invert or retain."},
  {p:2,title:'Working on a lipid carrier',draw:scG7,text:"Many surface polysaccharides are started inside the cell and finished outside, so their building blocks ride on a lipid. Undecaprenyl phosphate serves peptidoglycan, capsule, O-antigen and wall teichoic acids alike. Flippases of the UptA and PopT families, identified in 2022, return the empty carrier to the inner face. Because the pool is shared, trouble in one pathway spreads to the others."},
  {p:2,title:'Lipid-linked donors',draw:scLLO,text:"Once a glycan is on its lipid carrier, three kinds of enzyme can take it off. Polymerases add it to a growing chain, ligases move it to lipid A, and oligosaccharyltransferases move it to protein. All work outside the cytoplasm, where there are no nucleotide sugars, and all release undecaprenyl pyrophosphate."},
+ {p:2,title:'Phosphotransferases and phosphodiester bridges',draw:scGPhos,text:"Not every link in a surface glycan is a glycosidic bond. TagF, LicD and Stealth phosphotransferases transfer polyol-phosphates, phosphorylcholine or sugar-1-phosphates from CDP and NDP donors, releasing NMP and leaving HF-labile phosphodiester bridges across teichoic acids and many bacterial capsules."},
  {p:3,title:'Three ways to build a chain',draw:scG8,text:"Bacteria assemble long surface polysaccharides by three routes. In Wzx/Wzy, repeat units are flipped and then polymerised. In the ABC-transporter route, the finished chain is exported whole. In the synthase route, one enzyme both builds and exports the chain. They start from the same donors and differ in where the chain grows and from which end."},
+ {p:3,title:'Oligosaccharyltransferases and bioconjugate vaccines',draw:scGBioconj,text:"Bacterial oligosaccharyltransferases (PglB, PglL and PglS) lift finished Und-PP-linked polysaccharides from the periplasmic face of the membrane onto carrier proteins in one step. Pairing PglS — which tolerates reducing-end glucose — with pneumococcal capsule loci turns E. coli into a one-pot factory for T-cell-dependent glycoconjugate vaccines."},
  {p:4,title:'The capsule locus',draw:scG9,text:"The capsule is a major virulence factor of Streptococcus pneumoniae and the example we follow to the end. In strain D39 the serotype 2 locus holds 17 genes. The first four are shared by nearly all Wzx/Wzy types; the rest start, build, flip and polymerise this particular repeat unit or make its donors."},
  {p:4,title:'The D39 repeat unit',draw:scUnit,text:"The serotype 2 capsule repeats a branched unit of six sugars: glucose, three rhamnoses, and a side chain of glucose and glucuronic acid. Follow it from the carrier on the right. Each bond has an assigned enzyme, and the last one, made outside by the polymerase CpsH, joins one unit to the next."},
  {p:4,title:'Building the capsule',draw:scG10,text:"CpsE starts the unit on the carrier and four transferases finish it. CpsJ flips it out, and CpsH joins units into a chain whose length depends on CpsC and CpsD. An LCP ligase then attaches the finished polymer directly to peptidoglycan. The whole assembly line works at the division septum."},

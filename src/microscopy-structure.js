@@ -1,5 +1,5 @@
 /*META
-{"title":"Microscopy and Structure","eyebrow":"Methods · an animated primer","h1":"How we see cells, molecules and atoms, from the diffraction limit to co-folding","parts":["Resolution","Light","Electrons","Structures"],"foot":"Research-grade primer (Pass 2). Resolution figures are typical or best published values and depend on optics, labelling and sample. Archive counts are from RCSB PDB, 1 October 2026. Check current method papers before quoting a number.","description":"The diffraction limit, light microscopy methods compared, localisation precision, super-resolution (STED, SIM, PALM, STORM, MINFLUX, RESI and expansion microscopy), electron microscopy, cryo-EM and in-cell cryo-ET, a size scale, experimental structure methods, AlphaFold confidence scores, and co-folding with AlphaFold 3 and Boltz-2."}
+{"title":"Microscopy and Structure","eyebrow":"Methods · an animated primer","h1":"How we see cells, molecules and atoms, from the diffraction limit to co-folding","parts":["Resolution","Light","Electrons","Structures"],"foot":"Research-grade primer (Pass 2). Resolution figures are typical or best published values and depend on optics, labelling and sample. Archive counts are from RCSB PDB, 1 October 2026. Check current method papers before quoting a number.","description":"The diffraction limit, light microscopy methods compared, localisation precision, super-resolution (STED, SIM, PALM, STORM, MINFLUX, RESI and expansion microscopy), electron microscopy, cryo-EM and in-cell cryo-ET, a size scale, experimental structure methods, AlphaFold confidence scores, co-folding with AlphaFold 3 and Boltz-2, and hydrated glycan docking with explicit-water molecular dynamics."}
 META*/
 /* italic run for species names inside upright labels */
 const IT=t=>`<tspan font-style="italic">${t}</tspan>`;
@@ -30,7 +30,7 @@ function mscArt(m,cx,cy,w){
   });
   if(k===6)s+=arw(x+4,cy,x+26,cy,{w:1.6,col:'#7FD08A'})+Tc(x+8,y+h-8,'side view: sheet from the left, camera above','#E8E2D2',12,'note start');
   return s;}
-function scM1(n){return introPlate(n,{q:'How small a thing can we see, and how do we see it?',
+function scM1(n){return introPlate(n,{q:'How small a thing can we see, and\u00a0how\u00a0do\u00a0we see it?',
   belief:'A bacterium is about a micrometre across, its ribosomes twenty nanometres and its atoms a tenth of a nanometre. Each step down needs a different trick: contrast, then control of single fluorophores, then electrons and crystals. Neural networks now predict what experiments must still test.',
   items:['Resolution and the diffraction limit','Light microscopy methods','Localisation, STED, MINFLUX and expansion','Cryo-EM, and tomography inside cells','Crystallography, NMR and what a map shows','AlphaFold, co-folding and their limits'],
   art:(cx,cy)=>{let s=rodCell2(cx,cy-18,120,24,{fill:'#E4E8D4'});
@@ -100,7 +100,7 @@ function scM4(n){
     ['MINFLUX','the molecule is found by where a doughnut beam does not excite it, so few photons suffice (2017)','≈1–3 nm','yes, small fields; tracks kinesin steps'],
     ['Expansion (ExM)','molecules are anchored in a gel that swells ≈4× (2015); ONE adds a ≈10× step and fluctuation analysis (2025)','≈70 nm; for ONE, ≈1 nm','no, fixed'],
     ['RESI','DNA barcodes image neighbours in separate rounds, then average each one (2023)','under 1 nm between labels','no, fixed']];
-  const t=wtable(n,['Method','Principle','Resolution','Live?'],rows,n?[[10,10],[88,20],[218,11],[298,8]]:[[24,14],[144,44],[424,15],[532,14]],{y0:n?326:188,d0:.9,R:n?354:620});
+  const t=wtable(n,['Method','Principle','Resolution','Live?'],rows,n?[[10,10],[88,19],[214,11],[304,7]]:[[24,14],[144,44],[424,15],[532,14]],{y0:n?326:188,d0:.9,R:n?354:620});
   const p=para(n?16:24,t.y+12,'Eric Betzig, Stefan Hell and William Moerner shared the 2014 Nobel Prize in Chemistry. In bacteria, SIM showed the FtsZ ring to be patchy (B. subtilis, S. aureus, then E. coli), and TIRF movies showed it treadmilling in B. subtilis and E. coli (2017). In B. subtilis that motion guides wall synthesis; in S. pneumoniae the synthases PBP2x and FtsW move with synthesis itself, not with FtsZ (Perez et al., 2019). Bacteria expand evenly only once the cell wall is digested.',n?50:92,'note start f13',17,1.2);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
 }
@@ -165,7 +165,7 @@ function scM8(n){
   let s=G('a-fade',.8,ln(ax,ay,ax+aw,ay,'#6A5B47',1.3)+[[1,'1 Å'],[2,'2'],[5,'5'],[10,'10'],[20,'20 Å']].map(([v,l])=>ln(FX(px(v)),ay,FX(px(v)),ay+5,'#6A5B47',1.3)+T(FX(px(v)),ay+19,l,'note mid f10')).join('')
     +T(ax+aw/2,ay+36,'resolution (Å, log scale)','note mid f12')
     +L.map(([v,l,r])=>{const X=FX(px(v));return `<circle cx="${X}" cy="${ay}" r="4" fill="#2F5276"/>`+T(X,ay-12-r*15,l,`note ${v>15?'end':v<1.5?'start':'mid'} f11`);}).join(''));
-  s+=T(n?16:24,t.y+22,'What a map shows at each resolution (smaller is better)','lab start f13');
+  s+=T(n?16:24,t.y+22,n?'What a map shows by resolution':'What a map shows at each resolution (smaller is better)','lab start f13');
   const p=para(n?16:24,ay+54,'Resolution is quoted in ångströms: 1 Å is 0.1 nm, and a carbon–carbon bond is about 1.5 Å. The Protein Data Bank, founded in 1971, held 260,724 structures on 1 October 2026. A global figure hides local variation: check the density around the residue you care about, and R-free or the FSC.',n?50:92,'note start f13',17,1.2);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+s+p.s};
 }
@@ -207,6 +207,52 @@ function scMc(n){
     ['Good practice','Run several seeds; read ipTM and the PAE between chains; check chirality and clashes; include a mutant or decoy that should not bind; then test the interface by mutation.']],n?44:88,{d0:1,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:fl+e.s+b.s};
 }
+function scMwet(n){
+  const pocket=(x0,w,y0,wet)=>{
+    const cx=x0+w/2, cy=y0+66;
+    let g=box(x0,y0,w,128,PAL.cream,6)+T(cx,y0+18,wet?'2. Hydrated + bilayer':'1. Dry co-folding','lab mid f12');
+    if(wet)g+=membraneBand(x0+8,x0+w-8,cy-12,24);
+    g+=`<path d="M${cx-44} ${y0+34} Q${cx-48} ${cy+32} ${cx} ${cy+34} Q${cx+48} ${cy+32} ${cx+44} ${y0+34}" fill="${PAL.sand}" stroke="${INK}" stroke-width="1.2"/>`;
+    const gy=wet?cy-4:cy+12;
+    g+=`<circle cx="${cx-14}" cy="${gy}" r="8" fill="${PAL.blue}" stroke="${INK}"/><circle cx="${cx+10}" cy="${gy-2}" r="8" fill="${PAL.green}" stroke="${INK}"/>`
+      +ln(cx-6,gy,cx+2,gy-2,INK,1.4);
+    if(wet){
+      [[-28,14],[0,18],[26,12]].forEach(([dx,dy])=>{
+        g+=`<circle cx="${cx+dx}" cy="${cy+dy}" r="4.5" fill="${NEWL}" stroke="${BLUE}" stroke-width=".9"/>`
+          +ln(cx+dx,cy+dy-4.5,cx+(dx<0?-14:10),gy+6,BLUE,.9,'2 2');
+      });
+      g+=Tc(cx,y0+116,'Vina-Carb + GCMC H₂O',BLUE,10,'note mid');
+    }else{
+      g+=Tc(cx,y0+116,'vacuum: no H₂O or lipids',RED,10,'note mid');
+    }
+    return g;
+  };
+  let s='', ay;
+  if(!n){
+    s+=G('a-fade',0,pocket(16,192,16,false))+G('a-fade',.3,pocket(220,192,16,true));
+    const A=axes(456,28,162,102,{xr:[0,200],yr:[0,8],xt:[[0,'0'],[100,'100'],[200,'200']],yt:[[0,'0'],[4,'4'],[8,'8']],xlab:'MD time (ns)',ylab:'glycan RMSD (Å)',ydx:26});
+    s+=G('a-fade',.6,T(537,18,'3. Explicit-water MD','lab mid f12')+A.s
+      +curve(A,t=>1.2+.35*Math.sin(t/14),{col:BLUE,w:2.2})
+      +curve(A,t=>1.3+5.8*(1-Math.exp(-t/55))+.3*Math.cos(t/11),{col:RED,w:2,dash:'4 3'})
+      +Tc(FX(A.px(196)),FX(A.py(6.1)),'dry artefact',RED,10,'note end halo')
+      +Tc(FX(A.px(196)),FX(A.py(2.2)),'water-bridged',BLUE,10,'note end halo'));
+    ay=182;
+  }else{
+    s+=G('a-fade',0,pocket(16,328,12,false))+G('a-fade',.3,pocket(16,328,152,true));
+    const A=axes(58,314,272,108,{xr:[0,200],yr:[0,8],xt:[[0,'0'],[100,'100'],[200,'200']],yt:[[0,'0'],[4,'4'],[8,'8']],xlab:'explicit-water MD time (ns)',ylab:'glycan RMSD (Å)',ydx:28});
+    s+=G('a-fade',.6,T(180,302,'3. Explicit-water MD (OpenMM / GROMACS)','lab mid f12')+A.s
+      +curve(A,t=>1.2+.35*Math.sin(t/14),{col:BLUE,w:2.2})
+      +curve(A,t=>1.3+5.8*(1-Math.exp(-t/55))+.3*Math.cos(t/11),{col:RED,w:2,dash:'4 3'})
+      +Tc(FX(A.px(196)),FX(A.py(6.1)),'dry artefact drifts',RED,10,'note end halo')
+      +Tc(FX(A.px(196)),FX(A.py(2.3)),'water-bridged stable',BLUE,10,'note end halo'));
+    ay=478;
+  }
+  const b=bullets(n?24:30,ay,[
+    ['Dry co-folding omits solvent','Implicit-solvent networks place protein backbones and catalytic ions well, yet omit discrete water molecules and native phospholipid bilayers. In polyhydroxylated carbohydrate pockets — such as glycosyltransferases and hydrophilic Wzx flippase lumens — missing structural waters force sugars into direct, unphysical side-chain contacts.'],
+    ['Vina-Carb and GCMC hydration','Carbohydrate-tuned docking (Vina-Carb glycosidic χ-torsion energy penalties) combined with grand-canonical Monte Carlo (GCMC) or 3D-RISM water placement restores ordered bridging waters and membrane lipid packing around transmembrane helices.'],
+    ['Explicit-water MD validation','All-atom molecular dynamics (OpenMM or GROMACS with GLYCAM and CHARMM36m force fields in explicit TIP3P/OPC water) tests kinetic stability over hundreds of nanoseconds: genuine water-bridged complexes hold low RMSD, whereas dry-docking artefacts rearrange or unbind.']],n?39:80,{d0:.9,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
+}
 const S=[
  {p:1,title:'Seeing small',draw:scM1,text:"Microscopy and structural biology answer one question at different scales: what does it look like? The answer depends on resolution, the smallest separation at which two points stay distinct, on contrast, which decides whether anything is visible, and on whether the sample survives being looked at."},
  {p:1,title:'The diffraction limit',draw:scM2,text:"A lens images a point as a blur, because it collects only part of the light that the point scatters. Ernst Abbe showed that two points closer than about half the wavelength divided by the numerical aperture cannot be separated. For visible light that is about 200 nanometres, a fifth of the width of a typical bacterium."},
@@ -218,5 +264,6 @@ const S=[
  {p:3,title:'From atoms to cells',draw:scM7,text:"Biological objects span about five orders of magnitude, from atoms to cells. The dashed lines show roughly what each class of method can resolve: the eye stops at a tenth of a millimetre, light at a fifth of a micrometre, and electrons and X-rays reach atoms."},
  {p:4,title:'Atomic structures',draw:scM8,text:"Crystallography still accounts for four in five structures in the archive, but early in 2026 more new entries came from electron microscopy than from X-rays. NMR remains the method for motion in small proteins. The resolution tells you which features in a map you can trust, and it varies from place to place."},
  {p:4,title:'Structure prediction',draw:scM9,text:"AlphaFold2 showed in 2020 that a network trained on known structures can predict many proteins from sequence and its evolutionary record. Its confidence scores matter as much as the model: one for each residue, and one for the error between parts. High confidence is a reason to test a model, not to skip the test."},
- {p:4,title:'Co-folding and affinity',chips:'cof',draw:scMc,text:"The newest models fold proteins together with nucleic acids, ligands and ions, building atoms out of noise. Pick a model to follow its route from input to answer. They are fast and often right, but they can invent order, miss a second state, or place a ligand where chemistry says it cannot bind."}];
+ {p:4,title:'Co-folding and affinity',chips:'cof',draw:scMc,text:"The newest models fold proteins together with nucleic acids, ligands and ions, building atoms out of noise. Pick a model to follow its route from input to answer. They are fast and often right, but they can invent order, miss a second state, or place a ligand where chemistry says it cannot bind."},
+ {p:4,title:'Beyond dry co-folding: water, glycans and bilayers',draw:scMwet,text:"Dry co-folding networks omit explicit solvent and membrane lipids, a critical gap for polyhydroxylated glycans and membrane flippases whose binding relies on bridging water networks. Hydrated glycan docking followed by explicit-water molecular dynamics distinguishes stable water-mediated complexes from dry-docking artefacts."}];
 const CHIPS={msc:{list:MSC.map(m=>m.k),get:()=>mscSel,set:k=>mscSel=k},loc:{list:LOC.map(m=>m.k),get:()=>locSel,set:k=>locSel=k},cof:{list:COF.map(m=>m.k),get:()=>cofSel,set:k=>cofSel=k}};

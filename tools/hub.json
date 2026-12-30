@@ -1,569 +1,667 @@
 [
- {
-  "name": "Chemistry and physics of life",
-  "desc": "Energy, water, weak forces and the molecules they shape.",
-  "decks": [
-   {
-    "slug": "energy-redox",
-    "psub": "Bioenergetics",
-    "title": "Energy and Redox",
-    "sub": "Where a cell’s energy comes from",
-    "blurb": "Free energy, coupling, redox potentials and an interactive electron tower; syntrophy on thin margins."
-   },
-   {
-    "slug": "water-ph-scale",
-    "psub": "Physical chemistry",
-    "title": "Water, pH and Scale",
-    "sub": "Life in water, at the scale of a micrometre",
-    "blurb": "Buffers and pKa, pH homeostasis, water activity, turgor, diffusion, Reynolds number and surface-to-volume."
-   },
-   {
-    "slug": "macromolecules",
-    "psub": "Biomolecules",
-    "title": "The Molecules of Life",
-    "sub": "Weak forces, precise shapes",
-    "blurb": "Weak interactions, folding and domains, base pairing and supercoiling, bilayers and glycosidic linkages."
-   },
-   {
-    "slug": "enzyme-kinetics",
-    "psub": "Enzymes",
-    "title": "Enzyme Kinetics",
-    "sub": "How enzymes work, and how fast",
-    "blurb": "Catalysis, Michaelis–Menten, inhibition, cooperativity and allostery, and kinetics in antibiotic action."
-   },
-   {
-    "slug": "glycans",
-    "psub": "Glycobiology",
-    "title": "Glycans and Glycosyltransferases",
-    "sub": "Sugars, and the enzymes that join them",
-    "blurb": "Monosaccharides, linkages and nucleotide sugars; glycosyltransferase folds and mechanisms; and how the pneumococcal capsule is built."
-   }
-  ],
-  "icon": "chemistry"
- },
- {
-  "name": "The central dogma",
-  "desc": "Copying DNA, reading it, making and placing proteins, and repairing the genome.",
-  "decks": [
-   {
-    "slug": "dna-replication",
-    "psub": "DNA replication",
-    "title": "How DNA Is Copied",
-    "sub": "Every cell copies its DNA before it divides",
-    "blurb": "From Meselson–Stahl and Kornberg to the bacterial replisome, with a mutant explorer."
-   },
-   {
-    "slug": "transcription",
-    "psub": "Transcription",
-    "title": "How Genes Are Transcribed",
-    "sub": "Reading a gene into RNA",
-    "blurb": "RNA polymerase, sigma factors, termination and regulation in bacteria, with eukaryotic comparisons."
-   },
-   {
-    "slug": "translation",
-    "psub": "Translation",
-    "title": "How Proteins Are Made",
-    "sub": "From messenger to protein",
-    "blurb": "Proteins, tRNA, the ribosome, the genetic code, and the antibiotics that jam translation."
-   },
-   {
-    "slug": "protein-targeting",
-    "psub": "Protein targeting",
-    "title": "Protein Targeting and Modification",
-    "sub": "After the ribosome: sending and finishing proteins",
-    "blurb": "Signal peptides, Sec and Tat, SRP, YidC, envelope assembly, secretion systems and glycosylation."
-   },
-   {
-    "slug": "dna-repair",
-    "psub": "DNA repair",
-    "title": "Repairing DNA",
-    "sub": "Keeping the genome intact",
-    "blurb": "Damage, direct reversal, excision and mismatch repair, recombination, SOS and translesion synthesis."
-   }
-  ],
-  "icon": "dogma"
- },
- {
-  "name": "The cell",
-  "desc": "Envelopes, organelles, division and movement.",
-  "decks": [
-   {
-    "slug": "envelope",
-    "psub": "Cell envelopes",
-    "title": "Cell Envelopes",
-    "sub": "The layers that hold a microbe together",
-    "blurb": "Gram-positive, Gram-negative and acid-fast envelopes, peptidoglycan, LPS, teichoic and mycolic acids, archaeal membranes."
-   },
-   {
-    "slug": "eukaryotic-cell",
-    "psub": "Eukaryotic cells",
-    "title": "Organelles and Endosymbiosis",
-    "sub": "The bacteria inside our cells",
-    "blurb": "Organelles, the secretory and endocytic pathways, pathogens that hijack them, and the bacterial origin of mitochondria and plastids."
-   },
-   {
-    "slug": "cell-division",
-    "psub": "Bacterial cell division",
-    "title": "How Bacteria Divide",
-    "sub": "Making two cells from one",
-    "blurb": "The fts genes, Z ring, Min and nucleoid occlusion, MapZ, the septal wall, and drugs that stop division."
-   },
-   {
-    "slug": "motility",
-    "psub": "Motility",
-    "title": "Motility and Chemotaxis",
-    "sub": "How bacteria move, and decide where to go",
-    "blurb": "The flagellar motor, runs and tumbles, the chemotaxis circuit and its adaptation, pili and gliding."
-   }
-  ],
-  "icon": "cell"
- },
- {
-  "name": "Regulation and heterogeneity",
-  "desc": "How bacteria choose which genes to use, and why identical cells differ.",
-  "decks": [
-   {
-    "slug": "prokaryotic-gene",
-    "psub": "Bacterial genetics",
-    "title": "Anatomy of a Prokaryotic Gene",
-    "sub": "From promoter to terminator",
-    "blurb": "Promoters, operons and terminators, and the causes of polar effects, including overexpression and antisense from cassettes."
-   },
-   {
-    "slug": "regulation",
-    "psub": "Regulation",
-    "title": "Regulation, Signalling and Development",
-    "sub": "How bacteria decide what to do next",
-    "blurb": "Regulons and network motifs, the lac operon, two-component systems and sigma factors; quorum sensing, the stringent response and cyclic nucleotides; sporulation and other developmental programmes."
-   },
-   {
-    "slug": "epigenetics",
-    "psub": "Epigenetics and heterogeneity",
-    "title": "Epigenetics and Heterogeneity",
-    "sub": "Why identical cells behave differently",
-    "blurb": "DNA methylation and what reads it; phase variation, phasevarions and pneumococcal opacity; bistability, persistence and why clonal populations hedge."
-   }
-  ],
-  "icon": "regulation"
- },
- {
-  "name": "Genetics, genomes and evolution",
-  "desc": "Inheritance, evolution, gene flow, phages, genomes and the tree of life.",
-  "decks": [
-   {
-    "slug": "bateson-epistasis",
-    "psub": "Genetic interactions",
-    "title": "Bateson’s Epistasis",
-    "sub": "Two genes, one trait",
-    "blurb": "Bateson’s sweet-pea crosses, the 9:7 ratio, and the main kinds of epistasis."
-   },
-   {
-    "slug": "evolution",
-    "psub": "Evolution",
-    "title": "Mutation, Selection and Drift",
-    "sub": "How bacterial populations change",
-    "blurb": "Mutation, selection, drift and recombination; the fluctuation test, and what it does and does not prove."
-   },
-   {
-    "slug": "lab-evolution",
-    "psub": "Experimental evolution",
-    "title": "Evolution in the Laboratory",
-    "sub": "Watching bacteria evolve in a flask",
-    "blurb": "The long-term evolution experiment, transfer bottlenecks, clonal interference, fitness landscapes and epistasis, and the cost of resistance."
-   },
-   {
-    "slug": "gene-transfer",
-    "psub": "Horizontal gene transfer",
-    "title": "Horizontal Gene Transfer",
-    "sub": "How bacteria acquire genes from one another",
-    "blurb": "Transformation, conjugation and transduction; insertion sequences, integrons and ICEs; and the barriers that make transfer rare."
-   },
-   {
-    "slug": "plasmids",
-    "psub": "Plasmids",
-    "title": "Plasmid Biology",
-    "sub": "Replicons that are not the chromosome",
-    "blurb": "Replicons, copy number and incompatibility; partition, dimer resolution and addiction systems; cost, host range and what is on a vector."
-   },
-   {
-    "slug": "phages",
-    "psub": "Bacteriophages",
-    "title": "Bacteriophages",
-    "sub": "Viruses of bacteria, and what they taught us",
-    "blurb": "Lytic and temperate cycles, the λ decision, phages as tools of molecular biology, coevolution and phage therapy."
-   },
-   {
-    "slug": "defence-systems",
-    "psub": "Defence systems",
-    "title": "Bacterial Defence Systems",
-    "sub": "How bacteria fight phages",
-    "blurb": "Restriction–modification, CRISPR, abortive infection and the new anti-phage arsenal; second messengers, defence islands, and the counter-measures phages use."
-   },
-   {
-    "slug": "genomes",
-    "psub": "Genome organisation",
-    "title": "Genomes and Pangenomes",
-    "sub": "How a bacterial genome is arranged, and what a species contains",
-    "blurb": "Size and coding density, replichores, GC skew and codon usage; core, shell and cloud; open and closed pangenomes, genomic islands and genome reduction."
-   },
-   {
-    "slug": "phylogenetics",
-    "psub": "Systematics",
-    "title": "Phylogenetics and Taxonomy",
-    "sub": "Reading trees, naming microbes",
-    "blurb": "Alignments, substitution models, likelihood and Bayes, long-branch attraction, ANI and GTDB, and deep time."
-   }
-  ],
-  "icon": "evolution"
- },
- {
-  "name": "Metabolism",
-  "desc": "Carbon, energy and the element cycles.",
-  "decks": [
-   {
-    "slug": "central-metabolism",
-    "psub": "Metabolism",
-    "title": "Central Carbon Metabolism",
-    "sub": "Sugar to precursors, energy and reducing power",
-    "blurb": "EMP, ED and pentose phosphate pathways, precursor metabolites, the TCA cycle, anaplerosis, overflow and catabolite repression."
-   },
-   {
-    "slug": "respiration",
-    "psub": "Bioenergetics",
-    "title": "Respiration and Fermentation",
-    "sub": "Making ATP with and without an acceptor",
-    "blurb": "Chemiosmosis, ATP synthase, branched respiratory chains, alternative acceptors and fermentation end products."
-   },
-   {
-    "slug": "autotrophy-cycles",
-    "psub": "Element cycles",
-    "title": "Autotrophy and the Element Cycles",
-    "sub": "Fixing carbon and nitrogen, cycling the rest",
-    "blurb": "Six ways to fix CO₂, phototrophy, nitrogen fixation and the N, S and methane cycles, and who runs each step."
-   }
-  ],
-  "icon": "metabolism"
- },
- {
-  "name": "Growth, physiology and ecology",
-  "desc": "How microbes grow, survive, live together and shape their world.",
-  "decks": [
-   {
-    "slug": "growth",
-    "psub": "Growth",
-    "title": "Microbial Growth",
-    "sub": "Batch, chemostat and growth laws",
-    "blurb": "The batch growth curve, exponential maths, measuring growth, the chemostat and Monod kinetics, maintenance, and the ribosome growth laws."
-   },
-   {
-    "slug": "stress-biofilms",
-    "psub": "Physiology",
-    "title": "Stress, Biofilms and Extremes",
-    "sub": "Surviving heat, starvation and saturated brine",
-    "blurb": "Stress responses, stationary phase and GASP, biofilms, dormancy and persistence, and the limits of life."
-   },
-   {
-    "slug": "microbial-ecology",
-    "psub": "Ecology",
-    "title": "Microbial Ecology",
-    "sub": "Communities, diversity and interactions",
-    "blurb": "Community assembly, diversity metrics and rarefaction, syntrophy, competition and predation, microbiomes, and why correlations are not causes."
-   }
-  ],
-  "icon": "growth"
- },
- {
-  "name": "Viruses, hosts and disease",
-  "desc": "Viruses, the immune system, and how microbes cause disease.",
-  "decks": [
-   {
-    "slug": "virology",
-    "psub": "Virology",
-    "title": "Viruses",
-    "sub": "Particles, classes and evolution",
-    "blurb": "What viruses are, how they reach messenger RNA (the Baltimore classes), how they replicate, and how they mutate and spill over from animals."
-   },
-   {
-    "slug": "immunity",
-    "psub": "Immunology",
-    "title": "Immunity to Microbes",
-    "sub": "Innate and adaptive defences",
-    "blurb": "Barriers and pattern receptors, complement, phagocytes, antigen presentation, T and B cells, antibodies, memory and vaccines."
-   },
-   {
-    "slug": "pathogenesis",
-    "psub": "Pathogenesis",
-    "title": "Pathogenesis and Epidemiology",
-    "sub": "How microbes cause disease, and how it spreads",
-    "blurb": "Steps of infection, virulence factors and toxins, secretion systems, immune evasion, dysbiosis, and epidemiology basics."
-   }
-  ],
-  "icon": "viruses"
- },
- {
-  "name": "Methods and tools",
-  "desc": "Seeing, growing, building, editing, sequencing and analysing.",
-  "decks": [
-   {
-    "slug": "microscopy-structure",
-    "psub": "Microscopy",
-    "title": "Microscopy and Structure",
-    "sub": "From the diffraction limit to AlphaFold",
-    "blurb": "Light, super-resolution and electron microscopy, cryo-EM and tomography, crystallography and structure prediction."
-   },
-   {
-    "slug": "lab-methods",
-    "psub": "Lab methods",
-    "title": "Methods in the Lab",
-    "sub": "Growing, isolating and measuring microbes",
-    "blurb": "Pure culture, media and anaerobes, enrichment and culturomics, qPCR, omics, single-cell methods and reporters."
-   },
-   {
-    "slug": "molecular-cloning",
-    "psub": "Molecular cloning",
-    "title": "Tools for Molecular Cloning",
-    "sub": "Ways to join DNA",
-    "blurb": "Restriction cloning to Golden Gate, MoClo and Gibson; recombineering and allelic exchange."
-   },
-   {
-    "slug": "crispr-cas9",
-    "psub": "Genome editing",
-    "title": "How CRISPR–Cas9 Works",
-    "sub": "An immune system with a memory",
-    "blurb": "CRISPR as bacterial immunity, how Cas9 finds and cuts DNA, and how it became a genome-editing tool."
-   },
-   {
-    "slug": "sequencing",
-    "psub": "Sequencing",
-    "title": "Next-Generation Sequencing",
-    "sub": "Reading DNA a billion molecules at a time",
-    "blurb": "Sanger to nanopore: how each platform holds molecules apart and detects a base, what each gets wrong, and which to choose for a given job."
-   },
-   {
-    "slug": "tn-seq",
-    "psub": "Functional genomics",
-    "title": "How Tn-seq Works",
-    "sub": "Finding the genes a cell can’t live without",
-    "blurb": "Transposon libraries, sequencing insertion sites, and calling essential genes."
-   },
-   {
-    "slug": "bioinformatics",
-    "psub": "Bioinformatics",
-    "title": "Bioinformatics",
-    "sub": "From raw reads to answers",
-    "blurb": "Quality control, mapping, assembly, annotation, metagenomic binning, differential abundance and reproducible pipelines."
-   }
-  ],
-  "icon": "methods"
- },
- {
-  "name": "Antimicrobials and applications",
-  "desc": "Drugs and resistance, and microbes put to work.",
-  "decks": [
-   {
-    "slug": "antimicrobials",
-    "psub": "Antimicrobials",
-    "title": "Antimicrobials and Resistance",
-    "sub": "How drugs work, and how bacteria escape them",
-    "blurb": "Targets and selective toxicity, resistance mechanisms and genes, MIC and breakpoints, synergy, tolerance, PK/PD and the empty pipeline."
-   },
-   {
-    "slug": "applied-microbiology",
-    "psub": "Applied microbiology",
-    "title": "Applied Microbiology",
-    "sub": "Microbes at work",
-    "blurb": "Industrial fermentation, bioremediation, plant–microbe interactions, food safety, clinical diagnostics and synthetic biology."
-   }
-  ],
-  "icon": "antimicrobials"
- },
- {
-  "name": "Quantitative and professional",
-  "desc": "Statistics, models, and working safely and openly.",
-  "decks": [
-   {
-    "slug": "statistics",
-    "psub": "Statistics",
-    "title": "Statistics for Microbiologists",
-    "sub": "Reading the numbers honestly",
-    "blurb": "Replicates, power, p-values, multiple testing, mixed models, Bayes and compositional sequencing data."
-   },
-   {
-    "slug": "modelling",
-    "psub": "Modelling",
-    "title": "Models of Growth and Spread",
-    "sub": "Turning biology into equations",
-    "blurb": "Exponential, logistic and Monod growth, predator–prey cycles, flux balance analysis and SIR epidemics, and the limits of models."
-   },
-   {
-    "slug": "biosafety-ethics",
-    "psub": "Good practice",
-    "title": "Biosafety, Ethics and Good Practice",
-    "sub": "Working safely, securely, honestly and openly",
-    "blurb": "Biosafety levels and cabinets, select agents and dual-use oversight, IBC/IACUC/IRB, authorship and misconduct, reproducibility and FAIR data."
-   }
-  ],
-  "icon": "quantitative"
- },
- {
-  "name": "History",
-  "desc": "Classic experiments, and the logic that made them decisive.",
-  "decks": [
-   {
-    "slug": "pasteur",
-    "psub": "Louis Pasteur",
-    "title": "Pasteur and the Swan-Neck Flask",
-    "sub": "Life comes only from life",
-    "blurb": "Spontaneous generation and the swan-neck flask, hay infusions and spores, fermentation, and the first controlled vaccine trial."
-   },
-   {
-    "slug": "koch",
-    "psub": "Robert Koch",
-    "title": "Koch and the Pure Culture",
-    "sub": "One microbe, one disease",
-    "blurb": "Anthrax and serial passage, solid media and pure culture, tuberculosis, and the postulates tested against real diseases."
-   },
-   {
-    "slug": "winogradsky",
-    "psub": "Sergei Winogradsky",
-    "title": "Winogradsky and the Soil",
-    "sub": "Life on rocks and gases",
-    "blurb": "Energy from sulfur and ammonia, nitrifiers on silica gel, elective culture, and the Winogradsky column."
-   },
-   {
-    "slug": "beijerinck",
-    "psub": "Martinus Beijerinck",
-    "title": "Beijerinck and the First Virus",
-    "sub": "A contagious living fluid",
-    "blurb": "Tobacco mosaic and the first virus, enrichment culture, nitrogen fixers, and the Delft school."
-   },
-   {
-    "slug": "griffith-avery",
-    "psub": "Frederick Griffith and Oswald Avery",
-    "title": "Griffith, Avery and DNA",
-    "sub": "The transforming principle",
-    "blurb": "Pneumococcal types, Griffith’s mice, purifying the transforming principle, and the enzyme test that pointed to DNA."
-   },
-   {
-    "slug": "lederberg",
-    "psub": "Joshua and Esther Lederberg",
-    "title": "Lederberg and Bacterial Genetics",
-    "sub": "Bacteria have genes too",
-    "blurb": "The fluctuation test, bacterial mating, replica plating and transduction."
-   },
-   {
-    "slug": "woese",
-    "psub": "Carl Woese",
-    "title": "Woese and the Tree of Life",
-    "sub": "A third form of life",
-    "blurb": "16S rRNA as a molecular clock, oligonucleotide catalogues, the archaea, and the three domains."
-   }
-  ],
-  "icon": "history"
- },
- {
-  "name": "Immunology",
-  "desc": "How the immune system recognises microbes and makes antibodies, from foundations to IgA, gut immunity and vaccines.",
-  "icon": "immunology",
-  "decks": [
-   {
-    "slug": "immuno-innate-adaptive",
-    "psub": "Innate and adaptive",
-    "title": "Innate Instructs Adaptive",
-    "sub": "Three signals from a dendritic cell",
-    "blurb": "Pattern-recognition receptors, dendritic-cell subsets in mouse and human, maturation and migration, and signals 1, 2 and 3."
-   },
-   {
-    "slug": "immuno-antigen-receptors",
-    "psub": "Receptors",
-    "title": "Antigen Receptors and Genes",
-    "sub": "How a few hundred segments make millions of receptors",
-    "blurb": "Antibody and T-cell receptor structure, gene segments, V(D)J recombination and the 12/23 rule, sources of diversity, allelic exclusion, and how rearrangement was discovered."
-   },
-   {
-    "slug": "immuno-antigen-presentation",
-    "psub": "Presentation",
-    "title": "Antigen Presentation",
-    "sub": "How cells show T cells what is inside them",
-    "blurb": "MHC class I and II, the cytosolic and vesicular pathways, cross-presentation, CD1 and MR1, polymorphism and MHC restriction, with mouse and human compared."
-   },
-   {
-    "slug": "immuno-lymphocyte-development",
-    "psub": "Development",
-    "title": "Lymphocyte Development",
-    "sub": "Made, tested and kept tolerant",
-    "blurb": "B-cell stages and subsets, T-cell development in the thymus, positive and negative selection, B-cell tolerance, AIRE and thymic regulatory T cells, with mouse and human compared."
-   },
-   {
-    "slug": "immuno-th-subsets",
-    "psub": "Helpers",
-    "title": "T Helper Subsets",
-    "sub": "One naive cell, several kinds of helper",
-    "blurb": "Activation, the Th1, Th2, Th17, Tfh and regulatory subsets, master transcription factors and STAT signals, cross-regulation, plasticity and memory."
-   },
-   {
-    "slug": "immuno-germinal-centre",
-    "psub": "Germinal centre",
-    "title": "The Germinal Centre",
-    "sub": "Where antibodies get better",
-    "blurb": "T-cell help, dark and light zones, AID and somatic hypermutation, selection and affinity maturation, plasma cells, memory and long-lived antibody."
-   },
-   {
-    "slug": "immuno-class-switching",
-    "psub": "Switching",
-    "title": "Class Switching and Effector Functions",
-    "sub": "Same binding, new job",
-    "blurb": "The five classes, class-switch recombination and its cytokine control, Fc receptors, complement, FcRn, and human versus mouse IgG subclasses."
-   },
-   {
-    "slug": "immuno-memory-vaccines",
-    "psub": "Vaccines",
-    "title": "Memory and Vaccines",
-    "sub": "Why the second response is better",
-    "blurb": "Primary and secondary responses, memory cells, kinds of vaccine, adjuvants, prime–boost, correlates of protection, and mice versus people."
-   },
-   {
-    "slug": "immuno-iga-production",
-    "psub": "Making IgA",
-    "title": "How IgA Is Made",
-    "sub": "From Peyer’s patch to mucus",
-    "blurb": "Peyer’s patches and M cells, switching with and without T cells, gut homing, the J chain and polymeric immunoglobulin receptor, IgA1 and IgA2, with mouse and human compared."
-   },
-   {
-    "slug": "immuno-iga-function",
-    "psub": "What IgA does",
-    "title": "What IgA Does",
-    "sub": "Keeping microbes at a distance",
-    "blurb": "Neutralisation, clumping and enchained growth, why IgA causes little inflammation, the microbiota, breast milk, and selective IgA deficiency."
-   },
-   {
-    "slug": "immuno-carbohydrate-antibodies",
-    "psub": "Sugars",
-    "title": "Antibodies to Carbohydrates",
-    "sub": "Responses without T cells, and how to add them",
-    "blurb": "T-independent antigens, marginal-zone and B-1 cells, blood groups, the gap in infancy, and how conjugate vaccines work."
-   },
-   {
-    "slug": "immuno-gut-immunity",
-    "psub": "Gut",
-    "title": "Gut Immunity",
-    "sub": "Tolerance to food, defence against infection",
-    "blurb": "Mucus and epithelium, gut lymphoid tissue, oral tolerance, how gut bacteria shape T cells, coeliac disease and inflammatory bowel disease."
-   },
-   {
-    "slug": "immuno-oral-vaccines",
-    "psub": "Oral vaccines",
-    "title": "Oral Vaccines",
-    "sub": "Why most vaccines are still injected",
-    "blurb": "The barriers to oral delivery, polio, rotavirus, cholera and typhoid vaccines, plant-made vaccines, and measuring mucosal protection."
-   },
-   {
-    "slug": "immuno-paradigms",
-    "psub": "Paradigms",
-    "title": "The Paradigms of Immunology",
-    "sub": "Six ideas and their experiments",
-    "blurb": "Clonal selection, acquired tolerance, MHC restriction, two signals, pattern recognition and danger, each told through a key experiment."
-   }
-  ]
- }
+  {
+    "name": "Chemistry and physics of life",
+    "desc": "Energy, water, weak forces and the molecules they shape.",
+    "decks": [
+      {
+        "slug": "energy-redox",
+        "psub": "Bioenergetics",
+        "title": "Energy and Redox",
+        "sub": "Where a cell’s energy comes from",
+        "blurb": "Free energy, coupling, redox potentials and an interactive electron tower; syntrophy on thin margins."
+      },
+      {
+        "slug": "water-ph-scale",
+        "psub": "Physical chemistry",
+        "title": "Water, pH and Scale",
+        "sub": "Life in water, at the scale of a micrometre",
+        "blurb": "Buffers and pKa, pH homeostasis, water activity, turgor, diffusion, Reynolds number and surface-to-volume."
+      },
+      {
+        "slug": "macromolecules",
+        "psub": "Biomolecules",
+        "title": "The Molecules of Life",
+        "sub": "Weak forces, precise shapes",
+        "blurb": "Weak interactions, folding and domains, base pairing and supercoiling, bilayers and glycosidic linkages."
+      },
+      {
+        "slug": "enzyme-kinetics",
+        "psub": "Enzymes",
+        "title": "Enzyme Kinetics",
+        "sub": "How enzymes work, and how fast",
+        "blurb": "Catalysis, Michaelis–Menten, inhibition, cooperativity and allostery, and kinetics in antibiotic action."
+      },
+      {
+        "slug": "glycans",
+        "psub": "Glycobiology",
+        "title": "Glycans and Glycosyltransferases",
+        "sub": "Sugars, and the enzymes that join them",
+        "blurb": "Monosaccharides, linkages and nucleotide sugars; glycosyltransferase folds and mechanisms; and how the pneumococcal capsule is built."
+      }
+    ],
+    "icon": "chemistry"
+  },
+  {
+    "name": "The central dogma",
+    "desc": "Copying DNA, reading it, making and placing proteins, and repairing the genome.",
+    "decks": [
+      {
+        "slug": "dna-replication",
+        "psub": "DNA replication",
+        "title": "How DNA Is Copied",
+        "sub": "Every cell copies its DNA before it divides",
+        "blurb": "From Meselson–Stahl and Kornberg to the bacterial replisome, with a mutant explorer."
+      },
+      {
+        "slug": "transcription",
+        "psub": "Transcription",
+        "title": "How Genes Are Transcribed",
+        "sub": "Reading a gene into RNA",
+        "blurb": "RNA polymerase, sigma factors, termination and regulation in bacteria, with eukaryotic comparisons."
+      },
+      {
+        "slug": "translation",
+        "psub": "Translation",
+        "title": "How Proteins Are Made",
+        "sub": "From messenger to protein",
+        "blurb": "Proteins, tRNA, the ribosome, the genetic code, and the antibiotics that jam translation."
+      },
+      {
+        "slug": "protein-targeting",
+        "psub": "Protein targeting",
+        "title": "Protein Targeting and Modification",
+        "sub": "After the ribosome: sending and finishing proteins",
+        "blurb": "Signal peptides, Sec and Tat, SRP, YidC, envelope assembly, secretion systems and glycosylation."
+      },
+      {
+        "slug": "dna-repair",
+        "psub": "DNA repair",
+        "title": "Repairing DNA",
+        "sub": "Keeping the genome intact",
+        "blurb": "Damage, direct reversal, excision and mismatch repair, recombination, SOS and translesion synthesis."
+      }
+    ],
+    "icon": "dogma"
+  },
+  {
+    "name": "The cell",
+    "desc": "Envelopes, organelles, division and movement.",
+    "decks": [
+      {
+        "slug": "envelope",
+        "psub": "Cell envelopes",
+        "title": "Cell Envelopes",
+        "sub": "The layers that hold a microbe together",
+        "blurb": "Gram-positive, Gram-negative and acid-fast envelopes, peptidoglycan, LPS, teichoic and mycolic acids, archaeal membranes."
+      },
+      {
+        "slug": "eukaryotic-cell",
+        "psub": "Eukaryotic cells",
+        "title": "Organelles and Endosymbiosis",
+        "sub": "The bacteria inside our cells",
+        "blurb": "Organelles, the secretory and endocytic pathways, pathogens that hijack them, and the bacterial origin of mitochondria and plastids."
+      },
+      {
+        "slug": "cell-division",
+        "psub": "Bacterial cell division",
+        "title": "How Bacteria Divide",
+        "sub": "Making two cells from one",
+        "blurb": "The fts genes, Z ring, Min and nucleoid occlusion, MapZ, the septal wall, and drugs that stop division."
+      },
+      {
+        "slug": "motility",
+        "psub": "Motility",
+        "title": "Motility and Chemotaxis",
+        "sub": "How bacteria move, and decide where to go",
+        "blurb": "The flagellar motor, runs and tumbles, the chemotaxis circuit and its adaptation, pili and gliding."
+      }
+    ],
+    "icon": "cell"
+  },
+  {
+    "name": "Regulation and heterogeneity",
+    "desc": "How bacteria choose which genes to use, and why identical cells differ.",
+    "decks": [
+      {
+        "slug": "prokaryotic-gene",
+        "psub": "Bacterial genetics",
+        "title": "Anatomy of a Prokaryotic Gene",
+        "sub": "From promoter to terminator",
+        "blurb": "Promoters, operons and terminators, and the causes of polar effects, including overexpression and antisense from cassettes."
+      },
+      {
+        "slug": "regulation",
+        "psub": "Regulation",
+        "title": "Regulation, Signalling and Development",
+        "sub": "How bacteria decide what to do next",
+        "blurb": "Regulons and network motifs, the lac operon, two-component systems and sigma factors; quorum sensing, the stringent response and cyclic nucleotides; sporulation and other developmental programmes."
+      },
+      {
+        "slug": "epigenetics",
+        "psub": "Epigenetics and heterogeneity",
+        "title": "Epigenetics and Heterogeneity",
+        "sub": "Why identical cells behave differently",
+        "blurb": "DNA methylation and what reads it; phase variation, phasevarions and pneumococcal opacity; bistability, persistence and why clonal populations hedge."
+      }
+    ],
+    "icon": "regulation"
+  },
+  {
+    "name": "Genetics, genomes and evolution",
+    "desc": "Inheritance, evolution, gene flow, phages, genomes and the tree of life.",
+    "decks": [
+      {
+        "slug": "bateson-epistasis",
+        "psub": "Genetic interactions",
+        "title": "Bateson’s Epistasis",
+        "sub": "Two genes, one trait",
+        "blurb": "Bateson’s sweet-pea crosses, the 9:7 ratio, and the main kinds of epistasis."
+      },
+      {
+        "slug": "evolution",
+        "psub": "Evolution",
+        "title": "Mutation, Selection and Drift",
+        "sub": "How bacterial populations change",
+        "blurb": "Mutation, selection, drift and recombination; the fluctuation test, and what it does and does not prove."
+      },
+      {
+        "slug": "lab-evolution",
+        "psub": "Experimental evolution",
+        "title": "Evolution in the Laboratory",
+        "sub": "Watching bacteria evolve in a flask",
+        "blurb": "The long-term evolution experiment, transfer bottlenecks, clonal interference, fitness landscapes and epistasis, and the cost of resistance."
+      },
+      {
+        "slug": "gene-transfer",
+        "psub": "Horizontal gene transfer",
+        "title": "Horizontal Gene Transfer",
+        "sub": "How bacteria acquire genes from one another",
+        "blurb": "Transformation, conjugation and transduction; insertion sequences, integrons and ICEs; and the barriers that make transfer rare."
+      },
+      {
+        "slug": "plasmids",
+        "psub": "Plasmids",
+        "title": "Plasmid Biology",
+        "sub": "Replicons that are not the chromosome",
+        "blurb": "Replicons, copy number and incompatibility; partition, dimer resolution and addiction systems; cost, host range and what is on a vector."
+      },
+      {
+        "slug": "phages",
+        "psub": "Bacteriophages",
+        "title": "Bacteriophages",
+        "sub": "Viruses of bacteria, and what they taught us",
+        "blurb": "Lytic and temperate cycles, the λ decision, phages as tools of molecular biology, coevolution and phage therapy."
+      },
+      {
+        "slug": "defence-systems",
+        "psub": "Defence systems",
+        "title": "Bacterial Defence Systems",
+        "sub": "How bacteria fight phages",
+        "blurb": "Restriction–modification, CRISPR, abortive infection and the new anti-phage arsenal; second messengers, defence islands, and the counter-measures phages use."
+      },
+      {
+        "slug": "genomes",
+        "psub": "Genome organisation",
+        "title": "Genomes and Pangenomes",
+        "sub": "How a bacterial genome is arranged, and what a species contains",
+        "blurb": "Size and coding density, replichores, GC skew and codon usage; core, shell and cloud; open and closed pangenomes, genomic islands and genome reduction."
+      },
+      {
+        "slug": "phylogenetics",
+        "psub": "Systematics",
+        "title": "Phylogenetics and Taxonomy",
+        "sub": "Reading trees, naming microbes",
+        "blurb": "Alignments, substitution models, likelihood and Bayes, long-branch attraction, ANI and GTDB, and deep time."
+      }
+    ],
+    "icon": "evolution"
+  },
+  {
+    "name": "Metabolism",
+    "desc": "Carbon, energy, building blocks, trace metals and the element cycles.",
+    "decks": [
+      {
+        "slug": "central-metabolism",
+        "psub": "Metabolism",
+        "title": "Central Carbon Metabolism",
+        "sub": "Sugar to precursors, energy and reducing power",
+        "blurb": "EMP, ED and pentose phosphate pathways, precursor metabolites, the TCA cycle, anaplerosis, overflow and catabolite repression."
+      },
+      {
+        "slug": "respiration",
+        "psub": "Bioenergetics",
+        "title": "Respiration and Fermentation",
+        "sub": "Making ATP with and without an acceptor",
+        "blurb": "Chemiosmosis, ATP synthase, branched respiratory chains, alternative acceptors and fermentation end products."
+      },
+      {
+        "slug": "anabolism",
+        "psub": "Biosynthesis",
+        "title": "Building the Cell",
+        "sub": "From twelve precursors to amino acids, nucleotides, lipids and carriers",
+        "blurb": "The twelve central-carbon precursors, nitrogen assimilation, DAP/lysine and shikimate branches, purines, pyrimidines and folates, bacterial FASII and Und-P isoprenoids."
+      },
+      {
+        "slug": "autotrophy-cycles",
+        "psub": "Element cycles",
+        "title": "Autotrophy and the Element Cycles",
+        "sub": "Fixing carbon and nitrogen, cycling the rest",
+        "blurb": "Six ways to fix CO₂, phototrophy, nitrogen fixation and the N, S and methane cycles, and who runs each step."
+      },
+      {
+        "slug": "trace-metals",
+        "psub": "Metals and immunity",
+        "title": "Trace Metals and Nutritional Immunity",
+        "sub": "Fighting over iron, manganese and zinc without poisoning the cytoplasm",
+        "blurb": "The Irving–Williams series, Fenton chemistry, transferrin, lactoferrin and calprotectin, siderophores and haem piracy, manganese rescue and metalloregulators."
+      }
+    ],
+    "icon": "metabolism"
+  },
+  {
+    "name": "Growth, physiology and ecology",
+    "desc": "How microbes grow, survive, live together and shape their world.",
+    "decks": [
+      {
+        "slug": "growth",
+        "psub": "Growth",
+        "title": "Microbial Growth",
+        "sub": "Batch, chemostat and growth laws",
+        "blurb": "The batch growth curve, exponential maths, measuring growth, the chemostat and Monod kinetics, maintenance, and the ribosome growth laws."
+      },
+      {
+        "slug": "stress-biofilms",
+        "psub": "Physiology",
+        "title": "Stress, Biofilms and Extremes",
+        "sub": "Surviving heat, starvation and saturated brine",
+        "blurb": "Stress responses, stationary phase and GASP, biofilms, dormancy and persistence, and the limits of life."
+      },
+      {
+        "slug": "microbial-ecology",
+        "psub": "Ecology",
+        "title": "Microbial Ecology",
+        "sub": "Communities, diversity and interactions",
+        "blurb": "Community assembly, diversity metrics and rarefaction, syntrophy, competition and predation, microbiomes, and why correlations are not causes."
+      }
+    ],
+    "icon": "growth"
+  },
+  {
+    "name": "Viruses, hosts and disease",
+    "desc": "Viruses, prions, fungi and parasites, the immune system, and how microbes cause disease.",
+    "decks": [
+      {
+        "slug": "virology",
+        "psub": "Virology",
+        "title": "Viruses",
+        "sub": "Particles, classes and evolution",
+        "blurb": "What viruses are, how they reach messenger RNA (the Baltimore classes), how they replicate, and how they mutate and spill over from animals."
+      },
+      {
+        "slug": "prions-viroids",
+        "psub": "Subviral agents",
+        "title": "Prions and Subviral Agents",
+        "sub": "Infectious proteins without genomes, and naked RNAs without capsids",
+        "blurb": "The scrapie UV anomaly, Prusiner’s protein-only hypothesis and Prnp knockout proof, templated cross-β conversion and conformational strains, fungal and bacterial prions, plant viroids and hepatitis D."
+      },
+      {
+        "slug": "fungi",
+        "psub": "Mycology",
+        "title": "Pathogenic Fungi",
+        "sub": "Eukaryotic pathogens with chitin walls, ergosterol membranes and scarce drug targets",
+        "blurb": "Ergosterol and β-glucan envelopes, thermal dimorphism and Candida hyphae, Cryptococcus capsules and Aspergillus angioinvasion, Dectin-1/CARD9/Th17 immunity, and the four antifungal drug classes."
+      },
+      {
+        "slug": "parasites",
+        "psub": "Parasitology",
+        "title": "Eukaryotic Parasites",
+        "sub": "Protozoa and helminths: multi-host life cycles, antigenic coats and relict plastids",
+        "blurb": "Definitive versus intermediate hosts, apicomplexan invasion and the four-membrane apicoplast, Plasmodium cycles and artemisinin, Trypanosoma VSG coat switching, and Type-1 versus Type-2 immunity."
+      },
+      {
+        "slug": "immunity",
+        "psub": "Immunology",
+        "title": "Immunity to Microbes",
+        "sub": "Innate and adaptive defences",
+        "blurb": "Barriers and pattern receptors, complement, phagocytes, antigen presentation, T and B cells, antibodies, memory and vaccines."
+      },
+      {
+        "slug": "pathogenesis",
+        "psub": "Pathogenesis",
+        "title": "Pathogenesis and Epidemiology",
+        "sub": "How microbes cause disease, and how it spreads",
+        "blurb": "Steps of infection, virulence factors and toxins, secretion systems, immune evasion, dysbiosis, and epidemiology basics."
+      }
+    ],
+    "icon": "viruses"
+  },
+  {
+    "name": "Methods and tools",
+    "desc": "Seeing, growing, diagnosing, weighing, building, editing, sequencing and analysing.",
+    "decks": [
+      {
+        "slug": "microscopy-structure",
+        "psub": "Microscopy",
+        "title": "Microscopy and Structure",
+        "sub": "From the diffraction limit to AlphaFold",
+        "blurb": "Light, super-resolution and electron microscopy, cryo-EM and tomography, crystallography and structure prediction."
+      },
+      {
+        "slug": "lab-methods",
+        "psub": "Lab methods",
+        "title": "Methods in the Lab",
+        "sub": "Growing, isolating and measuring microbes",
+        "blurb": "Pure culture, media and anaerobes, enrichment and culturomics, qPCR, omics, single-cell methods and reporters."
+      },
+      {
+        "slug": "proteomics-ms",
+        "psub": "Mass spectrometry",
+        "title": "Proteomics and Mass Spectrometry",
+        "sub": "Weighing ions to measure proteins, complexes, modifications and metabolites",
+        "blurb": "LC-MS/MS peptide fragmentation and target–decoy FDR, LFQ, SILAC, TMT and DIA, membrane IP-MS control traps, TurboID proximity labelling and XL-MS, PTM/native MS, and 13C fluxomics."
+      },
+      {
+        "slug": "molecular-cloning",
+        "psub": "Molecular cloning",
+        "title": "Tools for Molecular Cloning",
+        "sub": "Ways to join DNA",
+        "blurb": "Restriction cloning to Golden Gate, MoClo and Gibson; recombineering and allelic exchange."
+      },
+      {
+        "slug": "crispr-cas9",
+        "psub": "Genome editing",
+        "title": "How CRISPR–Cas9 Works",
+        "sub": "An immune system with a memory",
+        "blurb": "CRISPR as bacterial immunity, how Cas9 finds and cuts DNA, and how it became a genome-editing tool."
+      },
+      {
+        "slug": "sequencing",
+        "psub": "Sequencing",
+        "title": "Next-Generation Sequencing",
+        "sub": "Reading DNA a billion molecules at a time",
+        "blurb": "Sanger to nanopore: how each platform holds molecules apart and detects a base, what each gets wrong, and which to choose for a given job."
+      },
+      {
+        "slug": "tn-seq",
+        "psub": "Functional genomics",
+        "title": "How Tn-seq Works",
+        "sub": "Finding the genes a cell can’t live without",
+        "blurb": "Transposon libraries, sequencing insertion sites, and calling essential genes."
+      },
+      {
+        "slug": "bioinformatics",
+        "psub": "Bioinformatics",
+        "title": "Bioinformatics",
+        "sub": "From raw reads to answers",
+        "blurb": "Quality control, mapping, assembly, annotation, metagenomic binning, differential abundance and reproducible pipelines."
+      },
+      {
+        "slug": "clinical-diagnostics",
+        "psub": "Clinical microbiology",
+        "title": "Clinical Diagnostics",
+        "sub": "From bedside specimen to actionable answer: carriage, contamination and cause",
+        "blurb": "Specimen quality and blood-culture sets, mucosal carriage versus sterile-site infection, Bayes’ PPV trap, MALDI-TOF, NAATs and mNGS, EUCAST site PK/PD and D-tests, and MPN water microbiology."
+      }
+    ],
+    "icon": "methods"
+  },
+  {
+    "name": "Antimicrobials and applications",
+    "desc": "Drugs and resistance, and microbes put to work.",
+    "decks": [
+      {
+        "slug": "antimicrobials",
+        "psub": "Antimicrobials",
+        "title": "Antimicrobials and Resistance",
+        "sub": "How drugs work, and how bacteria escape them",
+        "blurb": "Targets and selective toxicity, resistance mechanisms and genes, MIC and breakpoints, synergy, tolerance, PK/PD and the empty pipeline."
+      },
+      {
+        "slug": "applied-microbiology",
+        "psub": "Applied microbiology",
+        "title": "Applied Microbiology",
+        "sub": "Microbes at work",
+        "blurb": "Industrial fermentation, bioremediation, plant–microbe interactions, food safety, clinical diagnostics and synthetic biology."
+      }
+    ],
+    "icon": "antimicrobials"
+  },
+  {
+    "name": "Quantitative and professional",
+    "desc": "Statistics, models, and working safely and openly.",
+    "decks": [
+      {
+        "slug": "statistics",
+        "psub": "Statistics",
+        "title": "Statistics for Microbiologists",
+        "sub": "Reading the numbers honestly",
+        "blurb": "Replicates, power, p-values, multiple testing, mixed models, Bayes and compositional sequencing data."
+      },
+      {
+        "slug": "modelling",
+        "psub": "Modelling",
+        "title": "Models of Growth and Spread",
+        "sub": "Turning biology into equations",
+        "blurb": "Exponential, logistic and Monod growth, predator–prey cycles, flux balance analysis and SIR epidemics, and the limits of models."
+      },
+      {
+        "slug": "biosafety-ethics",
+        "psub": "Good practice",
+        "title": "Biosafety, Ethics and Good Practice",
+        "sub": "Working safely, securely, honestly and openly",
+        "blurb": "Biosafety levels and cabinets, select agents and dual-use oversight, IBC/IACUC/IRB, authorship and misconduct, reproducibility and FAIR data."
+      }
+    ],
+    "icon": "quantitative"
+  },
+  {
+    "name": "History",
+    "desc": "Classic experiments, and the logic that made them decisive.",
+    "decks": [
+      {
+        "slug": "leeuwenhoek",
+        "psub": "Antonie van Leeuwenhoek",
+        "title": "Leeuwenhoek and the First Microscopes",
+        "sub": "A Delft draper grinds a tiny glass bead and discovers an invisible living world",
+        "blurb": "Hooke’s compound Micrographia versus Leeuwenhoek’s single-bead paddle lenses, lake protists, pepper-water bacteria and dental plaque, Spallanzani’s sealed flasks, and Lister’s achromatic doublet."
+      },
+      {
+        "slug": "pasteur",
+        "psub": "Louis Pasteur",
+        "title": "Pasteur and the Swan-Neck Flask",
+        "sub": "Life comes only from life",
+        "blurb": "Spontaneous generation and the swan-neck flask, hay infusions and spores, fermentation, and the first controlled vaccine trial."
+      },
+      {
+        "slug": "koch",
+        "psub": "Robert Koch",
+        "title": "Koch and the Pure Culture",
+        "sub": "One microbe, one disease",
+        "blurb": "Anthrax and serial passage, solid media and pure culture, tuberculosis, and the postulates tested against real diseases."
+      },
+      {
+        "slug": "winogradsky",
+        "psub": "Sergei Winogradsky",
+        "title": "Winogradsky and the Soil",
+        "sub": "Life on rocks and gases",
+        "blurb": "Energy from sulfur and ammonia, nitrifiers on silica gel, elective culture, and the Winogradsky column."
+      },
+      {
+        "slug": "beijerinck",
+        "psub": "Martinus Beijerinck",
+        "title": "Beijerinck and the First Virus",
+        "sub": "A contagious living fluid",
+        "blurb": "Tobacco mosaic and the first virus, enrichment culture, nitrogen fixers, and the Delft school."
+      },
+      {
+        "slug": "griffith-avery",
+        "psub": "Frederick Griffith and Oswald Avery",
+        "title": "Griffith, Avery and DNA",
+        "sub": "The transforming principle",
+        "blurb": "Pneumococcal types, Griffith’s mice, purifying the transforming principle, and the enzyme test that pointed to DNA."
+      },
+      {
+        "slug": "antibiotic-hunters",
+        "psub": "Ehrlich, Fleming, Florey and Waksman",
+        "title": "The Antibiotic Hunters",
+        "sub": "From magic-bullet dyes and mould juice to systematic soil screens",
+        "blurb": "Ehrlich’s Salvarsan, Domagk’s Prontosil prodrug puzzle and PABA antimetabolites, Fleming’s Penicillium halo, the Oxford purification and eight-mouse trial, Peoria deep tanks, and Waksman’s Streptomyces screen."
+      },
+      {
+        "slug": "lederberg",
+        "psub": "Joshua and Esther Lederberg",
+        "title": "Lederberg and Bacterial Genetics",
+        "sub": "Bacteria have genes too",
+        "blurb": "The fluctuation test, bacterial mating, replica plating and transduction."
+      },
+      {
+        "slug": "mcclintock",
+        "psub": "Barbara McClintock",
+        "title": "McClintock and Jumping Genes",
+        "sub": "Genes need not sit still: how variegated maize kernels revealed mobile DNA",
+        "blurb": "Cytological crossing-over, the breakage–fusion–bridge cycle, variegated maize kernels and two-element Ac/Ds transposition, decades of scepticism, bacterial IS elements and transposons, and mariner Tn-seq."
+      },
+      {
+        "slug": "jacob-monod",
+        "psub": "François Jacob and Jacques Monod",
+        "title": "Jacob, Monod and the Operon",
+        "sub": "How bacteria switch genes on and off: the lac repressor, the operator and messenger RNA",
+        "blurb": "Glucose–lactose diauxie and zygotic phage induction, the PaJaMo mating kinetics, F′ lac partial diploids separating trans repressor from cis operator, short-lived mRNA, and positive control."
+      },
+      {
+        "slug": "woese",
+        "psub": "Carl Woese",
+        "title": "Woese and the Tree of Life",
+        "sub": "A third form of life",
+        "blurb": "16S rRNA as a molecular clock, oligonucleotide catalogues, the archaea, and the three domains."
+      }
+    ],
+    "icon": "history"
+  },
+  {
+    "name": "Immunology",
+    "desc": "How the immune system senses microbes, kills infected cells and makes antibodies, from complement and cytotoxic cells to IgA, gut immunity, tolerance and vaccines.",
+    "icon": "immunology",
+    "decks": [
+      {
+        "slug": "immuno-innate-adaptive",
+        "psub": "Innate and adaptive",
+        "title": "Innate Instructs Adaptive",
+        "sub": "Three signals from a dendritic cell",
+        "blurb": "Pattern-recognition receptors, dendritic-cell subsets in mouse and human, maturation and migration, and signals 1, 2 and 3."
+      },
+      {
+        "slug": "immuno-complement-phagocytes",
+        "psub": "Complement and killing",
+        "title": "Complement and Phagocytes",
+        "sub": "Soluble cascade opsonins and the professional killers that engulf microbes",
+        "blurb": "Classical, lectin and alternative pathways, the C3 internal thioester and C3d–CR2 bridge, MAC lysis versus Gram-positive opsonophagocytosis, host regulators, NOX2/MPO/NETosis, and mouse versus human macrophages."
+      },
+      {
+        "slug": "immuno-antigen-receptors",
+        "psub": "Receptors",
+        "title": "Antigen Receptors and Genes",
+        "sub": "How a few hundred segments make millions of receptors",
+        "blurb": "Antibody and T-cell receptor structure, gene segments, V(D)J recombination and the 12/23 rule, sources of diversity, allelic exclusion, and how rearrangement was discovered."
+      },
+      {
+        "slug": "immuno-antigen-presentation",
+        "psub": "Presentation",
+        "title": "Antigen Presentation",
+        "sub": "How cells show T cells what is inside them",
+        "blurb": "MHC class I and II, the cytosolic and vesicular pathways, cross-presentation, CD1 and MR1, polymorphism and MHC restriction, with mouse and human compared."
+      },
+      {
+        "slug": "immuno-lymphocyte-development",
+        "psub": "Development",
+        "title": "Lymphocyte Development",
+        "sub": "Made, tested and kept tolerant",
+        "blurb": "B-cell stages and subsets, T-cell development in the thymus, positive and negative selection, B-cell tolerance, AIRE and thymic regulatory T cells, with mouse and human compared."
+      },
+      {
+        "slug": "immuno-th-subsets",
+        "psub": "Helpers",
+        "title": "T Helper Subsets",
+        "sub": "One naive cell, several kinds of helper",
+        "blurb": "Activation, the Th1, Th2, Th17, Tfh and regulatory subsets, master transcription factors and STAT signals, cross-regulation, plasticity and memory."
+      },
+      {
+        "slug": "immuno-cytotoxic-nk",
+        "psub": "Cytotoxic killers",
+        "title": "Cytotoxic Immunity",
+        "sub": "How CD8 T cells and natural killer cells eliminate infected or malignant cells",
+        "blurb": "cDC1 cross-presentation and CD4 licensing, the cytotoxic synapse with perforin, granzymes and human granulysin, NK missing-self KIR/Ly49 versus NKG2D and ADCC, CMV decoys, and CAR-T therapy."
+      },
+      {
+        "slug": "immuno-germinal-centre",
+        "psub": "Germinal centre",
+        "title": "The Germinal Centre",
+        "sub": "Where antibodies get better",
+        "blurb": "T-cell help, dark and light zones, AID and somatic hypermutation, selection and affinity maturation, plasma cells, memory and long-lived antibody."
+      },
+      {
+        "slug": "immuno-class-switching",
+        "psub": "Switching",
+        "title": "Class Switching and Effector Functions",
+        "sub": "Same binding, new job",
+        "blurb": "The five classes, class-switch recombination and its cytokine control, Fc receptors, complement, FcRn, and human versus mouse IgG subclasses."
+      },
+      {
+        "slug": "immuno-memory-vaccines",
+        "psub": "Vaccines",
+        "title": "Memory and Vaccines",
+        "sub": "Why the second response is better",
+        "blurb": "Primary and secondary responses, memory cells, kinds of vaccine, adjuvants, prime–boost, correlates of protection, and mice versus people."
+      },
+      {
+        "slug": "immuno-iga-production",
+        "psub": "Making IgA",
+        "title": "How IgA Is Made",
+        "sub": "From Peyer’s patch to mucus",
+        "blurb": "Peyer’s patches and M cells, switching with and without T cells, gut homing, the J chain and polymeric immunoglobulin receptor, IgA1 and IgA2, with mouse and human compared."
+      },
+      {
+        "slug": "immuno-iga-function",
+        "psub": "What IgA does",
+        "title": "What IgA Does",
+        "sub": "Keeping microbes at a distance",
+        "blurb": "Neutralisation, clumping and enchained growth, why IgA causes little inflammation, the microbiota, breast milk, and selective IgA deficiency."
+      },
+      {
+        "slug": "immuno-carbohydrate-antibodies",
+        "psub": "Sugars",
+        "title": "Antibodies to Carbohydrates",
+        "sub": "Responses without T cells, and how to add them",
+        "blurb": "T-independent antigens, marginal-zone and B-1 cells, blood groups, the gap in infancy, and how conjugate vaccines work."
+      },
+      {
+        "slug": "immuno-gut-immunity",
+        "psub": "Gut",
+        "title": "Gut Immunity",
+        "sub": "Tolerance to food, defence against infection",
+        "blurb": "Mucus and epithelium, gut lymphoid tissue, oral tolerance, how gut bacteria shape T cells, coeliac disease and inflammatory bowel disease."
+      },
+      {
+        "slug": "immuno-oral-vaccines",
+        "psub": "Oral vaccines",
+        "title": "Oral Vaccines",
+        "sub": "Why most vaccines are still injected",
+        "blurb": "The barriers to oral delivery, polio, rotavirus, cholera and typhoid vaccines, plant-made vaccines, and measuring mucosal protection."
+      },
+      {
+        "slug": "immuno-hypersensitivity-autoimmunity",
+        "psub": "When immunity misfires",
+        "title": "When Immunity Misfires",
+        "sub": "Allergy, autoimmunity, immunodeficiency and re-awakening immunity against cancer",
+        "blurb": "Gell and Coombs Types I–IV, Tfh13/IgE anaphylaxis, monogenic tolerance defects (AIRE, FOXP3, CTLA4, FAS) and molecular mimicry, human inborn errors of immunity, cancer immunoediting and checkpoint blockade."
+      },
+      {
+        "slug": "immuno-paradigms",
+        "psub": "Paradigms",
+        "title": "The Paradigms of Immunology",
+        "sub": "Six ideas and their experiments",
+        "blurb": "Clonal selection, acquired tolerance, MHC restriction, two signals, pattern recognition and danger, each told through a key experiment."
+      }
+    ]
+  }
 ]

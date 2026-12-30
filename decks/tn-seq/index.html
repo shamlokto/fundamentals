@@ -219,7 +219,7 @@ function scQuestion(n){
 }
 
 const HIST=[['1940s','Mobile genes, “jumping genes”','Barbara McClintock, in maize'],
- ['1995','Signature-tagged mutagenesis pools mutants','Hensel, Holden and colleagues'],
+ ['1995','Signature-tagged mutagenesis|pools mutants','Hensel, Holden and colleagues'],
  ['2009','Transposon insertions read|by deep sequencing','Tn-seq, HITS, INSeq, TraDIS'],
  ['2015','Random barcodes: map once,|count many times','RB-TnSeq, Wetmore and colleagues'],
  ['2018','Mutant phenotypes|across 32 bacteria','Price and colleagues'],
@@ -316,7 +316,7 @@ function scEssential(n){
   const t=drawTrack(n,'rich',true),g=t.g;
   let s=t.s;
   const ess=GENES.filter(x=>x.cls==='ess'),dsp=GENES.filter(x=>x.cls!=='ess');
-  s+=G('a-fade',1.8,T((g.x0+g.x1)/2,g.ly+(n?8:12),n?'Empty: probably essential. Dense: dispensable.':'An empty gene is probably essential; a gene peppered with insertions is dispensable','lab mid'));
+  s+=G('a-fade',1.8,T((g.x0+g.x1)/2,g.ly+(n?8:12),n?'Empty: likely essential. Dense: dispensable.':'Empty genes are likely essential; genes dense with insertions are dispensable','lab mid'));
   const le=ess[0],x=px(le.s,g);
   s+=G('a-pop',2.2,`<path d="M${x} ${g.ay-g.mh-6} h${(px(le.e,g)-x).toFixed(1)}" stroke="${RED}" stroke-width="2"/>`+(n?T(16,g.ay-g.mh-14,'no insertions tolerated','note start f12'):T(Math.max((x+px(le.e,g))/2,92),g.ay-g.mh-10,'no insertions tolerated','note mid f12')));
   return {vb:n?slim(g.ly+(n?28:36)):wide(g.ly+38),s};
@@ -326,7 +326,7 @@ function scFitness(n){
   const data=[{n:'spxB',lfc:-0.2},{n:'comD',lfc:0.3},{n:'cps2E',lfc:-3.2},{n:'manL',lfc:-1.9},{n:'adcA',lfc:-1.4}];
   const P=n?{lblX:16,zx:300,rowH:40,y0:74,sc:56,mid:180}:{lblX:44,zx:540,rowH:46,y0:64,sc:100,mid:330};
   const bottom=P.y0+data.length*P.rowH;
-  let s=T(P.mid,26,'Human serum against rich medium (synthetic)','lab mid');
+  let s=T(P.mid,26,n?'Human serum vs rich medium (synthetic)':'Human serum against rich medium (synthetic)','lab mid');
   s+=`<line x1="${P.zx}" y1="${P.y0-16}" x2="${P.zx}" y2="${bottom-8}" class="ax"/>`+T(n?344:P.zx,P.y0-22,'log₂ fold-change','note '+(n?'end':'mid')+' f12')+T(P.zx+6,P.y0-6,'0','mono start f10')+[1,2,3].map(k=>T(P.zx-k*P.sc,P.y0-6,'−'+k,'mono mid f10')).join('');
   const thr=P.zx-1*P.sc;
   s+=`<line x1="${thr}" y1="${P.y0+4}" x2="${thr}" y2="${bottom-8}" stroke="${RED}" stroke-width="1" stroke-dasharray="4 3"/>`;
@@ -335,7 +335,7 @@ function scFitness(n){
       +G('a-fade',(.2+i*.22).toFixed(2),`<rect x="${bx.toFixed(1)}" y="${y-11}" width="${Math.abs(w).toFixed(1)}" height="22" rx="3" fill="${dep?'#E7A99B':GREY}" stroke="${dep?RED:INK}" stroke-width="${dep?1.2:.8}" class="tint"/>`
       +(dep?mark(bx+12,y,false):''));});
   const yb=bottom+(n?8:12);
-  s+=G('a-fade',1.7,T(thr,yb,'← depleted','note mid f12')+T(P.mid,yb+22,it(n?'_cps2E_ drops out: serum demands a capsule':'_cps2E_ insertions deplete in serum: the capsule is needed there, not in rich medium'),'lab mid'));
+  s+=G('a-fade',1.7,T(thr,yb,'← depleted','note mid f12')+T(P.mid,yb+22,it(n?'_cps2E_ drops out: serum demands a capsule':'_cps2E_ depletes in serum: capsule is needed there, not in rich medium'),'lab mid'));
   return {vb:n?slim(yb+40):wide(yb+40),s};
 }
 
@@ -505,6 +505,86 @@ function scPairs(n){
   return {vb:n?slim(p.y):wide(p.y),s:s+p.s};
 }
 
+function scCrispri(n){
+  const W=n?360:640, x1=n?18:44, x2=W-x1, y1=68;
+  let s=T(W/2,22,'Tunable dCas9 roadblock on an essential gene','lab mid f14');
+  const gx=n?126:230, gw=n?150:220;
+  s+=G('a-fade',.2,dsDNA(x1,x2,y1,INK,8,1)
+    +box(gx,y1-10,gw,28,ESS,4)+T(gx+gw/2+(n?16:26),y1+8,it('_pbp2x_ (ess.)'),'gl mid')
+    +box(n?36:96,y1-12,n?54:72,30,GREY,10)+T(n?63:132,y1+7,'RNAP','gl mid')
+    +seg(n?94:174,y1+3,gx-10,y1+3,RED,2.2)+seg(gx-10,y1-6,gx-10,y1+12,RED,2.6)
+    +box(gx+6,y1-24,n?68:84,26,COND,6)+T(gx+(n?40:48),y1-7,'dCas9','gl mid')
+    +wave(gx+12,gx+(n?60:76),y1+3,RNAC)+T(gx+(n?40:48),y1+34,'sgRNA guide','note mid f11')
+    +wave(gx+gw+6,x2-6,y1-14,RNAC)+T(x2-4,y1-24,n?'15% mRNA':'≈10–30% mRNA (viable)','note end f11'));
+  /* bottom: one-tube CRISPRi + RB-TnSeq */
+  const cy=n?178:174, cx=n?104:190;
+  s+=G('a-fade',.6,cellO(cx,cy,n?86:142,38)
+    +dsDNA(cx-(n?68:114),cx+(n?68:114),cy-4,INK,6)
+    +box(cx-(n?56:94),cy-14,n?54:76,20,COND,3)+T(cx-(n?29:56),cy,'sgRNA','gl mid')
+    +box(cx+(n?6:14),cy-14,n?54:78,20,BC1,3)+T(cx+(n?33:53),cy,'barcode','gl mid')
+    +T(cx,cy+54,n?'dCas9 + RB-TnSeq':'inducible CRISPRi + RB-TnSeq pool','note mid f11')
+    +arrow(cx+(n?92:150),cy,cx+(n?126:198),cy)
+    +R(n?236:398,cy-36,n?108:202,74,'card',6)
+    +T(n?290:499,cy-14,'BarSeq PCR','lab mid f13')
+    +T(n?290:499,cy+6,n?'± inducer':'+ vs − inducer','note mid f12')
+    +T(n?290:499,cy+26,it(n?'_macP_ drops':'_macP_, _pbp1a_ drop'),'mono mid f11'));
+  const p=points(n,cy+78,[
+    ['Why transposons miss essential genes','Null insertions in essential cell-wall and division genes (_ftsW_, _pbp2x_, _murJ_) cannot form colonies and are absent from the library. Inducible catalytically dead Cas9 (_dCas9_) programmed with an _sgRNA_ roadblocks transcription to create viable partial knockdowns (CRISPRi-seq; Peters and colleagues, 2016; Liu and colleagues, 2017).'],
+    ['CRISPRi-RB-Tn-seq in one tube','Introducing a barcoded RB-TnSeq mutant pool into strains carrying inducible _dCas9_ guides tests thousands of essential–nonessential gene pairs at once: a single BarSeq PCR with and without inducer reveals which dispensable genes become essential when a core machine is depleted.'],
+    ['Operon polarity','Because _dCas9_ blocks elongating RNA polymerase, knocking down an upstream gene also dims co-transcribed downstream neighbours; hits inside operons are verified by single-gene complementation.']],1.1);
+  return {vb:n?slim(p.y):wide(p.y),s:s+p.s};
+}
+
+function scProfile(n){
+  const rows=['_cpsC_','_cpsD_','_pbp1a_','_macP_'];
+  const cols=n?['p2a','coz','wal','lyt','lnk','neu']:['_pbp2a_','_cozE_','_walK_','_lytR_','linked','neutral'];
+  /* -1 negative (ESS), +1 positive (DISP), 0 neutral (PAPER2), 2 masked (GREY) */
+  const M=[
+    [ 0, 0,-1,-1, 2, 2],
+    [ 0, 0,-1,-1, 2, 2],
+    [-1,-1, 0, 1, 2, 2],
+    [-1,-1, 0, 1, 2, 2]];
+  const x0=n?64:78, y0=56, cw=n?34:44, ch=26, gx=4, gy=4;
+  let s=T(n?180:210,22,'Interaction-profile correlation','lab mid f14');
+  cols.forEach((c,j)=>{
+    const cx=x0+j*(cw+gx)+cw/2;
+    s+=T(cx,y0-8,it(c),(j>=4?'note':'mono')+' mid f10');
+  });
+  rows.forEach((r,i)=>{
+    const yy=y0+i*(ch+gy);
+    s+=T(x0-8,yy+17,it(r),'mono end f11');
+    M[i].forEach((v,j)=>{
+      const xx=x0+j*(cw+gx), fill=v===-1?ESS:v===1?DISP:v===2?GREY:PAPER2;
+      s+=G('a-fade',(.15+i*.1+j*.04).toFixed(2),box(xx,yy,cw,ch,fill,3)
+        +(v===2?seg(xx+3,yy+ch-3,xx+cw-3,yy+3,RED,1.2):''));
+    });
+  });
+  /* correlation brackets */
+  const bx=x0+6*(cw+gx)+6;
+  s+=G('a-fade',.8,seg(bx,y0+13,bx+8,y0+13,BLUE,1.5)+seg(bx+8,y0+13,bx+8,y0+ch+gy+13,BLUE,1.5)+seg(bx,y0+ch+gy+13,bx+8,y0+ch+gy+13,BLUE,1.5)
+    +T(bx+12,y0+29,n?'r=.84':'r = 0.84','mono start f10')
+    +seg(bx,y0+2*(ch+gy)+13,bx+8,y0+2*(ch+gy)+13,BLUE,1.5)+seg(bx+8,y0+2*(ch+gy)+13,bx+8,y0+3*(ch+gy)+13,BLUE,1.5)+seg(bx,y0+3*(ch+gy)+13,bx+8,y0+3*(ch+gy)+13,BLUE,1.5)
+    +T(bx+12,y0+2*(ch+gy)+29,n?'r=.81':'r = 0.81','mono start f10')
+    +T(x0+5*(cw+gx),y0+4*(ch+gy)+14,'masked out','note mid f11'));
+  /* network panel on right (wide) or below (narrow) */
+  const nx=n?34:434, ny=n?212:56, nw=n?292:184;
+  s+=G('a-fade',1.0,R(nx,ny,nw,126,'card',6)
+    +T(nx+nw/2,ny+20,'Inferred modules','lab mid f13')
+    +box(nx+16,ny+34,68,24,DISP,4)+T(nx+50,ny+50,it('_cpsC_'),'gl mid')
+    +seg(nx+84,ny+46,nx+nw-84,ny+46,BLUE,2.2)
+    +box(nx+nw-84,ny+34,68,24,DISP,4)+T(nx+nw-50,ny+50,it('_cpsD_'),'gl mid')
+    +T(nx+nw/2,ny+72,'same complex (neutral double)','note mid f10')
+    +box(nx+16,ny+84,68,24,COND,4)+T(nx+50,ny+100,it('_pbp1a_'),'gl mid')
+    +seg(nx+84,ny+96,nx+nw-84,ny+96,BLUE,2.2)
+    +box(nx+nw-84,ny+84,68,24,COND,4)+T(nx+nw-50,ny+100,it('_macP_'),'gl mid')
+    +T(nx+nw/2,ny+120,'synthase + activator','note mid f10'));
+  const py0=n?362:212;
+  const p=points(n,py0,[
+    ['Why direct double mutants miss complexes','Disrupting two subunits of one linear pathway or physical complex (_cpsC_ and _cpsD_, or _pbp1a_ and its cofactor _macP_) causes no worse defect than disrupting one alone, so their direct pair looks neutral — yet both share the exact same synthetic-lethal partners across the genome.'],
+    ['Mask linkage and silent neutral genes first','Chromosomal neighbours appear falsely depleted because recombination rarely places two close transposons together, and ~1,500 non-interacting neutral genes add only noise. Excluding linked loci and silent genes sharpens profile correlations (Costanzo and colleagues, 2016; Zik and colleagues, 2025).']],1.3);
+  return {vb:n?slim(p.y):wide(p.y),s:s+p.s};
+}
+
 function scSup(n){
   const D=[['Parent, delete _ackA_','a few spontaneous survivors',3],['Tn library, delete _ackA_','more than ten times as many',30],['Backcross, delete again','causal insertions enriched',62]];
   const rad=n?38:62; let s='';
@@ -600,6 +680,10 @@ const S=[
   text:"Redundant genes hide from single-mutant screens. Dual Tn-seq (Zik and colleagues, 2025) puts two barcoded transposons in one cell and uses Cre recombinase to bring their barcodes together, so that one read identifies a double mutant. In the pneumococcus this surveyed most pairs of non-essential genes in one pool."},
  {p:4,title:'Reading a genetic interaction',chips:'pair',draw:scPairs,
   text:"Two genes interact when losing both has an effect that the single losses do not predict. A negative interaction points to shared or redundant work; a positive one can mean that one loss repairs the other. Pick a pneumococcal pair. Bar heights are schematic, not measurements."},
+ {p:4,title:'Querying essential genes: CRISPRi-RB-Tn-seq',draw:scCrispri,
+  text:"Transposons cannot knock out essential genes, leaving core cell-wall and division machines out of standard double-mutant pools. Pairing inducible _dCas9_ guide-RNA knockdowns (CRISPRi-seq) with barcoded RB-TnSeq libraries dims an essential gene just enough to map its genetic partners in a single tube."},
+ {p:4,title:'Pathways from interaction-profile similarity',draw:scProfile,
+  text:"Two genes that work in the same physical complex often have a neutral direct double mutant, yet share the exact same synthetic-lethal partners across unlinked loci. Filtering out chromosomal neighbours and silent neutral genes lets profile correlation reconstruct complexes and parallel pathways."},
  {p:4,title:'Sup-seq',draw:scSup,
   text:"Sup-seq (Ng and colleagues, 2026) asks which insertions let a cell live without an essential gene. The gene is deleted in a barcoded library, the survivors’ insertions are moved into a clean parent, and the deletion is repeated. Barcode counts, compared with a control deletion at a neutral site, then name the suppressors."},
  {p:4,title:'How an insertion suppresses',chips:'mech',draw:scRead,

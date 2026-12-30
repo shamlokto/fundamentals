@@ -174,7 +174,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 const INK='#3A2E22', OLD='#5A4632', DNA='#5A4632', RNAC='#C17A2C', NEWL='#8FB1CF', POLC='#9DB4AE', POLD='#6F9A8E', SIG='#E0B84A',
       RED='#A4473A', GREY='#C9BFAB', PURP='#7D4A98', TEAL='#2E7D78', GREEN='#4F7A3F', ROSE='#B4766E', BROWN='#8C6D46', BLUE='#3E5F82', PAPER='#EFE8D8';
 const roman=n=>[['XX',20],['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((s,[r,v])=>{while(n>=v){s+=r;n-=v;}return s;},'');
-const itSci=s=>String(s).replace(/\b(Nicotiana\u00A0tabacum|Nicotiana tabacum|Bacillus radicicola|Rhizobium leguminosarum|Rhizobium|Azotobacter chroococcum|Azotobacter|Spirillum desulfuricans|Desulfovibrio|contagium[ \u00A0]vivum[ \u00A0]fluidum|contagium fixum)\b/g,'<tspan font-style="italic">$1</tspan>');
+const itSci=s=>String(s).replace(/\b(Nicotiana\u00A0tabacum|Nicotiana tabacum|Bacillus radicicola|Rhizobium leguminosarum|Rhizobium|Azotobacter chroococcum|Azotobacter|Clostridium pasteurianum|Spirillum desulfuricans|Desulfovibrio|contagium[ \u00A0]vivum[ \u00A0]fluidum|contagium fixum)\b/g,'<tspan font-style="italic">$1</tspan>');
 const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${/\bnote\b/.test(c)?s:itSci(s)}</text>`;
 const Tc=(x,y,s,fill,fs,c='mono mid',w='')=>`<text x="${x}" y="${y}" class="${c}" style="fill:${fill};font-size:${Math.max(12,+(fs*1.12).toFixed(1))}px${w?';font-weight:'+w:''}">${s}</text>`;
 const G=(c,d,inner,st='')=>`<g class="${c}" style="--d:${d}s;${st}">${inner}</g>`;
@@ -386,7 +386,7 @@ function syringe(x,y,len=46,ang=0){return `<g transform="rotate(${ang} ${x} ${y}
    Put a public-domain or openly licensed portrait at PHOTO.src (relative to this page) and fill in PHOTO.credit.
    If the file is missing the browser draws nothing for it and the engraved bust shows through. */
 const PHOTO={src:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Mwb_in_lab.JPG/400px-Mwb_in_lab.JPG',credit:'Photo 1921 · public domain · Delft archives via Wikimedia Commons',ok:false};
-{const im=new Image();im.onload=()=>{PHOTO.ok=true;if(typeof cur!=='undefined'&&cur===0)render();};im.src=PHOTO.src;}
+{if(location.protocol!=='file:'){const im=new Image();im.onload=()=>{PHOTO.ok=true;if(typeof cur!=='undefined'&&cur===0)render();};im.src=PHOTO.src;}}
 function photo(cx,cy,k){if(!PHOTO.ok)return '';return `<g transform="translate(${cx} ${cy}) scale(${k})"><clipPath id="pclip"><ellipse rx="83" ry="101"/></clipPath>`
   +`<image href="${PHOTO.src}" x="-84" y="-102" width="168" height="204" preserveAspectRatio="xMidYMin slice" clip-path="url(#pclip)" style="filter:sepia(.55) contrast(1.05) brightness(.97)"/>`
   +`<ellipse rx="84" ry="102" fill="none" stroke="#3A2E22" stroke-width="1.6"/><ellipse rx="90" ry="108" fill="none" stroke="#3A2E22" stroke-width=".7"/></g>`;}
@@ -447,7 +447,7 @@ function tmv(x,y,len,ang=0){let s=`<g transform="rotate(${ang} ${x} ${y})"><rect
 
 function scB1(n){return titlePlate(n,{name:'Martinus Beijerinck',dates:'1851–1931',glasses:true,q:'What causes tobacco mosaic disease, and must every infectious agent be a cell?',
   belief:'Under the Pasteur–Koch paradigm, every infectious disease required a visible, culturable microbe (a contagium fixum). Chamberland porcelain candles (1884) were trusted to render liquids sterile by holding back all bacteria.',
-  items:['Mayer (1886) and Ivanovsky’s filter paradox','Beijerinck’s five tests (1898)','From fluid to helical RNA virus (1935–56)','Enrichment culture and nitrogen fixers','The Delft school: Kluyver and van Niel']});}
+  items:['Mayer (1886) and Ivanovsky’s filter paradox','Beijerinck’s five tests & agar diffusion','Stanley’s crystals & Franklin’s TMV helix','Enrichment, Rhizobium and Azotobacter','The Delft school: Kluyver and van Niel']});}
 
 function scB2(n){
   const steps=[['Sick plant','Mottled chlorotic patches on Nicotiana tabacum leaves.',(cx,cy)=>plant(cx,cy+40,true,1)],
@@ -482,6 +482,44 @@ const TMVTEST={dh:140,dhn:140,
 let tmvSel=0;
 function scB3(n){return predictPlate(n,TMVTEST,tmvSel);}
 
+function scBAgar(n){
+  const jar=(cx,y0,w,virus)=>{
+    let g=T(cx,y0+14,virus?'TMV sap (10 days)':'Bacteria (control)','lab mid f12')
+      +`<rect x="${cx-w/2}" y="${y0+34}" width="${w}" height="74" fill="${AGAR}" stroke="${GLASSE}" stroke-width="1.5"/>`
+      +`<rect x="${cx-w/2}" y="${y0+24}" width="${w}" height="10" fill="${virus?'#A9C49A':'#C4A86A'}" stroke="${GLASSE}" stroke-width="1"/>`;
+    if(!virus){
+      [-28,-12,4,20,32].forEach(dx=>{g+=rod(cx+dx,y0+29,9,3,12,'#5A4632');});
+      g+=ln(cx-w/2-6,y0+46,cx+w/2+6,y0+46,RED,1.3,'4 3')
+        +T(cx,y0+66,'subsurface ≥2 mm:','note mid f11')+T(cx,y0+82,'sterile (0 cells)','mono mid f10');
+    }else{
+      g+=`<rect x="${cx-w/2+1}" y="${y0+35}" width="${w-2}" height="38" fill="#7FA05A" opacity=".38"/>`
+        +ln(cx-w/2-6,y0+46,cx+w/2+6,y0+46,RED,1.3,'4 3')
+        +T(cx,y0+64,'diffuses ≥2 mm','lab mid f11')+Tc(cx,y0+82,'infectious',BLUE,10,'mono mid','600');
+    }
+    g+=Tc(cx,y0+122,'HgCl₂ + pare top 0.5 mm',RED,10,'note mid');
+    return g;
+  };
+  const leaves=(cx,y0)=>{
+    return T(cx,y0+14,'Host-division requirement','lab mid f12')
+      +leaf(cx-44,y0+58,64,true,4)+T(cx-44,y0+96,'young, dividing','lab mid f11')+Tc(cx-44,y0+112,'multiplies',GREEN,10,'mono mid','600')
+      +leaf(cx+46,y0+58,64,false,4)+T(cx+46,y0+96,'mature leaf','note mid f11')+T(cx+46,y0+112,'no mosaic','mono mid f10');
+  };
+  let s='';
+  if(!n){
+    s+=G('a-fade',0,jar(104,14,144,false))+G('a-fade',.35,jar(296,14,144,true))
+      +G('a-fade',.7,arw(374,76,412,76,{blue:1,w:1.5})+leaves(518,14));
+  }else{
+    s+=G('a-fade',0,jar(96,10,136,false))+G('a-fade',.35,jar(264,10,136,true))
+      +G('a-fade',.7,leaves(180,152));
+  }
+  const by=n?294:166;
+  const b=bullets(n?24:30,by,[
+    ['Diffusion into solid agar gel (1898)','Beijerinck layered crushed mosaic leaves onto thick agar plates for ten days, washed the surface with mercuric chloride (HgCl₂), pared away the top half-millimetre, and inoculated healthy plants from deeper layers. Corpuscular bacteria stayed trapped at the top, whereas the mosaic agent penetrated several millimetres into intact gel.'],
+    ['Why “fluidum” was half right','Penetration through agar convinced Beijerinck the pathogen was water-soluble rather than corpuscular (contagium vivum fluidum). In reality, 300 × 18 nm TMV rods diffuse slowly through the 100–500 nm pores of dilute agar hydrogels while 1–2 µm bacteria cannot.'],
+    ['Obligate coupling to dividing plant cells','Subsurface filtrate caused mosaic only in actively dividing young meristematic leaves and moved through phloem to new shoots, leaving mature expanded leaves unharmed — leading Beijerinck to infer that viral replication must bind itself to living, dividing protoplasm.']],n?44:88,{d0:.9,gap:20});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+}
+
 function scB4(n){
   const ev=[['1898','Beijerinck coins contagium\u00A0vivum\u00A0fluidum (Nov); Friedrich Loeffler and Paul Frosch show foot-and-mouth disease is filterable and serially passaged in calves — the first animal virus'],
    ['1901','Walter Reed’s commission shows yellow fever is caused by a mosquito-borne filterable agent — the first human virus'],
@@ -500,6 +538,42 @@ function scB4(n){
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
 }
 
+function scBFrank(n){
+  const cryst=(cx,y0)=>{
+    let g=T(cx,y0+14,'Stanley (1935): TMV paracrystals','lab mid f13')
+      +box(cx-116,y0+26,232,114,'#F3EEE2',6);
+    [[-54,68,-18,74],[-12,56,14,82],[28,74,-8,78],[-32,96,6,86],[18,104,22,68]].forEach(([dx,y,a,L])=>{
+      g+=`<g transform="rotate(${a} ${cx+dx} ${y0+y})"><polygon points="${cx+dx-L/2},${y0+y} ${cx+dx-L/2+8},${y0+y-4} ${cx+dx+L/2-8},${y0+y-4} ${cx+dx+L/2},${y0+y} ${cx+dx+L/2-8},${y0+y+4} ${cx+dx-L/2+8},${y0+y+4}" fill="#C9A9D6" stroke="${INK}" stroke-width=".9"/></g>`;
+    });
+    g+=T(cx,y0+128,'95% protein + 5% RNA (Bawden & Pirie)','note mid f11');
+    return g;
+  };
+  const helix=(cx,y0)=>{
+    const cy=y0+82, Ro=44, Rr=21, Ri=11;
+    let g=T(cx,y0+14,'Franklin (1955): hollow helical rod','lab mid f13')
+      +`<circle cx="${cx}" cy="${cy}" r="${Ro}" fill="#E7DEC9" stroke="${INK}" stroke-width="1.3"/>`;
+    for(let i=0;i<16;i++){
+      const a=i*Math.PI/8, x=cx+Math.cos(a)*31, y=cy+Math.sin(a)*31;
+      g+=`<circle cx="${FX(x)}" cy="${FX(y)}" r="7.5" fill="#C9A9D6" stroke="${INK}" stroke-width=".8"/>`;
+    }
+    g+=`<circle cx="${cx}" cy="${cy}" r="${Rr}" fill="none" stroke="${RNAC}" stroke-width="3.2" stroke-dasharray="6 2"/>`
+      +`<circle cx="${cx}" cy="${cy}" r="${Ri}" fill="${PAPER}" stroke="${INK}" stroke-width="1.1"/>`
+      +ln(cx+Ro,cy-12,cx+66,cy-28,'#6A5B47',.9)+T(cx+70,cy-24,'18 nm outer','mono start f10')
+      +ln(cx+Rr,cy+2,cx+66,cy+4,RNAC,1.1)+Tc(cx+70,cy+8,'RNA: 4 nm r',RNAC,10,'mono start','600')
+      +ln(cx+Ri,cy+6,cx+66,cy+30,'#6A5B47',.9)+T(cx+70,cy+34,'4 nm hollow','mono start f10')
+      +T(cx-54,cy+4,'49 subunits','note end f11')+T(cx-54,cy+19,'per 3 turns','note end f11');
+    return g;
+  };
+  let s=n?G('a-fade',0,cryst(180,10))+G('a-fade',.5,helix(166,162))
+    :G('a-fade',0,cryst(156,14))+G('a-fade',.5,helix(456,14));
+  const by=n?326:176;
+  const b=bullets(n?24:30,by,[
+    ['Crystallising TMV (1935–37)','Wendell Stanley precipitated needle-like paracrystals from tonnes of mosaic tobacco leaves that stayed infectious across repeated recrystallisations — astonishing biologists who equated crystals with dead minerals. Stanley initially missed the phosphorus; Frederick Bawden and Norman Pirie (1936–37) showed TMV is 95% coat protein and 5% single-stranded RNA.'],
+    ['Franklin’s hollow helix (1955)','At Birkbeck College, Rosalind Franklin’s X-ray fibre diffraction maps overturned models that placed RNA in the centre of a solid rod. She proved TMV is hollow (a 4 nm axial lumen inside an 18 nm cylinder), with 49 identical 17.5 kDa coat subunits every 3 helical turns shielding the RNA strand in an internal groove at 4 nm radius.'],
+    ['Infectious naked RNA (1956)','Heinz Fraenkel-Conrat and Robley Williams reassembled infectious virions from separated TMV protein and RNA in 1955, and Alfred Gierer and Gerhard Schramm (with Fraenkel-Conrat, 1956) proved purified TMV RNA alone directs synthesis of complete progeny virus.']],n?42:86,{d0:.9,gap:20});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
+}
+
 function scB5(n){
   let s='';const C=[['Root nodules, 1888','From legume root nodules he isolated Bacillus radicicola (now Rhizobium). Hellriegel and Wilfarth had shown that nodulated legumes use N₂.',(cx,cy)=>`<path d="M${cx} ${cy-40} V${cy+30} M${cx} ${cy-10} q-26 10 -40 36 M${cx} ${cy} q24 8 34 34 M${cx} ${cy+16} q-14 10 -18 26" stroke="#8C6D46" stroke-width="2" fill="none"/>`+[[-30,10],[-36,22],[22,16],[30,28],[-14,36],[6,26]].map(q=>`<circle cx="${cx+q[0]}" cy="${cy+q[1]}" r="5" fill="#C9A2A2" stroke="${INK}" stroke-width=".7"/>`).join('')],
    ['Azotobacter, 1901','Mannitol medium lacking combined nitrogen, open to air, selected the free-living aerobic N₂ fixer Azotobacter chroococcum.',(cx,cy)=>flask(cx,cy+44,'straight',{r:32,full:1})+`<path d="M${cx-30} ${cy+10} h60" stroke="#C9B27A" stroke-width="5"/>`+(cx<300&&cx>200?'':T(cx+44,cy+6,'surface film','note start f11'))],
@@ -507,9 +581,45 @@ function scB5(n){
   let y;
   if(!n){C.forEach((c,i)=>{const cx=110+i*210;s+=G('a-fade',(i*.6).toFixed(1),c[2](cx,84)+T(cx,170,c[0],'cname mid f14')+wrap(c[1],28).map((l,j)=>T(cx,190+j*16,l,'note mid f12')).join(''));});y=286;}
   else{y=24;C.forEach((c,i)=>{const L=wrap(c[1],30);s+=G('a-fade',(i*.6).toFixed(1),T(16,y,c[0],'cname start f14')+L.map((l,j)=>T(16,y+20+j*15,l,'note start f12')).join('')+c[2](280,y+30));y+=Math.max(114,28+L.length*15)+16;});}
-  s+=G('a-fade',2,`<rect x="${n?12:50}" y="${y}" width="${n?336:540}" height="54" rx="4" fill="#E7DEC9" stroke="${INK}"/>`+T(n?180:320,y+24,'“Everything is everywhere, but the environment selects.”','lab mid '+(n?'f12':'f14'))+T(n?180:320,y+42,n?'Lourens Baas Becking (1934), on Beijerinck':'Lourens Baas Becking (Geobiologie, 1934), formulating Beijerinck’s principle','note mid f11'));
-  const p=para(n?16:24,y+76,'Independently of Sergei Winogradsky, Beijerinck turned media design into an ecological sieve: set the carbon source, electron donor, electron acceptor and O₂ tension, and the rarest specialist in soil or mud outgrows all competitors.',n?46:86,'note start f13',17,2.4);
+  s+=G('a-fade',2,`<rect x="${n?12:50}" y="${y}" width="${n?336:540}" height="${n?66:54}" rx="4" fill="#E7DEC9" stroke="${INK}"/>`
+    +(n?T(180,y+20,'“Everything is everywhere,','lab mid f12')+T(180,y+36,'but the environment selects.”','lab mid f12')+T(180,y+54,'Lourens Baas Becking (1934), on Beijerinck','note mid f11')
+      :T(320,y+24,'“Everything is everywhere, but the environment selects.”','lab mid f14')+T(320,y+42,'Lourens Baas Becking (Geobiologie, 1934), formulating Beijerinck’s principle','note mid f11')));
+  const p=para(n?16:24,y+(n?88:76),'Independently of Sergei Winogradsky, Beijerinck turned media design into an ecological sieve: set the carbon source, electron donor, electron acceptor and O₂ tension, and the rarest specialist in soil or mud outgrows all competitors.',n?46:86,'note start f13',17,2.4);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+p.s};
+}
+
+function scBNitro(n){
+  const sym=(x0,w,y0)=>{
+    const cx=x0+w/2;
+    return box(x0,y0,w,136,'#F3EEE2',6)
+      +T(cx,y0+18,'1888: Symbiotic Rhizobium','lab mid f13')
+      +`<path d="M${x0+46} ${y0+34} V${y0+104} M${x0+46} ${y0+58} q-18 10 -26 28 M${x0+46} ${y0+68} q18 10 26 28" stroke="#8C6D46" stroke-width="2.2" fill="none"/>`
+      +`<circle cx="${x0+64}" cy="${y0+78}" r="14" fill="#E7A99B" stroke="${INK}" stroke-width="1"/>`
+      +Tc(x0+64,y0+82,'low O₂',INK,9,'mono mid','600')
+      +arw(x0+86,y0+78,x0+w-88,y0+78,{blue:1,w:1.4})
+      +dish(x0+w-48,y0+78,30,colonySet(8,4,22))
+      +T(cx,y0+124,'legume nodule → N₂ to 2 NH₃','note mid f11');
+  };
+  const azo=(x0,w,y0)=>{
+    const cx=x0+w/2;
+    return box(x0,y0,w,136,'#F3EEE2',6)
+      +T(cx,y0+18,'1901: Free-living Azotobacter','lab mid f13')
+      +flask(x0+62,y0+108,'straight',{r:28,full:1})
+      +`<path d="M${x0+38} ${y0+78} h48" stroke="#8C6D46" stroke-width="4.5"/>`
+      +T(x0+108,y0+50,'N₂ + O₂ (air)','mono start f11')
+      +T(x0+108,y0+70,'2% mannitol','note start f11')
+      +T(x0+108,y0+86,'+ K₂HPO₄, 0 N','note start f11')
+      +Tc(x0+108,y0+104,'pellicle grows',GREEN,10,'mono start','600')
+      +T(cx,y0+124,'aerobic soil fixer: no combined N','note mid f11');
+  };
+  let s=n?G('a-fade',0,sym(16,328,12))+G('a-fade',.5,azo(16,328,160))
+    :G('a-fade',0,sym(18,290,14))+G('a-fade',.5,azo(332,290,14));
+  const by=n?320:176;
+  const b=bullets(n?24:30,by,[
+    ['Root-nodule Rhizobium (1888)','Two years after Hellriegel and Wilfarth proved that root nodules allow legumes to assimilate atmospheric N₂, Beijerinck plated crushed surface-cleaned nodules on pea-decoction gelatin with asparagine and isolated Bacillus radicicola (now Rhizobium leguminosarum), showing how bacteria invade roots and differentiate into bacteroids.'],
+    ['N-free Azotobacter (1901)','Winogradsky had isolated the strict anaerobe Clostridium pasteurianum (1893–95), leaving open how aerated topsoils gain nitrogen. By omitting all fixed nitrogen from shallow, well-aerated mannitol + phosphate flasks seeded with Delft garden soil, Beijerinck selected Azotobacter chroococcum.'],
+    ['Shielding nitrogenase from O₂','Nitrogenase is rapidly destroyed by O₂: legume nodules buffer free O₂ at nanomolar levels with leghaemoglobin, whereas Azotobacter burns carbon through ultra-fast uncoupled cytochrome bd respiration (“respiratory protection”) to keep its interior anoxic in open air.']],n?42:86,{d0:.9,gap:20});
+  return {vb:n?slim(b.y-6):wide(b.y-6),s:s+b.s};
 }
 
 function scB6(n){
@@ -531,8 +641,11 @@ const S=[
  {p:1,title:'Martinus Beijerinck',draw:scB1,text:"Beijerinck taught at Wageningen, worked at the Delft yeast factory, and founded the bacteriology laboratory at the Delft Polytechnic. His two enduring legacies — the viral concept and enrichment culture — both arose from asking what physiological conditions an agent requires and designing experiments to isolate it."},
  {p:1,title:'Tobacco mosaic',draw:scB2,text:"Adolf Mayer showed in 1886 that tobacco mosaic sap transmitted disease and lost infectivity after hours at 80 °C, yet none of the bacteria he cultured reproduced the disease. Dmitri Ivanovsky showed in 1892 that sap remained infectious after passing a Chamberland porcelain candle, but conservatively suspected a bacterial toxin or an ultra-small bacterium."},
  {p:1,title:'Bacterium, toxin or something new?',chips:'tmv',draw:scB3,text:"In November 1898 Beijerinck combined Chamberland filtration with serial passage, cell-free culture attempts, a ten-day agar diffusion test, and inoculations of young versus mature leaves. Pick a test to compare the hypotheses. Only an obligate intracellular replicating agent survived all five; Beijerinck named it a contagium vivum fluidum."},
+ {p:1,title:'The agar-diffusion proof (1898)',draw:scBAgar,text:"By letting diseased sap rest on solid agar for ten days, sterilising and paring off the surface, and testing deeper layers, Beijerinck proved the infectious agent diffused several millimetres into intact gel where corpuscular bacteria could not follow — and multiplied only when returned to actively dividing young tobacco leaves."},
  {p:1,title:'From fluid to helical nucleoprotein',draw:scB4,text:"Loeffler and Frosch demonstrated the first animal virus (foot-and-mouth disease) the same year, followed by yellow fever (1901) and bacteriophages (1915–17). Stanley crystallised TMV in 1935, Bawden and Pirie proved it contained ≈5% RNA (1936–37), Ruska’s group imaged its 300 nm rods (1939), Rosalind Franklin mapped its hollow helical structure (1955–56), and naked TMV RNA proved infectious in 1956."},
+ {p:1,title:'Stanley’s crystals and Franklin’s hollow helix',draw:scBFrank,text:"Wendell Stanley’s 1935 TMV crystals bridged chemistry and biology, Frederick Bawden and Norman Pirie identified their 5% RNA core, and Rosalind Franklin’s 1955 X-ray diffraction maps revealed 49 protein subunits every three helical turns around a 4-nanometre hollow channel, shielding the internal RNA helix at a 4-nanometre radius."},
  {p:2,title:'Enrichment culture',draw:scB5,text:"Independently of Sergei Winogradsky, Beijerinck turned selective media into an ecological sieve — enriching anaerobic sulfate-reducing Desulfovibrio from mud (1895) and aerobic free-living Azotobacter on N-free mannitol (1901). Earlier, in 1888, he had isolated Rhizobium from legume root nodules; pure cultures of the sulfate reducer came later, from his co-worker van Delden. Lourens Baas Becking later summarised this principle as: everything is everywhere, but the environment selects."},
+ {p:2,title:'Root nodules and Azotobacter: the nitrogen gap',draw:scBNitro,text:"Beijerinck closed both halves of aerobic biological nitrogen fixation: isolating symbiotic Rhizobium from low-oxygen legume root nodules in 1888, and selecting free-living aerobic Azotobacter chroococcum from garden soil on nitrogen-free mannitol plates in 1901."},
  {p:2,title:'The Delft school',draw:scB6,text:"Beijerinck’s successor Albert Kluyver (with Donker, 1926) argued for the unity of biochemistry across all life, and Kluyver’s student Cornelis van Niel (1931) unified bacterial and plant photosynthesis into one redox equation. Through van Niel’s summer course at Pacific Grove, the Delft tradition shaped twentieth-century general microbiology."}];
 const CHIPS={tmv:{list:TMVTEST.conds.map((c,i)=>(i+1)+'. '+c.n),get:()=>tmvSel,set:k=>tmvSel=k}};
 /* cover: written by tools/covers.py */

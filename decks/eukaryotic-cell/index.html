@@ -712,16 +712,56 @@ function scK3(n){
     ['Sorting signals & contact sites','Signal peptides engage SRP–Sec61, KDEL retrieves escaped ER residents, and mannose-6-phosphate (M6P) diverts hydrolases to lysosomes. Non-vesicular lipid and Ca²⁺ exchange also occurs directly at ER–organelle membrane contact sites.']],n?44:88,{d0:1.2,gap:20});
   return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
 }
-function scK4(n){
-  const items=[['Phagocytosis','Macrophages and amoebae engulf bacteria into phagosomes that mature from Rab5 to Rab7, fuse with lysosomes (acidifying to pH ≈ 4.5–5 via V-ATPase), and deploy NOX2 reactive oxygen and cathepsins.'],
-   ['<tspan font-style="italic">Legionella pneumophila</tspan>','Its Dot/Icm type IV secretion system injects over 300 effectors that hijack host Rab1 and ER-derived vesicles, disguising the Legionella-containing vacuole as rough ER to evade lysosomes.'],
-   ['<tspan font-style="italic">Salmonella enterica</tspan>','Its SPI-2 type III secretion system delivers effectors (such as SifA) that stabilise the Salmonella-containing vacuole via SKIP–kinesin and extend membrane tubules along microtubules.'],
-   ['<tspan font-style="italic">Mycobacterium tuberculosis</tspan>','Arrests phagosome maturation (blocking Rab5→Rab7 conversion and V-ATPase recruitment) and uses its ESX-1 type VII system to permeabilise the vacuole membrane.'],
-   ['<tspan font-style="italic">Listeria</tspan> and <tspan font-style="italic">Shigella</tspan>','Escape the phagosome into the cytosol (via listeriolysin O or IpaB/C) and recruit host Arp2/3 (via ActA or IcsA) to polymerise actin tails for cell-to-cell spread.'],
-   ['<tspan font-style="italic">Chlamydia trachomatis</tspan>','Replicates inside a non-fusogenic inclusion; T3SS Inc effectors intercept Golgi-derived sphingolipids and establish ER–inclusion membrane contact sites.']];
-  const c=cards(n,items,{y:20,cw:6.5});
-  return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
+const PATHS=[
+ {k:'Phagolysosome',mode:'kill',h:'Default phagosome maturation',sub:'Rab5 → Rab7 → acidic phagolysosome',
+  rows:[['Secretion','none: non-pathogenic or opsonised bacterium'],['Vacuole fate','matures from early Rab5 to late Rab7 and fuses with lysosomes'],['Host attack','V-ATPase drops pH to ≈4.5; NOX2 superoxide and cathepsins digest cell'],['Outcome','bacterium killed and peptides loaded onto MHC class II']],
+  note:'Pathogens survive inside macrophages only by arresting, remodelling or escaping this maturation cascade.'},
+ {k:'Legionella',mode:'er',h:'Legionella: rough-ER disguise',sub:'Dot/Icm T4SS · Rab1 ER hijack',
+  rows:[['Secretion','Dot/Icm type IV system injects effectors immediately on uptake'],['Vacuole fate','intercepts ER-to-Golgi vesicles and coats vacuole with ribosomes'],['Host target','recruits Rab1 and Sec22b while blocking endosomal lamp-1 fusion'],['Outcome','replicates inside a neutral, ER-like Legionella-containing vacuole']],
+  note:'Most Dot/Icm effectors are functionally redundant, tuned through co-evolution with free-living amoebae.'},
+ {k:'Salmonella',mode:'scv',h:'Salmonella: tubular SCV network',sub:'SPI-2 T3SS · SifA and SKIP–kinesin',
+  rows:[['Secretion','acidification triggers SPI-2 type III effectors across vacuole membrane'],['Vacuole fate','stabilises Salmonella-containing vacuole and pulls long SIF tubules'],['Host target','SifA recruits host SKIP and kinesin-1 along microtubule tracks'],['Outcome','diverts lysosomal hydrolases while siphoning endosomal nutrients']],
+  note:'Deleting sifA strips the vacuole membrane off dividing Salmonella and exposes it in the cytosol.'},
+ {k:'Mycobacterium',mode:'mtb',h:'M. tuberculosis: arrested maturation',sub:'Rab5 arrest · V-ATPase exclusion · ESX-1',
+  rows:[['Secretion','cell-wall lipids (ManLAM, SapM) plus ESX-1 type VII secretion'],['Vacuole fate','stalls at early Rab5 stage at pH ≈6.2 without V-ATPase pumps'],['Host target','depletes phagosomal PI3P and perforates membrane via ESAT-6'],['Outcome','persists inside macrophages and triggers cytosolic cGAS–STING']],
+  note:'IFN-γ activation of macrophages can override this block and force phagolysosomal acidification.'},
+ {k:'Listeria / Shigella',mode:'act',h:'Cytosolic escape and actin tails',sub:'LLO or IpaB/C pore · ActA/IcsA → Arp2/3',
+  rows:[['Secretion','pore-forming listeriolysin O (Listeria) or T3SS IpaB/C (Shigella)'],['Vacuole fate','phagosome membrane ruptured within minutes; bacterium enters cytosol'],['Host target','surface ActA or IcsA activates host Arp2/3 branched-actin nucleation'],['Outcome','actin comet tails propel bacteria directly into neighbouring cells']],
+  note:'Spreading cell-to-cell inside double-membrane protrusions lets both pathogens evade extracellular antibodies.'}];
+let pathSel=1;
+function pathArt(cx,cy,n){
+  const m=PATHS[pathSel].mode, W=n?320:460, x0=cx-W/2;
+  let s=`<rect x="${x0}" y="${cy-46}" width="${W}" height="92" rx="18" fill="#EEF0E2" stroke="${INK}" stroke-width="1.4"/>`
+    +T(x0+12,cy-30,'host cytosol','note start f11');
+  /* Lysosome on left */
+  s+=`<circle cx="${x0+42}" cy="${cy+12}" r="16" fill="${PAL.rose}" stroke="${INK}"/><text x="${x0+42}" y="${cy+16}" class="mono mid f10">Lys</text>`;
+  const vx=cx+16, vy=cy+4;
+  if(m==='kill'){
+    s+=arw(x0+60,cy+12,vx-32,vy+4,{blue:1,w:1.5})
+      +`<circle cx="${vx}" cy="${vy}" r="26" fill="${PAL.rose}" stroke="${INK}" stroke-width="1.4"/>`
+      +rod(vx,vy,20,7,15,'#9A8E78')+`<path d="M${vx-7} ${vy-7} l14 14 M${vx+7} ${vy-7} l-14 14" stroke="${RED}" stroke-width="2.2"/>`
+      +Tc(vx+34,vy+4,'pH 4.5 kill',RED,11,'mono start','600');
+  } else if(m==='er'){
+    s+=inh(x0+62,cy+12,vx-34,vy+6)
+      +`<circle cx="${vx}" cy="${vy}" r="26" fill="#D9CDE6" stroke="${INK}" stroke-width="1.4"/>`
+      +[-24,-12,0,12,24].map(a=>`<circle cx="${FX(vx+29*Math.cos(a*.08))}" cy="${FX(vy+29*Math.sin(a*.08))}" r="2.2" fill="${INK}"/>`).join('')
+      +rod(vx,vy,22,7,-10,PAL.teal)+T(vx+36,vy+4,'ER-like LCV','lab start f12');
+  } else if(m==='scv'){
+    s+=inh(x0+62,cy+12,vx-32,vy+6)
+      +`<path d="M${vx-24} ${vy} a24 20 0 1 0 48 0 h58 a6 6 0 0 0 0 -10 h-62" fill="${PAL.gold}" stroke="${INK}" stroke-width="1.3"/>`
+      +rod(vx,vy,20,7,0,PAL.teal)+T(vx+30,vy+24,'SIF tubules on MT','note start f11');
+  } else if(m==='mtb'){
+    s+=inh(x0+62,cy+12,vx-32,vy+6)
+      +`<circle cx="${vx}" cy="${vy}" r="25" fill="${PAL.sand}" stroke="${INK}" stroke-width="1.4" stroke-dasharray="5 3"/>`
+      +rod(vx,vy,22,6,-18,PAL.gold)+T(vx+34,vy-2,'pH 6.2 arrest','lab start f12')+T(vx+34,vy+14,'+ ESX-1 pores','note start f11');
+  } else {
+    s+=`<circle cx="${vx-34}" cy="${vy+6}" r="20" fill="none" stroke="${RED}" stroke-width="1.3" stroke-dasharray="3 3"/>`
+      +`<path d="M${vx+4} ${vy-6} L${vx+44} ${vy-14} L${vx+44} ${vy+2} Z" fill="${PAL.blue}" fill-opacity=".65" stroke="${BLUE}" stroke-width="1"/>`
+      +rod(vx+54,vy-6,22,7,0,PAL.teal)+T(cx+22,vy+32,'Arp2/3 actin tail','lab mid f12');
+  }
+  return s;
 }
+function scK4(n){const p=PATHS[pathSel];return explorer(n,{h:p.h,sub:p.sub,rows:p.rows,note:p.note,art:pathArt,artH:104},{y:20});}
 /* ---- names in italics: SVG text outside the already-italic .note class, and the caption ---- */
 const NAMES=/(Legionella|Salmonella|Mycobacterium|Listeria|Shigella|Reclinomonas americana|Gloeomargarita|Paulinella|Monocercomonoides exilis|Plasmodium|Promethearchaeum syntrophicum|Promethearchaeum|L\.\sossiferum|P\.\ssyntrophicum|Braarudosphaera bigelowii)/g;
 const _wrap=wrap;wrap=(t,m)=>_wrap(String(t).replace(/\b(Ca\.|[A-Z]\.) (?=[A-Za-z]{4})/g,'$1\u00a0'),m);
@@ -735,10 +775,10 @@ const TREES=[
   t:['Other archaea',['Lokiarchaeia',['Other Heimdallarchaeia',['Hodarchaeales','Eukarya']]]],
   rows:[['Placement','eukaryotes branch within Heimdallarchaeia, next to the order Hodarchaeales'],['Robustness','a 2026 author correction cut the marker set from 57 to 54 proteins and upheld the conclusion'],['Implied host','close kin of Hodarchaeales, a group with many eukaryotic signature proteins']],
   note:'If this tree is right, features found in Hodarchaeales are the best guide to the host.'},
- {k:'Beside Heimdallarchaeia',h:'Eukaryotes as sister to all Heimdallarchaeia',sub:'Zhang et al., 2025',
+ {k:'Beside Heimdallarchaeia',h:'Eukaryotes sister to Heimdallarchaeia',sub:'Zhang et al., 2025',
   t:['Other archaea',['Lokiarchaeia',['Eukarya',['Hodarchaeales','Other Heimdallarchaeia']]]],
   rows:[['Placement','eukaryotes split off before Heimdallarchaeia diversified, still inside Asgard archaea'],['Reason given','Njordarchaeales genomes used earlier appear to be chimaeras of Asgard and TACK sequences; without them the eukaryotic branch moves out'],['Implied host','probably an anaerobic, H₂-dependent acetogen']],
-  note:'Both trees agree on an Asgard host and two primary domains. They disagree on which relatives to compare.'}];
+  note:'Both trees back an Asgard host; they disagree on which living relatives are closest.'}];
 let eukSel=0;
 function treeArt(cx,cy,n){
   const m=TREES[eukSel], tips=[], x0=cx-(n?160:280), xt=cx+(n?0:20), y0=cy-54, gap=27;let s='';
@@ -766,7 +806,7 @@ function scKcult(n){
 }
 function scKtime(n){
   // molecular-clock ranges, Kay et al. 2025; x axis in billions of years, older on the left
-  const xa=n?20:206, xb=n?340:606, F=v=>FX(xa+(3.2-v)/(3.2-1.6)*(xb-xa));
+  const xa=n?20:226, xb=n?334:560, F=v=>FX(xa+(3.2-v)/(3.2-1.6)*(xb-xa));
   const R=[['first lineage (nFECA)',3.05,2.79,'#7E8F5A'],['TRAPPC3: vesicle tethering',3.00,2.54,'#A9C4DC'],['RNA polymerase copies',2.91,2.34,'#A9C4DC'],['ARP3: branched actin',2.90,2.47,'#A9C4DC'],['α- and β-tubulin split',2.47,1.92,'#A9C4DC'],['mitochondrial stem (mFECA)',2.37,2.13,'#D9A441'],['TIM14: protein import',2.24,1.99,'#D9A441'],['last common ancestor (LECA)',1.80,1.67,'#C9A9D6']];
   const st=n?38:27, y0=n?52:44;let s='',H=R.length*st, yb=y0+H;
   [3.2,2.8,2.4,2.0,1.6].forEach(v=>{s+=ln(F(v),y0-14,F(v),yb,'#CDBF9C',1)+T(F(v),yb+17,v.toFixed(1),'mono mid f11');});
@@ -812,7 +852,7 @@ function scKmod(n){const m=MODELS[modSel];return explorer(n,{h:m.h,sub:m.sub,row
 function scKcomp(n){
   const rows=n?[['Mitochon- drion','bacterium near Alpha- proteobacteria','under way by ≈ 2.2 Ga','≥ 1,100 human proteins, nearly all imported'],['Plastid','relative of Gloeomargarita','> 1.05 Ga; clock ≈ 1.25 Ga','most proteins via TOC–TIC'],['Chromato- phore','α-cyano- bacterium','90–140 Ma','≈ 1 Mb genome; imports host proteins'],['Nitroplast','UCYN-A','lineages split ≈ 91 Ma ago','1.44 Mb genome; imports host proteins']]
    :[['Mitochondrion','almost all eukaryotes','bacterium closely related to Alphaproteobacteria','symbiosis under way by ≈ 2.2 Ga','≥ 1,100 human proteins, nearly all imported'],['Primary plastid','plants, red and green algae','cyanobacterium near Gloeomargarita','> 1.05 Ga by fossil; clock ≈ 1.25 Ga','most proteins enter through TOC and TIC'],['Chromatophore','Paulinella chromatophora','α-cyanobacterium','≈ 90–140 Ma','≈ 1 Mb genome, ≈ 900 genes; imports host proteins'],['Nitroplast','Braarudosphaera bigelowii','N₂-fixing cyanobacterium UCYN-A','UCYN-A lineages split ≈ 91 Ma ago','1.44 Mb genome, no photosystem II; imports host proteins']];
-  const t=wtable(n,n?['Organelle','Source','Age','Integration']:['Organelle','Host','Source','Age','Genome and import'],rows,n?[[12,11],[92,14],[186,14],[272,13]]:[[24,15],[130,17],[246,20],[380,18],[498,20]],{y0:30});
+  const t=wtable(n,n?['Organelle','Source','Age','Integration']:['Organelle','Host','Source','Age','Genome and import'],rows,n?[[12,10],[88,12],[182,12],[270,12]]:[[24,15],[130,17],[246,20],[380,18],[498,20]],{y0:30});
   const b=bullets(n?24:30,t.y+14,[['What makes an organelle?','Protein import is the usual line: the symbiont depends on proteins that the host makes and delivers. UCYN-A crossed it when host-encoded proteins were found inside and its division was seen to follow the host cycle (Coale et al., 2024).'],
     ['Four ages of one process','Mitochondria and plastids show the end point, with tiny genomes. The chromatophore and nitroplast still carry large genomes and show earlier stages of reduction.'],
     ['Not a single genetic donor','Eukaryotic genes come from more than the two partners. A 2026 analysis traces most conserved functional systems to Asgard archaea, energy and Fe–S pathways to Alphaproteobacteria, and scattered genes to other bacteria (Tobiasson et al., 2026).']],n?44:88,{d0:.9,gap:20});
@@ -820,18 +860,39 @@ function scKcomp(n){
 }
 function scK6(n){
   const rows=[['Two membranes','inner membrane like a bacterium’s; outer membrane has β-barrel porins inserted by SAM50, a homologue of bacterial BamA'],['Cristae & MICOS','inner-membrane cristae are shaped by MICOS (Mic60), related to the Mic60 that shapes intracytoplasmic membranes in Alphaproteobacteria'],['Own genome','circular (or linear in some protists) DNA without histones, organised in nucleoids'],['Own ribosomes','of bacterial descent and sensitive to chloramphenicol; plastids keep 70S, while mammalian mitochondria have protein-rich 55S'],['Division','plastids and many protist mitochondria divide with FtsZ; animals and fungi replaced it with dynamin-related Drp1'],['Phylogeny & lipids','cardiolipin in the inner mitochondrial membrane; mitochondrial genes branch beside known Alphaproteobacteria, plastid genes near Gloeomargarita']];
-  const top=para(n?16:24,30,'Building on Mereschkowsky (1905) and Wallin (1927), Lynn Margulis (Sagan) argued in 1967 that mitochondria and plastids began as free-living bacteria. Phylogenomics made the case decisive.',n?50:92,'lab start f13',17,0);
+  const top=para(n?16:24,30,'Building on Mereschkowsky (1905) and Wallin (1927), Lynn Margulis (Sagan) argued in 1967 that mitochondria and plastids began as free-living bacteria. Phylogenomics made the case decisive.',n?44:80,'lab start f13',17,0);
   const t=wtable(n,['Evidence','What is seen'],rows,n?[[16,14],[120,30]]:[[30,20],[200,60]],{y0:top.y+18,d0:.3});
   const p=para(n?16:24,t.y+12,'Two analyses that correct for compositional bias place mitochondria beside all known Alphaproteobacteria, not inside them (Martijn et al., 2018; Muñoz-Gómez et al., 2022), so the closest free-living relative is still unsampled. The primary plastid ancestor was closest to the freshwater cyanobacterium Gloeomargarita lithophora (Ponce-Toledo et al., 2017).',n?50:92,'note start f13',17,1);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:top.s+t.s+p.s};
 }
 function scK7(n){
-  const items=[['Endosymbiotic gene transfer','Most symbiont genes were lost or transferred to the nucleus. Human mtDNA is 16.6 kb (13 protein genes) and Plasmodium keeps just 3, whereas the jakobid Reclinomonas americana retains 69 kb with 97 genes (67 protein-coding, including a bacterial RNA polymerase).'],
-   ['Protein import complexes','MitoCarta3.0 lists 1,136 human genes for mitochondrial proteins, 13 of them in mtDNA. The rest are imported, mostly through TOM40, then sorted by TIM23 (matrix, Δψ-driven), TIM22 (inner-membrane carriers) or SAM50 (β-barrels). Plastids use TOC and TIC.'],
-   ['Why keep any genes?','Retained organellar genes encode hydrophobic core subunits of respiratory and photosynthetic chains. Proposed reasons are CoRR (co-location for redox regulation) and the difficulty of importing very hydrophobic transmembrane proteins.'],
-   ['Variant codes & editing','Organellar genomes drifted from the standard code: in human mitochondria UGA encodes Trp, AUA encodes Met and AGA and AGG end two genes (mtRF1 reads AGA in COX1); land-plant mitochondria rely extensively on C-to-U RNA editing.']];
-  const c=cards(n,items,{y:20,num:1});
-  return {vb:n?slim(c.y+4):wide(c.y+6),s:c.s};
+  let s='';
+  /* Left panel: Mitochondrial TOM40 / TIM23 / SAM50 import across 2 membranes */
+  const xL1=n?18:24, xL2=n?342:298, yOM=52, yIM=102;
+  s+=G('a-fade',0,T((xL1+xL2)/2,22,'Mitochondrion: TOM / TIM23 (2 membranes)','lab mid f13')
+    +membraneBand(xL1,xL2,yOM,14)+T(xL1+6,yOM-6,'cytosol','note start f11')
+    +membraneBand(xL1,xL2,yIM,14)+T(xL1+6,yIM+28,'matrix (Δψ−)','note start f11')
+    +box(xL1+82,yOM-4,56,22,PAL.blue,3)+Tc(xL1+110,yOM+11,'TOM40',INK,10,'mono mid','600')
+    +box(xL1+82,yIM-4,56,22,PAL.teal,3)+Tc(xL1+110,yIM+11,'TIM23',INK,10,'mono mid','600')
+    +box(xL2-74,yOM-4,56,22,PAL.lilac,3)+Tc(xL2-46,yOM+11,'SAM50',INK,10,'mono mid','600')
+    +`<path d="M${xL1+110} ${yOM-18} V${yIM+34}" stroke="${BLUE}" stroke-width="2.2" stroke-dasharray="4 2"/>`
+    +Tc(xL1+144,yIM+32,'mtHsp70 + MPP cut',BLUE,10,'mono start','600'));
+  /* Right panel: Secondary plastid / Apicoplast bipartite leader across 4 membranes */
+  const xR1=n?18:334, xR2=n?342:616, yR=n?178:48;
+  const mLabs=['Sec61 (ER)','SELMA','TOC75','TIC'], mCols=[PAL.lilac,PAL.gold,PAL.blue,PAL.teal];
+  let rs=T((xR1+xR2)/2,n?158:22,'Apicoplast: bipartite transit (4 membranes)','lab mid f13');
+  mLabs.forEach((lb,i)=>{
+    const yy=yR+i*24;
+    rs+=ln(xR1,yy,xR2,yy,'#8C7A52',1.6)+box(xR1+92,yy-8,94,16,mCols[i],3)+Tc(xR1+139,yy+4,lb,INK,9,'mono mid','600');
+  });
+  rs+=arw(xR1+64,yR-10,xR1+64,yR+84,{blue:1,w:1.6})+T(xR1+10,yR+94,'signal + transit peptide → stroma','note start f11');
+  s+=G('a-fade',.35,rs);
+  const b=bullets(n?22:28,n?296:168,[
+    ['Endosymbiotic gene transfer','Most symbiont genes moved to the nucleus: human mtDNA retains 13 protein genes (16.6 kb) and Plasmodium just 3, whereas jakobid Reclinomonas americana keeps 97 genes.'],
+    ['Returning over 1,000 proteins','MitoCarta3.0 lists 1,136 human mitochondrial proteins imported via TOM40, Δψ-driven TIM23 or β-barrel SAM50; 4-membrane apicoplasts add an ER signal peptide ahead of the transit peptide.'],
+    ['Why retain a tiny core?','Organellar genomes keep hydrophobic respiratory/photosynthetic subunits (CoRR redox control and hydrophobicity barriers) translated with drifted genetic codes (human mtDNA UGA = Trp).']
+  ],n?43:86,{d0:.6,gap:18});
+  return {vb:n?slim(b.y-2):wide(b.y-2),s:s+b.s};
 }
 function scK8(n){
   let s='';const y=80;
@@ -854,7 +915,7 @@ const S=[
  {p:1,title:'A cell of compartments',draw:scK1,text:"Eukaryotic cells divide metabolism among membrane-bound organelles linked by vesicle traffic and membrane contact sites. Phylogenomics places the host within Asgard archaea, in or beside Heimdallarchaeia, while mitochondria and plastids descend from bacterial endosymbionts."},
  {p:1,title:'A tour of the organelles',draw:scK2,text:"The nucleus separates transcription from translation to permit splicing; the ER and Golgi fold, glycosylate and sort proteins; acidic lysosomes (pH ≈ 4.5–5) digest cargo; mitochondria and plastids power metabolism; peroxisomes oxidise very-long-chain fatty acids; and an actin–microtubule cytoskeleton moves it all."},
  {p:2,title:'The secretory and endocytic pathways',draw:scK3,text:"Secreted proteins enter the ER through Sec61, receive dolichol-PP-linked N-glycans for folding quality control, and move in COPII vesicles to the Golgi. COPI retrieves escaped ER residents, mannose-6-phosphate diverts enzymes to lysosomes, and membrane contact sites exchange lipids directly."},
- {p:2,title:'Endocytosis, and the bacteria that hijack it',draw:scK4,text:"Phagocytes engulf bacteria into phagosomes that mature from Rab5 to Rab7 and fuse with acidic lysosomes. Intracellular pathogens subvert this programme using secretion-system effectors: Legionella disguises its vacuole as ER, Salmonella builds membrane tubules, Mycobacterium arrests maturation, and Listeria and Shigella escape to polymerise host actin."},
+ {p:2,title:'Endocytosis, and the bacteria that hijack it',chips:'path',draw:scK4,text:"Phagocytes engulf bacteria into phagosomes that mature from Rab5 to Rab7 and fuse with acidic lysosomes. Pick a pathogen to compare how secretion effectors subvert this pathway: Legionella disguises its vacuole as rough ER, Salmonella extends SIF tubules, Mycobacterium arrests acidification, and Listeria and Shigella escape to polymerise Arp2/3 actin comet tails."},
  {p:3,title:'Where eukaryotes sit among Asgard archaea',chips:'euk',draw:scK5,text:"Eukaryotes branch inside the Asgard archaea, but the exact twig is disputed. One analysis makes them sister to Hodarchaeales, within Heimdallarchaeia; another places them beside all Heimdallarchaeia. The choice decides which living archaea best model the host."},
  {p:3,title:'Asgard archaea in culture',draw:scKcult,text:"Cultured Asgard archaea are tiny, slow and dependent on partners. They build actin-supported protrusions but no organelles. In 2026 the first Hodarchaeales joined them, and although one carries an oxidase, neither can live by breathing oxygen."},
  {p:3,title:'Dating the steps',draw:scKtime,text:"Molecular clocks turn gene duplications into dates. One study puts host systems for actin, transcription and vesicle tethering before the mitochondrial symbiosis, and the last common ancestor near 1.7 to 1.8 billion years ago. An earlier study read duplicated genes the other way, so the order remains contested."},
@@ -863,7 +924,7 @@ const S=[
  {p:4,title:'Genes that moved, proteins that return',draw:scK7,text:"Endosymbiotic gene transfer moved most symbiont genes to the nucleus, shrinking human mtDNA to 13 protein genes while the jakobid Reclinomonas americana still retains 97 genes. Over 1,000 proteins return via TOM/TIM or TOC/TIC translocons, leaving a hydrophobic core translated with variant genetic codes."},
  {p:4,title:'Four symbionts that became organelles',draw:scKcomp,text:"Mitochondria and plastids are the famous cases, but two younger ones show the process part-way: the chromatophore of Paulinella and the nitrogen-fixing nitroplast of the alga Braarudosphaera bigelowii. All four import proteins made by the host."},
  {p:4,title:'Plastids within plastids, and reduced mitochondria',draw:scK8,text:"Secondary endosymbiosis engulfed eukaryotic algae to produce 3- and 4-membrane plastids, including the malaria parasite’s druggable apicoplast, while Paulinella independently acquired a cyanobacterial chromatophore ≈ 90–140 million years ago. In anaerobes, mitochondria shrank into hydrogenosomes, mitosomes, or vanished entirely in Monocercomonoides exilis."}];
-const CHIPS={euk:{list:TREES.map(m=>m.k),get:()=>eukSel,set:k=>eukSel=k},mod:{list:MODELS.map(m=>m.k),get:()=>modSel,set:k=>modSel=k}};
+const CHIPS={path:{list:PATHS.map(p=>p.k),get:()=>pathSel,set:k=>pathSel=k},euk:{list:TREES.map(m=>m.k),get:()=>eukSel,set:k=>eukSel=k},mod:{list:MODELS.map(m=>m.k),get:()=>modSel,set:k=>modSel=k}};
 const NAR='Narrator';
 const $=id=>document.getElementById(id);
 const stage=$('stage'), chips=$('chips'), dots=$('dots');

@@ -687,7 +687,7 @@ function wf(N,s,p0,gens,seed){const r=rnd(seed);let p=p0;const out=[p];for(let g
   const draws=Math.min(N,400);for(let i=0;i<draws;i++)if(r()<w)k++;p=k/draws;if(N>draws){p=w+(p-w)*Math.sqrt(draws/N);}p=Math.max(0,Math.min(1,p));out.push(p);}return out;}
 /* Wiser, Ribeck & Lenski 2013: grand-mean fitness w = (0.00515 t + 1)^0.0950, t in generations (here in thousands) */
 const WPL=t=>Math.pow(5.15*t+1,0.095);
-function scG1(n){return introPlate(n,{q:'What happens when we let bacteria evolve under our eyes?',
+function scG1(n){return introPlate(n,{q:'What happens when bacteria evolve for decades under our eyes?',
   belief:'A flask holds hundreds of millions of cells and gains several generations a day. Samples can be frozen, revived and competed against their own ancestors, so the forces of evolution become quantities we can measure, replay and sequence.',
   items:['The long-term experiment, 1988 to today','Bottlenecks, drift and clonal interference','A frozen record and a key innovation','Landscapes, sign epistasis, diminishing returns','Laboratory roads to resistance','Cost, compensation and reversal'],
   art:(cx,cy)=>{let s='';const cols=[PAL.blue,PAL.gold,PAL.green];for(let i=0;i<5;i++){const w=[160,130,100,70,40][i];s+=`<rect x="${cx-w/2}" y="${cy-70+i*28}" width="${w}" height="22" rx="4" fill="${cols[i%3]}" stroke="${INK}" stroke-width=".8"/>`;}return s+T(cx,cy+80,'lineages rise and fall','note mid f11');},artH:180});}
@@ -770,6 +770,18 @@ function scG11(n){
     s+=G('a-fade',0,flow(N,E));
     st.forEach((x,i)=>{s+=G('a-fade',(.3+i*.3).toFixed(1),wrap(x[2],27).map((l,j)=>T(112+i*208,100+j*15,l,'note mid f12')).join(''));});
     y0=176;}
+  /* Drawn genetic locus: 2.9 kb rnk-citT tandem duplication capturing aerobic P_rnk promoter */
+  const gy=y0+8, gx=n?18:40, gw=n?324:560;
+  s+=G('a-fade',.9,box(gx,gy,gw,66,PAL.cream,4)
+    +T(gx+10,gy+18,'Ancestral (silent in O₂):','note start f11')
+    +bend(gx+(n?150:176),gy+18,10,10)+box(gx+(n?164:190),gy+6,42,16,PAL.blue,2)+Tc(gx+(n?185:211),gy+18,'rnk',INK,9,'mono mid','600')
+    +ln(gx+(n?208:234),gy+14,gx+(n?232:280),gy+14,INK,1.4)
+    +box(gx+(n?234:282),gy+6,46,16,PAL.grey,2)+Tc(gx+(n?257:305),gy+18,'citT',INK,9,'mono mid','600')
+    +T(gx+10,gy+48,n?'Duplication (Cit⁺):':'2.9 kb duplication (Cit⁺):','note start f11')
+    +bend(gx+(n?184:198),gy+50,10,10)+Tc(gx+(n?180:194),gy+40,'P_rnk',BLUE,9,'mono end','600')
+    +box(gx+(n?198:212),gy+38,54,18,PAL.green,2)+Tc(gx+(n?225:239),gy+51,'citT ON',INK,9,'mono mid','600')
+    +(!n?T(gx+278,gy+51,'aerobic citrate–succinate antiporter','note start f11'):''));
+  y0=gy+84;
   const b=bullets(n?24:30,y0,[['Why only once','Citrate is in every flask, yet for 30,000 generations no line used it. Replays from frozen Ara−3 clones re-evolved Cit⁺ only from generation 20,000 onward (Blount et al. 2008).'],
    ['Promoter capture','A 2.9 kb duplication joined the silent citrate–succinate antiporter gene citT to the promoter of rnk, which is active in air (Blount et al. 2012).'],
    ['Ecology follows','Cit⁺ cells dominated after 33,000 generations, but a Cit⁻ lineage persisted beside them: one flask, two niches.'],
@@ -782,7 +794,7 @@ function scG7(n){
   const N={w:{x:ox+128,y:170,w:76,t:'TEM-1',f:PAL.sand},g:{x:ox+62,y:104,w:76,t:'G238S',f:PAL.blue},m:{x:ox+238,y:240,w:76,t:'M182T',f:PAL.grey},d:{x:ox+140,y:40,w:140,t:'G238S + M182T',f:PAL.green}};
   const E=[['w','g','',{blue:1}],['g','d','',{blue:1}],['w','m','',{dash:'4 3'}],['m','d','',{dash:'4 3'}]];
   let s=G('a-fade',0,flow(N,E));
-  s+=G('a-fade',.5,T(ox+84,142,'gain','note end f12 halo')+T(ox+88,72,'gain','note end f12 halo')+Tc(ox+183,210,'✕',RED,14,'mono mid','600')+T(ox+166,232,'no gain alone','note end f12 halo')+T(ox+214,128,'uphill, but','note start f12 halo')+T(ox+214,143,'not reached','note start f12 halo'));
+  s+=G('a-fade',.5,T(ox+84,142,'gain','note end f12 halo')+T(ox+88,72,'gain','note end f12 halo')+`<path d="M${ox+179} 201 l8 8 M${ox+187} 201 l-8 8" stroke="${RED}" stroke-width="2.2"/>`+T(ox+166,232,'no gain alone','note end f12 halo')+T(ox+214,128,'uphill, but','note start f12 halo')+T(ox+214,143,'not reached','note start f12 halo'));
   s+=G('a-fade',.8,arw(ox+6,256,ox+6,34,{w:1.2})+`<text transform="translate(${ox-2} 146) rotate(-90)" class="note mid f12">cefotaxime resistance</text>`+T(ox+150,282,'two of five mutations; heights schematic','note mid f12'));
   const it=[['Landscapes','Genotypes are places and fitness is height. Selection only climbs, so the shape of the surface decides which routes exist.'],
    ['Sign epistasis','M182T stabilises TEM-1 β-lactamase but gives no resistance alone. After G238S, which improves cefotaxime hydrolysis at a cost in stability, it is favoured.'],

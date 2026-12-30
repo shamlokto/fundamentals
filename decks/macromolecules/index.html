@@ -683,7 +683,7 @@ function artBullets(n,art,artW,artH,items,o={}){
 const CHAP=[
  {k:'Trigger factor',node:'tf',h:'Trigger factor: first contact at the ribosome',rows:[['Where','docked on the 50S subunit at the mouth of the ≈10 nm exit tunnel, which holds about 35 residues'],['Energy','none: ATP-independent and without a co-chaperone'],['Clients','most nascent chains, shielded as they emerge and begin to fold domain by domain'],['Genetics','Δtig cells grow normally; Δtig ΔdnaK is lethal above 30 °C (Deuerling et al., 1999)']]},
  {k:'DnaK–DnaJ–GrpE',node:'k',h:'DnaK (Hsp70) with DnaJ and GrpE',rows:[['Where','cytoplasm, during and after translation'],['Cycle','DnaJ delivers the client and triggers ATP hydrolysis, which closes the lid of DnaK; GrpE exchanges ADP for ATP and the client is released to try again'],['Clients','short hydrophobic stretches of unfolded chains, mostly from proteins larger than ≈30 kDa'],['Control','part of the σ³² heat-shock regulon; free DnaK also holds σ³² in check']]},
- {k:'GroEL–GroES',node:'g',h:'GroEL–GroES: a cage for one chain at a time',rows:[['Build','two back-to-back rings of seven 57 kDa subunits; GroES is the lid'],['Cycle','ATP binding and hydrolysis time each round of enclosure, in which a single chain folds free of neighbours it could stick to'],['Clients','≈250 proteins use it, up to ≈60 kDa; ≈85 depend on it strictly, 13 of them essential (Kerner et al., 2005)'],['Genetics','the one chaperone system E. coli cannot lose under any growth condition tested']]},
+ {k:'GroEL–GroES',node:'g',h:'GroEL–GroES: folding cage for one chain',rows:[['Build','two back-to-back rings of seven 57 kDa subunits; GroES is the lid'],['Cycle','ATP binding and hydrolysis time each round of enclosure, in which a single chain folds free of neighbours it could stick to'],['Clients','≈250 proteins use it, up to ≈60 kDa; ≈85 depend on it strictly, 13 of them essential (Kerner et al., 2005)'],['Genetics','the one chaperone system E. coli cannot lose under any growth condition tested']]},
  {k:'ClpB',node:'agg',h:'ClpB: pulling chains back out of aggregates',rows:[['Build','AAA+ hexamer (Hsp100) that threads a chain through its central pore'],['Partner','inactive alone: needs DnaK, DnaJ and GrpE to find and feed it aggregates (Mogk et al., 1999)'],['When','after heat shock, when thermolabile proteins have aggregated'],['Outcome','extracted chains are refolded by the upstream chaperones or degraded']]},
  {k:'Periplasm',node:'p',h:'Folding without ATP: the periplasm',rows:[['Entry','chains cross SecYEG unfolded and fold outside the cytoplasm'],['Disulfides','DsbA oxidises cysteine pairs and DsbB recharges it from quinones; DsbC, kept reduced by DsbD, corrects wrong pairs'],['β-barrels','SurA and Skp escort unfolded outer-membrane proteins to the BAM complex'],['Energy','no ATP out here: binding energy and the respiratory chain do the work']]}];
 let chapSel=0;
@@ -691,17 +691,17 @@ const PSL=[{k:'Below saturation',c:.6},{k:'Just above',c:1.5},{k:'Well above',c:
 let psSel=1;
 function scM1(n){return introPlate(n,{q:'How do chains held in shape by forces barely stronger than heat fold, pair and assemble with such precision?',
   belief:'Covalent bonds make the chains; weak interactions, each worth little, decide their shapes. A folded domain is only 20–60 kJ/mol more stable than its unfolded chain, yet proteins fold in microseconds to seconds, DNA pairs and supercoils, proteins and RNA condense into droplets, and lipids seal a cell, all because thousands of small attractions add up in water.',
-  items:['Weak interactions and marginal stability','Folding funnels and structure prediction','The E. coli chaperone network','Domains and disorder','Phase separation and bacterial condensates','Base stacking, supercoiling and topoisomerases','Bilayer physics and glycosidic linkages'],
+  items:['Weak interactions and marginal stability','Folding funnels, sterics and AlphaFold','The E. coli chaperone network','Domains, disorder and condensates','Base stacking and DNA supercoiling','Bilayers, branched lipids and glycans'],
   art:(cx,cy)=>{let s='';const pts=[[-70,-40],[-30,-60],[10,-30],[-20,0],[20,20],[60,-10],[40,40],[0,60],[-50,30]];
     s+=`<path d="M${pts.map(p=>(cx+p[0])+' '+(cy+p[1])).join(' L')}" stroke="${BLUE}" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
     pts.forEach((p,i)=>s+=`<circle cx="${cx+p[0]}" cy="${cy+p[1]}" r="7" fill="${i%3?PAL.gold:PAL.blue}" stroke="${INK}"/>`);
     return s+T(cx,cy+92,'a chain folds on itself','note mid f11');},artH:190});}
 function scM2(n){
-  const items=[['covalent C–C bond',350,PAL.lilac,'≈350'],['net stability of a folded domain',40,PAL.teal,'20–60'],['salt bridge, buried',20,PAL.gold,'10–30'],['hydrogen bond',15,PAL.blue,'5–30'],['salt bridge in water',5,PAL.gold,'≈5'],['hydrophobic effect, per CH₂',3,PAL.green,'≈3'],['van der Waals contact',2,PAL.green,'0.5–4'],['thermal energy, RT at 25 °C',2.5,'#C9BFAB','2.5']];
-  const lw=n?168:214;
-  const top=para(n?16:24,30,'Energies in kJ/mol (log scale). Only covalent bonds are far stronger than thermal jostling; everything that shapes a macromolecule lies within about a factor of ten of RT, so shapes are made and unmade continually.',n?50:92,'lab start f13',17,0);
-  const h=hbars(n,n?6:30,top.y+14,n?348:560,items.map(i=>[i[0],Math.log10(i[1]*10),i[2],i[3]]),{max:Math.log10(3500),lw});
-  const bx=(n?6:30)+lw, bw=(n?348:560)-lw-46, ay=h.y+2, tx=v=>FX(bx+bw*Math.log10(v*10)/Math.log10(3500));
+  const items=[['covalent C–C bond',350,PAL.lilac,'≈350'],['folded-domain net stability',40,PAL.teal,'20–60'],['salt bridge, buried',20,PAL.gold,'10–30'],['hydrogen bond',15,PAL.blue,'5–30'],['salt bridge in water',5,PAL.gold,'≈5'],['hydrophobic effect, per CH₂',3,PAL.green,'≈3'],['van der Waals contact',2,PAL.green,'0.5–4'],['thermal energy, RT at 25 °C',2.5,'#C9BFAB','2.5']];
+  const lw=n?182:214;
+  const top=para(n?16:24,30,'Energies in kJ/mol (log scale). Only covalent bonds are far stronger than thermal jostling; everything that shapes a macromolecule lies within about a factor of ten of RT, so shapes are made and unmade continually.',n?44:82,'lab start f13',17,0);
+  const h=hbars(n,n?12:30,top.y+14,n?336:560,items.map(i=>[i[0],Math.log10(i[1]*10),i[2],i[3]]),{max:Math.log10(3500),lw});
+  const bx=(n?12:30)+lw, bw=(n?336:560)-lw-46, ay=h.y+2, tx=v=>FX(bx+bw*Math.log10(v*10)/Math.log10(3500));
   const ax=G('a-fade',.9,ln(bx,ay,bx+bw,ay,'#6A5B47',1)+[0.1,1,10,100].map(v=>ln(tx(v),ay,tx(v),ay+4,'#6A5B47',1)+T(tx(v),ay+17,String(v),'mono mid f12')).join('')+T(bx+bw/2,ay+33,'kJ/mol, log scale','note mid f12'));
   h.y+=50;
   const p=para(n?16:24,h.y+12,'The hydrophobic effect is not an attraction between oily groups but the cost of ordering water around them. Near room temperature, burying non-polar side chains is paid for by the entropy of the released water, and the large heat-capacity change makes stability peak at one temperature: proteins cold-denature as well as heat-denature. The sum is marginal. A whole folded domain is worth only 20–60 kJ/mol, a few hydrogen bonds, which is why one substitution can make a protein temperature-sensitive.',n?50:92,'note start f13',17,1);
@@ -718,6 +718,30 @@ function scM3(n){
   const b=n?bullets(24,top+h+64,[['Levinthal’s paradox','A chain cannot find its fold by random search (Levinthal, 1968–69), yet small domains fold in microseconds to seconds.'],['A funnel, not a pathway','Each molecule takes its own route downhill; the routes converge on one native fold (Dill and Chan, 1997).'],['Sequence decides','Anfinsen refolded reduced ribonuclease in 1961: the fold is in the sequence. AlphaFold2 (2021) now predicts most folds from it.'],['Traps and helpers','Partly folded chains stick together in a crowded cell. Chaperones raise the yield; they do not choose the shape.']],44,{d0:1,gap:22})
     :bullets(360,54,[['Levinthal’s paradox','A 100-residue chain could never find its fold by random search (Levinthal, 1968–69), yet small domains fold in microseconds to seconds.'],['A funnel, not a pathway','Each molecule takes its own route downhill and the routes converge on one native fold (Dill and Chan, 1997). The steepest drop is hydrophobic collapse.'],['Sequence decides','Anfinsen and colleagues refolded reduced ribonuclease to full activity in 1961 (Nobel Prize 1972). AlphaFold2 (Jumper et al., 2021; Nobel Prize 2024) now predicts most folds from sequence, though not the route taken.'],['Traps and helpers','Partly folded chains expose oily surface and stick together in a crowded cytoplasm. Chaperones raise the yield of folding; they do not choose the shape.']],34,{d0:1,gap:22});
   return {vb:n?slim(b.y-4):wide(Math.max(b.y-4,top+h+44)),s:s+b.s};
+}
+function scM3b(n){
+  const A=n?axes(64,28,220,176,{xr:[-180,180],yr:[-180,180],xt:[-180,0,180],yt:[-180,0,180],xlab:'backbone φ (deg)',ylab:'backbone ψ (deg)'})
+           :axes(68,32,224,184,{xr:[-180,180],yr:[-180,180],xt:[-180,0,180],yt:[-180,0,180],xlab:'backbone φ (deg)',ylab:'backbone ψ (deg)'});
+  let s=A.s+ln(FX(A.px(0)),A.y,FX(A.px(0)),A.y+A.h,'#9A8E78',.7,'3 3')+ln(A.x,FX(A.py(0)),A.x+A.w,FX(A.py(0)),'#9A8E78',.7,'3 3');
+  /* Sterically allowed Ramachandran islands: beta-sheet, right-handed alpha-helix, left-handed alphaL */
+  s+=G('a-fade',.2,`<ellipse cx="${FX(A.px(-115))}" cy="${FX(A.py(130))}" rx="34" ry="24" fill="${PAL.blue}" fill-opacity=".7" stroke="${INK}"/>`
+    +T(FX(A.px(-115)),FX(A.py(130)+4),'β-sheet','mono mid f10')
+    +`<ellipse cx="${FX(A.px(-65))}" cy="${FX(A.py(-42))}" rx="28" ry="18" fill="${PAL.gold}" fill-opacity=".8" stroke="${INK}"/>`
+    +T(FX(A.px(-65)),FX(A.py(-42)+4),'α-helix','mono mid f10')
+    +`<ellipse cx="${FX(A.px(58))}" cy="${FX(A.py(45))}" rx="16" ry="13" fill="${PAL.teal}" fill-opacity=".75" stroke="${INK}"/>`
+    +T(FX(A.px(58)),FX(A.py(45)+24),'αL / Gly','note mid f10'));
+  /* AlphaFold pLDDT bar below plot */
+  const py=A.y+A.h+68, px=n?26:40, pw=n?150:136;
+  s+=G('a-fade',.5,T(px,py-8,'AlphaFold confidence (pLDDT)','lab start f12')
+    +box(px,py,pw,20,PAL.blue,3)+Tc(px+pw/2,py+14,'>90 folded core',INK,10,'mono mid','600')
+    +box(px+pw+8,py,pw,20,PAL.gold,3)+Tc(px+pw+8+pw/2,py+14,'<50 disordered',INK,10,'mono mid','600'));
+  const it=[
+    ['Planar peptide bonds','Partial C–N double-bond character locks each peptide unit flat, leaving only two torsion angles (φ, ψ) whose steric clashes carve out α-helices and β-sheets (Ramachandran, 1963).'],
+    ['Glycine & proline','Achiral glycine lacks a β-carbon and explores forbidden quadrants; cyclic proline locks φ near −60° and breaks helices.'],
+    ['Reading AlphaFold honestly','High pLDDT (>90) marks rigid cores whereas ribbons (<50) usually reflect true disorder, not rigid loops; disregard predicted complexes with ipTM ≤ 0.4.']
+  ];
+  const b=n?bullets(22,py+44,it,43,{d0:.7,gap:18}):bullets(332,38,it,36,{d0:.7,gap:18});
+  return {vb:n?slim(b.y-2):wide(Math.max(b.y-2,py+32)),s:s+b.s};
 }
 function chapArt(cx,cy,n){
   const sel=CHAP[chapSel].node, f=k=>k===sel?PAL.gold:'#E7DEC9', y1=cy-32, y2=cy+38;
@@ -810,9 +834,33 @@ function scM9(n){
     :bullets(378,54,[['Self-assembly','Amphipathic lipids form bilayers spontaneously in water; the hydrophobic effect, not a covalent bond, holds them together. Lipids diffuse sideways at about 1 µm² per second but cross between leaflets unaided only in hours.'],['Homeoviscous adaptation','A bilayer melts from a gel to a fluid phase. Cells retune their lipids to keep the same fluidity at each growth temperature (Sinensky, 1974).'],['Each species its own way','E. coli makes cis double bonds without oxygen using FabA and FabB, and FabF lengthens more of them in the cold. B. subtilis switches on the desaturase Des through the DesK–DesR thermosensor (Aguilar et al., 2001). S. pneumoniae uses the isomerase FabM in place of FabA (Marrakchi et al., 2002).'],['Stationary phase','E. coli Cfa converts double bonds to cyclopropane rings, which protects against acid (Chang and Cronan, 1999); some species add hopanoids.'],['Permeability','Gases cross freely, ions essentially never: the basis of every ion gradient and of the proton-motive force. Water crosses faster through aquaporins.']],36,{d0:1.2,gap:20});
   return {vb:n?slim(b.y-4):wide(Math.max(b.y-4,h.y+10)),s:s+h.s+b.s};
 }
+function scM9b(n){
+  let s='';
+  const w=n?324:188, h=122, xs=n?[18,18,18]:[22,226,430], ys=n?[22,154,286]:[26,26,26];
+  /* 1. Straight saturated chains (tight packing, high Tm) */
+  let c1='';for(let i=0;i<5;i++){const x=xs[0]+34+i*24;c1+=`<circle cx="${x}" cy="${ys[0]+38}" r="5.5" fill="${PAL.blue}" stroke="${INK}" stroke-width=".8"/><path d="M${x-2} ${ys[0]+44} v52 M${x+2} ${ys[0]+44} v52" stroke="#8C6D46" stroke-width="1.8" fill="none"/>`;}
+  s+=G('a-fade',0,box(xs[0],ys[0],w,h,PAL.cream,4)+T(xs[0]+12,ys[0]+19,'Saturated (straight)','lab start f13')+c1
+    +T(xs[0]+(n?232:128),ys[0]+(n?68:112),'tight gel · high Tm','note mid f10'));
+  /* 2. cis-Unsaturated kinked chains (E. coli, S. pneumoniae) */
+  let c2='';for(let i=0;i<4;i++){const x=xs[1]+34+i*32;c2+=`<circle cx="${x}" cy="${ys[1]+38}" r="5.5" fill="${PAL.blue}" stroke="${INK}" stroke-width=".8"/><path d="M${x-2} ${ys[1]+44} v50 M${x+2} ${ys[1]+44} v22 l12 26" stroke="#8C6D46" stroke-width="1.8" fill="none"/>`;}
+  s+=G('a-fade',.25,box(xs[1],ys[1],w,h,PAL.cream,4)+T(xs[1]+12,ys[1]+19,'cis-Unsaturated (Δ9)','lab start f13')+c2
+    +T(xs[1]+(n?236:124),ys[1]+(n?68:112),'30° kink · fluid','note mid f10'));
+  /* 3. Methyl-branched iso vs anteiso (B. subtilis, S. aureus) */
+  const xI=xs[2]+44, xA=xs[2]+134;
+  const br=`<circle cx="${xI}" cy="${ys[2]+38}" r="5.5" fill="${PAL.teal}" stroke="${INK}" stroke-width=".8"/><path d="M${xI} ${ys[2]+44} v38 l-7 10 M${xI} ${ys[2]+82} l7 10" stroke="#8C6D46" stroke-width="1.8" fill="none"/>`
+    +T(xI,ys[2]+107,'iso (ω−1)','mono mid f10')
+    +`<circle cx="${xA}" cy="${ys[2]+38}" r="5.5" fill="${PAL.gold}" stroke="${INK}" stroke-width=".8"/><path d="M${xA} ${ys[2]+44} v30 l11 8 M${xA} ${ys[2]+74} v18" stroke="${BLUE}" stroke-width="2" fill="none"/>`
+    +Tc(xA,ys[2]+107,'anteiso',BLUE,10,'mono mid','600');
+  s+=G('a-fade',.5,box(xs[2],ys[2],w,h,PAL.cream,4)+T(xs[2]+12,ys[2]+19,'Branched-chain tails','lab start f13')+br);
+  const b=bullets(n?22:28,n?426:172,[
+    ['Gram-positive branching','Many Gram-positives (B. subtilis, S. aureus, Listeria) tune fluidity chiefly with methyl-branched iso and anteiso fatty acids built from Leu, Val and Ile precursors.'],
+    ['Why anteiso wins in the cold','An asymmetric ω−2 methyl branch (anteiso-C15:0, derived from isoleucine) disrupts acyl packing far more strongly than symmetric iso-C15:0, dropping melting temperature by ≈20 °C.']
+  ],n?43:86,{d0:.7,gap:18});
+  return {vb:n?slim(b.y-2):wide(b.y-2),s:s+b.s};
+}
 function scM10(n){
   const rows=[['glycogen, starch','α1→4 with α1→6 branches','chain coils into a helix of about 6 residues per turn; compact, quickly mobilised energy store'],['cellulose','β1→4 glucose','each residue flipped 180°: flat ribbons that hydrogen-bond side by side into fibrils'],['peptidoglycan','β1→4 GlcNAc–MurNAc, cross-linked by peptides','one bag-shaped molecule; in E. coli most strands are only 5–10 disaccharides long (Harz et al., 1990)'],['chitin','β1→4 GlcNAc','fungal walls, arthropod cuticle'],['dextran','α1→6 glucose','made outside the cell from sucrose by Leuconostoc mesenteroides'],['type 3 pneumococcal capsule','GlcA β1→4 Glc β1→3, repeating','cellubiuronic acid, built by a single processive synthase starting on phosphatidylglycerol (Forsee et al., 2009)'],['curdlan; bacterial cellulose','β1→3 glucose; β1→4 glucose','gels and biofilm matrix (Agrobacterium; Komagataeibacter)']];
-  const top=para(n?16:24,30,'The same sugar gives opposite materials depending on the linkage. An α bond kinks the chain into a helix; a β bond lets chains lie straight and stack.',n?50:92,'lab start f13',17,0);
+  const top=para(n?16:24,30,'The same sugar gives opposite materials depending on the linkage. An α bond kinks the chain into a helix; a β bond lets chains lie straight and stack.',n?44:80,'lab start f13',17,0);
   const t=wtable(n,['Polymer','Linkage','Property'],rows,n?[[16,12],[110,16],[230,16]]:[[30,18],[190,30],[400,30]],{y0:top.y+20,d0:.3});
   const p=para(n?16:24,t.y+12,'Unlike proteins and nucleic acids, glycans are not copied from a template: each linkage is set by the specificity of the glycosyltransferase that makes it. The glycans primer follows how such linkages are made, and how the pneumococcal capsule is assembled.',n?50:92,'note start f13',17,1);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:top.s+t.s+p.s};
@@ -821,12 +869,14 @@ const S=[
  {p:1,title:'Weak forces, precise shapes',draw:scM1,text:"Proteins, nucleic acids, membranes and polysaccharides are all long or numerous molecules shaped by interactions individually not much stronger than thermal motion. The art of a cell’s chemistry is adding up thousands of these weak contacts so that one shape wins, by a margin small enough that the shape can still be undone, remodelled and regulated."},
  {p:1,title:'Weak interactions',draw:scM2,text:"A covalent bond is worth hundreds of kilojoules per mole; hydrogen bonds, salt bridges and van der Waals contacts are worth only a few. In water, the biggest contributor to folding is the hydrophobic effect: the gain in freedom for water molecules when non-polar groups are buried together. Large opposing terms nearly cancel, so a whole folded domain is stabilised by only 20 to 60 kilojoules per mole, about as much as a handful of hydrogen bonds."},
  {p:1,title:'Folding',draw:scM3,text:"An unfolded chain could take an astronomical number of shapes, yet most proteins find their native fold quickly. The energy landscape is shaped like a funnel: many routes lead downhill to one state. Christian Anfinsen showed that the shape is written in the sequence, and since 2021 AlphaFold has been able to read most of it. What prediction does not give is the route, or the chance of being caught in a trap on the way; in a cell that is the business of chaperones."},
+ {p:1,title:'Hierarchy, sterics and AlphaFold',draw:scM3b,text:"Because every peptide bond is planar, backbone rotation reduces to two torsion angles, phi and psi. Steric clashes restrict most residues to the Ramachandran islands of alpha-helices and beta-sheets, with achiral glycine and cyclic proline as opposites. Modern structure predictors score local backbone confidence with pLDDT and complex interfaces with ipTM, separating folded cores from disordered regions."},
  {p:1,title:'The chaperone relay',chips:'chap',draw:scM4,text:"Pick a chaperone system to see where it sits in the life of a new Escherichia coli protein. Trigger factor meets the chain at the ribosome; DnaK with DnaJ and GrpE binds and releases exposed hydrophobic stretches; GroEL and GroES enclose single chains in a cage; ClpB, working with DnaK, pulls chains back out of aggregates. Proteins exported to the periplasm fold there with a separate set of helpers and without ATP."},
  {p:1,title:'Domains',draw:scM5,text:"Large proteins are built from domains, compact units that fold independently and recur across life. Recognising a fold, such as a Rossmann fold or a TIM barrel, often tells you what a protein binds or does before any experiment, and structure prediction now makes that possible for almost any sequence. Some regions never fold at all; such disordered regions are common in eukaryotes, rarer in bacteria, and important for the next plate."},
  {p:1,title:'Phase separation',chips:'ps',draw:scM6,text:"Weak, multivalent interactions can also sort molecules without folding them or wrapping them in a membrane. Above a saturation concentration, a protein or RNA with many binding sites separates into dense droplets and a dilute phase. Pick a total concentration: below saturation everything is dispersed; above it, adding more enlarges the droplets while the dilute phase stays at the saturation concentration. Bacteria use such condensates too, although showing that a focus in a cell one micrometre wide is truly a liquid takes single-molecule methods."},
  {p:2,title:'Base pairing and stacking',draw:scM7,text:"A pairs with T and G with C through hydrogen bonds, which give the double helix its specificity. But its stability comes mainly from the bases stacking on one another; measured directly, an A·T pair’s hydrogen bonds do not even pay for themselves. The two strands run in opposite directions, 5′ to 3′. RNA, usually single-stranded, folds back on itself in an A-form helix and adds G·U pairs to its repertoire."},
  {p:2,title:'Supercoiling and topology',draw:scM8,text:"A closed circle of DNA has a fixed linking number. Untwisting it in one place forces it to coil elsewhere. Bacteria keep their chromosome negatively supercoiled with gyrase, relax it with topoisomerase I, and unlink daughter chromosomes with topoisomerase IV. Transcription itself generates supercoils ahead of and behind the polymerase. These enzymes are major antibiotic targets, and which one a fluoroquinolone hits first differs between species."},
  {p:3,title:'The lipid bilayer',draw:scM9,text:"Lipids with a polar head and oily tails assemble into a bilayer about four nanometres thick, fluid enough for proteins to move in it yet nearly impermeable to ions. Bacteria adjust their fatty acids to keep the membrane equally fluid as temperature changes, and each species does it with its own enzymes: Escherichia coli, Bacillus subtilis and Streptococcus pneumoniae all differ."},
+ {p:3,title:'Branched versus unsaturated tails',draw:scM9b,text:"Homeoviscous adaptation uses distinct chemical toolkits across bacteria. While Escherichia coli and Streptococcus pneumoniae introduce kinked cis-unsaturated acyl chains via FabA or FabM, Gram-positive species such as Bacillus subtilis, Staphylococcus aureus and Listeria monocytogenes pack their membranes with branched-chain fatty acids, shifting from iso to asymmetric anteiso-C15:0 tails in the cold to prevent gel freezing."},
  {p:3,title:'Glycosidic linkages',draw:scM10,text:"Sugars can be linked through different carbons and in two configurations. Glucose joined α1→4 makes glycogen and starch, coiled and easily digested; joined β1→4 it makes cellulose, straight and tough. Peptidoglycan, the bacterial wall, is a β1→4 polymer cross-linked by peptides, and the type 3 capsule of the pneumococcus is a β-linked chain of glucose and glucuronic acid made by a single enzyme."}];
 const CHIPS={chap:{list:CHAP.map(c=>c.k),get:()=>chapSel,set:k=>chapSel=k},
   ps:{list:PSL.map(c=>c.k),get:()=>psSel,set:k=>psSel=k}};

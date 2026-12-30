@@ -3,7 +3,7 @@
 META*/
 /* Species and gene names are set in italics after layout. Names keep a no-break space (E.\u00a0coli) so wrap() never splits them. */
 const EC='E.\u00a0coli', BS='B.\u00a0subtilis', SPN='S.\u00a0pneumoniae', MTB='M.\u00a0tuberculosis', HI='H.\u00a0influenzae';
-const ITAL=s=>s.replace(/(E\.\u00a0coli|B\.\u00a0subtilis|S\.\u00a0pneumoniae|M\.\u00a0tuberculosis|H\.\u00a0influenzae|Pseudomonas\u00a0saccharophila|Pseudomonas|Zymomonas|Bacillus|Chlorobium|Aquifex|Desulfurella|\u0394?\b(?:spxB|spxR|lctO|ccpA)\b|\bcre\b)/g,'<tspan font-style="italic">$1</tspan>');
+const ITAL=s=>s.replace(/(E\.\u00a0coli|B\.\u00a0subtilis|S\.\u00a0pneumoniae|M\.\u00a0tuberculosis|H\.\u00a0influenzae|Pseudomonas\u00a0saccharophila|Zymomonas\u00a0mobilis|Pseudomonas|Zymomonas|Lactococcus|Bacillus|Chlorobium|Aquifex|Desulfurella|\u0394?\b(?:spxB|spxR|lctO|ccpA|zwf|gnd)\b|\bcre\b)/g,'<tspan font-style="italic">$1</tspan>');
 const it=f=>n=>{const o=f(n);return {vb:o.vb,s:ITAL(o.s)};};
 /* shift the badge numbers of a second bullets() block so numbering continues */
 const renum=(s,k)=>s.replace(/(r="8.5" fill="#2F5276"\/><text[^>]*>)(\d+)(<\/text>)/g,(m,a,d,z)=>a+(+d+k)+z);
@@ -14,7 +14,7 @@ const PATHS=[
 let pathSel=0;
 function scC1(n){return introPlate(n,{q:'How does a cell turn sugar into everything else?',
   belief:'A dozen precursor metabolites and three currencies (ATP, NADH and NADPH) connect almost all of metabolism. Central carbon metabolism supplies them all, and the route a cell chooses is a trade between ATP yield, protein cost and speed. The same map explains overflow, hydrogen peroxide from pneumococci, and why glucose is used first.',
-  items:['Three ways to break down glucose','The twelve precursor metabolites','The TCA cycle and its variants','Anaplerosis and the glyoxylate shunt','Overflow: the acetate line','The pneumococcal pyruvate node','Catabolite repression'],
+  items:['EMP, ED and their protein-cost trade-off','Two modes of pentose phosphate flux','The twelve precursor metabolites','The TCA cycle, refilling and glyoxylate','Overflow and the pneumococcal pyruvate node','PTS group translocation and CcpA / CRP'],
   art:(cx,cy)=>{const N={g:{x:cx,y:cy-70,w:90,t:'glucose'},p:{x:cx,y:cy,w:90,t:'pyruvate'},t:{x:cx,y:cy+70,w:90,t:'TCA',f:PAL.gold}};return flow(N,[['g','p',''],['p','t','']]);},artH:190});}
 function scC2(n){
   const p=PATHS[pathSel];
@@ -24,9 +24,97 @@ function scC2(n){
   const ex=explorer(n,{h:p.k,rows:p.rows},{y:h.y+30});
   return {vb:ex.vb,s:s+ex.s};
 }
+function scCED(n){
+  const A=n?axes(58,34,276,158,{xr:[0,10],yr:[-90,10],xt:[[0,'Glc'],[5,'triose-P'],[10,'2 Pyr']],yt:[[-80,'−80'],[-40,'−40'],[0,'0']],xlab:'pathway progress (schematic)',ylab:'cumulative ΔG′ (kJ/mol)',ydx:38})
+    :axes(70,34,284,168,{xr:[0,10],yr:[-90,10],xt:[[0,'Glc'],[5,'triose-P'],[10,'2 Pyr']],yt:[[-80,'−80'],[-40,'−40'],[0,'0']],xlab:'pathway progress (schematic)',ylab:'cumulative ΔG′ (kJ/mol)',ydx:42});
+  const fEMP=x=>x<2?-9*x:x<4?-18-11*(x-2):x<7.2?-40-1.2*(x-4):x<8.5?-43.8-4*(x-7.2):-49-18*(x-8.5);
+  const fED=x=>-8.4*x-4*Math.sin(x*Math.PI/10);
+  let s=G('a-fade',0,A.s+ln(A.x,FX(A.py(0)),A.x+A.w,FX(A.py(0)),'#6A5B47',.8,'3 3'));
+  s+=G('a-fade',.3,curve(A,fEMP,{col:'#6A5B47',w:2,dash:'5 4'})+curve(A,fED,{col:BLUE,w:2.4})
+    +T(FX(A.px(5.6)),FX(A.py(-33)),'EMP: flat middle','note mid f11 halo')
+    +Tc(FX(A.px(4.2)),FX(A.py(-58)),'ED: steep drop',BLUE,11,'note start halo'));
+  const bars=[['EMP (2 ATP)',4.0,PAL.sand,'≈3.5–5×'],['ED (1 ATP)',1.0,PAL.blue,'1×']];
+  let hy;
+  if(!n){
+    const h=hbars(false,384,84,236,bars,{max:5,lw:96,vw:56,bh:18,gap:16});
+    s+=G('a-fade',.6,T(384,56,'Enzyme mass per unit flux','lab start f13')+T(384,72,'Flamholz et al., 2013','note start f11')+h.s
+      +T(384,h.y+18,'Aerobes save proteome for growth;','note start f12')+T(384,h.y+34,'anaerobes need the second ATP.','note start f12'));
+    hy=A.y+A.h+58;
+  }else{
+    const h=hbars(true,16,A.y+A.h+66,328,bars,{max:5,lw:98,vw:56,bh:16,gap:12});
+    s+=G('a-fade',.6,T(16,A.y+A.h+54,'Enzyme protein mass for equal flux','lab start f12')+h.s);
+    hy=h.y+22;
+  }
+  const b=bullets(n?24:30,hy,[
+    ['Near-equilibrium bottlenecks cost protein','In the EMP pathway, fructose-bisphosphate aldolase, triose-phosphate isomerase and GAPDH operate close to ΔG′ ≈ 0. Because forward-to-reverse flux scales as exp(−ΔG′/RT), near-equilibrium enzymes waste catalytic capacity on back-flux and require 3.5–5-fold more enzyme mass than the irreversible KDPG cleavage (Edd/Eda) of Entner–Doudoroff.'],
+    ['Why aerobes choose Entner–Doudoroff','An aerobe such as Pseudomonas generates over 20 ATP per glucose by oxidative phosphorylation, so sacrificing 1 substrate-level ATP (1 ATP, 1 NADH, 1 NADPH vs 2 ATP, 2 NADH) barely dents total energy yield while freeing soluble proteome for ribosomes and rapid growth.'],
+    ['Why fermenters stick to EMP','Strict fermenters such as '+SPN+' and Lactococcus get all their energy from substrate-level phosphorylation, so doubling ATP yield from 1 to 2 per glucose outweighs protein cost. The rare exception Zymomonas\u00a0mobilis ferments via ED by devoting nearly half its soluble protein to ED enzymes.']],n?44:88,{d0:.9,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
+}
+const PPPM=[
+ {k:'NADPH + ribose',h:'Oxidative flow to ribose-5-P',sub:'growth: nucleotides + 2 NADPH',
+  desc:'Glucose-6-P is oxidised by Zwf and Gnd to ribulose-5-P + CO₂ (yielding 2 NADPH), then isomerised by Rpi to ribose-5-P while transketolase and transaldolase draw erythrose-4-P for aromatics.'},
+ {k:'Ribose only',h:'Non-oxidative reversal',sub:'high NADPH: ribose, zero NADPH',
+  desc:'NADPH inhibits Zwf, shutting the oxidative arm. Fructose-6-P and glyceraldehyde-3-P enter the reversible Tkt/Tal carbon-shuffling lattice backwards to supply ribose-5-P with zero NADPH.'},
+ {k:'Max NADPH',h:'Oxidative cycling to glycolysis',sub:'oxidant defence: max NADPH',
+  desc:'Ribulose-5-P is reshuffled by Rpe, Tkt and Tal back into fructose-6-P and triose-P; phosphoglucose isomerase recycles fructose-6-P to glucose-6-P so 1 glucose ring can yield up to 12 NADPH + 6 CO₂.'}];
+let pppSel=0;
+function scCPPP(n){
+  const m=pppSel;
+  const N=n?{g6:{x:88,y:48,w:130,t:'glucose-6-P'},ru:{x:268,y:48,w:140,t:'ribulose-5-P|+ CO₂',f:PAL.green},
+      f6:{x:88,y:156,w:134,t:'fructose-6-P|+ triose-P'},tk:{x:268,y:156,w:140,t:'Tkt / Tal|3C–7C shuffle',f:PAL.blue},
+      r5:{x:268,y:256,w:140,t:'ribose-5-P|+ E4P',f:PAL.gold}}
+    :{g6:{x:94,y:56,w:136,t:'glucose-6-P'},ru:{x:324,y:56,w:148,t:'ribulose-5-P|+ CO₂',f:PAL.green},r5:{x:546,y:56,w:132,t:'ribose-5-P|(nucleotides)',f:PAL.gold},
+      f6:{x:94,y:172,w:144,t:'fructose-6-P|+ triose-P'},tk:{x:324,y:172,w:168,t:'Tkt / Tal shuffle|(Xu5P, S7P, E4P)',f:PAL.blue}};
+  const E=[];
+  E.push(['g6','ru',n?'2 NADPH':'Zwf, Gnd: 2 NADPH',m!==1?{blue:1,side:-1,off:11}:{dash:'4 3',side:-1,off:11}]);
+  if(!n)E.push(['ru','r5','Rpi',m===0?{blue:1,side:-1,off:11}:{dash:'4 3',side:-1,off:11}]);
+  else if(m===0)E.push(['ru','tk','Rpe',{dash:'4 3',side:1,off:9}],['tk','r5','Rpi / Tkt',{blue:1,side:1,off:10}]);
+  if(m===0){
+    if(!n)E.push(['ru','tk','Rpe',{blue:1,side:1,off:10}],['tk','f6','excess C',{dash:'4 3',side:1,off:11}]);
+    else E.push(['g6','f6','Pgi',{dash:'4 3',side:-1,off:9}]);
+  }else if(m===1){
+    E.push(['g6','f6','Pgi, Pfk',{blue:1,side:-1,off:10}],['f6','tk',n?'F6P+G3P':'F6P + G3P',{blue:1,side:1,off:11}],['tk','r5',n?'Tkt, Tal':'Tkt (2C), Tal (3C)',{blue:1,side:1,off:10}]);
+  }else{
+    E.push(['ru','tk','Rpe',{blue:1,side:1,off:10}],['tk','f6',n?'F6P+G3P':'F6P + G3P',{blue:1,side:1,off:11}],['f6','g6','Pgi recycle',{blue:1,side:1,off:10}]);
+    if(n)E.push(['tk','r5','',{dash:'4 3'}]);
+  }
+  let s=G('a-fade',0,flow(N,E));
+  if(m===1)s+=G('a-fade',.4,Tc(n?178:210,n?96:104,'NADPH ⊣ Zwf',RED,11,'note mid halo'));
+  const y0=n?304:224, x=n?16:24;
+  s+=G('a-fade',.5,T(x,y0,PPPM[m].h,'cname start f15')+T(x,y0+18,PPPM[m].sub,'mono acc start f11'));
+  const p=para(x,y0+40,PPPM[m].desc,n?48:90,'note start f13',17,.7);
+  s+=p.s;
+  const b=bullets(n?24:30,p.y+18,[
+    ['Uncoupling redox from ribose','Cells rarely want NADPH and ribose-5-P in a fixed 2:1 ratio. Pairing an irreversible oxidative valve (Zwf and Gnd) with a reversible non-oxidative carbon-reshuffling lattice lets metabolism satisfy either demand independently.'],
+    ['Two-carbon and three-carbon swaps','Transketolase uses thiamine pyrophosphate (TPP) to move a 2-carbon ketol unit, while transaldolase forms a Schiff base to move a 3-carbon dihydroxyacetone unit — converting three C₅ pentoses cleanly into two C₆ fructose-6-P and one C₃ triose-P without losing a carbon.']],n?44:88,{d0:.9,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
+}
+function scCPTS(n){
+  const W=n?360:640, x1=n?10:24, x2=W-x1, my=56, mh=22;
+  let s=G('a-fade',0,membraneBand(x1,x2,my,mh)+T(x1+4,my-8,'outside','note start f12')+T(x1+4,my+mh+15,'cytoplasm','note start f12'));
+  const cxT=n?286:420;
+  s+=G('a-fade',.2,box(cxT-44,my-8,88,mh+16,PAL.teal,6)+Tc(cxT,my+mh/2+4,'EIIC–EIIB',INK,11,'mono mid','600')
+    +T(cxT,my-26,'glucose','mono mid f12')+arw(cxT,my-22,cxT,my-10,{blue:1,w:1.5})
+    +arw(cxT-26,my+mh+10,cxT-62,my+mh+30,{blue:1,w:1.5})+T(cxT-66,my+mh+38,'glucose-6-P','mono end f11'));
+  const ry=148, fy=232, dy=294;
+  const N=n?{pep:{x:40,y:ry,w:52,t:'PEP'},ei:{x:106,y:ry,w:52,t:'EI~P'},hpr:{x:186,y:ry,w:78,t:'HPr|His15~P',f:PAL.blue},a:{x:286,y:ry,w:78,t:'EIIA~P',f:PAL.lilac},
+      fbp:{x:58,y:fy,w:84,t:'high FBP',f:PAL.gold},hpk:{x:164,y:fy,w:76,t:'HPrK/P'},ser:{x:282,y:fy,w:112,t:'HPr(Ser-P)|+ CcpA',f:PAL.green}}
+    :{pep:{x:66,y:ry,w:68,t:'PEP'},ei:{x:168,y:ry,w:64,t:'EI~P'},hpr:{x:284,y:ry,w:96,t:'HPr|(His15~P)',f:PAL.blue},a:{x:420,y:ry,w:88,t:'EIIA~P',f:PAL.lilac},
+      fbp:{x:90,y:fy,w:108,t:'high FBP',f:PAL.gold},hpk:{x:246,y:fy,w:104,t:'HPrK/P|+ ATP'},ser:{x:432,y:fy,w:150,t:'HPr(Ser46-P)|+ CcpA',f:PAL.green}};
+  const E=[['pep','ei','',{blue:1}],['ei','hpr','',{blue:1}],['hpr','a','',{blue:1}],['fbp','hpk','',{blue:1}],['hpk','ser','',{blue:1}]];
+  s+=G('a-fade',.4,flow(N,E)+arw(cxT,ry-18,cxT,my+mh+11,{blue:1,w:1.5})+T(cxT+10,ry-30,'~P','mono start f11'));
+  const dx1=n?40:180, dx2=n?326:580;
+  s+=G('a-fade',.7,dsDNA(dx1,dx2,dy,DNA,7)+box(N.ser.x-28,dy-8,56,23,PAL.sand,3)+Tc(N.ser.x,dy+8,'cre',INK,11,'mono mid','600')
+    +inh(N.ser.x,fy+24,N.ser.x,dy-11,{w:1.7})+Tc(n?180:380,dy+32,'HPr(Ser-P)–CcpA ⊣ non-preferred sugar operons',RED,11,'note mid'));
+  const b=bullets(n?24:30,dy+58,[
+    ['Group translocation via PEP','The phosphotransferase system (PTS; Kundig, Ghosh and Roseman, 1964) uses the high phosphoryl-transfer potential of PEP (−62 kJ/mol), via EI, HPr (His15) and sugar-specific EIIA/EIIB domains, to phosphorylate incoming sugar as it crosses EIIC — saving one ATP molecule of transport cost.'],
+    ['Two switches on Firmicute HPr','Low-GC Gram-positives ('+BS+', '+SPN+' D39) lack adenylate cyclase and cAMP–CRP. Instead, high glycolytic fructose-1,6-bisphosphate activates bifunctional HPr kinase/phosphorylase (HPrK/P) to phosphorylate HPr on Ser46 using ATP, slowing His15~P uptake of alternative sugars and recruiting the LacI-family regulator CcpA to cre operator sites.']],n?42:86,{d0:.9,gap:20});
+  return {vb:n?slim(b.y-4):wide(b.y-4),s:s+b.s};
+}
 function scC3(n){
   const rows=[['glucose-6-P','glycolysis','polysaccharides, wall'],['fructose-6-P','glycolysis','amino sugars, peptidoglycan'],['ribose-5-P','pentose phosphate','nucleotides, histidine'],['erythrose-4-P','pentose phosphate','aromatic amino acids'],['triose-P','glycolysis','lipids (glycerol)'],['3-phosphoglycerate','glycolysis','serine, glycine, cysteine'],['phosphoenolpyruvate','glycolysis','aromatics; sugar uptake (PTS)'],['pyruvate','glycolysis','alanine, valine, leucine'],['acetyl-CoA','pyruvate dehydrogenase','fatty acids; acetyl groups'],['2-oxoglutarate','TCA','glutamate family; nitrogen assimilation'],['succinyl-CoA','TCA','lysine, methionine; haem in α-proteobacteria'],['oxaloacetate','TCA','aspartate family, pyrimidines']];
-  const t=wtable(n,['Precursor','From','Builds'],rows,n?[[8,19],[140,11],[232,19]]:[[24,22],[220,22],[400,34]],{y0:30,R:n?354:620});
+  const t=wtable(n,['Precursor','From','Builds'],rows,n?[[8,19],[148,11],[236,18]]:[[24,22],[220,22],[400,34]],{y0:30,R:n?354:620});
   const p=para(n?16:24,t.y+12,'Twelve precursor metabolites, drawn from glycolysis, the pentose phosphate pathway and the TCA cycle, are the starting points for every building block of the cell (Neidhardt’s scheme). Making the building blocks costs mostly NADPH; joining amino acids into protein costs about 4 ATP each. A growing cell therefore cannot burn all its sugar: carbon must keep leaving at these twelve points.',n?50:92,'note start f13',17,1);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};
 }
@@ -146,10 +234,13 @@ function scC8(n){
 const S=[
  {p:1,title:'The central map',draw:it(scC1),text:"Central carbon metabolism takes in a sugar and produces three things: ATP, reducing power as NADH and NADPH, and the precursor metabolites from which the whole cell is built. A few pathways do almost all of it, and each is a trade between how much ATP it yields and how much enzyme it needs."},
  {p:1,title:'Three ways to break down glucose',chips:'path',draw:it(scC2),text:"Bacteria break down glucose by the Embden–Meyerhof–Parnas pathway, the Entner–Doudoroff pathway or the oxidative pentose phosphate pathway, often more than one at once. Entner–Doudoroff makes half the ATP but is calculated to need several-fold less enzyme, which fits its use by aerobes that get their ATP from respiration. Pick a route to compare."},
+ {p:1,title:'Thermodynamics vs enzyme cost: EMP and ED',draw:it(scCED),text:"Why would any cell settle for one ATP per glucose instead of two? Near-equilibrium reactions in the middle of EMP glycolysis run backwards almost as fast as forwards, tying up three to five times more enzyme protein than the steep downhill cleavage of Entner–Doudoroff."},
+ {p:1,title:'Two modes of the pentose phosphate pathway',chips:'ppp',draw:it(scCPPP),text:"An irreversible oxidative arm generates two NADPH per glucose-6-phosphate, while reversible transketolase and transaldolase steps reshuffle three- to seven-carbon sugars. Switch between the three modes to see how cells uncouple NADPH supply from ribose-5-phosphate synthesis."},
  {p:1,title:'The precursor metabolites',draw:it(scC3),text:"Twelve intermediates of central metabolism are the starting points for all biosynthesis. Amino acids, nucleotides, lipids and wall components branch from them. This is why a growing cell must keep drawing carbon out of glycolysis and the TCA cycle, and why it needs NADPH as well as ATP."},
  {p:2,title:'The TCA cycle',draw:it(scC4),text:"Hans Krebs and William Johnson proposed the cycle in 1937. It oxidises acetyl-CoA to CO₂ and captures the electrons for the respiratory chain; in E. coli one of the three dehydrogenases makes NADPH rather than NADH. Bacteria run many variants: branched without oxygen, bypassed in cyanobacteria, absent in pneumococci, and backwards for CO₂ fixation."},
  {p:2,title:'Refilling and reversing',draw:it(scC5),text:"Because intermediates are drawn off for biosynthesis, the cycle is refilled by anaplerotic reactions, PEP carboxylase in E. coli and pyruvate carboxylase in Bacillus subtilis. On two-carbon substrates the glyoxylate shunt saves carbon, with AceK closing the competing step. Gluconeogenesis bypasses the irreversible steps of glycolysis, and switching direction costs the cell a long lag."},
  {p:3,title:'Overflow metabolism',draw:it(scC6),text:"E. coli growing faster than about 0.76 per hour excretes acetate even in oxygen, and the amount rises in a straight line with growth rate. Fermentation makes ATP with less protein than respiration, and perhaps with less membrane, so when those are limiting the cell spends carbon to save them."},
  {p:3,title:'The pneumococcal pyruvate node',chips:'pyr',draw:it(scC7),text:"Streptococcus pneumoniae has no respiratory chain and no TCA cycle, so everything is decided at pyruvate. With oxygen, pyruvate oxidase SpxB and lactate oxidase LctO turn it into acetyl-phosphate, extra ATP and millimolar hydrogen peroxide. Without oxygen it makes lactate, and on slow sugars such as galactose it shifts to mixed acids. Pick a condition."},
+ {p:3,title:'PTS group translocation and Firmicute CcpA',draw:it(scCPTS),text:"The phosphotransferase system spends phosphoenolpyruvate to import and phosphorylate preferred sugars in one step. In Firmicutes such as Bacillus subtilis and Streptococcus pneumoniae, glycolytic fructose-1,6-bisphosphate triggers HPr Ser46 phosphorylation, allowing CcpA to repress competing catabolic operons at cre sites."},
  {p:3,title:'Catabolite repression',chips:'ccr',draw:it(scC8),text:"Given a mixture of sugars, bacteria use the best first. In E. coli the phosphorylation state of one PTS protein, EIIA, both blocks other permeases and sets the level of cAMP. Gram-positive bacteria reach the same end with HPr kinase and the regulator CcpA. Switch glucose on and off to see what changes."}];
-const CHIPS={path:{list:PATHS.map(p=>p.k),get:()=>pathSel,set:k=>pathSel=k},pyr:{list:PYR.map(p=>p.k),get:()=>pyrSel,set:k=>pyrSel=k},ccr:{list:['Glucose present','Glucose used up'],get:()=>ccrSel,set:k=>ccrSel=k}};
+const CHIPS={path:{list:PATHS.map(p=>p.k),get:()=>pathSel,set:k=>pathSel=k},ppp:{list:PPPM.map(p=>p.k),get:()=>pppSel,set:k=>pppSel=k},pyr:{list:PYR.map(p=>p.k),get:()=>pyrSel,set:k=>pyrSel=k},ccr:{list:['Glucose present','Glucose used up'],get:()=>ccrSel,set:k=>ccrSel=k}};
