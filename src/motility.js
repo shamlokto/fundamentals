@@ -107,7 +107,7 @@ function scF4(n){
   const m=TRAJS[trSel], W=n?324:390, H=146, x0=n?18:24, y0=26;
   let s=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="6" fill="${PAL.cream}" stroke="${INK}" stroke-width="1"/>`;
   if(m.grad)s+=`<rect x="${x0+W*.5}" y="${y0+1}" width="${W*.5-1}" height="${H-2}" rx="5" fill="${PAL.blue}" fill-opacity=".28"/>`
-    +arw(x0+W-116,y0+H-14,x0+W-14,y0+H-14,{blue:1,w:1.3})+T(x0+W-122,y0+H-10,'attractant','note end f10');
+    +arw(x0+W-92,y0+H-14,x0+W-14,y0+H-14,{blue:1,w:1.3})+T(x0+W-98,y0+H-10,'attractant','note end f10');
   const sx=k=>(x0+12+(k-30)/580*(W-24)), sy=k=>(y0+10+(k-36)/130*(H-24));
   const pts=m.pts.map(p=>[FX(sx(p[0])),FX(sy(p[1]))]);
   s+=G('a-fade',0,`<path d="M${pts.map(p=>p.join(' ')).join(' L')}" stroke="${BLUE}" stroke-width="2" fill="none"/>`

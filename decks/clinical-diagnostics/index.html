@@ -669,7 +669,7 @@ function membraneBand(x1,x2,y,h=16,o={}){let s=`<rect x="${x1}" y="${y}" width="
   s+=`<path d="M${x1+3} ${y+3} H${x2} M${x1+3} ${y+h-3} H${x2}" stroke="${o.dot||'#B89A5E'}" stroke-width="4.5" stroke-dasharray="0.1 7" stroke-linecap="round"/>`;
   if(o.sides){const sx=o.sideX||x1+6;s+=T(sx,y-6,o.sides[0],'note start f12')+T(sx,y+h+15,o.sides[1],'note start f12');}  // e.g. ['outside','cytoplasm']
   return s;}
-function pill(x,y,t,fill,tc='#F3EDE0',fs=11){const w=t.length*fs*.62+18;return `<rect x="${FX(x)}" y="${y-fs-3}" width="${FX(w)}" height="${fs+9}" rx="${(fs+9)/2}" fill="${fill}"/>`+Tc(FX(x+w/2),y+1,t,tc,fs,'mono mid','600');}
+function pill(x,y,t,fill,tc='#F3EDE0',fs=11){const w=t.length*fs*.66+24;return `<rect x="${FX(x)}" y="${y-fs-3}" width="${FX(w)}" height="${fs+9}" rx="${(fs+9)/2}" fill="${fill}"/>`+Tc(FX(x+w/2),y+1,t,tc,fs,'mono mid','600');}
 /* simple two-column text plate for wide, stacked on narrow: art on left/top, bullets right/below */
 function artBullets(n,art,artW,artH,items,o={}){
   let s='';s+=G('a-fade',0,art(n?180:(o.ax||20)+artW/2,(o.ay||24)+artH/2,n));
@@ -814,7 +814,7 @@ function scD5(n){
     s4:{x:180,y:240,w:312,t:'24–48 h · AST & WGS / mNGS',f:CAT[3]}
   }:{
     s1:{x:88,y:76,w:136,t:'15 min|Gram / ZN stain',f:CAT[0]},
-    s2:{x:242,y:76,w:144,t:'1 h|Ag & multiplex PCR',f:CAT[1]},
+    s2:{x:242,y:76,w:144,t:'1 h|Ag & PCR panels',f:CAT[1]},
     s3:{x:402,y:76,w:148,t:'18 h (+5 min)|Culture + MALDI',f:CAT[2]},
     s4:{x:558,y:76,w:140,t:'24–48 h|AST & WGS/mNGS',f:CAT[3]}
   };
@@ -914,10 +914,10 @@ function scD8(n){
     +Tc(x1,y+R+17,'flat D → clindamycin R',RED,10,'mono mid','600'));
   /* Right vignette: Inoculum effect tubes */
   s+=G('a-fade',.4,T(x2,y-R-12,'Inoculum effect','lab mid f13')
-    +tube(x2-32,y+34,{w:22,h:72,full:.65,fill:PAL.cream})
-    +T(x2-32,y+52,'5×10⁵ / mL','mono mid f10')+T(x2-32,y+66,'clear','note mid f11')
-    +tube(x2+32,y+34,{w:22,h:72,full:.65,turbid:true,seed:9})
-    +T(x2+32,y+52,'5×10⁷ / mL','mono mid f10')+Tc(x2+32,y+66,'regrows!',RED,11,'mono mid','600'));
+    +tube(x2-44,y+34,{w:22,h:72,full:.65,fill:PAL.cream})
+    +T(x2-44,y+52,'5×10⁵ / mL','mono mid f10')+T(x2-44,y+66,'clear','note mid f11')
+    +tube(x2+44,y+34,{w:22,h:72,full:.65,turbid:true,seed:9})
+    +T(x2+44,y+52,'5×10⁷ / mL','mono mid f10')+Tc(x2+44,y+66,'regrows!',RED,11,'mono mid','600'));
   const b=bullets(n?22:28,y+R+44,[
     ['Inducible MLS_B (D-test)','Diffusing erythromycin (E) induces erm 23S rRNA methylase, flattening the adjacent clindamycin (DA) zone into a “D”; clindamycin monotherapy risks constitutive R selection.'],
     ['Inoculum & heteroresistance','Dense abscesses or endocarditis vegetations (≥10⁷ CFU/mL) pack enough β-lactamase to hydrolyse drugs that clear standard 5×10⁵ CFU/mL wells.']
@@ -1017,9 +1017,9 @@ function scD10(n){
     /* Right: 0.45 µm membrane filtration */
     const fx=476;
     s+=G('a-fade',.4,T(fx,24,'0.45 µm membrane filtration (clear water)','lab mid f13')
-      +`<path d="M${fx-96} ${yB-62} l16 34 h24 l16 -34 Z" fill="${GLASSF}" stroke="${GLASSE}" stroke-width="1.4"/>`
-      +`<rect x="${fx-82}" y="${yB-28}" width="28" height="5" fill="${PAL.blue}" stroke="${INK}"/>`
-      +T(fx-68,yB-68,'100 mL','mono mid f10')+T(fx-68,yB-10,'0.45 µm','mono mid f10')
+      +`<path d="M${fx-96} ${yB-54} l16 32 h24 l16 -32 Z" fill="${GLASSF}" stroke="${GLASSE}" stroke-width="1.4"/>`
+      +`<rect x="${fx-82}" y="${yB-22}" width="28" height="5" fill="${PAL.blue}" stroke="${INK}"/>`
+      +T(fx-68,yB-59,'100 mL','mono mid f10')+T(fx-68,yB-4,'0.45 µm','mono mid f10')
       +arw(fx-34,yB-26,fx+6,yB-26,{blue:1,w:1.5})
       +dish(fx+56,yB-24,38,[[-12,-8,3,BLUE],[8,-14,3.2,BLUE],[4,10,3,BLUE],[-14,12,2.8,BLUE],[16,4,3,BLUE]])
       +[ -18,-6,6,18 ].map(d=>ln(fx+56+d,yB-54,fx+56+d,yB+6,'#7E8F92',.5)+ln(fx+26,yB-24+d,fx+86,yB-24+d,'#7E8F92',.5)).join('')

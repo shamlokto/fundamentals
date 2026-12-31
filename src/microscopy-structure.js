@@ -175,7 +175,7 @@ function scM9(n){
   const band=(a,b,c)=>`<rect x="${A.x}" y="${FX(A.py(b))}" width="${A.w}" height="${FX(A.py(a)-A.py(b))}" fill="${c}" opacity=".35"/>`;
   let s=band(90,100,'#2F5276')+band(70,90,'#8FB1CF')+band(50,70,'#E0C88A')+band(20,50,'#D8D2C2')+A.s;
   const f=x=>{const dom=(m,w)=>Math.exp(-(((x-m)/w)**6));return 30+62*Math.max(dom(85,62),dom(225,55))+3*Math.sin(x/7);};
-  s+=G('a-fade',.4,curve(A,f,{col:'#3A2E22',n:200})+T(FX(A.px(85)),FX(A.py(97)),'domain 1','note mid f10 halo')+T(FX(A.px(225)),FX(A.py(97)),'domain 2','note mid f10 halo')+T(FX(A.px(148)),FX(A.py(22)),'linker','note end f10 halo'));
+  s+=G('a-fade',.4,curve(A,f,{col:'#3A2E22',n:200})+T(FX(A.px(85)),FX(A.py(93)),'domain 1','note mid f10 halo')+T(FX(A.px(225)),FX(A.py(93)),'domain 2','note mid f10 halo')+T(FX(A.px(148)),FX(A.py(22)),'linker','note end f10 halo'));
   const items=[['AlphaFold2 (2020–21)','DeepMind’s network came close to experimental accuracy at the CASP14 assessment in 2020 (Jumper et al., 2021). It reads co-evolution from an alignment of related sequences. The EMBL-EBI database holds over 200 million predictions.'],['pLDDT, per residue','0–100. Above 90 very high, 70–90 confident, below 50 often disordered. It is a predicted score, not a measurement.'],['PAE, per pair','Predicted aligned error, in Å: whether the relative position of two domains can be trusted, even when each domain can.'],['What confidence does not cover','Even very confident models can differ from the crystal map in side chains and domain orientation (Terwilliger et al., 2024). The model has no ligands or cofactors, shows one state, and is not a test of what a point mutation does. Treat it as a hypothesis.']];
   let b;
   if(n)b=bullets(24,A.y+A.h+60,items,44,{d0:.8,gap:18});

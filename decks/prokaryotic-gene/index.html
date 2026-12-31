@@ -330,7 +330,7 @@ function scTerm(n){
   s+=G('a-fade',0,panel(A.ox,A.oy,0,'Intrinsic terminator')+dsDNA(A.ox,A.x2,A.dy,INK,8));
   const hx=n?150:130;
   s+=G('a-fade',.5,wave(A.ox+10,hx,A.dy-30,MR,2.4)+hairpin(hx,A.dy-30,n?40:50,14)+`<path d="M${hx+14} ${A.dy-30} H${hx+37}" stroke="${MR}" stroke-width="2.4"/>`+Tc(hx+38,A.dy-28,'UUUUUUU',MR,n?11:12,'mono start','600'));
-  s+=G('a-fade',.8,T(hx-8,A.dy-(n?58:64),'GC-rich hairpin','note end f12')+T(hx+(n?78:84),A.dy-42,'U-tract','note mid f12'));
+  s+=G('a-fade',.8,T(hx-8,A.dy-(n?58:64),'GC-rich hairpin','note end f12')+T(hx+(n?78:84),A.dy-48,'U-tract','note mid f12'));
   s+=G('a-out',1.6,rnap(hx+(n?110:110),A.dy-4,n?.8:.9,false),'--dx:30px;--dy:-30px');
   s+=G('a-fade',2.2,(n?T(A.ox,A.dy+34,'Hairpin + weak rU–dA hybrid; NusA aids pause','note start f12')+T(A.ox,A.dy+50,'3′ UTR stem-loops also seed sRNAs (e.g. CpxQ)','note start f12')
     :T(A.ox,A.dy+34,'Hairpin + weak rU–dA hybrid (NusA aids pause):','note start f12')+T(A.ox,A.dy+50,'RNA & RNAP release; 3′ UTRs can seed sRNAs','note start f12')));
@@ -563,8 +563,8 @@ function exprBars(n,vals,top,base,d0=.3){
   let s='';
   vals.forEach((v,i)=>{const x=x0+i*(bw+gap);
     s+=`<rect x="${x}" y="${top}" width="${bw}" height="${base-top}" rx="3" fill="${GREY}" opacity=".35"/>`;
-    if(typeof v==='number'){const h=(base-top)*Math.min(v,max)/max;
-      s+=G('a-grow',(d0+i*.12).toFixed(2),`<rect x="${x}" y="${(base-h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="3" fill="${cols[i]}" stroke="${INK}" class="tint"/>`)+G('a-fade',(d0+.4).toFixed(2),T(x+bw/2,base-h-8,v+'%','mono mid f12'));}
+    if(typeof v==='number'){const h=(base-top)*Math.min(v,max)/max, ly=(base-h-top<24)?top-8:base-h-8;
+      s+=G('a-grow',(d0+i*.12).toFixed(2),`<rect x="${x}" y="${(base-h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="3" fill="${cols[i]}" stroke="${INK}" class="tint"/>`)+G('a-fade',(d0+.4).toFixed(2),T(x+bw/2,ly,v+'%','mono mid f12'));}
     else if(v==='made, inactive')s+=G('a-grow',d0,`<rect x="${x}" y="${top}" width="${bw}" height="${base-top}" rx="3" fill="url(#hatch)" stroke="${INK}"/>`)+T(x+bw/2,top-8,v,'note mid f12');
     else s+=T(x+bw/2,top-8,v,'note mid f12');
     s+=T(x+bw/2,base+18,'gene '+'ABC'[i],'mono mid f12');});

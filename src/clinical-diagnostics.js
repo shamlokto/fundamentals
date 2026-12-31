@@ -134,7 +134,7 @@ function scD5(n){
     s4:{x:180,y:240,w:312,t:'24–48 h · AST & WGS / mNGS',f:CAT[3]}
   }:{
     s1:{x:88,y:76,w:136,t:'15 min|Gram / ZN stain',f:CAT[0]},
-    s2:{x:242,y:76,w:144,t:'1 h|Ag & multiplex PCR',f:CAT[1]},
+    s2:{x:242,y:76,w:144,t:'1 h|Ag & PCR panels',f:CAT[1]},
     s3:{x:402,y:76,w:148,t:'18 h (+5 min)|Culture + MALDI',f:CAT[2]},
     s4:{x:558,y:76,w:140,t:'24–48 h|AST & WGS/mNGS',f:CAT[3]}
   };
@@ -234,10 +234,10 @@ function scD8(n){
     +Tc(x1,y+R+17,'flat D → clindamycin R',RED,10,'mono mid','600'));
   /* Right vignette: Inoculum effect tubes */
   s+=G('a-fade',.4,T(x2,y-R-12,'Inoculum effect','lab mid f13')
-    +tube(x2-32,y+34,{w:22,h:72,full:.65,fill:PAL.cream})
-    +T(x2-32,y+52,'5×10⁵ / mL','mono mid f10')+T(x2-32,y+66,'clear','note mid f11')
-    +tube(x2+32,y+34,{w:22,h:72,full:.65,turbid:true,seed:9})
-    +T(x2+32,y+52,'5×10⁷ / mL','mono mid f10')+Tc(x2+32,y+66,'regrows!',RED,11,'mono mid','600'));
+    +tube(x2-44,y+34,{w:22,h:72,full:.65,fill:PAL.cream})
+    +T(x2-44,y+52,'5×10⁵ / mL','mono mid f10')+T(x2-44,y+66,'clear','note mid f11')
+    +tube(x2+44,y+34,{w:22,h:72,full:.65,turbid:true,seed:9})
+    +T(x2+44,y+52,'5×10⁷ / mL','mono mid f10')+Tc(x2+44,y+66,'regrows!',RED,11,'mono mid','600'));
   const b=bullets(n?22:28,y+R+44,[
     ['Inducible MLS_B (D-test)','Diffusing erythromycin (E) induces erm 23S rRNA methylase, flattening the adjacent clindamycin (DA) zone into a “D”; clindamycin monotherapy risks constitutive R selection.'],
     ['Inoculum & heteroresistance','Dense abscesses or endocarditis vegetations (≥10⁷ CFU/mL) pack enough β-lactamase to hydrolyse drugs that clear standard 5×10⁵ CFU/mL wells.']
@@ -337,9 +337,9 @@ function scD10(n){
     /* Right: 0.45 µm membrane filtration */
     const fx=476;
     s+=G('a-fade',.4,T(fx,24,'0.45 µm membrane filtration (clear water)','lab mid f13')
-      +`<path d="M${fx-96} ${yB-62} l16 34 h24 l16 -34 Z" fill="${GLASSF}" stroke="${GLASSE}" stroke-width="1.4"/>`
-      +`<rect x="${fx-82}" y="${yB-28}" width="28" height="5" fill="${PAL.blue}" stroke="${INK}"/>`
-      +T(fx-68,yB-68,'100 mL','mono mid f10')+T(fx-68,yB-10,'0.45 µm','mono mid f10')
+      +`<path d="M${fx-96} ${yB-54} l16 32 h24 l16 -32 Z" fill="${GLASSF}" stroke="${GLASSE}" stroke-width="1.4"/>`
+      +`<rect x="${fx-82}" y="${yB-22}" width="28" height="5" fill="${PAL.blue}" stroke="${INK}"/>`
+      +T(fx-68,yB-59,'100 mL','mono mid f10')+T(fx-68,yB-4,'0.45 µm','mono mid f10')
       +arw(fx-34,yB-26,fx+6,yB-26,{blue:1,w:1.5})
       +dish(fx+56,yB-24,38,[[-12,-8,3,BLUE],[8,-14,3.2,BLUE],[4,10,3,BLUE],[-14,12,2.8,BLUE],[16,4,3,BLUE]])
       +[ -18,-6,6,18 ].map(d=>ln(fx+56+d,yB-54,fx+56+d,yB+6,'#7E8F92',.5)+ln(fx+26,yB-24+d,fx+86,yB-24+d,'#7E8F92',.5)).join('')

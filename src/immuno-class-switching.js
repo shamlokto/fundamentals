@@ -113,7 +113,7 @@ function scC3(n){
 
 /* Plate 4: Drawn IGH constant locus, AID at switch (S) regions & looped excision circle (<60 words!) */
 function scC4(n){
-  const W=n?360:640, x0=n?14:28, y1=56;
+  const W=n?360:640, x0=n?14:28, y1=64;
   const genes=['VDJ','Cμ','Cδ','Cγ3','Cγ1','Cα1','Cγ2','Cγ4','Cε','Cα2'];
   const gw=n?29:52, gap=n?4:7;
   let s=G('a-fade',0,T(x0,28,n?'1. IGH locus: AID cuts Sμ and Sγ1':'1. Human IGH locus: AID cuts R-loops at Sμ and Sγ1','cname start '+(n?'f13':'f14'))

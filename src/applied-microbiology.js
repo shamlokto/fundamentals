@@ -80,11 +80,11 @@ function scM7(n){
   const D=.21, f=t=>-t/D;
   let s=A.s+G('a-fade',.3,curve(A,f,{col:'#2F5276',to:12*D})+ln(A.x,FX(A.py(0)),A.x+A.w,FX(A.py(0)),'#9A9384',.8,'3 3'));
   const x1=A.px(0), x2=A.px(D);
-  s+=G('a-fade',.6,`<path d="M${FX(x1)} ${FX(A.py(0))} H${FX(x2)} V${FX(A.py(-1))}" stroke="${RED}" stroke-width="1.4" fill="none"/>`+T(FX(x2+4),FX(A.py(.5)),'one D: tenfold fewer','note start f11 halo')
+  s+=G('a-fade',.6,`<path d="M${FX(x1)} ${FX(A.py(0))} H${FX(x2)} V${FX(A.py(-1))}" stroke="${RED}" stroke-width="1.4" fill="none"/>`+T(FX(x2+6),FX(A.py(-1.2)),'one D: tenfold fewer','note start f11 halo')
     +ln(FX(A.px(12*D)),FX(A.py(0)),FX(A.px(12*D)),FX(A.py(-12)),RED,1,'4 3')+T(FX(A.px(12*D)-6),FX(A.py(-4)),'12D ≈ 2.5 min','mono end f11 halo')
-    +T(FX(A.px(0)+4),FX(A.py(0)-18),'start: 1 spore per can','note start f11 halo')+T(FX(A.px(12*D)+6),FX(A.py(-12)-20),'1 spore in','note start f11 halo')+T(FX(A.px(12*D)+6),FX(A.py(-12)-7),'10¹² cans','note start f11 halo'));
+    +T(FX(A.px(0)+4),FX(A.py(0)-14),'start: 1 spore per can','note start f11 halo')+T(FX(A.px(12*D)+6),FX(A.py(-12)-20),'1 spore in','note start f11 halo')+T(FX(A.px(12*D)+6),FX(A.py(-12)-7),'10¹² cans','note start f11 halo'));
   const items=[['D-value','Decimal reduction time at a set temperature to kill 90% of cells or spores. For proteolytic C. botulinum spores at 121.1 °C, D ≈ 0.21 min.'],['z-value and F₀','Temperature rise cutting D tenfold (z ≈ 10 °C for C. botulinum). F₀ integrates equivalent minutes at 121.1 °C across heating and cooling.'],['The 12D cook','Low-acid canned foods (pH > 4.6) target a 12-log botulinum spore reduction (F₀ ≈ 2.5–3 min): from 1 spore per can to 1 in a trillion cans.'],['Hurdle technology','Combining mild barriers (pH < 4.6, water activity < 0.85, salt, nitrite, chilling and modified atmospheres) arrests growth without severe heat.']];
-  const b=n?bullets(24,A.y+A.h+58,items,44,{d0:.9,gap:16}):bullets(400,44,items,33,{d0:.9,gap:20});
+  const b=n?bullets(24,A.y+A.h+58,items,42,{d0:.9,gap:26}):bullets(400,44,items,33,{d0:.9,gap:20});
   const H=n?b.y-6:Math.max(b.y-6,A.y+A.h+46);
   const p=para(n?16:24,H+12,'HACCP (hazard analysis and critical control points), pioneered by NASA and Pillsbury in the 1960s, rests on seven principles: analyse hazards, identify critical control points, set critical limits, monitor, define corrective actions, verify, and document.',n?50:92,'note start f13',17,1.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+b.s+p.s};

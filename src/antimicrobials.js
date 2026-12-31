@@ -111,7 +111,7 @@ function scA7(n){
   let s=A.s+G('a-fade',.3,curve(A,res,{col:GREEN})+curve(A,tol,{col:'#C17A2C',dash:'6 3',to:17})+curve(A,per,{col:'#7D4A98'})+curve(A,sus,{col:'#2F5276',to:5.6}));
   s+=G('a-fade',.6,T(FX(A.px(14)),FX(A.py(res(14))-8),'resistant','note mid f11 halo')+T(FX(A.px(8.6)),FX(A.py(tol(8.6))-8),'tolerant','note start f11 halo')+T(FX(A.px(23)),FX(A.py(per(23))-8),'persisters','note end f11 halo')+T(FX(A.px(6)),FX(A.py(2.5)),'susceptible','note start f11 halo'));
   const items=[['Resistance','MIC rises, allowing net growth at clinically achievable drug concentrations.'],['Tolerance','MIC is unchanged, but the whole population dies slowly: the minimum duration for killing 99% (MDK₉₉) increases (e.g. growth arrest, or autolysin-defective S. pneumoniae, the R36A-derived mutants that defined tolerance in 1970).'],['Persistence','MIC and MDK₉₉ are unchanged, but a dormant subpopulation (<1%) survives killing, giving a biphasic curve and a long MDK₉₉.₉₉. Regrown, persisters yield a normal susceptible culture.']];
-  const b=n?bullets(24,A.y+A.h+58,items,44,{d0:.9,gap:18}):bullets(420,42,items,28,{d0:.9,gap:16});
+  const b=n?bullets(24,A.y+A.h+58,items,44,{d0:.9,gap:18}):bullets(414,42,items,28,{d0:.9,gap:26});
   const H=n?b.y-6:Math.max(b.y-6,A.y+A.h+46);
   const p=para(n?16:24,H+14,'Formalised by Brauner et al. (2016) and the Balaban et al. (2019) consensus, tolerance and persistence drive clinical relapse and serve as evolutionary stepping stones to resistance (Levin-Reisman et al. 2017), yet routine MIC testing cannot detect them.',n?50:92,'note start f13',17,1.6);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+b.s+p.s};

@@ -405,8 +405,8 @@ function scCheck(n){
 function scPCRends(n){
   const y=n?80:90, x1=n?48:120, x2=n?312:520;
   let s=G('a-fade',0,duplex(x1,x2,y,{col:INS,label:'template'})
-    +Tc(x1-6,y+3,'5′','#6A5B47',10,'mono end')+Tc(x1-6,y+14,'3′','#6A5B47',10,'mono end')
-    +Tc(x2+6,y+3,'3′','#6A5B47',10,'mono start')+Tc(x2+6,y+14,'5′','#6A5B47',10,'mono start'));
+    +Tc(x1-6,y+1,'5′','#6A5B47',10,'mono end')+Tc(x1-6,y+17,'3′','#6A5B47',10,'mono end')
+    +Tc(x2+6,y+1,'3′','#6A5B47',10,'mono start')+Tc(x2+6,y+17,'5′','#6A5B47',10,'mono start'));
   s+=G('a-pop',.6,`<path d="M${x1-14} ${y-16} h54" stroke="#3E7FA8" stroke-width="3.4" marker-end="url(#ahp)"/>`+`<path d="M${x2+14} ${y+26} h-54" stroke="#3E7FA8" stroke-width="3.4" marker-end="url(#ahp)"/>`
     +`<rect x="${x1-40}" y="${y-22}" width="28" height="12" rx="3" fill="${VEC}"/><rect x="${x2+12}" y="${y+20}" width="28" height="12" rx="3" fill="${VEC}"/>`
     +T(n?x1-10:x1-26,y-30,'5′ tail','note mid f11')+T(n?x2+10:x2+26,y+48,'5′ tail','note mid f11')+T((x1+x2)/2,y-24,'primers (5′ → 3′)','note mid f11'));

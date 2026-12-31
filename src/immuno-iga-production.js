@@ -29,7 +29,7 @@ function scA2a(n){
   }
   // M-cell arch/pocket
   ep+=`<path d="M${FX(cx-mw/2)} ${ey+4} H${FX(cx+mw/2)} V${ey+eh} H${FX(cx+mw/2-14)} V${ey+18} H${FX(cx-mw/2+14)} V${ey+eh} H${FX(cx-mw/2)} Z" fill="${CAT[3]}" stroke="${INK}" stroke-width="1.2"/>`;
-  ep+=Tc(cx+mw/2+6,ey-6,'GP2⁺ M cell','#3A2E22',10,'mono start','600');
+  ep+=Tc(cx+mw/2+8,ey-21,'GP2⁺ M cell','#3A2E22',10,'mono start','600');
   ep+=arw(cx,32,cx,ey+32,{w:1.5,blue:1});
   s+=G('a-fade',.3,ep+T(x0+4,ey+eh+14,'FAE','note start f11'));
   // Subepithelial dome (SED)

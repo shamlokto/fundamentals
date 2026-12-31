@@ -583,7 +583,7 @@ function scP9(n){
   const r=rnd(5);
   for(let i=0;i<22;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*(R-8),x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d,edge=d>R-26,an=FX(r()*180);
     s+=G('a-fade',(.3+i*.03).toFixed(2),rod(x,y,16,4,an,edge?'#B8B0A2':'#8C6D46')+(edge?'':`<path d="M${FX(x-12)} ${FX(y+5)} q4 -3 8 0" stroke="#6A5B47" stroke-width=".8" fill="none" transform="rotate(${an} ${FX(x)} ${FX(y)})"/>`));}
-  s+=G('a-fade',1,Tc(cx+R-6,cy+R+18,'edge: air seeps in, rods stop','#6A5B47',11,'mono end','600')+`<rect x="${cx-74}" y="${cy-22}" width="148" height="19" rx="3" fill="#F4EFE2" opacity=".9"/>`+Tc(cx,cy-8,'centre: still swimming','#3A2E22',11,'mono mid','600'));
+  s+=G('a-fade',1,Tc(cx+R-6,cy+R+18,'edge: air seeps in, rods stop','#6A5B47',11,'mono end','600')+`<rect x="${cx-88}" y="${cy-22}" width="176" height="19" rx="3" fill="#F4EFE2" opacity=".9"/>`+Tc(cx,cy-8,'centre: still swimming','#3A2E22',11,'mono mid','600'));
   const b=n?bullets(24,cy+R+50,[['Life without air','In butyric fermentation (1861) Pasteur saw the rod-shaped organisms swim in the middle of a drop but stop at the edges, where air reaches them. Air was poison to them: he called them anaerobes.'],
      ['The Pasteur effect','Yeast uses far more sugar per gram of new cells without oxygen than with it, because fermentation yields much less energy than respiration: 2 ATP per glucose against about 30. Given air, yeast slows its fermentation.']],44,{d0:1.4,gap:26})
     :bullets(300,52,[['Life without air','In butyric fermentation (1861) Pasteur saw the rod-shaped organisms swim in the middle of a drop but stop at the edges, where air reaches them. Air was poison to them: he called them anaerobes.'],

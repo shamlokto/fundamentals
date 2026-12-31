@@ -669,7 +669,7 @@ function membraneBand(x1,x2,y,h=16,o={}){let s=`<rect x="${x1}" y="${y}" width="
   s+=`<path d="M${x1+3} ${y+3} H${x2} M${x1+3} ${y+h-3} H${x2}" stroke="${o.dot||'#B89A5E'}" stroke-width="4.5" stroke-dasharray="0.1 7" stroke-linecap="round"/>`;
   if(o.sides){const sx=o.sideX||x1+6;s+=T(sx,y-6,o.sides[0],'note start f12')+T(sx,y+h+15,o.sides[1],'note start f12');}  // e.g. ['outside','cytoplasm']
   return s;}
-function pill(x,y,t,fill,tc='#F3EDE0',fs=11){const w=t.length*fs*.62+18;return `<rect x="${FX(x)}" y="${y-fs-3}" width="${FX(w)}" height="${fs+9}" rx="${(fs+9)/2}" fill="${fill}"/>`+Tc(FX(x+w/2),y+1,t,tc,fs,'mono mid','600');}
+function pill(x,y,t,fill,tc='#F3EDE0',fs=11){const w=t.length*fs*.66+24;return `<rect x="${FX(x)}" y="${y-fs-3}" width="${FX(w)}" height="${fs+9}" rx="${(fs+9)/2}" fill="${fill}"/>`+Tc(FX(x+w/2),y+1,t,tc,fs,'mono mid','600');}
 /* simple two-column text plate for wide, stacked on narrow: art on left/top, bullets right/below */
 function artBullets(n,art,artW,artH,items,o={}){
   let s='';s+=G('a-fade',0,art(n?180:(o.ax||20)+artW/2,(o.ay||24)+artH/2,n));
@@ -749,9 +749,9 @@ function scD4(n){
     a:{x:268,y:222,w:156,t:'3. Soluble self →|anergy (IgM↓)',f:CAT[5]}}
   :{
     i:{x:150,y:118,w:228,t:'self-reactive immature|IgM⁺ B (55–75% nascent)',f:CAT[0]},
-    e:{x:476,y:46,w:236,t:'1. Receptor editing (RAG):|new Jκ / λ rescues clone ✓',f:CAT[1]},
-    d:{x:476,y:122,w:236,t:'2. Membrane self, edit fails:|clonal deletion (apoptosis)',f:PAL.rose},
-    a:{x:476,y:198,w:236,t:'3. Soluble self antigen:|anergy (IgM↓, loses BAFF)',f:CAT[5]}};
+    e:{x:472,y:46,w:254,t:'1. Receptor editing (RAG):|new Jκ / λ rescues clone ✓',f:CAT[1]},
+    d:{x:472,y:122,w:254,t:'2. Membrane self, edit fails:|clonal deletion (apoptosis)',f:PAL.rose},
+    a:{x:472,y:198,w:254,t:'3. Soluble self antigen:|anergy (IgM↓, loses BAFF)',f:CAT[5]}};
   const E=n?[['i','e','',{blue:1}],['e','d','',{red:1}],['e','a','',{}]]
     :[['i','e','',{blue:1}],['i','d','',{red:1}],['i','a','',{}]];
   let s=G('a-fade',0,flow(N,E));
@@ -859,10 +859,10 @@ function scD7(n){
 function scD8(n){
   const x0=n?18:56, x1=n?342:584, y=64, w=x1-x0;
   const z=[
-    [0,.27,n?'neglect':'death by neglect',PAL.grey],
-    [.27,.58,n?'positive':'positive selection',CAT[1]],
-    [.58,.80,n?'tTreg':'tTreg / agonist',CAT[2]],
-    [.80,1,n?'deleted':'clonal deletion',PAL.rose]];
+    [0,.25,n?'neglect':'death by neglect',PAL.grey],
+    [.25,.55,n?'positive':'positive selection',CAT[1]],
+    [.55,.76,n?'tTreg':'tTreg / agonist',CAT[2]],
+    [.76,1,n?'deleted':'clonal deletion',PAL.rose]];
   let s='';
   z.forEach(([a,b,lab,f],i)=>{
     s+=G('a-pop',(.15+i*.15).toFixed(2),box(x0+a*w,y-20,(b-a)*w,40,f,0)+T(x0+(a+b)/2*w,y+4,lab,'mono mid f10'));

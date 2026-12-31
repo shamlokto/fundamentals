@@ -135,7 +135,7 @@ function scE9(n){
       +(up?arw(cx,my+h+26,cx,my-28,{w:1.8}):arw(cx,my-30,cx,my+h+24,{w:1.8,blue:1}))
       +T(cx+8,my-20,'H⁺','mono start f12 halo')+T(cx,my-44,names[i],'lab mid f12')+T(cx,my+h+46,below[i],'note mid f12'));});
   const ey=my+h+66;
-  s+=G('a-fade',1.3,box(n?8:60,ey,n?344:520,n?70:54,'#E7DEC9',4)+Tc(W/2,ey+22,'Δp = Δψ − (2.303 RT/F) ΔpH','#2F5276',n?13:15,'mono mid','600')
+  s+=G('a-fade',1.3,box(n?8:36,ey,n?344:568,n?70:54,'#E7DEC9',4)+Tc(W/2,ey+22,'Δp = Δψ − (2.303 RT/F) ΔpH','#2F5276',n?13:15,'mono mid','600')
     +(n?T(180,ey+42,'≈ Δψ − 59 mV × ΔpH at 25 °C','note mid f12')+T(180,ey+58,'(the “ΔpH term”); both pull H⁺ inward','note mid f12')
        :T(320,ey+42,'≈ Δψ − 59 mV × ΔpH at 25 °C (the “ΔpH term”); inside negative and alkaline, so both pull H⁺ inward','note mid f12')));
   const rows=[['Neutrophile','E. coli','−135 + (−35) = −170','10 → 3.3 H⁺'],['Alkaliphile','Bacillus pseudofirmus OF4','−180 + (+130) = −50','13 → 4.3 H⁺'],

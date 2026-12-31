@@ -12,11 +12,11 @@ function expPlate(n,spec){
 
 function budgetIntroArt(cx,cy){
   const segs=[
-    ['Protein 55%',72,CAT[0]],
-    ['RNA 20%',26,CAT[2]],
-    ['Lipid 9%',14,CAT[1]],
-    ['LPS/WTA/CPS 6%',10,CAT[3]],
-    ['DNA + PG 6%',10,CAT[4]]
+    ['Protein 55%',66,CAT[0]],
+    ['RNA 20%',24,CAT[2]],
+    ['Lipid 9%',15,CAT[1]],
+    ['LPS/WTA/CPS 6%',14,CAT[3]],
+    ['DNA + PG 6%',14,CAT[4]]
   ];
   let y=cy-84, x=cx-66, s='';
   segs.forEach(g=>{

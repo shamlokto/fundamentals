@@ -705,7 +705,7 @@ function scE8(n){
    ['Tolerance','MDK₉₉ rises; MIC unchanged','The entire clonal population dies more slowly (for example via slow growth or an extended lag phase). Quantified by the minimum duration for killing 99% of cells (MDK₉₉); the kill curve is shifted, not biphasic (Balaban et al. 2019).'],
    ['Persistence','MDK₉₉.₉₉ rises; MIC & MDK₉₉ unchanged','A small subpopulation (often <0.1%), usually slow-growing or non-growing, survives prolonged bactericidal exposure, producing a biphasic kill curve (Bigger 1944). Regrown survivors reproduce the original susceptibility and small persister fraction. Balaban et al. (2004) separated triggered (stationary-phase, Type I) from spontaneous (growing, Type II) persisters.'],
    ['Heteroresistance','minority subpopulation has higher MIC','A minority genuinely grows well above the bulk MIC, commonly via unstable tandem gene amplification that reverts without drug (Nicoloff et al. 2019). Missed by routine MIC assays yet clinically important.']];
-  const t=n?wtable(n,['Phenomenon','Signature and mechanism'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,16],[118,38]],{y0:y,d0:1.6})
+  const t=n?wtable(n,['Phenomenon','Signature and mechanism'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,16],[118,34]],{y0:y,d0:1.6})
          :wtable(n,['Phenomenon','Consensus signature','What is happening'],rows,[[24,18],[150,22],[330,44]],{y0:y,d0:1.6});
   const p=para(n?16:24,t.y+14,'Under the Balaban et al. (2019) consensus framework, these four failure modes are separated operationally by pairing MIC with time-kill kinetics (MDK₉₉ and MDK₉₉.₉₉). Curves are schematic. Raising the dose does little against tolerance or persistence; what matters is how long killing concentrations last, or a second drug that kills non-growing cells.',n?50:92,'note start f13',17,2.4);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:s+t.s+p.s};
@@ -717,7 +717,7 @@ function scE9(n){
    ['Time-lapse microscopy','single-cell lineages','Tracks individual cells and their daughters on agarose pads or in microfluidic chambers — the only direct way to prove epigenetic heritability, measure forward and reverse switching rates, and demonstrate hysteresis.'],
    ['The mother machine','steady-state long lineages','A microfluidic chip (Wang et al. 2010) trapping one mother cell per dead-end trench for hundreds of generations while washing daughters away. Turned persister awakening, stochastic switching and replicative ageing into direct measurements.'],
    ['Bacterial scRNA-seq','transcriptome per cell','Methods such as PETRI-seq, microSPLiT, MATQ-seq and ProBac-seq overcome ≈100-fold lower mRNA per cell, absence of poly(A) tails and tough peptidoglycan envelopes, exposing heterogeneous virulence, competence and persister states directly from mixed cultures.']];
-  const t=n?wtable(n,['Method','What it gives'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,13],[118,38]],{y0:30})
+  const t=n?wtable(n,['Method','What it gives'],rows.map(r=>[r[0],r[1]+' — '+r[2]]),[[10,13],[118,34]],{y0:30})
          :wtable(n,['Method','What it gives','Capabilities and limits'],rows,[[24,16],[180,20],[350,44]],{y0:30});
   const p=para(n?16:24,t.y+14,'Every claim about bacterial heterogeneity is a claim about a single-cell distribution, never a bulk mean. Pairing single-cell transcriptomics or microfluidics with per-read Nanopore/SMRT methylomics now links epigenetic marks directly to phenotypic states.',n?50:92,'note start f13',17,1.8);
   return {vb:n?slim(p.y+6):wide(p.y+8),s:t.s+p.s};

@@ -224,14 +224,14 @@ function scR8(n){
   s+=G('a-pop',.6,rss(23,-1)+seg('J',CAT[2]));
   /* Allowed 12+23 arches below; forbidden 23+23 V-to-J arch above with red X */
   s+=G('a-fade',.8,`<path d="M${FX(d2x)} ${y+14} Q${FX((d2x+jx)/2)} ${y+56} ${FX(jx)} ${y+14}" stroke="${BLUE}" stroke-width="1.8" fill="none"/>`
-    +T((d2x+jx)/2,y+54,'12 + 23 ✓ (D→J)','mono mid f10')
+    +T((d2x+jx)/2,n?y+65:y+54,'12 + 23 ✓ (D→J)','mono mid f10')
     +`<path d="M${FX(vx)} ${y+14} Q${FX((vx+d1x)/2)} ${y+56} ${FX(d1x)} ${y+14}" stroke="${BLUE}" stroke-width="1.8" fill="none"/>`
-    +T((vx+d1x)/2,y+54,'23 + 12 ✓ (V→DJ)','mono mid f10')
+    +T((vx+d1x)/2,n?y+50:y+54,'23 + 12 ✓ (V→DJ)','mono mid f10')
     +`<path d="M${FX(vx)} ${y-28} Q${FX((vx+jx)/2)} ${y-68} ${FX(jx)} ${y-28}" stroke="${RED}" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/>`
     +Tc((vx+jx)/2,y-50,'direct V→J (23 + 23) ✕ blocked',RED,11,'mono mid','600'));
-  s+=G('a-fade',1,box(n?18:72,y+76,n?324:496,36,PAL.sand,5)
-    +T(W/2,y+98,n?'heptamer CACAGTG – 12/23 spacer – nonamer':'RSS = heptamer (CACAGTG) – 12 or 23 bp spacer – AT-rich nonamer (from ProtoRAG transposon)','note mid f11'));
-  return {vb:n?slim(y+126):wide(y+128),s};
+  s+=G('a-fade',1,box(n?18:72,y+80,n?324:496,36,PAL.sand,5)
+    +T(W/2,y+102,n?'heptamer CACAGTG – 12/23 spacer – nonamer':'RSS = heptamer (CACAGTG) – 12 or 23 bp spacer – AT-rich nonamer (from ProtoRAG transposon)','note mid f11'));
+  return {vb:n?slim(y+130):wide(y+132),s};
 }
 
 /* Plate 9: NEW pure SVG diagram (<60 words) — RAG hairpins, Artemis nicking, TdT N-nucleotides, coding vs signal joint */

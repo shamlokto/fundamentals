@@ -131,7 +131,7 @@ function membraneBand(x1,x2,y,h=16,o={}){let s=`<rect x="${x1}" y="${y}" width="
   s+=`<path d="M${x1+3} ${y+3} H${x2} M${x1+3} ${y+h-3} H${x2}" stroke="${o.dot||'#B89A5E'}" stroke-width="4.5" stroke-dasharray="0.1 7" stroke-linecap="round"/>`;
   if(o.sides){const sx=o.sideX||x1+6;s+=T(sx,y-6,o.sides[0],'note start f12')+T(sx,y+h+15,o.sides[1],'note start f12');}  // e.g. ['outside','cytoplasm']
   return s;}
-function pill(x,y,t,fill,tc='#F3EDE0',fs=11){const w=t.length*fs*.62+18;return `<rect x="${FX(x)}" y="${y-fs-3}" width="${FX(w)}" height="${fs+9}" rx="${(fs+9)/2}" fill="${fill}"/>`+Tc(FX(x+w/2),y+1,t,tc,fs,'mono mid','600');}
+function pill(x,y,t,fill,tc='#F3EDE0',fs=11){const w=t.length*fs*.66+24;return `<rect x="${FX(x)}" y="${y-fs-3}" width="${FX(w)}" height="${fs+9}" rx="${(fs+9)/2}" fill="${fill}"/>`+Tc(FX(x+w/2),y+1,t,tc,fs,'mono mid','600');}
 /* simple two-column text plate for wide, stacked on narrow: art on left/top, bullets right/below */
 function artBullets(n,art,artW,artH,items,o={}){
   let s='';s+=G('a-fade',0,art(n?180:(o.ax||20)+artW/2,(o.ay||24)+artH/2,n));

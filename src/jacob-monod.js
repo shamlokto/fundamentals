@@ -309,15 +309,15 @@ function scJM8(n){
     /* bound + free 14C-IPTG dots (enriched inside sac!) */
     +[[-12,-8],[14,18],[-18,22],[12,-14],[2,4],[-66,-22],[62,-16],[-60,30],[64,32]].map((p,i)=>
       `<circle cx="${cx+p[0]}" cy="${cy+p[1]}" r="3.4" fill="${i<2?GREEN:BLUE}"/>`).join('')
-    +T(cx,cy+60,'excess ¹⁴C-IPTG inside sac','mono mid f10')
+    +T(cx,cy+84,'excess ¹⁴C-IPTG inside sac','mono mid f10')
   );
 
   const it=[
     ['Ten molecules per cell','Until 1966 no one knew whether Jacob and Monod’s repressor was RNA or protein: wild-type E. coli holds only ~10–20 copies (~0.002% of cell protein).'],
     ['Caught with radiolabelled IPTG','Walter Gilbert and Benno Müller-Hill used a tight-binding lacI mutant and ¹⁴C-IPTG equilibrium dialysis to purify LacI—a homotetramer protein—and in 1967 showed it binds lacO DNA directly in vitro.']
   ];
-  const b=n?bullets(20,214,it,43,{d0:.6,gap:24}):bullets(302,42,it,39,{d0:.6,gap:26});
-  return {vb:n?slim(b.y):wide(Math.max(b.y,214)),s:s+b.s};
+  const b=n?bullets(20,224,it,43,{d0:.6,gap:24}):bullets(302,42,it,39,{d0:.6,gap:26});
+  return {vb:n?slim(b.y):wide(Math.max(b.y,224)),s:s+b.s};
 }
 
 /* Plate 9: Positive control (Englesberg's AraC, 1965) & completing diauxie via CAP-cAMP */

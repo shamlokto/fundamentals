@@ -69,9 +69,9 @@ function scD4(n){
     a:{x:268,y:222,w:156,t:'3. Soluble self →|anergy (IgM↓)',f:CAT[5]}}
   :{
     i:{x:150,y:118,w:228,t:'self-reactive immature|IgM⁺ B (55–75% nascent)',f:CAT[0]},
-    e:{x:476,y:46,w:236,t:'1. Receptor editing (RAG):|new Jκ / λ rescues clone ✓',f:CAT[1]},
-    d:{x:476,y:122,w:236,t:'2. Membrane self, edit fails:|clonal deletion (apoptosis)',f:PAL.rose},
-    a:{x:476,y:198,w:236,t:'3. Soluble self antigen:|anergy (IgM↓, loses BAFF)',f:CAT[5]}};
+    e:{x:472,y:46,w:254,t:'1. Receptor editing (RAG):|new Jκ / λ rescues clone ✓',f:CAT[1]},
+    d:{x:472,y:122,w:254,t:'2. Membrane self, edit fails:|clonal deletion (apoptosis)',f:PAL.rose},
+    a:{x:472,y:198,w:254,t:'3. Soluble self antigen:|anergy (IgM↓, loses BAFF)',f:CAT[5]}};
   const E=n?[['i','e','',{blue:1}],['e','d','',{red:1}],['e','a','',{}]]
     :[['i','e','',{blue:1}],['i','d','',{red:1}],['i','a','',{}]];
   let s=G('a-fade',0,flow(N,E));
@@ -179,10 +179,10 @@ function scD7(n){
 function scD8(n){
   const x0=n?18:56, x1=n?342:584, y=64, w=x1-x0;
   const z=[
-    [0,.27,n?'neglect':'death by neglect',PAL.grey],
-    [.27,.58,n?'positive':'positive selection',CAT[1]],
-    [.58,.80,n?'tTreg':'tTreg / agonist',CAT[2]],
-    [.80,1,n?'deleted':'clonal deletion',PAL.rose]];
+    [0,.25,n?'neglect':'death by neglect',PAL.grey],
+    [.25,.55,n?'positive':'positive selection',CAT[1]],
+    [.55,.76,n?'tTreg':'tTreg / agonist',CAT[2]],
+    [.76,1,n?'deleted':'clonal deletion',PAL.rose]];
   let s='';
   z.forEach(([a,b,lab,f],i)=>{
     s+=G('a-pop',(.15+i*.15).toFixed(2),box(x0+a*w,y-20,(b-a)*w,40,f,0)+T(x0+(a+b)/2*w,y+4,lab,'mono mid f10'));

@@ -36,9 +36,9 @@ function scG1(n){
 function scG2(n){
   let s='';
   if(!n){
-    s+=G('a-fade',0,`<rect x="18" y="28" width="240" height="218" rx="14" fill="${PAL.blue}" opacity=".25"/>`
-      +`<rect x="382" y="28" width="240" height="218" rx="14" fill="${PAL.sand}" opacity=".6"/>`
-      +`<rect x="262" y="28" width="116" height="218" rx="8" fill="${PAL.gold}" opacity=".32"/>`
+    s+=G('a-fade',0,`<rect x="18" y="28" width="240" height="142" rx="14" fill="${PAL.blue}" opacity=".25"/>`
+      +`<rect x="382" y="28" width="240" height="142" rx="14" fill="${PAL.sand}" opacity=".6"/>`
+      +`<rect x="262" y="28" width="116" height="142" rx="8" fill="${PAL.gold}" opacity=".32"/>`
       +T(138,50,'T-cell zone (CCL19/21)','cname mid f14')
       +T(320,50,'T–B border','cname mid f14')
       +T(502,50,'B follicle (CXCL13)','cname mid f14'));
@@ -55,10 +55,10 @@ function scG2(n){
     /* Center T-B border conjugate: Linked recognition */
     s+=G('a-fade',.7,blob(296,132,22,20,CAT[1])+T(296,136,'Tfh','mono mid f10')
       +blob(344,132,22,20,CAT[0])+T(344,136,'B','mono mid f11')
-      +T(320,182,'Linked recognition:','lab mid f12')
-      +T(320,199,'BCR captures intact Ag →','note mid f11')
-      +T(320,215,'presents peptide–MHC-II','note mid f11')
-      +T(320,231,'to receive CD40L + IL-21','mono mid f10'));
+      +T(320,192,'Linked recognition:','lab mid f12')
+      +T(320,209,'BCR captures intact Ag →','note mid f11')
+      +T(320,225,'presents peptide–MHC-II','note mid f11')
+      +T(320,241,'to receive CD40L + IL-21','mono mid f10'));
     return {vb:wide(262),s};
   }
   /* Narrow: T zone left, Follicle right, Linked recognition zoom below */
@@ -86,7 +86,7 @@ function scG3(n){
     g:{x:268,y:144,w:152,t:'GC founders|(Bcl6⁺ S1PR2⁺)',f:CAT[0]},
     s:{x:268,y:236,w:152,t:'inside GC:|SHM dominates',f:CAT[3]}}
   :{
-    b:{x:150,y:106,w:244,t:'T–B border: CD40L + cytokines|trigger pre-GC CSR (Roco 2019)',f:CAT[1]},
+    b:{x:158,y:106,w:264,t:'T–B border: CD40L + cytokines|trigger pre-GC CSR (Roco 2019)',f:CAT[1]},
     x:{x:466,y:50,w:254,t:'1. Extrafollicular wave:|rapid day 3–5 IgM / IgG',f:CAT[2]},
     g:{x:466,y:134,w:254,t:'2. GC founders (Bcl6⁺ S1PR2⁺):|enter follicle centre',f:CAT[0]},
     s:{x:466,y:214,w:254,t:'inside GC: CSR shuts down;|AID focuses on V(D)J SHM',f:CAT[3]}};

@@ -668,7 +668,7 @@ function membraneBand(x1,x2,y,h=16,o={}){let s=`<rect x="${x1}" y="${y}" width="
   s+=`<path d="M${x1+3} ${y+3} H${x2} M${x1+3} ${y+h-3} H${x2}" stroke="${o.dot||'#B89A5E'}" stroke-width="4.5" stroke-dasharray="0.1 7" stroke-linecap="round"/>`;
   if(o.sides){const sx=o.sideX||x1+6;s+=T(sx,y-6,o.sides[0],'note start f12')+T(sx,y+h+15,o.sides[1],'note start f12');}  // e.g. ['outside','cytoplasm']
   return s;}
-function pill(x,y,t,fill,tc='#F3EDE0',fs=11){const w=t.length*fs*.62+18;return `<rect x="${FX(x)}" y="${y-fs-3}" width="${FX(w)}" height="${fs+9}" rx="${(fs+9)/2}" fill="${fill}"/>`+Tc(FX(x+w/2),y+1,t,tc,fs,'mono mid','600');}
+function pill(x,y,t,fill,tc='#F3EDE0',fs=11){const w=t.length*fs*.66+24;return `<rect x="${FX(x)}" y="${y-fs-3}" width="${FX(w)}" height="${fs+9}" rx="${(fs+9)/2}" fill="${fill}"/>`+Tc(FX(x+w/2),y+1,t,tc,fs,'mono mid','600');}
 /* simple two-column text plate for wide, stacked on narrow: art on left/top, bullets right/below */
 function artBullets(n,art,artW,artH,items,o={}){
   let s='';s+=G('a-fade',0,art(n?180:(o.ax||20)+artW/2,(o.ay||24)+artH/2,n));
@@ -988,15 +988,15 @@ function scJM8(n){
     /* bound + free 14C-IPTG dots (enriched inside sac!) */
     +[[-12,-8],[14,18],[-18,22],[12,-14],[2,4],[-66,-22],[62,-16],[-60,30],[64,32]].map((p,i)=>
       `<circle cx="${cx+p[0]}" cy="${cy+p[1]}" r="3.4" fill="${i<2?GREEN:BLUE}"/>`).join('')
-    +T(cx,cy+60,'excess ¹⁴C-IPTG inside sac','mono mid f10')
+    +T(cx,cy+84,'excess ¹⁴C-IPTG inside sac','mono mid f10')
   );
 
   const it=[
     ['Ten molecules per cell','Until 1966 no one knew whether Jacob and Monod’s repressor was RNA or protein: wild-type E. coli holds only ~10–20 copies (~0.002% of cell protein).'],
     ['Caught with radiolabelled IPTG','Walter Gilbert and Benno Müller-Hill used a tight-binding lacI mutant and ¹⁴C-IPTG equilibrium dialysis to purify LacI—a homotetramer protein—and in 1967 showed it binds lacO DNA directly in vitro.']
   ];
-  const b=n?bullets(20,214,it,43,{d0:.6,gap:24}):bullets(302,42,it,39,{d0:.6,gap:26});
-  return {vb:n?slim(b.y):wide(Math.max(b.y,214)),s:s+b.s};
+  const b=n?bullets(20,224,it,43,{d0:.6,gap:24}):bullets(302,42,it,39,{d0:.6,gap:26});
+  return {vb:n?slim(b.y):wide(Math.max(b.y,224)),s:s+b.s};
 }
 
 /* Plate 9: Positive control (Englesberg's AraC, 1965) & completing diauxie via CAP-cAMP */

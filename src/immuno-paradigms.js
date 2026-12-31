@@ -25,27 +25,27 @@ function scP3(n){
   let r1='';
   xs.forEach((x,i)=>{
     const hit=i===1;
-    r1+=`<circle cx="${x}" cy="76" r="${hit?21:18}" fill="${cols[i]}" stroke="${INK}" stroke-width="${hit?2:1.1}"/>`
-      +Tc(x,80,'B'+(i+1),'#3A2E22',11,'mono mid','600')
-      +`<path d="M${x} 55 V46 l-6 -6 M${x} 46 l6 -6" stroke="${hit?BLUE:'#6A5B47'}" stroke-width="2" fill="none"/>`;
+    r1+=`<circle cx="${x}" cy="90" r="${hit?21:18}" fill="${cols[i]}" stroke="${INK}" stroke-width="${hit?2:1.1}"/>`
+      +Tc(x,94,'B'+(i+1),'#3A2E22',11,'mono mid','600')
+      +`<path d="M${x} 69 V60 l-6 -6 M${x} 60 l6 -6" stroke="${hit?BLUE:'#6A5B47'}" stroke-width="2" fill="none"/>`;
   });
   // Antigen X binding specifically to B2
   const b2=xs[1];
-  r1+=`<polygon points="${b2},28 ${b2-7},38 ${b2+7},38" fill="${BLUE}" stroke="${INK}"/>`
-    +Tc(b2+14,35,'antigen X',BLUE,11,'lab start');
+  r1+=`<polygon points="${b2},42 ${b2-7},52 ${b2+7},52" fill="${BLUE}" stroke="${INK}"/>`
+    +Tc(b2+14,49,'antigen X',BLUE,11,'lab start');
   s+=G('a-fade',.25,r1);
   // Clonal expansion of B2 into identical antibody-secreting plasma cells + memory B
   const fan=n?[82,146,210,274]:[170,260,350,440];
-  let r2=arw(b2,100,b2,130,{w:1.8,blue:1})+T(b2+12,120,'clonal expansion','note start f11');
+  let r2=arw(b2,114,b2,144,{w:1.8,blue:1})+T(b2+12,134,'clonal expansion','note start f11');
   fan.forEach((x,k)=>{
     const mem=k===3;
-    r2+=ln(b2,132,x,148,'#6A5B47',1.1)
-      +`<circle cx="${x}" cy="166" r="16" fill="${CAT[1]}" stroke="${INK}" ${mem?'stroke-dasharray="3 2"':''}/>`
-      +Tc(x,170,mem?'Bmem':'PC','#3A2E22',10,'mono mid','600');
+    r2+=ln(b2,146,x,162,'#6A5B47',1.1)
+      +`<circle cx="${x}" cy="180" r="16" fill="${CAT[1]}" stroke="${INK}" ${mem?'stroke-dasharray="3 2"':''}/>`
+      +Tc(x,184,mem?'Bmem':'PC','#3A2E22',10,'mono mid','600');
   });
-  r2+=T(cx,202,'all secreted antibodies share B2’s anti-X specificity (SHM refines Kd)','note mid f11');
+  r2+=T(cx,216,'all secreted antibodies share B2’s anti-X specificity (SHM refines Kd)','note mid f11');
   s+=G('a-fade',.6,r2);
-  return {vb:n?slim(216):wide(218),s};
+  return {vb:n?slim(230):wide(232),s};
 }
 
 function scP4(n){
