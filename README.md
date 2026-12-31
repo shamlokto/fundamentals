@@ -6,7 +6,7 @@ Animated, click-through teaching primers on bacterial molecular biology, drawn a
 
 Browse online at https://shamlokto.github.io/fundamentals/, or open `index.html` locally. Each deck is one self-contained HTML file.
 
-82 primers in 13 sections: 1077 plates, 147 of them interactive, across 82 primers.
+82 primers in 13 sections: 1078 plates, 148 of them interactive, across 82 primers.
 
 | # | Primer | Section | Plates | Interactive | Folder |
 |---|---|---|---|---|---|
@@ -75,7 +75,7 @@ Browse online at https://shamlokto.github.io/fundamentals/, or open `index.html`
 | LXIII | McClintock and Jumping Genes | History | 10 | 1 | [`decks/mcclintock/`](decks/mcclintock/) |
 | LXIV | Jacob, Monod and the Operon | History | 10 | 1 | [`decks/jacob-monod/`](decks/jacob-monod/) |
 | LXV | Woese and the Tree of Life | History | 10 | 3 | [`decks/woese/`](decks/woese/) |
-| LXVI | Innate Instructs Adaptive | Immunology | 12 | 2 | [`decks/immuno-innate-adaptive/`](decks/immuno-innate-adaptive/) |
+| LXVI | Innate Instructs Adaptive | Immunology | 13 | 3 | [`decks/immuno-innate-adaptive/`](decks/immuno-innate-adaptive/) |
 | LXVII | Complement and Phagocytes | Immunology | 10 | 1 | [`decks/immuno-complement-phagocytes/`](decks/immuno-complement-phagocytes/) |
 | LXVIII | Antigen Receptors and Genes | Immunology | 13 | 1 | [`decks/immuno-antigen-receptors/`](decks/immuno-antigen-receptors/) |
 | LXIX | Antigen Presentation | Immunology | 13 | 1 | [`decks/immuno-antigen-presentation/`](decks/immuno-antigen-presentation/) |

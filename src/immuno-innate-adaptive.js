@@ -1,5 +1,5 @@
 /*META
-{"title":"Innate Instructs Adaptive","eyebrow":"Immunology · an animated primer","h1":"How innate sensing, inflammasomes and dendritic-cell niches license adaptive immunity","parts":["The problem","Innate sensing","Dendritic cells","Three signals"],"foot":"Research-grade primer (Pass 2: primary literature and current debates). Receptor lists and DC taxonomy reflect modern single-cell and structural studies.","description":"Anatomical DC migration from barrier tissue to lymph node, the three-signal immunological synapse, compartmentalised PRR and guard sensing, cGAS-STING and bacterial CBASS origins, GSDMD and NINJ1 pyroptosis, modern DC subsets (cDC2A/B, DC3, mregDC, Thetis), and mouse vs human innate caveats."}
+{"title":"Innate Instructs Adaptive","eyebrow":"Immunology · an animated primer","h1":"How innate sensing, inflammasomes and dendritic-cell niches license adaptive immunity","parts":["The problem","Innate sensing","Dendritic cells","Three signals"],"foot":"Research-grade primer (Pass 2: primary literature and current debates). Receptor lists and DC taxonomy reflect modern single-cell and structural studies.","description":"Anatomical DC migration from barrier tissue to lymph node, the three-signal immunological synapse, compartmentalised PRR and guard sensing, cGAS-STING and bacterial CBASS origins, GSDMD and NINJ1 pyroptosis, modern DC subsets (cDC2A/B, DC3, mregDC, Thetis), the three humoral co-stimulation interfaces, and mouse vs human innate caveats."}
 META*/
 const PRRS=[
  {k:'TLRs, surface',h:'Surface Toll-like receptors',rows:[
@@ -53,7 +53,7 @@ function scA1(n){
   return introPlate(n,{
     q:'How does a naive T cell know a peptide comes from a pathogen rather than harmless self?',
     belief:'A T cell cannot read danger from peptide sequence alone. Innate sensors — Toll-like receptors, cGAS–STING and guard inflammasomes — license specialised dendritic cells, which migrate to lymph-node niches to deliver signals 1, 2 and 3.',
-    items:['Tissue-to-lymph-node DC journey','The three-signal synapse','Compartmentalised PRR & guard sensing','Inflammasomes, GSDMD pores & NINJ1','Modern DC taxonomy & LN niches','Mouse, human and wildling caveats'],
+    items:['Tissue-to-lymph-node DC journey','The three-signal synapse','Compartmentalised PRR & guard sensing','Inflammasomes, GSDMD pores & NINJ1','DC niches & 3 humoral interfaces','Mouse, human and wildling caveats'],
     art:(cx,cy)=>dcCell(cx-56,cy,30,PAL.lilac)+T(cx-56,cy+4,'DC','lab mid f13')
       +blob(cx+58,cy,25,25,PAL.blue)+T(cx+58,cy+4,'T','lab mid f13')
       +arw(cx-20,cy-9,cx+29,cy-9,{w:1.5})+arw(cx-20,cy+3,cx+29,cy+3,{w:1.5})+arw(cx-20,cy+15,cx+29,cy+15,{w:1.5,blue:1,dash:'4 3'})
@@ -340,7 +340,125 @@ function scA10(n){
   return {vb:slim(396),s};
 }
 
-/* Plate 11: Signal 3 explorer */
+/* Plate 11: Three humoral co-stimulation interfaces & PAMP-gated domino cascade */
+const HCOSTIM=[
+ {k:'Domino cascade'},
+ {k:'1 · cDC2 ↔ CD4 T',lt:'cDC2',lsub:'PRR-licensed',rt:'Naive CD4⁺ T',rsub:'→ pre-Tfh',ltn:'cDC2',rtn:'Naive CD4⁺ T',lf:PAL.lilac,rf:PAL.blue,
+  rows:[
+   {l:'pMHC-II',r:'TCR–CD3',lf:PAL.cream,rf:PAL.blue,dir:'r',mid:'Signal 1',out:'NFAT / AP-1',nout:'Signal 1: peptide–MHC-II specificity'},
+   {l:'CD80 / 86',r:'CD28',lf:PAL.teal,rf:PAL.teal,dir:'r',mid:'PAMP Sig 2',out:'PI3K / IL-2',subRed:'CTLA-4 / PD-1 ⊣',nout:'PAMP Signal 2 → IL-2',nred:'opposed by CTLA-4 & PD-1 ⊣'},
+   {l:'ICOSL/OX40L',r:'ICOS / OX40',lf:PAL.teal,rf:PAL.teal,dir:'r',blue:1,mid:'+ IL-6 / 12',out:'Bcl6 + CXCR5',nout:'+ IL-6 (mouse) / IL-12 (human) → Bcl6 & CXCR5'},
+   {l:'CD40',r:'CD40L',lf:PAL.gold,rf:PAL.gold,dir:'l',blue:1,mid:'reverse',lout:'DC licence',out:'TCR-induced',nout:'reverse CD40L → CD40 licenses cDC2'}]},
+ {k:'2 · Tfh ↔ B cell',lt:'Pre-Tfh / Tfh',lsub:'T–B border & GC',rt:'Cognate B cell',rsub:'BCR-primed',ltn:'Pre-Tfh / Tfh',rtn:'Cognate B cell',lf:PAL.blue,rf:PAL.gold,
+  rows:[
+   {l:'TCR–CD3',r:'pMHC-II',lf:PAL.blue,rf:PAL.cream,dir:'l',mid:'Signal 1',lout:'cognate lock',out:'BCR-captured',nout:'Signal 1: linked recognition of peptide'},
+   {l:'CD40L',r:'CD40',lf:PAL.teal,rf:PAL.teal,dir:'r',blue:1,mid:'master help',out:'CSR, SHM, GC',nout:'master B-cell licence → CSR, SHM & GC entry'},
+   {l:'ICOS',r:'ICOSL',lf:PAL.teal,rf:PAL.teal,dir:'l',blue:1,mid:'+ SLAM/SAP',lout:'locks Tfh',out:'adhesion',nout:'ICOSL–ICOS + SLAM/SAP lock Tfh programme'},
+   {l:'IL-21 / 4',r:'IL-21R / 4R',lf:PAL.cream,rf:PAL.gold,dir:'r',blue:1,dash:'5 4',mid:'cytokines',out:'c-Myc / Bcl6',nout:'IL-21 & IL-4 drive GC cycling & switching'}]},
+ {k:'3 · FDC / Mφ ↔ B',lt:'FDC / MZ Mφ / cDC',lsub:'no MHC-II needed',rt:'B cell',rsub:'intact 3D Ag',ltn:'FDC / Mφ / cDC',rtn:'B cell (no MHC-II)',lf:PAL.lilac,rf:PAL.gold,
+  rows:[
+   {l:'3D antigen',r:'BCR (Igα/β)',lf:PAL.cream,rf:PAL.gold,dir:'r',mid:'Signal 1',out:'Syk / BTK',nout:'Signal 1: native 3D antigen handoff'},
+   {l:'C3d / C3b',r:'CR2 (CD21)',lf:PAL.teal,rf:PAL.teal,dir:'r',blue:1,mid:'co-receptor',out:'100–1,000× ↑',nout:'CD21–CD19 drops threshold 100–1,000×'},
+   {l:'BAFF/APRIL',r:'BAFF-R/TACI',lf:PAL.teal,rf:PAL.teal,dir:'r',mid:'PAMP myeloid',out:'survival/CSR',nout:'PAMP-induced BAFF/APRIL → survival & CSR'},
+   {l:'PAMPs',r:'B-cell TLRs',lf:PAL.cream,rf:PAL.teal,dir:'r',mid:'innate cue',out:'MyD88 boost',nout:'microbial PAMPs engage B-cell TLRs'}]}];
+let hcostimSel=0;
+
+function scA11(n){
+  if(hcostimSel===0){
+    let s='';
+    if(!n){
+      /* Top PAMP gate */
+      s+=G('a-fade',0,box(196,14,248,28,PAL.teal,14)+T(320,32,'PAMPs → PRRs & complement C3d','mono mid f10')
+        +arw(252,44,186,62,{w:1.6,blue:1})+arw(388,44,454,62,{w:1.6,blue:1}));
+      /* Left: Interface 1 (cDC2 <-> Naive CD4 T) */
+      s+=G('a-fade',.25,`<rect x="18" y="66" width="280" height="122" rx="10" fill="${PAL.lilac}" opacity=".32"/>`
+        +badge(36,84,'1')+T(52,88,'cDC2 ↔ Naive CD4⁺ T','cname start f14')
+        +dcCell(102,122,19,PAL.lilac)+T(102,126,'cDC2','mono mid f10')
+        +arw(128,118,184,118,{w:1.7,blue:1})+arw(184,127,128,127,{w:1.3})
+        +blob(214,122,24,18,PAL.blue)+T(214,126,'CD4','lab mid f11')
+        +T(158,158,'pMHC-II · CD80/86 · ICOSL/OX40L','mono mid f10')
+        +T(158,176,'IL-6 / IL-12 + CD40L → pre-Tfh','note mid f11'));
+      /* Right: Interface 3 (FDC / MZ Mφ / cDC <-> B, no MHC-II) */
+      s+=G('a-fade',.45,`<rect x="342" y="66" width="280" height="122" rx="10" fill="${PAL.teal}" opacity=".24"/>`
+        +badge(360,84,'3')+T(376,88,'FDC / Mφ ↔ B (no MHC-II)','cname start f14')
+        +dcCell(426,122,19,PAL.lilac)+T(426,126,'FDC','mono mid f10')
+        +arw(452,122,508,122,{w:1.7,blue:1})
+        +blob(538,122,24,18,PAL.gold)+T(538,126,'B','lab mid f11')
+        +T(482,158,'3D Ag→BCR · C3d→CR2 (10³×)','mono mid f10')
+        +T(482,176,'BAFF / APRIL + PAMP → TLR','note mid f11'));
+      /* Domino convergence into Interface 2 */
+      s+=G('a-fade',.7,arw(184,192,238,214,{w:1.7,blue:1})+T(174,208,'CXCR5↑','mono end f10')
+        +arw(456,192,402,214,{w:1.7,blue:1})+T(466,208,'CCR7↑','mono start f10')
+        +`<rect x="96" y="218" width="448" height="96" rx="10" fill="${PAL.gold}" opacity=".38"/>`
+        +badge(116,236,'2')+T(132,240,'Pre-Tfh / Tfh ↔ B cell (T–B border & GC)','cname start f14')
+        +blob(156,278,24,17,PAL.blue)+T(156,282,'Tfh','mono mid f10')
+        +arw(184,274,230,274,{w:1.8,blue:1})+arw(230,283,184,283,{w:1.3})
+        +blob(258,278,24,17,PAL.gold)+T(258,282,'B','lab mid f11')
+        +T(298,266,'pMHC-II → TCR · CD40L → CD40','mono start f10')
+        +T(298,283,'ICOSL–ICOS · SLAM/SAP · IL-21/4','mono start f10')
+        +T(298,300,'drives CSR, SHM & GC selection','note start f11'));
+      return {vb:wide(328),s};
+    }
+    /* Narrow overview */
+    s+=G('a-fade',0,box(46,12,268,26,PAL.teal,13)+T(180,29,'PAMPs → PRRs & complement C3d','mono mid f10')
+      +arw(180,40,180,56,{w:1.6,blue:1}));
+    s+=G('a-fade',.25,`<rect x="16" y="60" width="328" height="92" rx="10" fill="${PAL.lilac}" opacity=".32"/>`
+      +badge(34,78,'1')+T(50,82,'cDC2 ↔ Naive CD4⁺ T','cname start f13')
+      +T(180,105,'pMHC-II→TCR · CD80/86→CD28 · ICOSL','mono mid f10')
+      +T(180,123,'IL-6 / IL-12 + reverse CD40L → pre-Tfh','note mid f11')
+      +Tc(180,141,'opposed by CTLA-4 & PD-1 ⊣',RED,11,'note mid'));
+    s+=G('a-fade',.45,T(180,168,'+ parallel intact-antigen arm','note mid f11')
+      +`<rect x="16" y="176" width="328" height="78" rx="10" fill="${PAL.teal}" opacity=".24"/>`
+      +badge(34,194,'3')+T(50,198,'FDC / Mφ ↔ B (no MHC-II)','cname start f13')
+      +T(180,221,'3D Ag→BCR · C3d→CR2 (10³×)','mono mid f10')
+      +T(180,239,'BAFF / APRIL + PAMP → B-cell TLR','note mid f11'));
+    s+=G('a-fade',.7,arw(180,258,180,280,{w:1.8,blue:1})+T(190,273,'converge at T–B border','note start f11')
+      +`<rect x="16" y="284" width="328" height="92" rx="10" fill="${PAL.gold}" opacity=".38"/>`
+      +badge(34,302,'2')+T(50,306,'Pre-Tfh / Tfh ↔ B cell','cname start f13')
+      +T(180,329,'pMHC-II→TCR · master CD40L→CD40','mono mid f10')
+      +T(180,347,'ICOSL–ICOS · SLAM/SAP · IL-21 / 4','mono mid f10')
+      +T(180,365,'drives CSR, SHM & GC selection','note mid f11'));
+    return {vb:slim(390),s};
+  }
+  /* Detailed membrane-to-membrane synapse zoom for Chips 1, 2, 3 */
+  const sp=HCOSTIM[hcostimSel];
+  let s='';
+  if(!n){
+    s+=G('a-fade',0,`<path d="M20 22 H186 Q204 22 204 40 V290 Q204 308 186 308 H20 Z" fill="${sp.lf}" opacity=".36" stroke="${INK}" stroke-width="1.4"/>`
+      +`<path d="M620 22 H454 Q436 22 436 40 V290 Q436 308 454 308 H620 Z" fill="${sp.rf}" opacity=".36" stroke="${INK}" stroke-width="1.4"/>`
+      +T(106,46,sp.lt,'cname mid f14')+T(106,64,sp.lsub,'note mid f11')
+      +T(534,46,sp.rt,'cname mid f14')+T(534,64,sp.rsub,'note mid f11'));
+    sp.rows.forEach((r,i)=>{
+      const y=98+i*56;
+      const ar=r.dir==='l'?arw(374,y,266,y,{w:1.8,blue:r.blue,dash:r.dash}):arw(266,y,374,y,{w:1.8,blue:r.blue,dash:r.dash});
+      s+=G('a-fade',(.2+i*.18).toFixed(2),
+        box(148,y-12,112,24,r.lf,4)+T(204,y+4,r.l,'mono mid f10')
+        +box(380,y-12,112,24,r.rf,4)+T(436,y+4,r.r,'mono mid f10')
+        +ar+T(320,y-10,r.mid,'note mid f11')
+        +(r.lout?T(140,y+4,r.lout,'note end f11'):'')
+        +T(500,y+4,r.out,'note start f11')
+        +(r.subRed?Tc(556,y+22,r.subRed,RED,11,'note mid'):''));
+    });
+    return {vb:wide(322),s};
+  }
+  /* Narrow zoom */
+  s+=G('a-fade',0,`<rect x="14" y="14" width="144" height="34" rx="8" fill="${sp.lf}" opacity=".4" stroke="${INK}" stroke-width="1.2"/>`
+    +`<rect x="202" y="14" width="144" height="34" rx="8" fill="${sp.rf}" opacity=".4" stroke="${INK}" stroke-width="1.2"/>`
+    +T(86,35,sp.ltn,'cname mid f12')+T(180,35,'↔','cname mid f14')+T(274,35,sp.rtn,'cname mid f12'));
+  let y=76;
+  sp.rows.forEach((r,i)=>{
+    const ar=r.dir==='l'?arw(228,y,132,y,{w:1.7,blue:r.blue,dash:r.dash}):arw(132,y,228,y,{w:1.7,blue:r.blue,dash:r.dash});
+    s+=G('a-fade',(.2+i*.18).toFixed(2),
+      box(14,y-12,112,24,r.lf,4)+T(70,y+4,r.l,'mono mid f10')
+      +box(234,y-12,112,24,r.rf,4)+T(290,y+4,r.r,'mono mid f10')
+      +ar+T(180,y+26,r.nout,'note mid f11')
+      +(r.nred?Tc(180,y+42,r.nred,RED,11,'note mid'):''));
+    y+=r.nred?84:68;
+  });
+  return {vb:slim(y-12),s};
+}
+
+/* Plate 12: Signal 3 explorer */
 const POL=[
  {k:'IL-12',h:'Th1 polarisation',rows:[
   ['Source','cDC1 (IRF8⁺) after TLR/MyD88 or protozoan cues'],
@@ -373,13 +491,13 @@ const POL=[
   ['Role','germinal-centre selection and affinity maturation']],
   note:'B-cell ICOSL sustains follicular Bcl6.'}];
 let polSel=0;
-function scA11(n){
+function scA12(n){
   const c=POL[polSel];
   return explorer(n,{h:c.h,sub:'signal 3: '+c.k,rows:c.rows,note:c.note},{y:32});
 }
 
-/* Plate 12: Mouse, human and wildling caveats */
-function scA12(n){
+/* Plate 13: Mouse, human and wildling caveats */
+function scA13(n){
   const items=[
    ['Divergent TLR & caspase sets','Humans express TLR10 and LPS-sensing caspase-4/5; mice lack functional TLR10, carry TLR11/12/13 (sensing Toxoplasma profilin and bacterial 23S rRNA) and use caspase-11.'],
    ['TLR8 & B-cell TLR4','Human TLR8 is a major ssRNA sensor in myeloid DCs and monocytes (weak in mice); conversely, mouse B cells proliferate briskly to LPS via TLR4 whereas human B cells express minimal TLR4.'],
@@ -401,6 +519,7 @@ const S=[
  {p:3,title:'Immature capture to mature presenter',draw:scA8,text:"Immature tissue DCs actively engulf cargo while the E3 ubiquitin ligase MARCH1 continuously internalises and degrades surface MHC-II. Innate PRR signalling shuts MARCH1 off — freezing pathogen-loaded pMHC-II on the plasma membrane — while driving a glycolytic burst and high CD80, CD86, CD40 and CCR7 expression."},
  {p:3,title:'Modern dendritic-cell taxonomy',draw:scA9,text:"Single-cell transcriptomics resolved dendritic cells well beyond the classic textbook trio: cDC2 splits into T-bet⁺ cDC2A and RORγt⁺ cDC2B, inflammatory DC3 arises via a distinct myeloid pathway, LAMP3⁺CCR7⁺ mregDCs tune tumour immunity, and gut RORγt⁺ Thetis cells induce peripheral Tregs during weaning."},
  {p:3,title:'Lymph-node niches and 3-cell licensing',draw:scA10,text:"Inside the lymph node, cDC2s use EBI2 to settle at the outer T zone and T–B border for CD4 priming, whereas XCR1⁺ cDC1s reside in the deep paracortex. There, antigen-engaged CD8 T cells secrete XCL1 to attract cDC1s while cognate CD4 helper T cells deliver CD40L–CD40 licensing required for durable cytotoxic CD8 memory."},
- {p:4,title:'Signal 3 steers effector fate',chips:'pol',draw:scA11,text:"Specific cytokine and metabolite recipes — including the split between barrier IL-10⁺ Th17 and IL-23-driven pathogenic Th17, αvβ8-activated TGF-β for gut pTregs, and divergent mouse vs human Tfh cues — steer CD4 differentiation."},
- {p:4,title:'Mouse, human and wildling caveats',draw:scA12,text:"Species differences in TLR8/TLR10, human B-cell TLR4, caspase-4/5 versus caspase-11, and the naive immune baseline of SPF laboratory mice versus wildling mice are essential checks when translating innate immunology."}];
-const CHIPS={pol:{list:POL.map(p=>p.k),get:()=>polSel,set:k=>polSel=k},prr:{list:PRRS.map(p=>p.k),get:()=>prrSel,set:k=>prrSel=k}};
+ {p:3,title:'Three humoral co-stimulation interfaces',chips:'hcostim',draw:scA11,text:"Humoral immunity runs as a pathogen-associated molecular pattern (PAMP)-gated domino cascade across three interfaces. (1) On cDC2s, PAMPs induce CD80/CD86 → CD28 (opposed by cytotoxic T-lymphocyte-associated protein 4, CTLA-4, and programmed cell death protein 1, PD-1), inducible T-cell co-stimulator ligand (ICOSL) → ICOS, OX40L → OX40, and interleukin-6 (IL-6, mouse) or IL-12 (human) to programme Bcl6⁺CXCR5⁺ pre-Tfh cells while T-cell CD40L reverse-licenses DC CD40. (2) At the T–B border and germinal centre (GC), cognate B-cell pMHC-II engages Tfh TCR to earn CD40L → CD40 (licensing class-switch recombination, CSR, and somatic hypermutation, SHM), locked in by ICOSL–ICOS, signalling lymphocytic activation molecule / SLAM-associated protein (SLAM/SAP) and IL-21/IL-4. (3) Follicular dendritic cells (FDCs), marginal-zone (MZ) macrophages and cDCs hand intact 3D antigen to the B-cell receptor (BCR) without MHC-II, amplified 100- to 1,000-fold by C3d/C3b → complement receptor 2 (CR2/CD21), B-cell activating factor / a proliferation-inducing ligand (BAFF/APRIL → BAFF-R/TACI) and B-cell TLRs."},
+ {p:4,title:'Signal 3 steers effector fate',chips:'pol',draw:scA12,text:"Specific cytokine and metabolite recipes — including the split between barrier IL-10⁺ Th17 and IL-23-driven pathogenic Th17, αvβ8-activated TGF-β for gut pTregs, and divergent mouse vs human Tfh cues — steer CD4 differentiation."},
+ {p:4,title:'Mouse, human and wildling caveats',draw:scA13,text:"Species differences in TLR8/TLR10, human B-cell TLR4, caspase-4/5 versus caspase-11, and the naive immune baseline of SPF laboratory mice versus wildling mice are essential checks when translating innate immunology."}];
+const CHIPS={hcostim:{list:HCOSTIM.map(p=>p.k),get:()=>hcostimSel,set:k=>hcostimSel=k},pol:{list:POL.map(p=>p.k),get:()=>polSel,set:k=>polSel=k},prr:{list:PRRS.map(p=>p.k),get:()=>prrSel,set:k=>prrSel=k}};
